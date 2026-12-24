@@ -3,7 +3,7 @@
  * GNU General Public License as published by the Free Software Foundation, either version 3 of the
  * License, or (at your option) any later version. SPDX-License-Identifier: GPL-3.0-or-later */
 import * as store from "./store.js"; import * as tg from "./tg.js"; import * as nav from "./nav.js"; import * as ads from "./ads.js";
-import { arrive } from "./share.js"; import { applyTheme } from "./theme.js"; import { startOffline } from "./offline.js"; import { t } from "./i18n.js"; import { damagedCount } from "./vault.js"; import { toast } from "./ui.js"; import { loadPieces, loadBoard } from "./art.js";
+import * as online from "./online.js"; import { arrive } from "./share.js"; import { applyTheme } from "./theme.js"; import { startOffline } from "./offline.js"; import { t } from "./i18n.js"; import { damagedCount } from "./vault.js"; import { toast } from "./ui.js"; import { loadPieces, loadBoard } from "./art.js";
 import { home, games } from "./screens/home.js"; import { bots, setup, game } from "./screens/game.js"; import { puzzles, puzzle, rush } from "./screens/puzzle.js"; import { review } from "./screens/review.js"; import { stats } from "./screens/stats.js"; import { you, about, welcome, useLanguage } from "./screens/you.js";
 
 await store.load(tg.user?.id); await Promise.all([useLanguage(), loadPieces(store.settings.pieces), loadBoard(store.settings.board)].map((p) => p.catch(() => {}))); applyTheme();
@@ -18,4 +18,4 @@ addEventListener("settings-merged", async () => { await Promise.all([useLanguage
 addEventListener("cloud-merged", () => { if (store.profile.level && (idle() || document.querySelector('.veil [data-a="lv"]'))) nav.refresh(); });
 addEventListener("error", (e) => { if (e.target?.matches?.(".face img")) e.target.remove(); }, true);
 if (damagedCount()) toast(t("A damaged save was found and discarded."));
-tg.load(); ads.refresh(); startOffline();
+tg.load(); ads.refresh(); online.start(); startOffline();

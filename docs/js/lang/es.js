@@ -603,5 +603,18 @@ export default {
  "puzzles solved": "problemas resueltos",
  "you play White": "juegas con blancas",
  "you play Black": "juegas con negras",
- "vs {bot}": "contra {bot}"
+ "vs {bot}": "contra {bot}",
+ "This week's best": "Lo mejor de la semana",
+ "A new board starts every Monday.": "Cada lunes empieza una tabla nueva.",
+ "Take me off the board": "Quítame de la tabla",
+ "You are off the board.": "Ya no estás en la tabla.",
+ "The board did not answer. Try again later.": "La tabla no responde. Inténtalo más tarde.",
+ "Loading…": "Cargando…",
+ "Nobody is on this board yet. Be the first.": "Aún no hay nadie en esta tabla. Sé el primero.",
+ "See who solved the most": "Mira quién resolvió más",
+ "{p} of players solved it first time": "El {p} de los jugadores lo resolvió a la primera",
+ "Sending your score…": "Enviando tu resultado…",
+ "Number {n} this week": "Puesto {n} esta semana",
+ "Put me on the weekly board": "Ponerme en la tabla semanal",
+ "Everyone will see your first name and score.": "Todos verán tu nombre y tu resultado."
 };

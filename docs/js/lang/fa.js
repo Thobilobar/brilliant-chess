@@ -619,5 +619,18 @@ export default {
  "puzzles solved": "معمای حل‌شده",
  "you play White": "شما سفید هستید",
  "you play Black": "شما سیاه هستید",
- "vs {bot}": "مقابل {bot}"
+ "vs {bot}": "مقابل {bot}",
+ "This week's best": "بهترین‌های هفته",
+ "A new board starts every Monday.": "هر دوشنبه جدول از نو شروع می‌شود.",
+ "Take me off the board": "مرا از جدول بردار",
+ "You are off the board.": "از جدول برداشته شدید.",
+ "The board did not answer. Try again later.": "جدول پاسخ نداد. بعداً دوباره امتحان کنید.",
+ "Loading…": "در حال بارگیری…",
+ "Nobody is on this board yet. Be the first.": "هنوز کسی در این جدول نیست. اولین نفر باشید.",
+ "See who solved the most": "ببینید چه کسی بیشتر حل کرده",
+ "{p} of players solved it first time": "{p} بازیکنان بار اول حلش کردند",
+ "Sending your score…": "در حال ارسال امتیاز…",
+ "Number {n} this week": "رتبهٔ {n} این هفته",
+ "Put me on the weekly board": "مرا به جدول هفته اضافه کن",
+ "Everyone will see your first name and score.": "همه نام کوچک و امتیاز شما را می‌بینند."
 };

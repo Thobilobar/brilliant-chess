@@ -1,21 +1,28 @@
 /* HTTP edge: origin check, Telegram identity, strict bodies, provider callbacks. SPDX-License-Identifier: GPL-3.0-or-later */
 import { timingSafeEqual } from "node:crypto";
-import { verifyTelegram } from "./telegram.mjs"; import { config } from "./ledger.mjs"; import { shareCard, showCard } from "./cards.mjs";
+import { verifyTelegram } from "./telegram.mjs"; import { config } from "./ledger.mjs"; import { shareCard, showCard } from "./cards.mjs"; import { BOARD, nameOf, sweep } from "./board.mjs"; import { answer, hookSecret, setup, tokenOk } from "./bot.mjs";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i, UID = /^[1-9]\d{0,15}$/;
 const json = (d, status = 200, extra = {}) => new Response(JSON.stringify(d), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'", ...(d?.retryAfter ? { "Retry-After": String(d.retryAfter) } : {}), ...extra } });
 const same = (a, b) => /^[a-f0-9]{64}$/.test(a || "") && /^[a-f0-9]{64}$/.test(b || "") && timingSafeEqual(new TextEncoder().encode(a), new TextEncoder().encode(b));
-async function body(req) {
+async function body(req, max = 1024) {
   if ((req.headers.get("Content-Type") || "").split(";")[0].trim() !== "application/json") throw Error("type");
   const r = req.body?.getReader(), d = new TextDecoder("utf-8", { fatal: true }); if (!r) throw Error("body"); let n = 0, t = "";
-  for (;;) { const { value, done } = await r.read(); if (done) break; if ((n += value.byteLength) > 1024) { await r.cancel(); throw Error("size"); } t += d.decode(value, { stream: true }); }
+  for (;;) { const { value, done } = await r.read(); if (done) break; if ((n += value.byteLength) > max) { await r.cancel(); throw Error("size"); } t += d.decode(value, { stream: true }); }
   const v = JSON.parse(t + d.decode()); if (!v || typeof v !== "object" || Array.isArray(v)) throw Error("shape"); return v;
 }
 const FIELDS = { totals: [], begin: ["kind", "requestId"], fallback: ["attemptId", "deliveryId", "reason"], complete: ["attemptId", "deliveryId"], status: ["attemptId"], cancel: ["attemptId"] };
 export const createWorker = (authenticate = verifyTelegram, call = (...a) => fetch(...a)) => ({
+  async scheduled(event, env) { await sweep(env.DB, event.scheduledTime); },
   async fetch(req, env) {
+    if (!env.BOT_ID && tokenOk(env)) env = { ...env, BOT_ID: env.BOT_TOKEN.split(":")[0] };
     const url = new URL(req.url), apply = async (uid, action, input) => env.REWARDS.getByName(uid).apply(action, input);
     if (req.url.length > 2048) return json({ error: "Request too long" }, 414);
-    if (url.pathname === "/health") return json({ ok: true, service: "brilliant-chess-rewards", version: "1.0.0", providers: config(env).providers });
+    if (url.pathname === "/health") return json({ ok: true, service: "brilliant-chess", version: "1.1.0", providers: config(env).providers, share: tokenOk(env) && !!env.CARDS, board: !!env.BOT_ID && !!env.DB }, 200, { "Access-Control-Allow-Origin": env.ALLOWED_ORIGIN || "null" });
+    if (url.pathname === "/setup" && req.method === "GET") return new Response(await setup(url.origin, env, call), { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
+    if (url.pathname === "/bot") {
+      if (req.method !== "POST" || !tokenOk(env) || !same(req.headers.get("X-Telegram-Bot-Api-Secret-Token"), await hookSecret(env))) return json({ error: "Not found" }, 404);
+      try { const a = answer(await body(req, 65536), env); return a ? json(a) : json({ ok: true }); } catch { return json({ ok: true }); }
+    }
     /* Callback addresses contain a secret. Keep them out of the repository and out of logs. */
     const cb = /^\/(adsgram|monetag)\/reward\/([a-f0-9]{64})$/.exec(url.pathname);
     if (cb) {
@@ -36,6 +43,13 @@ export const createWorker = (authenticate = verifyTelegram, call = (...a) => fet
       if (req.method !== "POST" || url.search) return json({ error: "Invalid request" }, 405, cors); let uid;
       try { const h = req.headers.get("Authorization") || ""; if (!h.startsWith("tma ") || h.length > 8200) throw Error("auth"); uid = await authenticate(h.slice(4), String(env.BOT_ID), { maxAge: Number(env.MAX_AUTH_AGE_SECONDS) || 86400 }); } catch { return json({ error: "Close and reopen Brilliant Chess in Telegram.", code: "TELEGRAM" }, 401, cors); }
       try { const [d, s] = await shareCard(req, url, env, uid, (a, i) => apply(uid, a, i), call); return json(d, s, cors); } catch { return json({ error: "Sharing is busy.", code: "UNAVAILABLE" }, 503, cors); }
+    }
+    const play = /^\/v1\/(run|score|board|leave|daily)$/.exec(url.pathname)?.[1];
+    if (play) {
+      if (req.method !== "POST" || url.search || !env.DB) return json({ error: "Invalid request" }, 405, cors); let uid, input, raw;
+      try { input = await body(req); } catch { return json({ error: "Invalid request", code: "INVALID" }, 400, cors); }
+      try { const h = req.headers.get("Authorization") || ""; if (!h.startsWith("tma ") || h.length > 8200) throw Error("auth"); raw = h.slice(4); uid = await authenticate(raw, String(env.BOT_ID), { maxAge: Number(env.MAX_AUTH_AGE_SECONDS) || 86400 }); } catch { return json({ error: "Close and reopen Brilliant Chess in Telegram.", code: "TELEGRAM" }, 401, cors); }
+      try { const [d, s] = await BOARD[play](input, { uid, name: nameOf(raw), db: env.DB, now: Date.now(), ledger: (a, i) => apply(uid, a, { ...i, id: crypto.randomUUID() }) }); return json(d, s, cors); } catch { return json({ error: "The board is busy.", code: "UNAVAILABLE" }, 503, cors); }
     }
     const action = /^\/v1\/(\w+)$/.exec(url.pathname)?.[1]; if (!Object.hasOwn(FIELDS, action || "")) return json({ error: "Not found" }, 404, cors);
     if (req.method !== "POST" || url.search) return json({ error: "Invalid request" }, 405, cors);

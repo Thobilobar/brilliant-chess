@@ -2,7 +2,7 @@
 import { Chess } from "../../vendor/chess.js";
 import { acts, esc, $, icon, bar, sheet, closeSheet, pieceImg, streakBadge, toast, clock, confirmSheet, sheetOpen } from "../ui.js";
 import * as store from "../store.js"; import * as tg from "../tg.js"; import { t as tr } from "../i18n.js"; import * as ads from "../ads.js"; import { go, back } from "../nav.js";
-import { Board } from "../board.js"; import { CONFIG } from "../config.js"; import { play, moveSound } from "../sound.js"; import { nextPuzzle, puzzleById, dailyPuzzle, setup, THEMES, themeName } from "../puzzles.js"; import { split } from "../review.js"; import { sharePuzzle, shareRush, shareStreak } from "../share.js"; import { rank, RANKS } from "./stats.js";
+import { Board } from "../board.js"; import * as online from "../online.js"; import { CONFIG } from "../config.js"; import { play, moveSound } from "../sound.js"; import { nextPuzzle, puzzleById, dailyPuzzle, setup, THEMES, themeName } from "../puzzles.js"; import { split } from "../review.js"; import { sharePuzzle, shareRush, shareStreak } from "../share.js"; import { rank, RANKS } from "./stats.js";
 
 export function puzzles(root) {
   const p = store.profile, pct = p.puzzleDone ? Math.round((p.puzzleRight / p.puzzleDone) * 100) + "%" : "–", R = [["3", tr("{n} minutes", { n: 3 })], ["5", tr("{n} minutes", { n: 5 })], ["s", tr("No clock")]];
@@ -11,9 +11,9 @@ export function puzzles(root) {
     <button class="btn gold big" data-a="rated">${tr("Solve puzzles")}</button>
     <button class="btn" data-a="daily">${icon("calendar")}${p.daily.last === store.dayKey() ? tr("Replay today's puzzle") : tr("Daily puzzle")}</button>
     <h2 style="margin-top:26px">${tr("Puzzle rush")}</h2><p class="soft" style="margin-top:4px">${tr("They get harder as you go. Three misses and it ends.")}</p>
-    <div class="list">${R.map(([k, l]) => `<button class="item" data-a="rush" data-v="${k}">${icon(k === "s" ? "target" : "clock")}<b class="grow">${l}</b><span class="soft num">${p.rush[k] ? tr("Best {n}", { n: p.rush[k] }) : tr("Not played")}</span></button>`).join("")}</div>
+    <div class="list">${R.map(([k, l]) => `<button class="item" data-a="rush" data-v="${k}">${icon(k === "s" ? "target" : "clock")}<b class="grow">${l}</b><span class="soft num">${p.rush[k] ? tr("Best {n}", { n: p.rush[k] }) : tr("Not played")}</span></button>`).join("")}</div>${online.can("board") ? `<div class="list" style="margin-top:12px"><button class="item" data-a="ranks"><span class="chip">${icon("crown")}</span><span class="grow"><b>${tr("This week's best")}</b><small>${tr("See who solved the most")}</small></span>${icon("right", "soft")}</button></div>` : ""}
     <h2 style="margin-top:26px">${tr("Practise a theme")}</h2><div class="themes">${THEMES.map(([k, l]) => `<button data-a="theme" data-v="${k}">${tr(l)}</button>`).join("")}</div></div>`;
-  acts(root, { rated: () => go("puzzle", { mode: "rated" }), daily: () => go("puzzle", { mode: "daily" }), theme: (v) => go("puzzle", { mode: "theme", theme: v }), rush: async (v) => { if (await ads.gate("rush")) go("rush", { kind: v }); } });
+  acts(root, { ranks: () => online.board(), rated: () => go("puzzle", { mode: "rated" }), daily: () => go("puzzle", { mode: "daily" }), theme: (v) => go("puzzle", { mode: "theme", theme: v }), rush: async (v) => { if (await ads.gate("rush")) go("rush", { kind: v }); } });
 }
 
 /* Plays one puzzle on a board. on: {ready(side), step(), wrong(), solved()} */
@@ -63,10 +63,10 @@ export function puzzle(root, { mode, theme, id, list: queue }) {
     solved: () => {
       finished = true; const clean = !failed && !helped; if (clean && mode !== "list" && mode !== "single") score(true);
       let extra = "";
-      if (mode === "daily" && P.daily.last !== store.dayKey()) { const y = store.dayKey(Date.now() - 864e5); P.daily.streak = P.daily.last === y ? P.daily.streak + 1 : 1; P.daily.best = Math.max(P.daily.best, P.daily.streak); P.daily.last = store.dayKey(); store.saveProfile(); }
+      if (mode === "daily" && P.daily.last !== store.dayKey()) { const y = store.dayKey(Date.now() - 864e5); P.daily.streak = P.daily.last === y ? P.daily.streak + 1 : 1; P.daily.best = Math.max(P.daily.best, P.daily.streak); P.daily.last = store.dayKey(); store.saveProfile(); online.daily(store.dayKey(), clean).then((x) => { const e = $("#pct", root); if (x != null && e && !dead) e.textContent = tr("{p} of players solved it first time", { p: x + "%" }); }); }
       if (mode === "daily") extra = tr("Daily streak: {d}", { d: tr("{n} days", { n: P.daily.streak }) });
       const d = delta ? `<span class="delta num ${delta > 0 ? "up" : "dn"}">${delta > 0 ? "+" + delta : "−" + -delta}</span>` : "";
-      panel.className = "panel " + (clean ? "ok" : ""); panel.innerHTML = `<div class="ask"><div class="grow"><h2>${tr(clean ? "Correct" : "Solution")} ${d}</h2><span class="soft num">${extra || tr("Puzzle rating {n}", { n: p.rating })}${mode === "rated" && P.run > 2 && clean ? `, ${tr("{n} in a row", { n: P.run })}` : ""}</span></div></div><div class="tags">${p.themes.map(themeName).filter(Boolean).slice(0, 4).map((x) => `<span>${tr(x)}</span>`).join("")}</div>`;
+      panel.className = "panel " + (clean ? "ok" : ""); panel.innerHTML = `<div class="ask"><div class="grow"><h2>${tr(clean ? "Correct" : "Solution")} ${d}</h2>${mode === "daily" ? '<span class="soft num" id="pct" style="display:block"></span>' : ""}<span class="soft num">${extra || tr("Puzzle rating {n}", { n: p.rating })}${mode === "rated" && P.run > 2 && clean ? `, ${tr("{n} in a row", { n: P.run })}` : ""}</span></div></div><div class="tags">${p.themes.map(themeName).filter(Boolean).slice(0, 4).map((x) => `<span>${tr(x)}</span>`).join("")}</div>`;
       buttons([["again", "undo", "Retry"], ["look", "search", "Analyse"], ["share", "share", "Share"], mode === "daily" || mode === "single" ? ["more", "puzzle", "More", 1] : ["skip", "right", "Next", 1]]);
     },
   });
@@ -83,7 +83,7 @@ export function puzzle(root, { mode, theme, id, list: queue }) {
 }
 
 export function rush(root, { kind, beat }) {
-  const limit = { 3: 180, 5: 300, s: 0 }[kind], used = new Set(), missed = []; let gone = false, moving = false, revived = false, n = 0, bad = 0, t0 = 0, over = false, p, combo = 0, bonus = 0;
+  const limit = { 3: 180, 5: 300, s: 0 }[kind], used = new Set(), missed = []; let run = Promise.resolve(null), gone = false, moving = false, revived = false, n = 0, bad = 0, t0 = 0, over = false, p, combo = 0, bonus = 0;
   root.classList.add("play");
   root.innerHTML = `${bar(tr("Puzzle rush"))}<div class="rushbar"><span class="t num" id="tm" dir="ltr"></span><div class="strikes">${icon("close").repeat(3)}</div><span class="t num" id="sc">0</span></div><div class="mid"><div id="bd"></div><div class="panel"><div class="ask"></div></div></div>`;
   const board = new Board($("#bd", root), { can: (c) => !over && !s.locked && c === s.side, onMove: (m) => s.move(m) }), left = () => limit * 1000 - (t0 ? performance.now() - t0 : 0);
@@ -93,7 +93,7 @@ export function rush(root, { kind, beat }) {
     wrong: () => { missed.push(p.id); combo = 0; root.querySelectorAll(".strikes .i")[bad++].classList.add("hit"); if (bad > 2) setTimeout(() => (ads.enabled() && !revived && n > 2 && !over ? revive() : finish("Three strikes")), 700); else setTimeout(next, 650); },
     solved: () => { n++; combo++; bonus = Math.max(bonus, combo); $("#sc", root).textContent = n; setTimeout(next, 260); },
   }, true);
-  async function next() { if (over) return; const want = n < 25 ? 450 + n * 55 : 1825 + (n - 25) * 35; try { p = await nextPuzzle(Math.min(2900, want), { avoid: used, spread: 50 }); } catch { toast(tr("Puzzles need one online visit to download.")); return back(true); } if (over) return; used.add(p.id); store.markSeen(p.id); s.load(p); if (!t0) t0 = performance.now(); }
+  async function next() { if (over) return; const want = n < 25 ? 450 + n * 55 : 1825 + (n - 25) * 35; try { p = await nextPuzzle(Math.min(2900, want), { avoid: used, spread: 50 }); } catch { toast(tr("Puzzles need one online visit to download.")); return back(true); } if (over) return; used.add(p.id); store.markSeen(p.id); s.load(p); if (!t0) { t0 = performance.now(); run = online.beginRun(kind); } }
   /* Once per run, a third strike can be taken back for an ad. The clock waits. */
   function revive() {
     revived = true; const at = performance.now(); paused = true; let ok = false;
@@ -102,8 +102,10 @@ export function rush(root, { kind, beat }) {
   }
   function finish(why) {
     if (over) return; over = true; ads.warm(); s.stop(); clearInterval(timer); tg.guardClose(false); const P = store.profile, best = P.rush[kind] || 0, rec = n > best; if (rec) P.rush[kind] = n; P.puzzleDone += n + bad; P.puzzleRight += n; store.saveProfile(); play(rec ? "win" : "draw"); tg.haptic(rec ? "success" : "warning");
-    sheet(`<h1>${tr(why)}</h1><p class="rate num" style="font-size:72px;margin:10px 0">${n}</p>${beat ? `<p class="duel">${icon(n > beat.score ? "check" : "target")}<span>${n > beat.score ? tr("You did better than {name}!", { name: esc(beat.name || tr("A friend")) }) : tr("To beat: {name}, {n}", { name: esc(beat.name || tr("A friend")), n: beat.score })}</span></p>` : ""}<p class="soft num">${rec ? tr("New personal best") : tr("Your best is {n}", { n: best })}${bonus > 2 ? `<br>${tr("Longest run {n}", { n: bonus })}` : ""}</p><button class="btn gold big" data-a="again">${tr("Play again")}</button>${missed.length ? `<button class="btn" data-a="miss">${tr("Go over the {n} you missed", { n: missed.length })}</button>` : ""}<button class="btn plain" data-a="share">${icon("share")}${tr("Challenge a friend")}</button>`,
-      { again: async () => { if (await ads.gate("rush")) { moving = true; closeSheet(); await ads.pause("rush"); if (gone) return; go("rush", { kind, beat }, true); } }, miss: () => { closeSheet(); go("puzzle", { mode: "list", list: missed }, true); }, share: () => { moving = true; shareRush(kind, n, () => !gone && back(true)); } }, { cls: "over", still: true, onClose: () => setTimeout(() => !gone && !moving && !sheetOpen() && back(true)) });
+    sheet(`<h1>${tr(why)}</h1><p class="rate num" style="font-size:72px;margin:10px 0">${n}</p>${beat ? `<p class="duel">${icon(n > beat.score ? "check" : "target")}<span>${n > beat.score ? tr("You did better than {name}!", { name: esc(beat.name || tr("A friend")) }) : tr("To beat: {name}, {n}", { name: esc(beat.name || tr("A friend")), n: beat.score })}</span></p>` : ""}<p class="soft num">${rec ? tr("New personal best") : tr("Your best is {n}", { n: best })}${bonus > 2 ? `<br>${tr("Longest run {n}", { n: bonus })}` : ""}</p><div id="wk"></div><button class="btn gold big" data-a="again">${tr("Play again")}</button>${missed.length ? `<button class="btn" data-a="miss">${tr("Go over the {n} you missed", { n: missed.length })}</button>` : ""}<button class="btn plain" data-a="share">${icon("share")}${tr("Challenge a friend")}</button>`,
+      { join: () => { store.settings.weekly = "on"; store.saveSettings(); post(); }, ranks: () => { moving = true; online.board(kind); }, again: async () => { if (await ads.gate("rush")) { moving = true; closeSheet(); await ads.pause("rush"); if (gone) return; go("rush", { kind, beat }, true); } }, miss: () => { closeSheet(); go("puzzle", { mode: "list", list: missed }, true); }, share: () => { moving = true; shareRush(kind, n, () => !gone && back(true)); } }, { cls: "over", still: true, onClose: () => setTimeout(() => !gone && !moving && !sheetOpen() && back(true)) });
+    const wk = () => document.querySelector("#wk"), post = async () => { const e = wk(), id = await run; if (!e) return; if (!id) { e.innerHTML = ""; return; } e.innerHTML = `<p class="soft">${tr("Sending your score…")}</p>`; try { const d = await online.sendScore(id, n); e.innerHTML = d.me ? `<button class="duel" style="width:100%" data-a="ranks">${icon("crown")}<span class="num">${tr("Number {n} this week", { n: d.me.rank })}</span></button>` : ""; } catch { e.innerHTML = ""; } };
+    if (n > 0 && store.settings.weekly !== "off") run.then((id) => { if (!id || !wk()) return; if (store.settings.weekly === "on") post(); else wk().innerHTML = `<button class="btn" data-a="join">${icon("crown")}${tr("Put me on the weekly board")}</button><p class="soft" style="font-size:13.5px;margin-top:6px">${tr("Everyone will see your first name and score.")}</p>`; });
   }
   const timer = setInterval(draw, 100); draw(); tg.guardClose(true); next(); acts(root, { back: () => back() });
   return { back() { if (over || !t0) return true; confirmSheet(tr("End this run?"), tr("Your score so far will be kept."), tr("End the run"), () => finish("Run ended")); return false; }, destroy() { gone = true; over = true; s.stop(); clearInterval(timer); tg.guardClose(false); } };

@@ -1,14 +1,15 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "brilliant-chess-rewards",
+  "name": "brilliant-chess",
   "main": "src/worker.mjs",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
   "vars": {
-    "BOT_USERNAME": "BrilliantChessGameBot", // no @, for the buttons under shared pictures
-    "BOT_ID": "",                 // the number before ":" in your bot token. Never the token itself.
+    "BOT_USERNAME": "BrilliantChessGameBot", // no @
+    "APP_URL": "https://thobilobar.github.io/brilliant-chess/",
     "ALLOWED_ORIGIN": "https://thobilobar.github.io", // no path, no trailing slash
+    // The bot token is a secret named BOT_TOKEN, set in the Cloudflare dashboard. Never write it here.
     "ADSGRAM_ENABLED": "false",
     "MONETAG_ENABLED": "false",
     "MONETAG_ZONE_ID": "",
@@ -17,7 +18,9 @@
     "COOLDOWN_SECONDS": "45",
     "MAX_AUTH_AGE_SECONDS": "86400"
   },
+  "d1_databases": [{ "binding": "DB", "database_name": "brilliant-chess", "database_id": "610ae37c-5bc9-491e-afb0-389e4c6ba6ed" }],
   "durable_objects": { "bindings": [{ "name": "REWARDS", "class_name": "RewardLedger" }, { "name": "CARDS", "class_name": "CardStore" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RewardLedger"] }, { "tag": "v2", "new_sqlite_classes": ["CardStore"] }],
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RewardLedger", "CardStore"] }],
+  "triggers": { "crons": ["17 3 * * 1"] }, // once a week: clear out old boards
   "observability": { "enabled": false }
 }

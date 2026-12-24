@@ -19,7 +19,7 @@ export function transition(s, action, input, now, cfg) {
   const lane = action === "callback" ? "callback" : "client", b = (s.budget[lane] ||= { start: now, n: 0 });
   if (now - b.start >= 60000 || now < b.start) Object.assign(b, { start: now, n: 0 });
   if (++b.n > (lane === "callback" ? 30 : 60)) return no("Too many requests. Wait a moment.", "RATE_LIMIT", 429, { retryAfter: Math.ceil((b.start + 60000 - now) / 1000) });
-  const day = new Date(now).toISOString().slice(0, 10); if (s.day !== day) Object.assign(s, { day, grants: 0, clientGrants: 0, shares: 0 });
+  const day = new Date(now).toISOString().slice(0, 10); if (s.day !== day) Object.assign(s, { day, grants: 0, clientGrants: 0, shares: 0, runs: 0 });
   s.attempts = s.attempts.filter((a) => a.createdAt > now - 7 * 864e5).slice(-120);
   for (const a of s.attempts) if (a.status === "pending" && now > a.expiresAt) a.status = "expired";
   const count = (p, k) => { ((s.metrics[p] ||= {})[k] = (s.metrics[p][k] || 0) + 1); };
@@ -33,6 +33,13 @@ export function transition(s, action, input, now, cfg) {
   const usable = (p) => p !== "onclicka" || s.clientGrants < cfg.clientOnlyDaily;
   const select = (a, p, id) => { a.provider = p; a.tried.push(p); a.deliveryId = id; a.showUntil = now + cfg.windowMs; a.expiresAt = now + (p === "monetag" ? cfg.lateMs : cfg.windowMs); count(p, "requested"); };
 
+  /* Puzzle rush: a run is announced at its start and can be handed in once, no faster than a quick player could solve. */
+  if (action === "run") { if ((s.runs || 0) >= 150) return no("Too many runs today.", "RUN_LIMIT", 429); s.runs = (s.runs || 0) + 1; s.run = { id: input.id, kind: input.kind, at: now }; return out({ runId: input.id }); }
+  if (action === "score") {
+    const r = s.run; if (!r || r.id !== input.runId) return no("That run is not known.", "RUN"); s.run = null; const t = now - r.at, most = { 3: 180e3, 5: 300e3, s: 4 * 3600e3 }[r.kind] + 15 * 60e3;
+    return t < input.score * 800 || t > most ? no("That score could not be checked.", "RUN") : out({ kind: r.kind });
+  }
+  if (action === "daily") { const fresh = !(s.dailies ||= []).includes(input.day); if (fresh) s.dailies = [...s.dailies, input.day].slice(-5); return out({ fresh }); }
   if (action === "share") { if ((s.shares || 0) >= cfg.dailyShares) return no("You have shared a lot today. Try again tomorrow.", "SHARE_LIMIT", 429); s.shares = (s.shares || 0) + 1; return out({ ok: true }); }
   if (action === "totals") return out({ totals: s.totals, left: Math.max(0, cfg.dailyLimit - s.grants) });
   if (action === "begin") {

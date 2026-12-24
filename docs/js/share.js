@@ -2,11 +2,11 @@
  * Plain sharing needs no server: Telegram's own chat picker, a short message and a link that carries the challenge.
  * With CONFIG.richShare on, the Worker turns the same thing into a photo message with buttons.
  * SPDX-License-Identifier: GPL-3.0-or-later */
-import { CONFIG } from "./config.js"; import * as store from "./store.js"; import * as tg from "./tg.js"; import * as ads from "./ads.js"; import * as nav from "./nav.js"; import { t, botName } from "./i18n.js";
+import { can } from "./online.js"; import { CONFIG } from "./config.js"; import * as store from "./store.js"; import * as tg from "./tg.js"; import * as ads from "./ads.js"; import * as nav from "./nav.js"; import { t, botName } from "./i18n.js";
 import { sheet, closeSheet, confirmSheet, toast, icon, esc, botFace, seg, $, reason } from "./ui.js"; import { drawCard, jpeg } from "./card.js"; import { pack, unpack } from "./link.js"; import { botById } from "./bots.js"; import { miniBoard } from "./board.js"; import { replay } from "./review.js"; import { newGame } from "./screens/game.js"; import { rank } from "./screens/stats.js";
 const me = () => (store.settings.shareName && tg.known() ? tg.firstName() : "");
 const mine = () => ({ letter: me() ? [...me()][0].toUpperCase() : "♟", name: me() || t("Me"), note: String(store.profile.bot) });
-const rich = () => CONFIG.richShare && !!CONFIG.apiBase && tg.canSendCard() && navigator.onLine;
+const rich = () => CONFIG.richShare && can("share") && tg.canSendCard();
 
 /* ---------- what can be shared ---------- */
 export function shareGame(g) {

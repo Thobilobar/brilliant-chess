@@ -1,25 +1,38 @@
-# The Worker: picture sharing and ads
+# The online part
 
-Two separate, optional features share this Worker. Both are off until you switch them on.
+One free Cloudflare Worker, `brilliant-chess`, at `https://brilliant-chess.thobilobar.workers.dev`. Chess itself never needs it: without it, or offline, these extras simply do not appear.
 
-## Picture sharing
+| What | How it works |
+| --- | --- |
+| Picture sharing | Photo messages with buttons for chats, groups, channels and stories. Pictures are deleted after three days |
+| Weekly puzzle rush board | Players join by choice. Kept in the D1 database `brilliant-chess`; old weeks are cleared every Monday |
+| Daily puzzle numbers | "63% of players solved it first time", shown once 10 people have played that day |
+| The bot | Welcomes people who press Start, in five languages, and offers cards when someone types the bot's name in a chat |
+| Ads | Off. See below |
 
-Without it, sharing sends a text and a link through Telegram's chat picker. With it, a share is a photo message with buttons ("Take the challenge", "Watch the game") that works in chats, groups and channels, and stories use the player's own result.
+## Switching it on
 
-1. In `wrangler.jsonc` fill in `BOT_ID` (the digits before `:` in the bot token) and check `BOT_USERNAME`.
-2. In PowerShell:
-   ```powershell
-   cd C:\TMA\Chess_App\worker
-   npm install
-   npx wrangler login
-   npx wrangler deploy
-   npx wrangler secret put BOT_TOKEN
-   ```
-   Paste the bot token only when the last command asks for it. It is stored encrypted by Cloudflare. Never write it in a file.
-3. In `docs/js/config.js` set `apiBase` to the address `wrangler deploy` printed, and `richShare: true`. Run `Publish.cmd`.
-4. If shares still go out as plain links, send `/setinline` to @BotFather, choose the bot and give any placeholder text, then try again.
+Everything is deployed. Only the bot token is missing, and only you should handle it.
 
-Limits: 40 shares per player per day, pictures up to 700 KB, deleted after three days. Links and handles are removed from captions, because the message carries your bot's name.
+1. In the Cloudflare dashboard open **Workers & Pages, brilliant-chess, Settings, Variables and Secrets, Add**. Type **Secret**, name `BOT_TOKEN`, value: the token from @BotFather. Deploy.
+2. Open <https://brilliant-chess.thobilobar.workers.dev/setup> once. It should say "Ready".
+
+Never write the token in a file. If it ever leaks, send `/revoke` to @BotFather, put the new one in the same place and open `/setup` again.
+
+## Changing the Worker
+
+```powershell
+cd C:\TMA\Chess_App\worker
+npm install
+npx wrangler login
+npx wrangler deploy
+```
+
+The secret stays in place. `schema.sql` holds the database tables, which already exist.
+
+## Scores are checked, not proven
+
+A score needs a signed Telegram identity, a run announced at its start, and a believable speed. Someone determined could still cheat, so do not attach prizes.
 
 # Ads
 
@@ -49,7 +62,7 @@ Everything above is set in `docs/js/config.js` (`placements` and `breaks`). `bre
 
 1. **Adsgram** (<https://partner.adsgram.ai>): add the app as a platform, then create a **Reward** block and an **Interstitial** block (`int-…`). Ask their support to switch off gambling and adult advertisers for your app.
    **Monetag** (optional, used when Adsgram has nothing): create one zone for rewarded ads and a second, separate zone for breaks.
-2. Edit `wrangler.jsonc`: `BOT_ID` (the digits before `:` in the bot token, never the token itself) and `ADSGRAM_ENABLED: "true"`. For Monetag also `MONETAG_ENABLED: "true"` and `MONETAG_ZONE_ID` (the rewarded zone).
+2. Edit `wrangler.jsonc`: `ADSGRAM_ENABLED: "true"`. For Monetag also `MONETAG_ENABLED: "true"` and `MONETAG_ZONE_ID` (the rewarded zone).
 3. In PowerShell:
    ```powershell
    cd C:\TMA\Chess_App\worker

@@ -648,5 +648,18 @@ export default {
  "puzzles solved": "решено задач",
  "you play White": "вы играете белыми",
  "you play Black": "вы играете чёрными",
- "vs {bot}": "Соперник: {bot}"
+ "vs {bot}": "Соперник: {bot}",
+ "This week's best": "Лучшие за неделю",
+ "A new board starts every Monday.": "Каждый понедельник таблица начинается заново.",
+ "Take me off the board": "Убрать меня из таблицы",
+ "You are off the board.": "Вы убраны из таблицы.",
+ "The board did not answer. Try again later.": "Таблица не отвечает. Попробуйте позже.",
+ "Loading…": "Загрузка…",
+ "Nobody is on this board yet. Be the first.": "В таблице пока никого. Станьте первым.",
+ "See who solved the most": "Кто решил больше всех",
+ "{p} of players solved it first time": "С первого раза решили {p} игроков",
+ "Sending your score…": "Отправляем результат…",
+ "Number {n} this week": "Место на этой неделе: {n}",
+ "Put me on the weekly board": "Добавить меня в таблицу недели",
+ "Everyone will see your first name and score.": "Все увидят ваше имя и результат."
 };

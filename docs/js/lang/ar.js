@@ -626,5 +626,18 @@ export default {
  "puzzles solved": "ألغاز محلولة",
  "you play White": "تلعب بالأبيض",
  "you play Black": "تلعب بالأسود",
- "vs {bot}": "ضد {bot}"
+ "vs {bot}": "ضد {bot}",
+ "This week's best": "الأفضل هذا الأسبوع",
+ "A new board starts every Monday.": "تبدأ لائحة جديدة كل اثنين.",
+ "Take me off the board": "أزلني من اللائحة",
+ "You are off the board.": "تمت إزالتك من اللائحة.",
+ "The board did not answer. Try again later.": "لم تستجب اللائحة. حاول لاحقًا.",
+ "Loading…": "جارٍ التحميل…",
+ "Nobody is on this board yet. Be the first.": "لا أحد في هذه اللائحة بعد. كن الأول.",
+ "See who solved the most": "شاهد من حلّ الأكثر",
+ "{p} of players solved it first time": "حلّه {p} من اللاعبين من أول مرة",
+ "Sending your score…": "جارٍ إرسال نتيجتك…",
+ "Number {n} this week": "المركز {n} هذا الأسبوع",
+ "Put me on the weekly board": "أضفني إلى لائحة الأسبوع",
+ "Everyone will see your first name and score.": "سيرى الجميع اسمك الأول ونتيجتك."
 };

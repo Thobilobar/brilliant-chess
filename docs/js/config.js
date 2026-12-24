@@ -1,18 +1,18 @@
 /* Everything you may want to change without touching code. No secrets belong here:
  * this file is public. SPDX-License-Identifier: GPL-3.0-or-later */
 export const CONFIG = {
-  version: "1.4.0",
+  version: "1.5.0",
   name: "Brilliant Chess",
   /* Fill these in after creating the bot in @BotFather. They only affect share links. */
   botUsername: "BrilliantChessGameBot", // e.g. "BrilliantChessBot" (no @)
   appShortName: "", // the Mini App short name, if you made one with /newapp
   /* GPL-3.0 requires a link to this app's source. Put your repository URL here. */
   sourceUrl: "https://github.com/thobilobar/brilliant-chess",
-  /* Your Cloudflare Worker, e.g. "https://brilliant-chess-rewards.<you>.workers.dev". Used by ads and by picture sharing. */
-  apiBase: "",
-  /* true: shares go out as a photo message with buttons. Needs the Worker and its BOT_TOKEN secret; see worker/README.md.
+  /* Your Cloudflare Worker, e.g. "https://brilliant-chess.<you>.workers.dev". Used by picture sharing, the weekly board and ads. */
+  apiBase: "https://brilliant-chess.thobilobar.workers.dev",
+  /* true: shares go out as a photo message with buttons. Starts by itself once the Worker has its BOT_TOKEN secret.
    * false: shares use Telegram's normal chat picker with a text and a link. */
-  richShare: false,
+  richShare: true,
   ads: {
     /* Master switch. While false nothing is locked, no ad script is ever loaded,
      * and every feature is unlimited. */

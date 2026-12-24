@@ -315,3 +315,16 @@ puzzles solved | решено задач | معمای حل‌شده | ألغاز
 you play White | вы играете белыми | شما سفید هستید | تلعب بالأبيض | juegas con blancas
 you play Black | вы играете чёрными | شما سیاه هستید | تلعب بالأسود | juegas con negras
 vs {bot} | Соперник: {bot} | مقابل {bot} | ضد {bot} | contra {bot}
+This week's best | Лучшие за неделю | بهترین‌های هفته | الأفضل هذا الأسبوع | Lo mejor de la semana
+A new board starts every Monday. | Каждый понедельник таблица начинается заново. | هر دوشنبه جدول از نو شروع می‌شود. | تبدأ لائحة جديدة كل اثنين. | Cada lunes empieza una tabla nueva.
+Take me off the board | Убрать меня из таблицы | مرا از جدول بردار | أزلني من اللائحة | Quítame de la tabla
+You are off the board. | Вы убраны из таблицы. | از جدول برداشته شدید. | تمت إزالتك من اللائحة. | Ya no estás en la tabla.
+The board did not answer. Try again later. | Таблица не отвечает. Попробуйте позже. | جدول پاسخ نداد. بعداً دوباره امتحان کنید. | لم تستجب اللائحة. حاول لاحقًا. | La tabla no responde. Inténtalo más tarde.
+Loading… | Загрузка… | در حال بارگیری… | جارٍ التحميل… | Cargando…
+Nobody is on this board yet. Be the first. | В таблице пока никого. Станьте первым. | هنوز کسی در این جدول نیست. اولین نفر باشید. | لا أحد في هذه اللائحة بعد. كن الأول. | Aún no hay nadie en esta tabla. Sé el primero.
+See who solved the most | Кто решил больше всех | ببینید چه کسی بیشتر حل کرده | شاهد من حلّ الأكثر | Mira quién resolvió más
+{p} of players solved it first time | С первого раза решили {p} игроков | {p} بازیکنان بار اول حلش کردند | حلّه {p} من اللاعبين من أول مرة | El {p} de los jugadores lo resolvió a la primera
+Sending your score… | Отправляем результат… | در حال ارسال امتیاز… | جارٍ إرسال نتيجتك… | Enviando tu resultado…
+Number {n} this week | Место на этой неделе: {n} | رتبهٔ {n} این هفته | المركز {n} هذا الأسبوع | Puesto {n} esta semana
+Put me on the weekly board | Добавить меня в таблицу недели | مرا به جدول هفته اضافه کن | أضفني إلى لائحة الأسبوع | Ponerme en la tabla semanal
+Everyone will see your first name and score. | Все увидят ваше имя и результат. | همه نام کوچک و امتیاز شما را می‌بینند. | سيرى الجميع اسمك الأول ونتيجتك. | Todos verán tu nombre y tu resultado.
