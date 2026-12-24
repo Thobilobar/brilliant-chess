@@ -6,7 +6,7 @@ No framework, no bundler, no server. `docs/` is the whole app.
 
 ## Try it on your computer
 
-Double-click **`Start preview.cmd`** (needs [Node.js](https://nodejs.org) 22 or newer) and open <http://localhost:8080>. In the browser's dev tools, switch to a phone size.
+Double-click **`Start preview.cmd`** (needs [Node.js](https://nodejs.org) 22 or newer) and open <http://localhost:8080>. To see every ad placement with pretend ads, open <http://localhost:8080/?ads=demo>. In the browser's dev tools, switch to a phone size.
 
 ## First time: put it on GitHub
 
@@ -15,7 +15,7 @@ Double-click **`Start preview.cmd`** (needs [Node.js](https://nodejs.org) 22 or 
    ```powershell
    git init -b main
    git add -A
-   git commit -m "Brilliant Chess 1.2.0"
+   git commit -m "Brilliant Chess 1.3.0"
    git remote add origin https://github.com/thobilobar/brilliant-chess.git
    git push -u origin main
    ```
@@ -55,7 +55,7 @@ If you push by hand, run `node tools/build.mjs` first. Phones check every file a
 | `docs/js/art.js` | Flat pieces, portraits, icons, logo, all drawn in code |
 | `docs/js/pieces/`, `docs/js/boards/` | The 3D piece sets and textured boards, ready-made pictures |
 | `tools/pieces3d/` | The source of those pictures: 3D models and the renderer. `python3 tools/pieces3d/make.py` and `boards.py` rebuild them (needs gcc, numpy, scipy, Pillow). Not needed to run or publish the app |
-| `docs/js/ads.js`, `worker/` | Rewarded ads, switched off. See `worker/README.md` |
+| `docs/js/ads.js`, `worker/` | Ads, switched off. See `worker/README.md` |
 | `tools/` | Preview, build, data and network converters, bot ladder |
 
 ## How the opponents think

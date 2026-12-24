@@ -239,3 +239,28 @@ King | Король | شاه | ملك | Rey
 Opening | Дебют | گشایش | الافتتاح | Apertura
 Middlegame | Миттельшпиль | وسط‌بازی | وسط المباراة | Medio juego
 Endgame | Эндшпиль | آخربازی | النهاية | Final
+No ad right now, so this one is on us. | Сейчас рекламы нет, так что это подарок. | فعلاً تبلیغی نیست، پس این یکی مهمان ما. | لا يوجد إعلان الآن، فهذه هدية منا. | No hay anuncios ahora, así que esta la invitamos nosotros.
+Free extras | Бесплатные бонусы | امتیازهای رایگان | إضافات مجانية | Extras gratis
+You get a fresh set every day. Want more? One short ad tops one up, and switches off automatic ads for an hour. | Набор обновляется каждый день. Нужно больше? Одна короткая реклама пополнит его и на час отключит автоматическую рекламу. | هر روز سهم تازه‌ای می‌گیرید. بیشتر می‌خواهید؟ یک تبلیغ کوتاه یکی را پر می‌کند و تبلیغ خودکار را یک ساعت خاموش می‌کند. | تحصل على مجموعة جديدة كل يوم. تريد المزيد؟ إعلان قصير واحد يزيد رصيدك ويوقف الإعلانات التلقائية لمدة ساعة. | Recibes una nueva dosis cada día. ¿Quieres más? Un anuncio corto recarga una y quita los anuncios automáticos durante una hora.
+{n} left | Осталось: {n} | {n} باقی مانده | المتبقي: {n} | Quedan {n}
+Playing, rated puzzles and the daily puzzle are always unlimited. | Игра, рейтинговые задачи и задача дня всегда без ограничений. | بازی، معماهای رتبه‌ای و معمای روز همیشه نامحدودند. | اللعب والألغاز المصنّفة ولغز اليوم بلا حدود دائمًا. | Jugar, los problemas con puntuación y el problema del día son siempre ilimitados.
+Short break… | Короткая пауза… | یک وقفهٔ کوتاه… | استراحة قصيرة… | Una pausa breve…
+Result | Итог | نتیجه | النتيجة | Resultado
+Moves | Ходы | حرکت‌ها | النقلات | Jugadas
+Crowns | Короны | تاج‌ها | التيجان | Coronas
+Play {bot} | Играть: {bot} | بازی با {bot} | العب ضد {bot} | Jugar con {bot}
+Leave the board? | Выйти из партии? | از بازی خارج می‌شوید؟ | مغادرة اللوح؟ | ¿Salir de la partida?
+Your game is saved. Carry on from Home whenever you like. | Партия сохранена. Продолжите с главной, когда захотите. | بازی ذخیره شده است. هر وقت خواستید از خانه ادامه دهید. | مباراتك محفوظة. أكملها من الرئيسية متى شئت. | Tu partida está guardada. Sigue desde Inicio cuando quieras.
+Keep playing | Играть дальше | ادامهٔ بازی | واصل اللعب | Seguir jugando
+You missed a day | Вы пропустили день | یک روز را از دست دادید | فاتك يوم | Te saltaste un día
+Keep your streak of {d} | Сохраните серию: {d} | زنجیرهٔ {d} را حفظ کنید | حافظ على سلسلتك: {d} | Conserva tu racha de {d}
+Restore | Вернуть | بازگردانی | استعادة | Recuperar
+Top up reviews, hints and rush runs | Пополните разборы, подсказки и забеги | مرور، راهنمایی و دورهای سرعتی بیشتر بگیرید | زِد المراجعات والتلميحات وجولات السباق | Recarga análisis, pistas y rondas
+Your streak is back | Серия восстановлена | زنجیرهٔ شما برگشت | عادت سلسلتك | Has recuperado tu racha
+Keep this run alive? | Продолжить забег? | این دور را ادامه می‌دهید؟ | هل تواصل هذه الجولة؟ | ¿Seguir con esta ronda?
+Watch a short ad to take back your last strike. | Посмотрите короткую рекламу, чтобы снять последнюю ошибку. | یک تبلیغ کوتاه ببینید تا خطای آخر پاک شود. | شاهد إعلانًا قصيرًا لإلغاء آخر خطأ. | Mira un anuncio corto para borrar tu último fallo.
+End the run | Закончить | پایان دور | إنهاء الجولة | Terminar la ronda
+End this run? | Закончить забег? | این دور تمام شود؟ | إنهاء هذه الجولة؟ | ¿Terminar esta ronda?
+Your score so far will be kept. | Текущий счёт сохранится. | امتیاز شما تا اینجا حفظ می‌شود. | ستُحفظ نتيجتك حتى الآن. | Se guardará tu puntuación hasta ahora.
+Run ended | Забег окончен | دور تمام شد | انتهت الجولة | Ronda terminada
+Hides your phone's own buttons, where Telegram allows it | Скрывает кнопки телефона, где Telegram это позволяет | دکمه‌های گوشی را پنهان می‌کند، هر جا تلگرام اجازه دهد | يخفي أزرار هاتفك حيث يسمح تيليجرام | Oculta los botones del teléfono donde Telegram lo permite

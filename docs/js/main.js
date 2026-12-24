@@ -7,7 +7,7 @@ import { applyTheme } from "./theme.js"; import { startOffline } from "./offline
 import { home, games } from "./screens/home.js"; import { bots, setup, game } from "./screens/game.js"; import { puzzles, puzzle, rush } from "./screens/puzzle.js"; import { review } from "./screens/review.js"; import { stats } from "./screens/stats.js"; import { you, about, welcome, useLanguage } from "./screens/you.js";
 
 await store.load(tg.user?.id); await Promise.all([useLanguage(), loadPieces(store.settings.pieces), loadBoard(store.settings.board)].map((p) => p.catch(() => {}))); applyTheme();
-nav.register({ home, games, bots, setup, game, puzzles, puzzle, rush, review, you, about, stats });
+store.checkStreak(); nav.register({ home, games, bots, setup, game, puzzles, puzzle, rush, review, you, about, stats });
 nav.mount(document.getElementById("app")); nav.toTab("home");
 const s = tg.startParam; // shared links: ?startapp=daily | p_<puzzle> | bot_<name> | rush
 if (s === "daily") nav.go("puzzle", { mode: "daily" }); else if (/^p_[\w-]{4,8}$/.test(s)) nav.go("puzzle", { mode: "single", id: s.slice(2) }); else if (s === "rush") nav.toTab("puzzles"); else if (s.startsWith("bot_") && BOTS.some((b) => b.id === s.slice(4))) nav.go("setup", { bot: s.slice(4) }); else if (!store.profile.level) welcome();

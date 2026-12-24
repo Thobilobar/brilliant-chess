@@ -1,7 +1,7 @@
 /* Everything you may want to change without touching code. No secrets belong here:
  * this file is public. SPDX-License-Identifier: GPL-3.0-or-later */
 export const CONFIG = {
-  version: "1.2.0",
+  version: "1.3.0",
   name: "Brilliant Chess",
   /* Fill these in after creating the bot in @BotFather. They only affect share links. */
   botUsername: "BrilliantChessGameBot", // e.g. "BrilliantChessBot" (no @)
@@ -13,14 +13,19 @@ export const CONFIG = {
      * and every feature is unlimited. */
     enabled: false,
     apiBase: "", // your Worker origin, e.g. https://brilliant-chess-rewards.<you>.workers.dev
-    adsgram: { blockId: "" },
-    monetag: { zoneId: "" },
+    /* blockId / zoneId: rewarded ads. breakBlockId ("int-…") / breakZoneId: the rare automatic break. */
+    adsgram: { blockId: "", breakBlockId: "" },
+    monetag: { zoneId: "", breakZoneId: "" },
     onclicka: { spotId: "" },
     /* Free allowance per day once ads are on. A rewarded ad adds `grant` more. */
     placements: {
-      review: { free: 1, grant: 1, title: "Game review" },
+      review: { free: 3, grant: 2, title: "Game review" },
       hint: { free: 5, grant: 5, title: "Hints" },
-      rush: { free: 2, grant: 1, title: "Puzzle rush" },
+      rush: { free: 3, grant: 2, title: "Puzzle rush" },
+      revive: { free: 0, grant: 1 }, // take back the last strike, once per rush run
+      streak: { free: 0, grant: 1 }, // repair one missed day, at most once a week
     },
+    /* The automatic ad between games. All conditions must hold. enabled: false leaves rewarded ads only. */
+    breaks: { enabled: true, everyGames: 2, minMinutes: 6, perDay: 5, newcomerHours: 24, quietHoursAfterReward: 1 },
   },
 };

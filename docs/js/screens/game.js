@@ -3,7 +3,7 @@ import { Chess } from "../../vendor/chess.js";
 import { esc, acts, $, icon, botFace, myFace, sheet, closeSheet, confirmSheet, toast, seg, clock, bar, pieceImg, reason, stripHTML, centerStrip, moveTable, captured } from "../ui.js";
 import * as store from "../store.js"; import * as tg from "../tg.js"; import { t as tr, botName, botBio, botHi, worded } from "../i18n.js"; import * as ads from "../ads.js"; import { go, back, toTab } from "../nav.js";
 import { Board } from "../board.js"; import { CONFIG } from "../config.js"; import { play, moveSound } from "../sound.js"; import { BOTS, TIERS, botById, chooseMove, thinkTime, say, maia } from "../bots.js";
-import { engine, winPct, evalText, flipLine } from "../engine.js"; import { loadOpenings, openingOf, inBook } from "../openings.js"; import { split, assess } from "../review.js"; import { badgeSVG, QUALITY } from "../art.js"; import { nextBot } from "./home.js"; import { pgn } from "./home.js";
+import { engine, winPct, evalText, flipLine } from "../engine.js"; import { loadOpenings, openingOf, inBook } from "../openings.js"; import { split, assess } from "../review.js"; import { badgeSVG, QUALITY } from "../art.js"; import { nextBot, pgn } from "./home.js"; import { look } from "./you.js";
 
 /* ---------- opponent picker ---------- */
 /* Three crowns for a rated win, two with help, one with the coach. */
@@ -44,12 +44,14 @@ export function game(root, { game: fresh, resume }) {
   try {
   for (const u of g.moves.split(" ").filter(Boolean)) { list.push(chess.move(split(u))); fens.push(chess.fen()); }
   } catch { store.drop("current"); setTimeout(() => toTab("home")); return; }
-  let view = list.length, over = false, dead = false, token = 0, tick = performance.now(), hint = null, bubble = 0, evalSeq = 0, tapped = false, line = "", lastEval = null, note = null; const stage = () => $(".stage", root), deck = () => $(".deck", root), tall = () => root.classList.contains("tall");
-  const opts = () => g.assist
-    ? `<button data-a="menu">${icon("more")}${tr("Options")}</button><button data-a="hint">${icon("hint")}${tr("Hint")}</button><button data-a="undo">${icon("undo")}${tr("Undo")}</button>`
+  let view = list.length, over = false, dead = false, token = 0, tick = performance.now(), hint = null, bubble = 0, evalSeq = 0, tapped = false, line = "", lastEval = null, outcome = null, note = null; const stage = () => $(".stage", root), deck = () => $(".deck", root), tall = () => root.classList.contains("tall");
+  const hints = () => (ads.enabled() ? `<sup class="num">${ads.left("hint")}</sup>` : "");
+  const opts = () => over ? `<button data-a="result">${icon("crown")}${tr("Result")}</button><button data-a="review" class="hot">${icon("review")}${tr("Review")}</button><button data-a="again">${icon("rematch")}${tr("Rematch")}</button>` : g.assist
+    ? `<button data-a="menu">${icon("more")}${tr("Options")}</button><button data-a="hint">${icon("hint")}${tr("Hint")}${hints()}</button><button data-a="undo">${icon("undo")}${tr("Undo")}</button>`
     : `<button data-a="menu">${icon("more")}${tr("Options")}</button><button data-a="draw">${icon("handshake")}${tr("Draw")}</button><button data-a="resign">${icon("flag")}${tr("Resign")}</button>`;
   root.classList.add("play");
-  root.classList.toggle("lesson", !!g.coach); root.innerHTML = `${bar("", `<button class="ib" data-a="flip" aria-label="${tr("Flip board")}">${icon("flip")}</button>`)}<div class="strip" dir="ltr"></div><div class="mid"><div class="stage"></div><div class="pl" id="top"></div>${g.assist ? '<div class="evb"><i style="transform:scaleX(.5)"></i><b>0.0</b></div>' : ""}<div id="bd"></div><div class="pl" id="bot"></div><div class="deck"></div></div><div class="tools">${opts()}<button data-a="prev">${icon("left")}${tr("Back")}</button><button data-a="next">${icon("right")}${tr("Forward")}</button></div>`;
+  root.classList.toggle("lesson", !!g.coach); root.innerHTML = `${bar("", `<button class="ib" data-a="flip" aria-label="${tr("Flip board")}">${icon("flip")}</button>`)}<div class="strip" dir="ltr"></div><div class="mid"><div class="stage"></div><div class="pl" id="top"></div>${g.assist ? '<div class="evb"><i style="transform:scaleX(.5)"></i><b>0.0</b></div>' : ""}<div id="bd"></div><div class="pl" id="bot"></div><div class="deck"></div></div><div class="tools"></div>`;
+  const tools = () => { $(".tools", root).innerHTML = `${opts()}<button data-a="prev" ${view ? "" : "disabled"}>${icon("left")}${tr("Back")}</button><button data-a="next" ${view < list.length ? "" : "disabled"}>${icon("right")}${tr("Forward")}</button>`; }; tools();
   const board = new Board($("#bd", root), { flip: g.color === "b", premove: true, can: (c) => !over && c === g.color && view === list.length, onMove: mine, onPremove: () => { play("premove"); tg.haptic("light"); }, onTouch: () => { tapped = true; if (view !== list.length) show(list.length); } });
   const player = (el, c) => {
     const isBot = c === foe, p = c === "w" ? g.white : g.black;
@@ -61,7 +63,7 @@ export function game(root, { game: fresh, resume }) {
   /* On a tall phone the opponent gets a stage with a standing speech bubble, and the space under the board
      holds the coach or the full move table. On a short one both fold away and the slim strip returns. */
   function layout() {
-    const spare = root.clientHeight - board.el.offsetWidth - 48 - 112 - $(".tools", root).offsetHeight - (g.assist ? 20 : 0), was = tall(); root.classList.toggle("tall", spare >= (g.coach ? 150 : 168)); if (was !== tall()) seats(); dress();
+    const spare = root.clientHeight - board.el.offsetWidth - 48 - 112 - $(".tools", root).offsetHeight - (g.assist ? 20 : 0), was = tall(); root.classList.toggle("tall", spare >= 128); if (was !== tall()) seats(); dress();
   }
   function dress() {
     if (!tall() && !g.coach) return; const s = stage();
@@ -86,8 +88,10 @@ export function game(root, { game: fresh, resume }) {
     list.push(m); fens.push(chess.fen()); g.moves = list.map((x) => x.lan).join(" ");
     if (g.tc && list.length > 1) g.left[m.color] += g.tc.inc * 1000;
     tick = performance.now(); moveSound(m, m.color === g.color); show(list.length, { dropped }); persist(); clocks(); evaluate();
-    const end = chess.isCheckmate() ? [m.color === "w" ? "1-0" : "0-1", "mate"] : chess.isStalemate() ? ["1/2-1/2", "stalemate"] : chess.isInsufficientMaterial() ? ["1/2-1/2", "material"] : chess.isThreefoldRepetition() ? ["1/2-1/2", "repetition"] : chess.isDrawByFiftyMoves() ? ["1/2-1/2", "fifty"] : null;
-    if (end) finish(...end); return !!end;
+    const end = ending(); if (end) finish(...end); return !!end;
+  }
+  function ending() {
+    return chess.isCheckmate() ? [chess.turn() === "b" ? "1-0" : "0-1", "mate"] : chess.isStalemate() ? ["1/2-1/2", "stalemate"] : chess.isInsufficientMaterial() ? ["1/2-1/2", "material"] : chess.isThreefoldRepetition() ? ["1/2-1/2", "repetition"] : chess.isDrawByFiftyMoves() ? ["1/2-1/2", "fifty"] : null;
   }
   function mine(mv) {
     if (over || chess.turn() !== g.color) return;
@@ -116,24 +120,30 @@ export function game(root, { game: fresh, resume }) {
     try { const r = await engine.go({ fen, nodes: g.coach ? 45000 : 25000, multipv: g.coach ? 2 : 1 }); if (r) lastEval = { fen, r }; if (dead || s !== evalSeq || !r) return; const l = fen.split(" ")[1] === "w" ? r.lines[0] : flipLine(r.lines[0]), e = $(".evb", root); e.firstChild.style.transform = `scaleX(${winPct(l) / 100})`; e.lastChild.textContent = evalText(l); e.classList.toggle("neg", winPct(l) < 50); } catch {}
   }
   function finish(result, reason) {
-    over = true; token++; g.result = result; g.reason = reason; tg.guardClose(false); store.drop("current"); board.clearPremove(); board.cancel(); talk("");
+    if (over) return; over = true; token++; evalSeq++; g.result = result; g.reason = reason; tg.guardClose(false); store.drop("current"); board.clearPremove(); board.cancel(); talk("");
     const p = store.profile, s = result === "1/2-1/2" ? 0.5 : (result === "1-0") === (g.color === "w") ? 1 : 0; let d = 0;
     if (!g.assist) { d = store.elo(p.bot, bot.rating, s, p.botGames < 10 ? 60 : 28); p.bot = Math.max(100, p.bot + d); p.botGames++; if (s === 1) p.beaten[g.bot] = (p.beaten[g.bot] || 0) + 1; p[s === 1 ? "w" : s ? "d" : "l"]++; g.after = p.bot; }
     const won = s === 1 ? (g.coach ? 1 : g.assist ? 2 : 3) : 0; if (won > (p.crowns[g.bot] || 0)) p.crowns[g.bot] = won; store.saveProfile();
-    const { left, opts: o, ...keep } = g; void left; store.saveGame(keep); clocks(); show(list.length);
+    const { left, opts: o, ...keep } = g; void left; store.saveGame(keep); clocks(); tools(); show(list.length);
+    const e = $(".evb", root); if (e) { e.firstChild.style.transform = `scaleX(${result === "1-0" ? 1 : result === "0-1" ? 0 : 0.5})`; e.lastChild.textContent = result.replace("1/2-1/2", "½–½"); e.classList.toggle("neg", result === "0-1"); }
     const k = s === 1 ? "win" : s ? "draw" : "lose"; setTimeout(() => { play(k); tg.haptic(k === "win" ? "success" : k === "lose" ? "error" : "warning"); }, 250);
     talk(say(k === "win" ? "lose" : k === "lose" ? "win" : "draw"), 0);
-    setTimeout(() => !dead && ended(s, d, o), 1100);
+    outcome = [s, d, o]; ads.warm(); setTimeout(() => !dead && ended(s, d, o), 1000);
   }
-  function ended(s, d, o) {
-    const me = s === 1, title = me ? tr("You won") : s ? tr("Draw") : tr("{bot} won", { bot: esc(botName(bot)) });
-    sheet(`<h1>${title}</h1><p class="soft">${reason(g.reason)}</p><div class="vs"><div>${myFace(me ? "champ" : "")}${esc(tg.firstName())}</div><div>${botFace(g.bot, s === 0 ? "champ" : "")}${esc(botName(bot))}</div></div>
-      ${g.assist ? "" : `<p class="num" style="font-weight:700">${tr("Rating {n}", { n: store.profile.bot })} <span class="delta ${d >= 0 ? "up" : "dn"}">${d >= 0 ? "+" + d : "−" + -d}</span></p>`}
-      ${me ? `<p class="crownrow">${crowns(g.coach ? 1 : g.assist ? 2 : 3)}</p>` : ""}<button class="btn gold big" data-a="review">${icon("review")}${tr("Game review")}</button><div class="duo"><button class="btn" data-a="again">${tr("Rematch")}</button><button class="btn" data-a="new">${tr("New opponent")}</button></div>
-      <button class="btn plain" data-a="${me && tg.canStory() ? "story" : "share"}">${icon("share")}${me && tg.canStory() ? tr("Post to your story") : tr("Share result")}</button>`, {
-      review: () => { closeSheet(); go("review", { id: g.id, start: true }, true); }, again: () => { closeSheet(); go("game", { game: newGame(bot, { ...(o || {}), color: g.color === "w" ? "b" : "w" }) }, true); }, new: () => { closeSheet(); back(true); toTab("bots"); },
+  const toReview = () => { closeSheet(); go("review", { id: g.id, start: true }, true); };
+  const rematch = async () => { closeSheet(); await ads.pause("game"); if (!dead) go("game", { game: newGame(bot, { ...(outcome?.[2] || {}), color: g.color === "w" ? "b" : "w" }) }, true); };
+  /* The result card. A stray tap cannot dismiss it, and the Result button under the board brings it back. */
+  function ended(s, d) {
+    const me = s === 1, up = nextBot(), climb = me && !g.assist && up.id !== g.bot && up.rating > bot.rating, story = me && tg.canStory();
+    sheet(`<div class="band ${me ? "win" : s ? "tie" : "loss"}"><h1>${me ? tr("You won") : s ? tr("Draw") : tr("{bot} won", { bot: esc(botName(bot)) })}</h1><p>${reason(g.reason)}</p></div>
+      <div class="vs"><div>${myFace(me ? "champ" : "")}<span class="cut">${esc(tg.firstName())}</span></div><b class="num score" dir="ltr">${(g.color === "w" ? g.result : g.result.split("-").reverse().join("-")).replace("1/2-1/2", "½–½").replace("-", "–")}</b><div>${botFace(g.bot, s === 0 ? "champ" : "")}<span class="cut">${esc(botName(bot))}</span></div></div>
+      <div class="facts num">${g.assist ? "" : `<div><small>${tr("Rating")}</small><b>${g.after} <span class="delta ${d >= 0 ? "up" : "dn"}">${d >= 0 ? "+" + d : "−" + -d}</span></b></div>`}<div><small>${tr("Moves")}</small><b>${Math.ceil(list.length / 2)}</b></div>${me ? `<div><small>${tr("Crowns")}</small>${crowns(g.coach ? 1 : g.assist ? 2 : 3)}</div>` : ""}</div>
+      <button class="btn gold big" data-a="review">${icon("review")}${tr("Game review")}${ads.left("review") > 0 ? "" : icon("ad")}</button>
+      <div class="duo"><button class="btn" data-a="again">${tr("Rematch")}</button>${climb ? `<button class="btn" data-a="up">${botFace(up.id, "xs")}<span class="cut">${tr("Play {bot}", { bot: esc(botName(up)) })}</span></button>` : `<button class="btn" data-a="new">${tr("New opponent")}</button>`}</div>
+      <button class="btn plain" data-a="${story ? "story" : "share"}">${icon("share")}${story ? tr("Post to your story") : tr("Share result")}</button>`, {
+      review: toReview, again: rematch, new: async () => { closeSheet(); await ads.pause("game"); if (!dead) { back(true); toTab("bots"); } }, up: async () => { closeSheet(); await ads.pause("game"); if (!dead) go("setup", { bot: up.id }, true); },
       share: () => tg.share(me ? tr("I beat {bot} ({r}) in {n} moves on {app}. Your turn?", { bot: botName(bot), r: bot.rating, n: Math.ceil(list.length / 2), app: CONFIG.name }) : tr("I'm taking on {bot} ({r}) on {app}. Can you beat them?", { bot: botName(bot), r: bot.rating, app: CONFIG.name }), "bot_" + g.bot), story: () => tg.story(tr("I beat {bot} ({r}) on {app}", { bot: botName(bot), r: bot.rating, app: CONFIG.name })),
-    }, { cls: "over" });
+    }, { cls: "over", still: true });
   }
   const resign = () => { if (over) return; if (list.length < 2) return confirmSheet(tr("Leave this game?"), tr("Nothing has been played yet, so it will not count."), tr("Leave game"), () => { over = true; token++; store.drop("current"); tg.guardClose(false); back(true); }); confirmSheet(tr("Resign this game?"), tr("{bot} gets the win.", { bot: esc(botName(bot)) }), tr("Resign"), () => finish(g.color === "w" ? "0-1" : "1-0", "resign")); };
   async function offer() {
@@ -144,11 +154,11 @@ export function game(root, { game: fresh, resume }) {
     if (over || chess.turn() !== g.color) return; if (view !== list.length) show(list.length);
     if (hint) { board.setArrows([{ from: hint.slice(0, 2), to: hint.slice(2, 4), color: "#4a86e0" }]); return; }
     if (!(await ads.gate("hint"))) return; const s = token, n = list.length;
-    try { const r = await engine.go({ fen: chess.fen(), nodes: 90000 }); if (dead || s !== token || n !== list.length) return; hint = r.best; board.setMarks([[hint.slice(0, 2), "hint"]]); toast(tr("Tap Hint again to see the move")); } catch { toast(tr("Hints need one online visit to download.")); }
+    try { const r = await engine.go({ fen: chess.fen(), nodes: 90000 }); if (dead || s !== token || n !== list.length) return; hint = r.best; board.setMarks([[hint.slice(0, 2), "hint"]]); toast(tr("Tap Hint again to see the move")); tools(); } catch { toast(tr("Hints need one online visit to download.")); }
   }
   function undo() { if (over || !list.length) return; token++; note = null; do { chess.undo(); list.pop(); fens.pop(); } while (list.length && chess.turn() !== g.color); board.clearPremove(); g.moves = list.map((x) => x.lan).join(" "); play("reply"); show(list.length); persist(); clocks(); evaluate(); if (chess.turn() !== g.color) reply(); }
-  acts(root, { back: () => back(), flip: () => { board.setFlip(!board.flip); seats(); }, ply: (v) => show(+v), prev: () => view && show(view - 1), next: () => { if (view < list.length) { show(view + 1); moveSound(list[view - 1]); } }, hint: getHint, undo, resign, draw: offer,
-    menu: () => sheet(`<h1>${tr("Options")}</h1><div class="list">${over ? "" : `<button class="item" data-a="draw">${icon("handshake")}<b>${tr("Offer a draw")}</b></button><button class="item" data-a="resign">${icon("flag")}<b>${tr("Resign")}</b></button>`}<button class="item" data-a="pgn">${icon("copy")}<b>${tr("Copy PGN")}</b></button><button class="item" data-a="snd">${icon("bolt")}<b>${tr(store.settings.sound ? "Sound off" : "Sound on")}</b></button><button class="item" data-a="leave">${icon("home")}<span><b>${tr("Save and leave")}</b><small>${tr("Carry on from Home whenever you like")}</small></span></button></div>`, { draw: () => { closeSheet(); offer(); }, resign: () => { closeSheet(); resign(); }, pgn: () => { closeSheet(); tg.copy(pgn(g)).then((ok) => toast(ok ? tr("PGN copied") : tr("Copying is blocked here"))); }, snd: () => { store.settings.sound = !store.settings.sound; store.saveSettings(); closeSheet(); }, leave: () => { closeSheet(); back(true); } }) });
+  acts(root, { result: () => outcome && ended(...outcome), review: toReview, again: rematch, back: () => back(), flip: () => { board.setFlip(!board.flip); seats(); }, ply: (v) => show(+v), prev: () => view && show(view - 1), next: () => { if (view < list.length) { show(view + 1); moveSound(list[view - 1]); } }, hint: getHint, undo, resign, draw: offer,
+    menu: () => sheet(`<h1>${tr("Options")}</h1><div class="list">${over ? "" : `<button class="item" data-a="draw">${icon("handshake")}<b>${tr("Offer a draw")}</b></button><button class="item" data-a="resign">${icon("flag")}<b>${tr("Resign")}</b></button>`}${over ? "" : `<button class="item" data-a="look">${icon("board")}<b>${tr("Board and pieces")}</b></button>`}<button class="item" data-a="pgn">${icon("copy")}<b>${tr("Copy PGN")}</b></button><button class="item" data-a="snd">${icon("bolt")}<b>${tr(store.settings.sound ? "Sound off" : "Sound on")}</b></button><button class="item" data-a="leave">${icon("home")}<span><b>${tr("Save and leave")}</b><small>${tr("Carry on from Home whenever you like")}</small></span></button></div>`, { look: () => look(), draw: () => { closeSheet(); offer(); }, resign: () => { closeSheet(); resign(); }, pgn: () => { closeSheet(); tg.copy(pgn(g)).then((ok) => toast(ok ? tr("PGN copied") : tr("Copying is blocked here"))); }, snd: () => { store.settings.sound = !store.settings.sound; store.saveSettings(); closeSheet(); }, leave: () => { closeSheet(); back(true); } }) });
   const timer = setInterval(() => {
     const now = performance.now(), dt = now - tick; tick = now; if (!g.tc || over || list.length < 1 || document.hidden) return; const c = chess.turn(), was = g.left[c]; g.left[c] -= dt; clocks();
     if (c === g.color && was > 20000 && g.left[c] <= 20000) { play("low"); tg.haptic("warning"); }
@@ -156,7 +166,12 @@ export function game(root, { game: fresh, resume }) {
   }, 100);
   const hide = () => { tick = performance.now(); persist(); }; document.addEventListener("visibilitychange", hide);
   seats(); show(list.length, { animate: false }); layout(); const ro = new ResizeObserver(layout); ro.observe(root); evaluate(); loadOpenings().then(() => !dead && !tapped && show(view), () => {});
-  if (!list.length) { play("start"); talk(botHi(bot), 3200); } else tg.guardClose(true); persist();
-  if (chess.turn() !== g.color) reply(); else if (!bot.engine) maia(bot.net, fens, null).catch(() => {}); // warm the network while the player thinks
-  return { destroy() { dead = true; ro.disconnect(); token++; clearInterval(timer); clearTimeout(bubble); document.removeEventListener("visibilitychange", hide); tg.guardClose(false); persist(); } };
+  if (ending()) finish(...ending()); // the app was closed on the final move
+  if (!list.length) { play("start"); talk(botHi(bot), 3200); } else tg.guardClose(!over); persist();
+  if (over) void 0; else if (chess.turn() !== g.color) reply(); else if (!bot.engine) maia(bot.net, fens, null).catch(() => {}); // warm the network while the player thinks
+  /* The phone's own back button is easy to hit by accident, so a running game asks first. Nothing is lost either way. */
+  return { back() {
+    if (over || !list.length) return true;
+    sheet(`<h1>${tr("Leave the board?")}</h1><p class="soft">${tr("Your game is saved. Carry on from Home whenever you like.")}</p><button class="btn gold" data-a="close">${tr("Keep playing")}</button><button class="btn" data-a="out">${tr("Save and leave")}</button>`, { out: () => { closeSheet(); back(true); } }); return false;
+  }, destroy() { dead = true; ro.disconnect(); token++; clearInterval(timer); clearTimeout(bubble); document.removeEventListener("visibilitychange", hide); tg.guardClose(false); persist(); } };
 }

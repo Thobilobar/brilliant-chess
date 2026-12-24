@@ -8,7 +8,7 @@ export const write = (k, v) => { v = structuredClone(v); mem.set(k, v); vault.pu
 export const drop = (k) => { mem.delete(k); vault.put(k, undefined); };
 export const settled = vault.idle;
 
-const SETTINGS = { at: 0, lang: "auto", theme: "auto", accent: "gold", look: 0, board: "tournament", pieces: "staunton", sound: true, haptics: true, coords: true, legal: true, autoQueen: false, premove: true, depth: "standard", fullscreen: false, speech: true };
+const SETTINGS = { at: 0, lang: "auto", theme: "auto", accent: "gold", look: 0, board: "tournament", pieces: "staunton", sound: true, haptics: true, coords: true, legal: true, autoQueen: false, premove: true, depth: "standard", fullscreen: true, speech: true };
 const PROFILE = { v: 1, at: 0, since: 0, level: "", bot: 800, botGames: 0, puzzle: 800, puzzleDone: 0, puzzleRight: 0, puzzleBest: 800, run: 0, runBest: 0, rush: {}, daily: { last: "", streak: 0, best: 0 }, w: 0, l: 0, d: 0, beaten: {}, crowns: {}, days: {} };
 const ONE_OF = { theme: ["auto", "dark", "light"], accent: ["gold", "telegram"], lang: ["auto", "en", "ru", "fa", "ar", "es"], board: ["tournament", "wood", "stone", "harbour", "green", "walnut", "slate", "plum", "clay"], pieces: ["staunton", "wood", "stone", "metal", "club", "ink"], depth: ["quick", "standard", "deep"], level: ["", "new", "casual", "club", "strong"] };
 const int = (v, lo, hi) => (Number.isFinite(v) && v >= lo && v <= hi ? Math.round(v) : null);
@@ -23,7 +23,7 @@ function shape(def, v) {
   return o;
 }
 /* 1.2 introduced the 3D pieces and textured boards: everyone starts on them once. */
-function freshLook(s) { if (s.look < 2) { s.look = 2; s.board = "tournament"; s.pieces = "staunton"; } return s; }
+function freshLook(s) { if (s.look < 2) { s.look = 2; s.board = "tournament"; s.pieces = "staunton"; } if (s.look < 3) { s.look = 3; s.fullscreen = true; } return s; }
 const RATE = [100, 4000];
 function cleanProfile(v) {
   const o = shape(PROFILE, v); if (!v || typeof v !== "object") return o;
@@ -93,4 +93,11 @@ export function mergeSettings(s) { const o = freshLook(shape(SETTINGS, s)); if (
 export const wipe = () => { mem = new Map(); return vault.destroy(); };
 
 export const dayKey = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+/* A missed day ends the daily streak, but one missed day can be repaired, at most once a week. */
+export function checkStreak() {
+  const d = profile.daily, day = dayKey(), ago = (n) => dayKey(Date.now() - n * 864e5); if (!d.streak || d.last >= ago(1)) return;
+  if (d.streak >= 3 && d.last === ago(2)) write("lost", { day, streak: d.streak, used: read("lost", {}).used || 0 }); d.streak = 0; saveProfile();
+}
+export const lostStreak = () => { const l = read("lost", {}); return l.day === dayKey() && l.streak > 0 && Date.now() - (l.used || 0) > 7 * 864e5 ? l.streak : 0; };
+export function repairStreak() { const n = lostStreak(), d = profile.daily; if (!n) return; if (d.last === dayKey()) d.streak += n; else { d.streak = n; d.last = dayKey(Date.now() - 864e5); } d.best = Math.max(d.best, d.streak); write("lost", { used: Date.now() }); saveProfile(); }
 export const elo = (me, them, score, k) => Math.round(k * (score - 1 / (1 + 10 ** ((them - me) / 400))));

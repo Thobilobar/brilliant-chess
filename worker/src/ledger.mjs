@@ -3,7 +3,7 @@
  *
  * begin → (fallback)* → complete + provider callback → granted. A reward is granted once per attempt.
  * `totals` only ever grows; the app subtracts what it has spent, so a lost reply is recovered on the next sync. */
-export const KINDS = { review: 1, hint: 5, rush: 1 };
+export const KINDS = { review: 2, hint: 5, rush: 2, revive: 1, streak: 1 }; // must match `grant` in docs/js/config.js;
 export const config = (env) => {
   const n = (v, d, lo, hi) => Math.min(hi, Math.max(lo, Number(v) || d)), secret = (s) => /^[a-f0-9]{64}$/.test(s || "");
   return {

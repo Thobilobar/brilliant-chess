@@ -54,7 +54,7 @@ function attach() {
   if (since("7.0")) attempt(() => { app.SettingsButton.show(); app.SettingsButton.onClick(() => dispatchEvent(new Event("open-settings"))); });
   theme = app.themeParams || theme; themeSubs.forEach((f) => f());
   setBack(backHandler); guardClose(closing);
-  if (store.settings.fullscreen) fullscreen(true);
+  if (store.settings.fullscreen && ["android", "ios"].includes(app.platform)) fullscreen(true); // on Android this also hides the phone's navigation buttons
   sync();
 }
 export function paint(color, bottom) { // colour Telegram's own header and bars to match the app

@@ -13,13 +13,14 @@ let openSheet = null;
 export const sheetOpen = () => !!openSheet;
 export const closeSheet = () => openSheet?.close();
 /** Bottom sheet. Returns {el, close}. Back button and tapping outside close it unless locked. */
-export function sheet(html, map = {}, { cls = "", onClose, locked } = {}) {
+export function sheet(html, map = {}, { cls = "", onClose, locked, still } = {}) { // still: a stray tap neither closes it nor presses its buttons
   openSheet?.close();
-  const v = document.createElement("div"); v.className = "veil";
+  const v = document.createElement("div"); v.className = "veil" + (cls ? " v-" + cls : ""); const born = performance.now();
   v.innerHTML = `<div class="sheet ${cls}" role="dialog" aria-modal="true" tabindex="-1">${locked ? "" : `<button class="ib" data-a="close" aria-label="${t("Close")}">${icon("close")}</button>`}${html}</div>`;
   const s = { el: v.firstChild, locked, close() { if (openSheet !== s) return; openSheet = null; v.remove(); onClose?.(); } };
   openSheet = s; document.body.append(v); s.el.focus({ preventScroll: true });
-  if (!locked) v.addEventListener("click", (e) => e.target === v && s.close());
+  if (still) v.addEventListener("click", (e) => { if (performance.now() - born < 450) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+  if (!locked && !still) v.addEventListener("click", (e) => e.target === v && s.close());
   acts(v, { close: () => s.close(), ...map });
   return s;
 }

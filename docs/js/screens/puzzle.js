@@ -1,6 +1,6 @@
 /* Puzzles: rated, by theme, daily and rush. SPDX-License-Identifier: GPL-3.0-or-later */
 import { Chess } from "../../vendor/chess.js";
-import { acts, $, icon, bar, sheet, closeSheet, pieceImg, streakBadge, toast, clock } from "../ui.js";
+import { acts, $, icon, bar, sheet, closeSheet, pieceImg, streakBadge, toast, clock, confirmSheet, sheetOpen } from "../ui.js";
 import * as store from "../store.js"; import * as tg from "../tg.js"; import { t as tr } from "../i18n.js"; import * as ads from "../ads.js"; import { go, back } from "../nav.js";
 import { Board } from "../board.js"; import { CONFIG } from "../config.js"; import { play, moveSound } from "../sound.js"; import { nextPuzzle, puzzleById, dailyPuzzle, setup, THEMES, themeName } from "../puzzles.js"; import { split } from "../review.js"; import { rank, RANKS } from "./stats.js";
 
@@ -75,7 +75,7 @@ export function puzzle(root, { mode, theme, id, list: queue }) {
     catch { if (!dead) { ask("Puzzles are not downloaded yet", "Connect once and they stay on your phone.", "no", icon("cloud")); buttons([["skip", "undo", "Try again", 1]]); } }
   }
   rate(); trail(); load();
-  acts(root, { back: () => back(), skip: () => { if (mode === "daily" && !finished && p) return back(); if (mode === "list" && !queue.length) return back(); if (p && !finished && !failed && !helped) store.markSeen(p.id); s.stop(); load(); }, more: () => go("puzzle", { mode: "rated" }, true),
+  acts(root, { back: () => back(), skip: async () => { if (finished && (mode === "rated" || mode === "theme")) { await ads.pause("puzzle"); if (dead) return; } if (mode === "daily" && !finished && p) return back(); if (mode === "list" && !queue.length) return back(); if (p && !finished && !failed && !helped) store.markSeen(p.id); s.stop(); load(); }, more: () => go("puzzle", { mode: "rated" }, true),
     again: () => { finished = false; s.again(); failed = true; }, look: () => go("review", { fen: setup(p).fen, flip: s.side === "b" }), share: () => tg.share(tr(s.side === "w" ? "Can you solve this one? White to move, rated {n}." : "Can you solve this one? Black to move, rated {n}.", { n: p.rating }), "p_" + p.id),
     hint: async () => { if (s.locked || finished) return; if (hint) { board.setArrows([{ from: s.next.slice(0, 2), to: s.next.slice(2, 4), color: "#4a86e0" }]); return; } if (!(await ads.gate("hint"))) return; hint = 1; helped = true; board.setMarks([[s.next.slice(0, 2), "hint"]]); ask("Move this piece", "Tap Hint again to see where. This one won't change your rating."); },
     show: () => { if (s.locked || finished) return; if (!failed && !helped) { failed = true; if (mode !== "list" && mode !== "single") score(false); } ask("Solution", "Watch the line."); s.reveal(); } });
@@ -83,22 +83,28 @@ export function puzzle(root, { mode, theme, id, list: queue }) {
 }
 
 export function rush(root, { kind }) {
-  const limit = { 3: 180, 5: 300, s: 0 }[kind], used = new Set(), missed = []; let n = 0, bad = 0, t0 = 0, over = false, p, combo = 0, bonus = 0;
+  const limit = { 3: 180, 5: 300, s: 0 }[kind], used = new Set(), missed = []; let gone = false, moving = false, revived = false, n = 0, bad = 0, t0 = 0, over = false, p, combo = 0, bonus = 0;
   root.classList.add("play");
   root.innerHTML = `${bar(tr("Puzzle rush"))}<div class="rushbar"><span class="t num" id="tm" dir="ltr"></span><div class="strikes">${icon("close").repeat(3)}</div><span class="t num" id="sc">0</span></div><div class="mid"><div id="bd"></div><div class="panel"><div class="ask"></div></div></div>`;
   const board = new Board($("#bd", root), { can: (c) => !over && !s.locked && c === s.side, onMove: (m) => s.move(m) }), left = () => limit * 1000 - (t0 ? performance.now() - t0 : 0);
-  const draw = () => { $("#tm", root).textContent = limit ? clock(left()) : tr("No clock"); if (limit && t0 && left() <= 0) finish("Time's up"); };
+  let paused = false; const draw = () => { if (paused) return; $("#tm", root).textContent = limit ? clock(left()) : tr("No clock"); if (limit && t0 && !paused && left() <= 0) finish("Time's up"); };
   const s = solver(board, {
     ready: (side) => { $(".ask", root).innerHTML = `${pieceImg("k", side)}<h2>${tr(side === "w" ? "White to move" : "Black to move")}</h2>`; },
-    wrong: () => { missed.push(p.id); combo = 0; root.querySelectorAll(".strikes .i")[bad++].classList.add("hit"); if (bad > 2) setTimeout(() => finish("Three strikes"), 700); else setTimeout(next, 650); },
+    wrong: () => { missed.push(p.id); combo = 0; root.querySelectorAll(".strikes .i")[bad++].classList.add("hit"); if (bad > 2) setTimeout(() => (ads.enabled() && !revived && n > 2 && !over ? revive() : finish("Three strikes")), 700); else setTimeout(next, 650); },
     solved: () => { n++; combo++; bonus = Math.max(bonus, combo); $("#sc", root).textContent = n; setTimeout(next, 260); },
   }, true);
   async function next() { if (over) return; const want = n < 25 ? 450 + n * 55 : 1825 + (n - 25) * 35; try { p = await nextPuzzle(Math.min(2900, want), { avoid: used, spread: 50 }); } catch { toast(tr("Puzzles need one online visit to download.")); return back(true); } if (over) return; used.add(p.id); store.markSeen(p.id); s.load(p); if (!t0) t0 = performance.now(); }
+  /* Once per run, a third strike can be taken back for an ad. The clock waits. */
+  function revive() {
+    revived = true; const at = performance.now(); paused = true; let ok = false;
+    sheet(`<h1>${tr("Keep this run alive?")}</h1><p class="rate num" style="font-size:60px;margin:10px 0">${n}</p><p class="soft">${tr("Watch a short ad to take back your last strike.")}</p><button class="btn gold big" data-a="yes">${icon("ad")}${tr("Watch ad")}</button><button class="btn plain" data-a="close">${tr("End the run")}</button>`,
+      { yes: async (_, b) => { if (await ads.reward("revive", b)) { ok = true; closeSheet(); } } }, { cls: "over", still: true, onClose: () => { paused = false; if (over) return; if (!ok) return finish("Three strikes"); if (t0) t0 += performance.now() - at; root.querySelectorAll(".strikes .i")[--bad].classList.remove("hit"); next(); } });
+  }
   function finish(why) {
-    if (over) return; over = true; s.stop(); clearInterval(timer); tg.guardClose(false); const P = store.profile, best = P.rush[kind] || 0, rec = n > best; if (rec) P.rush[kind] = n; P.puzzleDone += n + bad; P.puzzleRight += n; store.saveProfile(); play(rec ? "win" : "draw"); tg.haptic(rec ? "success" : "warning");
+    if (over) return; over = true; ads.warm(); s.stop(); clearInterval(timer); tg.guardClose(false); const P = store.profile, best = P.rush[kind] || 0, rec = n > best; if (rec) P.rush[kind] = n; P.puzzleDone += n + bad; P.puzzleRight += n; store.saveProfile(); play(rec ? "win" : "draw"); tg.haptic(rec ? "success" : "warning");
     sheet(`<h1>${tr(why)}</h1><p class="rate num" style="font-size:72px;margin:10px 0">${n}</p><p class="soft num">${rec ? tr("New personal best") : tr("Your best is {n}", { n: best })}${bonus > 2 ? `<br>${tr("Longest run {n}", { n: bonus })}` : ""}</p><button class="btn gold big" data-a="again">${tr("Play again")}</button>${missed.length ? `<button class="btn" data-a="miss">${tr("Go over the {n} you missed", { n: missed.length })}</button>` : ""}<button class="btn plain" data-a="share">${icon("share")}${tr("Challenge a friend")}</button>`,
-      { again: async () => { if (await ads.gate("rush")) { closeSheet(); go("rush", { kind }, true); } }, miss: () => { closeSheet(); go("puzzle", { mode: "list", list: missed }, true); }, share: () => tg.share(tr("I solved {n} in Puzzle rush on {app}. Beat that!", { n, app: CONFIG.name }), "rush") }, { cls: "over" });
+      { again: async () => { if (await ads.gate("rush")) { moving = true; closeSheet(); await ads.pause("rush"); if (gone) return; go("rush", { kind }, true); } }, miss: () => { closeSheet(); go("puzzle", { mode: "list", list: missed }, true); }, share: () => tg.share(tr("I solved {n} in Puzzle rush on {app}. Beat that!", { n, app: CONFIG.name }), "rush") }, { cls: "over", still: true, onClose: () => setTimeout(() => !gone && !moving && !sheetOpen() && back(true)) });
   }
   const timer = setInterval(draw, 100); draw(); tg.guardClose(true); next(); acts(root, { back: () => back() });
-  return { destroy() { over = true; s.stop(); clearInterval(timer); tg.guardClose(false); } };
+  return { back() { if (over || !t0) return true; confirmSheet(tr("End this run?"), tr("Your score so far will be kept."), tr("End the run"), () => finish("Run ended")); return false; }, destroy() { gone = true; over = true; s.stop(); clearInterval(timer); tg.guardClose(false); } };
 }
