@@ -1,0 +1,73 @@
+BRILLIANT CHESS: NOTICES AND CREDITS
+
+Brilliant Chess is free software, licensed under the GNU General Public License,
+version 3 or (at your option) any later version. See LICENSE.txt.
+It comes with ABSOLUTELY NO WARRANTY.
+
+The complete corresponding source of this app is the repository it is published
+from. The app itself is served unminified: the JavaScript you receive is the
+source code.
+
+------------------------------------------------------------------------------
+Third-party components
+------------------------------------------------------------------------------
+
+Stockfish 19 (Stockfish.js, "lite single-threaded" build, npm stockfish@19.0.2)
+  vendor/stockfish/  unmodified
+  Copyright (C) the Stockfish developers; Stockfish.js (C) 2026 Chess.com, LLC
+  License: GPL-3.0-or-later, see vendor/stockfish/Copying.txt
+  Source:  https://github.com/nmrugg/stockfish.js  (version 19.0.2)
+           https://github.com/official-stockfish/Stockfish
+
+Maia Chess networks (maia-1100, 1300, 1500, 1700, 1900)
+  nets/  MODIFIED in December 2026: batch normalisation was folded into the
+  convolutions, weights were quantised to 8 bits, and the value head was left
+  out. tools/convert_maia.py reproduces the conversion.
+  Copyright (C) the Maia Chess authors
+  License: GPL-3.0
+  Source:  https://github.com/CSSLab/maia-chess
+  Paper:   McIlroy-Young, Sen, Kleinberg, Anderson. "Aligning Superhuman AI with
+           Human Behavior: Chess as a Model System", KDD 2020.
+
+The network input and move encoding in js/maia-net.js follow Leela Chess Zero
+  (GPL-3.0-or-later), https://github.com/LeelaChessZero/lc0. The code was
+  written for this project.
+
+chess.js 1.4.0
+  vendor/chess.js  unmodified
+  Copyright (c) 2025, Jeff Hlywa. License: BSD-2-Clause, see
+  vendor/chess.js.LICENSE
+
+Lichess puzzle database (a selection of 13,027 puzzles)
+  data/puzzles*  License: CC0 1.0, https://database.lichess.org
+
+Lichess chess-openings
+  data/openings.json  License: CC0 1.0,
+  https://github.com/lichess-org/chess-openings
+
+Figtree typeface
+  assets/figtree-*.woff2  Copyright 2022 The Figtree Project Authors
+  License: SIL Open Font License 1.1, see assets/figtree-LICENSE.txt
+
+Onest typeface, Cyrillic subset
+  assets/onest-*.woff2  Copyright 2021 The Onest Project Authors
+  License: SIL Open Font License 1.1, see assets/onest-LICENSE.txt
+
+Vazirmatn typeface, Arabic-script subset
+  assets/vazirmatn-*.woff2  Copyright 2015 The Vazirmatn Project Authors
+  License: SIL Open Font License 1.1, see assets/vazirmatn-LICENSE.txt
+
+------------------------------------------------------------------------------
+Original to Brilliant Chess
+------------------------------------------------------------------------------
+
+Chess pieces, bot portraits, icons, badges, logo and all sounds. The bot
+characters are fictional; any resemblance to real people is coincidental.
+
+------------------------------------------------------------------------------
+Trademarks and independence
+------------------------------------------------------------------------------
+
+Brilliant Chess is not affiliated with, sponsored by or endorsed by Chess.com,
+Lichess, Brilliant.org, the Stockfish or Maia projects, or Telegram. Their names are used only
+to say truthfully where components come from.

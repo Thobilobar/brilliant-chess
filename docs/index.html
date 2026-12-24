@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<!--csp--><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://telegram.org; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://t.me https://*.t.me https://*.telegram.org https://*.telesco.pe https://*.cdn-telegram.org; connect-src 'self'; media-src 'self'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><!--/csp-->
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1b2333">
+<meta name="description" content="Play chess against bots that make human mistakes, solve 13,000 puzzles and review your games. Works offline.">
+<title>Brilliant Chess</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/app.css">
+<script src="js/boot.js"></script>
+<link rel="preload" href="assets/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<!--preload-->
+<link rel="modulepreload" href="js/ads.js">
+<link rel="modulepreload" href="js/art.js">
+<link rel="modulepreload" href="js/board.js">
+<link rel="modulepreload" href="js/bots.js">
+<link rel="modulepreload" href="js/config.js">
+<link rel="modulepreload" href="js/engine.js">
+<link rel="modulepreload" href="js/i18n.js">
+<link rel="modulepreload" href="js/main.js">
+<link rel="modulepreload" href="js/nav.js">
+<link rel="modulepreload" href="js/offline.js">
+<link rel="modulepreload" href="js/openings.js">
+<link rel="modulepreload" href="js/puzzles.js">
+<link rel="modulepreload" href="js/review.js">
+<link rel="modulepreload" href="js/screens/game.js">
+<link rel="modulepreload" href="js/screens/home.js">
+<link rel="modulepreload" href="js/screens/puzzle.js">
+<link rel="modulepreload" href="js/screens/review.js">
+<link rel="modulepreload" href="js/screens/you.js">
+<link rel="modulepreload" href="js/sound.js">
+<link rel="modulepreload" href="js/store.js">
+<link rel="modulepreload" href="js/tg.js">
+<link rel="modulepreload" href="js/theme.js">
+<link rel="modulepreload" href="js/ui.js">
+<link rel="modulepreload" href="js/vault.js">
+<link rel="modulepreload" href="vendor/chess.js">
+<!--/preload-->
+<script type="module" src="js/main.js"></script>
+</head>
+<body><div id="app"><div class="splash"><!--logo--><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20fill%3D%22%231c2434%22%2F%3E%3Cpath%20d%3D%22M0%20512%20512%200v512Z%22%20fill%3D%22%23ffb938%22%2F%3E%3Cg%20transform%3D%22translate(-14%2026)%20scale(4.6)%22%3E%3Cpath%20d%3D%22M31%2086c-1-15%207-22%2014-31-4%201.500-9%203-12%206-3.500%203.500-8%204.500-11.500%202.500l-4.500-4c-2-2.500-1.500-6%200-9%203-6%205.500-9%207.500-14%202-5.500%204.500-9%208-12l-1-10.500c0-2%202-2.500%203.300-1.300L43%2020c21-1%2036%2017%2035%2045-.300%208-.500%2014-1%2021Z%22%20fill%3D%22%23fbf7ec%22%2F%3E%3Cpath%20d%3D%22M43%2020c21-1%2036%2017%2035%2045-.300%208-.500%2014-1%2021H59c6-18%207-48-16-66Z%22%20fill%3D%22%23ddd5c1%22%2F%3E%3Cpath%20d%3D%22M31.500%2077h45.500M45%2055c5-3%207.500-6.500%208-11%22%20fill%3D%22none%22%20stroke%3D%22%2342404d%22%20stroke-opacity%3D%220.75%22%20stroke-width%3D%222.600%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2237.5%22%20cy%3D%2235.5%22%20r%3D%222.6%22%20fill%3D%22%2342404d%22%20fill-opacity%3D%220.9%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2254%22%20r%3D%221.7%22%20fill%3D%22%2342404d%22%20fill-opacity%3D%220.9%22%2F%3E%3Cpath%20d%3D%22M31%2086c-1-15%207-22%2014-31-4%201.500-9%203-12%206-3.500%203.500-8%204.500-11.500%202.500l-4.500-4c-2-2.500-1.500-6%200-9%203-6%205.500-9%207.500-14%202-5.500%204.500-9%208-12l-1-10.500c0-2%202-2.500%203.300-1.300L43%2020c21-1%2036%2017%2035%2045-.300%208-.500%2014-1%2021Z%22%20fill%3D%22none%22%20stroke%3D%22%2342404d%22%20stroke-width%3D%223.600%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%231c2434%22%3E%3Cpath%20d%3D%22M392%20232h38l-7%20118h-24ZM446%20232h38l-7%20118h-24Z%22%2F%3E%3Ccircle%20cx%3D%22411%22%20cy%3D%22386%22%20r%3D%2219%22%2F%3E%3Ccircle%20cx%3D%22465%22%20cy%3D%22386%22%20r%3D%2219%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E" alt="Brilliant Chess" width="96" height="96"><!--/logo--></div></div><noscript>Brilliant Chess needs JavaScript.</noscript></body>
+</html>

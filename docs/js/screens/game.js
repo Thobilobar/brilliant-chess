@@ -1,0 +1,140 @@
+/* Choosing an opponent and playing against it. SPDX-License-Identifier: GPL-3.0-or-later */
+import { Chess } from "../../vendor/chess.js";
+import { esc, acts, $, icon, botFace, myFace, sheet, closeSheet, confirmSheet, toast, seg, clock, bar, pieceImg, reason, stripHTML, centerStrip, captured } from "../ui.js";
+import * as store from "../store.js"; import * as tg from "../tg.js"; import { t as tr, botName, botBio, botHi } from "../i18n.js"; import * as ads from "../ads.js"; import { go, back, toTab } from "../nav.js";
+import { Board } from "../board.js"; import { CONFIG } from "../config.js"; import { play, moveSound } from "../sound.js"; import { BOTS, TIERS, botById, chooseMove, thinkTime, say, maia } from "../bots.js";
+import { engine, winPct, evalText, flipLine } from "../engine.js"; import { loadOpenings, openingOf } from "../openings.js"; import { split } from "../review.js"; import { nextBot } from "./home.js"; import { pgn } from "./home.js";
+
+/* ---------- opponent picker ---------- */
+export function bots(root) {
+  let id = store.read("lastBot") || nextBot().id;
+  root.innerHTML = `<div class="hero" style="padding-top:16px"></div><div class="scroll" style="padding-top:0">${TIERS.map((t) => `<p class="tier">${tr(t)} <span>${{ Beginner: tr("{a} to {b}", { a: 400, b: 1000 }), Intermediate: tr("{a} to {b}", { a: 1100, b: 1500 }), Advanced: tr("{a} to {b}", { a: 1600, b: 2000 }), Master: tr("{a} to {b}", { a: 2200, b: 2600 }), Engine: "3200" }[t]}</span></p><div class="cast">${BOTS.filter((b) => b.tier === t).map((b) => `<button data-a="pick" data-v="${b.id}" aria-label="${botName(b)}, ${b.rating}">${botFace(b.id)}${store.profile.beaten[b.id] ? `<i class="won">${icon("check")}</i>` : ""}<span class="num">${b.rating}</span></button>`).join("")}</div>`).join("")}</div><div class="foot"><button class="btn gold" data-a="go"></button></div>`;
+  const show = () => { const b = botById(id); $(".hero", root).innerHTML = `${botFace(id, "lg")}<div class="grow"><h1 style="font-size:23px">${esc(botName(b))} <span class="soft num" style="font-weight:600">${b.rating}</span></h1><div class="say" style="margin-top:8px">${esc(botBio(b))}</div></div>`; $(".foot .btn", root).textContent = tr("Choose {bot}", { bot: botName(b) }); root.querySelectorAll(".cast button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.v === id)); };
+  show(); $(`[data-v="${id}"]`, root)?.scrollIntoView({ block: "nearest" });
+  acts(root, { pick: (v) => { id = v; tg.haptic("select"); show(); }, go: () => { store.write("lastBot", id); go("setup", { bot: id }); } });
+}
+export const TIMES = [["", "No clock"], ["1800+0", "30 min"], ["900+10", "15 | 10"], ["600+0", "10 min"], ["300+3", "5 | 3"], ["180+0", "3 min"]];
+export function setup(root, { bot }) {
+  const b = botById(bot), o = { color: "r", tc: "", assist: "0", ...store.read("setup", {}) };
+  const draw = () => {
+    root.innerHTML = `${bar(esc(botName(b)))}<div class="hero">${botFace(b.id, "lg")}<div class="grow"><div class="say">${esc(botHi(b))}</div></div></div><div class="scroll" style="padding-top:0">
+      <p class="label" style="margin-top:4px">${tr("I play as")}</p>${seg("color", [["w", pieceImg("k", "w") + tr("White")], ["r", tr("Random")], ["b", pieceImg("k", "b") + tr("Black")]], o.color)}
+      <p class="label">${tr("Time")}</p><div class="grid3">${TIMES.map(([v, l]) => `<button class="num" data-a="tc" data-v="${v}" aria-pressed="${v === o.tc}">${/^\d+ min$/.test(l) ? tr("{n} min", { n: parseInt(l) }) : l === "No clock" ? tr(l) : `<bdi dir="ltr">${l}</bdi>`}</button>`).join("")}</div>
+      <p class="label">${tr("Mode")}</p>${seg("assist", [["0", tr("Rated")], ["1", tr("With help")]], o.assist)}<p class="soft" style="margin:8px 4px 0;font-size:15px">${o.assist === "1" ? tr("Hints, take-backs and the evaluation bar. Your rating stays put.") : tr("Just you and the board. The result moves your rating.")}</p></div>
+      <div class="foot"><button class="btn gold big" data-a="start">${tr("Play")}</button></div>`;
+  };
+  draw(); if (!b.engine) maia(b.net, [new Chess().fen()], null).catch(() => {}); // load the network while options are picked
+  const set = (k) => (v) => { o[k] = v; tg.haptic("select"); store.write("setup", o); draw(); };
+  acts(root, { back: () => back(), color: set("color"), tc: set("tc"), assist: set("assist"), start: () => {
+    const run = () => go("game", { game: newGame(b, o) }, true);
+    if (store.current()) confirmSheet(tr("Replace your current game?"), tr("You have an unfinished game. Starting a new one discards it."), tr("Start new game"), run); else run();
+  } });
+}
+export function newGame(b, o) {
+  const color = o.color === "r" ? (Math.random() < 0.5 ? "w" : "b") : o.color, t = o.tc ? o.tc.split("+").map(Number) : null, me = { name: tg.firstName(), rating: store.profile.bot }, it = { name: b.name, rating: b.rating };
+  return { id: Date.now().toString(36), ts: Date.now(), mode: "bot", bot: b.id, color, tc: t && { base: t[0], inc: t[1] }, left: t && { w: t[0] * 1000, b: t[0] * 1000 }, assist: o.assist === "1", opts: { ...o }, moves: "", result: "*", reason: "", white: color === "w" ? me : it, black: color === "w" ? it : me };
+}
+
+/* ---------- the game ---------- */
+export function game(root, { game: fresh, resume }) {
+  const g = fresh || (resume && store.current()); if (!g?.bot) { setTimeout(() => toTab("home")); return; }
+  const bot = botById(g.bot), foe = g.color === "w" ? "b" : "w", chess = new Chess(), fens = [chess.fen()], list = [];
+  try {
+  for (const u of g.moves.split(" ").filter(Boolean)) { list.push(chess.move(split(u))); fens.push(chess.fen()); }
+  } catch { store.drop("current"); setTimeout(() => toTab("home")); return; }
+  let view = list.length, over = false, dead = false, token = 0, tick = performance.now(), hint = null, bubble = 0, evalSeq = 0, tapped = false;
+  const opts = () => g.assist
+    ? `<button data-a="menu">${icon("more")}${tr("Options")}</button><button data-a="hint">${icon("hint")}${tr("Hint")}</button><button data-a="undo">${icon("undo")}${tr("Undo")}</button>`
+    : `<button data-a="menu">${icon("more")}${tr("Options")}</button><button data-a="draw">${icon("handshake")}${tr("Draw")}</button><button data-a="resign">${icon("flag")}${tr("Resign")}</button>`;
+  root.classList.add("play");
+  root.innerHTML = `${bar("", `<button class="ib" data-a="flip" aria-label="${tr("Flip board")}">${icon("flip")}</button>`)}<div class="strip" dir="ltr"></div><div class="mid"><div class="pl" id="top"></div>${g.assist ? '<div class="evb"><i style="transform:scaleX(.5)"></i><b>0.0</b></div>' : ""}<div id="bd"></div><div class="pl" id="bot"></div></div><div class="tools">${opts()}<button data-a="prev">${icon("left")}${tr("Back")}</button><button data-a="next">${icon("right")}${tr("Forward")}</button></div>`;
+  const board = new Board($("#bd", root), { flip: g.color === "b", premove: true, can: (c) => !over && c === g.color && view === list.length, onMove: mine, onPremove: () => { play("premove"); tg.haptic("light"); }, onTouch: () => { tapped = true; if (view !== list.length) show(list.length); } });
+  const player = (el, c) => {
+    const isBot = c === foe, p = c === "w" ? g.white : g.black;
+    el.innerHTML = `${isBot ? botFace(g.bot, "sm") : myFace("sm")}<span class="grow"><span class="name"><b class="cut">${esc(isBot ? botName(bot) : tg.known() ? tg.firstName() : tr("You"))}</b><span class="num">${p.rating}</span></span><span class="caps"></span></span>${g.tc ? '<span class="clk"></span>' : ""}`; el.dataset.c = c;
+  };
+  const seats = () => { const t = board.flip ? "w" : "b"; player($("#top", root), t); player($("#bot", root), t === "w" ? "b" : "w"); caps(); clocks(); };
+  const caps = () => { const x = captured(fens[view]); root.querySelectorAll(".pl").forEach((e) => { $(".caps", e).innerHTML = x[e.dataset.c]; }); };
+  const clocks = () => { if (g.tc) root.querySelectorAll(".pl").forEach((e) => { const c = e.dataset.c, k = $(".clk", e); k.textContent = clock(g.left[c]); k.className = `clk ${!over && chess.turn() === c ? "on" : ""} ${g.left[c] < 20000 ? "low" : ""}`; }); };
+  function talk(t, ms = 2600) { const el = root.querySelector(`.pl[data-c="${foe}"]`); if (!el || (!store.settings.speech && ms)) return; el.querySelector(".say")?.remove(); clearTimeout(bubble); if (!t) return; const s = document.createElement("div"); s.className = "say"; s.textContent = t; el.append(s); if (ms) bubble = setTimeout(() => s.remove(), ms); }
+  function show(n, { dropped, animate = true } = {}) {
+    view = n; const m = list[n - 1], c = n === list.length ? chess : new Chess(fens[n]);
+    board.set(fens[n], { last: m ? [m.from, m.to] : [], check: c.inCheck() ? c.findPiece({ type: "k", color: c.turn() })[0] : null, dropped, animate });
+    board.setMoves(n === list.length && !over ? chess.moves({ verbose: true }) : []); board.setArrows([]); hint = null; board.setMarks([]);
+    const st = $(".strip", root); st.innerHTML = stripHTML(list.map((x) => x.san), n) + (over ? `<em>${g.result.replace("1/2-1/2", "½–½")}</em>` : ""); centerStrip(st); caps();
+    $('[data-a="prev"]', root).disabled = !n; $('[data-a="next"]', root).disabled = n === list.length; const u = $('[data-a="undo"]', root); if (u) u.disabled = over || list.length < (g.color === "w" ? 1 : 2);
+    const op = openingOf(fens.slice(0, list.length + 1)); if (op) { g.opening = op.name.split(":")[0]; $(".bar h2", root).textContent = op.name; $(".bar h2", root).dir = "ltr"; } else $(".bar h2", root).textContent = tr("vs {bot}", { bot: botName(bot) });
+  }
+  const persist = () => { if (!over) store.write("current", g); };
+  function push(m, dropped) {
+    list.push(m); fens.push(chess.fen()); g.moves = list.map((x) => x.lan).join(" ");
+    if (g.tc && list.length > 1) g.left[m.color] += g.tc.inc * 1000;
+    tick = performance.now(); moveSound(m, m.color === g.color); show(list.length, { dropped }); persist(); clocks(); evaluate();
+    const end = chess.isCheckmate() ? [m.color === "w" ? "1-0" : "0-1", "mate"] : chess.isStalemate() ? ["1/2-1/2", "stalemate"] : chess.isInsufficientMaterial() ? ["1/2-1/2", "material"] : chess.isThreefoldRepetition() ? ["1/2-1/2", "repetition"] : chess.isDrawByFiftyMoves() ? ["1/2-1/2", "fifty"] : null;
+    if (end) finish(...end); return !!end;
+  }
+  function mine(mv) {
+    if (over || chess.turn() !== g.color) return;
+    let m; try { m = chess.move({ from: mv.from, to: mv.to, promotion: mv.promotion }); } catch { board.shake(); play("illegal"); return show(list.length); }
+    tg.haptic(m.captured ? "medium" : "light"); tg.guardClose(true);
+    if (!push(m, mv.dropped)) { if (m.captured && "nbrq".includes(m.captured) && Math.random() < 0.35) talk(say("lostPiece")); else if (/\+/.test(m.san) && Math.random() < 0.3) talk(say("checked")); reply(); }
+  }
+  async function reply() {
+    const my = ++token, moves = chess.moves({ verbose: true }), t0 = performance.now(); let u;
+    try { u = await chooseMove(bot, fens, moves, { policy: maia, engine, winPct }); }
+    catch { try { u = (await engine.go({ fen: chess.fen(), nodes: 2000 })).best; } catch { if (my === token && !dead) sheet(`<h1>${tr("{bot} is not downloaded yet", { bot: esc(botName(bot)) })}</h1><p class="soft">${tr("Connect to the internet once and this opponent stays on your phone for good. Your game is saved.")}</p><button class="btn gold" data-a="again">${tr("Try again")}</button>`, { again: () => { closeSheet(); reply(); } }); return; } }
+    const wait = thinkTime(bot, list.length, moves, list[list.length - 1], g.tc && g.left[foe]) - (performance.now() - t0);
+    if (wait > 0) await new Promise((r) => setTimeout(r, wait));
+    if (my !== token || dead || over) return;
+    const m = chess.move(split(u)); tg.haptic("light"); if (push(m)) return;
+    if (m.captured && "nbrq".includes(m.captured) && Math.random() < 0.3) talk(say("capture")); else if (/\+/.test(m.san) && Math.random() < 0.25) talk(say("check"));
+    const p = board.takePremove(); if (p) { const ok = chess.moves({ verbose: true }).find((x) => x.from === p.from && x.to === p.to); if (ok) setTimeout(() => !dead && !over && mine({ from: p.from, to: p.to, promotion: ok.promotion ? "q" : undefined }), 90); }
+  }
+  async function evaluate() {
+    if (!g.assist || over) return; const s = ++evalSeq, fen = chess.fen(); if (chess.isGameOver()) return;
+    try { const r = await engine.go({ fen, nodes: 25000 }); if (dead || s !== evalSeq || !r) return; const l = fen.split(" ")[1] === "w" ? r.lines[0] : flipLine(r.lines[0]), e = $(".evb", root); e.firstChild.style.transform = `scaleX(${winPct(l) / 100})`; e.lastChild.textContent = evalText(l); e.classList.toggle("neg", winPct(l) < 50); } catch {}
+  }
+  function finish(result, reason) {
+    over = true; token++; g.result = result; g.reason = reason; tg.guardClose(false); store.drop("current"); board.clearPremove(); board.cancel(); talk("");
+    const p = store.profile, s = result === "1/2-1/2" ? 0.5 : (result === "1-0") === (g.color === "w") ? 1 : 0; let d = 0;
+    if (!g.assist) { d = store.elo(p.bot, bot.rating, s, p.botGames < 10 ? 60 : 28); p.bot = Math.max(100, p.bot + d); p.botGames++; if (s === 1) p.beaten[g.bot] = (p.beaten[g.bot] || 0) + 1; p[s === 1 ? "w" : s ? "d" : "l"]++; store.saveProfile(); }
+    const { left, opts: o, ...keep } = g; void left; store.saveGame(keep); clocks(); show(list.length);
+    const k = s === 1 ? "win" : s ? "draw" : "lose"; setTimeout(() => { play(k); tg.haptic(k === "win" ? "success" : k === "lose" ? "error" : "warning"); }, 250);
+    talk(say(k === "win" ? "lose" : k === "lose" ? "win" : "draw"), 0);
+    setTimeout(() => !dead && ended(s, d, o), 1100);
+  }
+  function ended(s, d, o) {
+    const me = s === 1, title = me ? tr("You won") : s ? tr("Draw") : tr("{bot} won", { bot: esc(botName(bot)) });
+    sheet(`<h1>${title}</h1><p class="soft">${reason(g.reason)}</p><div class="vs"><div>${myFace(me ? "champ" : "")}${esc(tg.firstName())}</div><div>${botFace(g.bot, s === 0 ? "champ" : "")}${esc(botName(bot))}</div></div>
+      ${g.assist ? "" : `<p class="num" style="font-weight:700">${tr("Rating {n}", { n: store.profile.bot })} <span class="delta ${d >= 0 ? "up" : "dn"}">${d >= 0 ? "+" + d : "−" + -d}</span></p>`}
+      <button class="btn gold big" data-a="review">${icon("review")}${tr("Game review")}</button><div class="duo"><button class="btn" data-a="again">${tr("Rematch")}</button><button class="btn" data-a="new">${tr("New opponent")}</button></div>
+      <button class="btn plain" data-a="${me && tg.canStory() ? "story" : "share"}">${icon("share")}${me && tg.canStory() ? tr("Post to your story") : tr("Share result")}</button>`, {
+      review: () => { closeSheet(); go("review", { id: g.id, start: true }, true); }, again: () => { closeSheet(); go("game", { game: newGame(bot, { ...(o || {}), color: g.color === "w" ? "b" : "w" }) }, true); }, new: () => { closeSheet(); back(true); toTab("bots"); },
+      share: () => tg.share(me ? tr("I beat {bot} ({r}) in {n} moves on {app}. Your turn?", { bot: botName(bot), r: bot.rating, n: Math.ceil(list.length / 2), app: CONFIG.name }) : tr("I'm taking on {bot} ({r}) on {app}. Can you beat them?", { bot: botName(bot), r: bot.rating, app: CONFIG.name }), "bot_" + g.bot), story: () => tg.story(tr("I beat {bot} ({r}) on {app}", { bot: botName(bot), r: bot.rating, app: CONFIG.name })),
+    }, { cls: "over" });
+  }
+  const resign = () => { if (over) return; if (list.length < 2) return confirmSheet(tr("Leave this game?"), tr("Nothing has been played yet, so it will not count."), tr("Leave game"), () => { over = true; token++; store.drop("current"); tg.guardClose(false); back(true); }); confirmSheet(tr("Resign this game?"), tr("{bot} gets the win.", { bot: esc(botName(bot)) }), tr("Resign"), () => finish(g.color === "w" ? "0-1" : "1-0", "resign")); };
+  async function offer() {
+    if (over || chess.turn() !== g.color) return toast(tr("Offer a draw on your turn.")); if (list.length < 20) return talk(say("declineDraw"));
+    talk(tr("Let me think…"), 0); try { const r = await engine.go({ fen: chess.fen(), nodes: 60000 }); if (dead || over) return; if (winPct(r.lines[0]) > 47) finish("1/2-1/2", "agreed"); else talk(say("declineDraw")); } catch { talk(say("declineDraw")); }
+  }
+  async function getHint() {
+    if (over || chess.turn() !== g.color) return; if (view !== list.length) show(list.length);
+    if (hint) { board.setArrows([{ from: hint.slice(0, 2), to: hint.slice(2, 4), color: "#4a86e0" }]); return; }
+    if (!(await ads.gate("hint"))) return; const s = token, n = list.length;
+    try { const r = await engine.go({ fen: chess.fen(), nodes: 90000 }); if (dead || s !== token || n !== list.length) return; hint = r.best; board.setMarks([[hint.slice(0, 2), "hint"]]); toast(tr("Tap Hint again to see the move")); } catch { toast(tr("Hints need one online visit to download.")); }
+  }
+  function undo() { if (over || !list.length) return; token++; do { chess.undo(); list.pop(); fens.pop(); } while (list.length && chess.turn() !== g.color); board.clearPremove(); g.moves = list.map((x) => x.lan).join(" "); play("reply"); show(list.length); persist(); clocks(); evaluate(); if (chess.turn() !== g.color) reply(); }
+  acts(root, { back: () => back(), flip: () => { board.setFlip(!board.flip); seats(); }, ply: (v) => show(+v), prev: () => view && show(view - 1), next: () => { if (view < list.length) { show(view + 1); moveSound(list[view - 1]); } }, hint: getHint, undo, resign, draw: offer,
+    menu: () => sheet(`<h1>${tr("Options")}</h1><div class="list">${over ? "" : `<button class="item" data-a="draw">${icon("handshake")}<b>${tr("Offer a draw")}</b></button><button class="item" data-a="resign">${icon("flag")}<b>${tr("Resign")}</b></button>`}<button class="item" data-a="pgn">${icon("copy")}<b>${tr("Copy PGN")}</b></button><button class="item" data-a="snd">${icon("bolt")}<b>${tr(store.settings.sound ? "Sound off" : "Sound on")}</b></button><button class="item" data-a="leave">${icon("home")}<span><b>${tr("Save and leave")}</b><small>${tr("Carry on from Home whenever you like")}</small></span></button></div>`, { draw: () => { closeSheet(); offer(); }, resign: () => { closeSheet(); resign(); }, pgn: () => { closeSheet(); tg.copy(pgn(g)).then((ok) => toast(ok ? tr("PGN copied") : tr("Copying is blocked here"))); }, snd: () => { store.settings.sound = !store.settings.sound; store.saveSettings(); closeSheet(); }, leave: () => { closeSheet(); back(true); } }) });
+  const timer = setInterval(() => {
+    const now = performance.now(), dt = now - tick; tick = now; if (!g.tc || over || list.length < 1 || document.hidden) return; const c = chess.turn(), was = g.left[c]; g.left[c] -= dt; clocks();
+    if (c === g.color && was > 20000 && g.left[c] <= 20000) { play("low"); tg.haptic("warning"); }
+    if (g.left[c] <= 0) { g.left[c] = 0; const bare = !/[^kK\d/]/.test(chess.fen().split(" ")[0].replace(c === "w" ? /[A-Z]/g : /[a-z]/g, "")); finish(bare ? "1/2-1/2" : c === "w" ? "0-1" : "1-0", bare ? "material" : "time"); }
+  }, 100);
+  const hide = () => { tick = performance.now(); persist(); }; document.addEventListener("visibilitychange", hide);
+  seats(); show(list.length, { animate: false }); evaluate(); loadOpenings().then(() => !dead && !tapped && show(view), () => {});
+  if (!list.length) { play("start"); talk(botHi(bot), 3200); } else tg.guardClose(true); persist();
+  if (chess.turn() !== g.color) reply(); else if (!bot.engine) maia(bot.net, fens, null).catch(() => {}); // warm the network while the player thinks
+  return { destroy() { dead = true; token++; clearInterval(timer); clearTimeout(bubble); document.removeEventListener("visibilitychange", hide); tg.guardClose(false); persist(); } };
+}

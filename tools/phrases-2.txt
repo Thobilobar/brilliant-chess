@@ -1,0 +1,207 @@
+{m} is brilliant | {m} — блестяще | {m} درخشان است | {m} رائعة | {m} es brillante
+{m} is a great move | {m} — отличный ход | {m} حرکتی عالی است | {m} نقلة عظيمة | {m} es una gran jugada
+{m} is the best move | {m} — лучший ход | {m} بهترین حرکت است | {m} أفضل نقلة | {m} es la mejor jugada
+{m} is excellent | {m} — прекрасный ход | {m} عالی است | {m} ممتازة | {m} es excelente
+{m} is good | {m} — хороший ход | {m} خوب است | {m} جيدة | {m} es buena
+{m} is a book move | {m} — книжный ход | {m} حرکت کتابی است | {m} نقلة كتابية | {m} es jugada de libro
+{m} is forced | {m} — вынужденно | {m} اجباری است | {m} إجبارية | {m} es forzada
+{m} is an inaccuracy | {m} — неточность | {m} نادقیق است | {m} غير دقيقة | {m} es una imprecisión
+{m} is a mistake | {m} — ошибка | {m} اشتباه است | {m} خطأ | {m} es un error
+{m} is a missed chance | {m} — упущенный шанс | {m} فرصتی ازدست‌رفته است | {m} فرصة ضائعة | {m} es una ocasión perdida
+{m} is a blunder | {m} — зевок | {m} اشتباهی فاحش است | {m} خطأ فادح | {m} es un error grave
+Checkmate | Мат | مات | كش مات | Jaque mate
+Black wins in this line. | В этом варианте побеждают чёрные. | در این مسیر سیاه می‌برد. | يفوز الأسود في هذا التسلسل. | Ganan las negras en esta línea.
+White wins in this line. | В этом варианте побеждают белые. | در این مسیر سفید می‌برد. | يفوز الأبيض في هذا التسلسل. | Ganan las blancas en esta línea.
+Neither side can win from here. | Здесь никто не может победить. | از اینجا هیچ‌کدام نمی‌تواند ببرد. | لا يمكن لأي طرف الفوز من هنا. | Nadie puede ganar desde aquí.
+Exploring | Исследуем | در حال بررسی | استكشاف | Explorando
+Reading the position… | Оцениваем позицию… | در حال خواندن موقعیت… | جارٍ قراءة الموقف… | Leyendo la posición…
+Best is {m} | Лучший ход: {m} | بهترین: {m} | الأفضل {m} | Lo mejor es {m}
+Engine unavailable | Движок недоступен | موتور در دسترس نیست | المحرك غير متاح | Motor no disponible
+Connect once to download it. | Подключитесь один раз, чтобы загрузить его. | یک بار وصل شوید تا دانلود شود. | اتصل مرة واحدة لتنزيله. | Conéctate una vez para descargarlo.
+Your turn | Ваш ход | نوبت شما | دورك | Tu turno
+Find something better than {m} for White. | Найдите за белых ход лучше, чем {m}. | برای سفید چیزی بهتر از {m} پیدا کنید. | جد للأبيض نقلة أفضل من {m}. | Encuentra algo mejor que {m} para las blancas.
+Find something better than {m} for Black. | Найдите за чёрных ход лучше, чем {m}. | برای سیاه چیزی بهتر از {m} پیدا کنید. | جد للأسود نقلة أفضل من {m}. | Encuentra algo mejor que {m} para las negras.
+Checking | Проверяем | در حال بررسی | جارٍ التحقق | Comprobando
+Checking… | Проверяем… | در حال بررسی… | جارٍ التحقق… | Comprobando…
+One moment… | Минутку… | یک لحظه… | لحظة… | Un momento…
+{m} is right | {m} — верно | {m} درست است | {m} صحيحة | {m} es correcta
+That was the best move. | Это был лучший ход. | این بهترین حرکت بود. | كانت أفضل نقلة. | Esa era la mejor jugada.
+Good enough to keep your chances. | Достаточно хорошо, чтобы сохранить шансы. | آن‌قدر خوب که شانس‌تان را حفظ کند. | جيدة بما يكفي للحفاظ على فرصك. | Suficiente para conservar tus opciones.
+Not {m} | Не {m} | {m} نه | ليست {m} | {m} no
+Have another look. | Взгляните ещё раз. | دوباره نگاه کنید. | انظر مرة أخرى. | Mira otra vez.
+{m} was best | Лучше было {m} | {m} بهترین بود | {m} كانت الأفضل | {m} era la mejor
+Tap Best line again to go back. | Нажмите ещё раз, чтобы вернуться. | برای برگشت دوباره «بهترین مسیر» را بزنید. | اضغط «أفضل تسلسل» مجددًا للعودة. | Toca Mejor línea otra vez para volver.
+This game | Эта партия | این بازی | هذه المباراة | Esta partida
+Copy FEN | Копировать FEN | کپی FEN | نسخ FEN | Copiar FEN
+Analyse again, deeper | Разобрать глубже | تحلیل دوباره، عمیق‌تر | حلّل مجددًا بعمق | Analizar de nuevo, más a fondo
+Takes about four times as long | Примерно в четыре раза дольше | حدود چهار برابر طول می‌کشد | يستغرق نحو أربعة أضعاف الوقت | Tarda unas cuatro veces más
+Delete game | Удалить партию | حذف بازی | حذف المباراة | Eliminar partida
+FEN copied | FEN скопирован | FEN کپی شد | تم نسخ FEN | FEN copiado
+Delete this game? | Удалить эту партию? | این بازی حذف شود؟ | حذف هذه المباراة؟ | ¿Eliminar esta partida?
+The game and its review are removed from this account. | Партия и её разбор будут удалены из аккаунта. | بازی و مرور آن از این حساب حذف می‌شود. | تُحذف المباراة ومراجعتها من هذا الحساب. | La partida y su análisis se eliminan de esta cuenta.
+There are no moves to review. | Нет ходов для разбора. | حرکتی برای مرور نیست. | لا توجد نقلات للمراجعة. | No hay jugadas que analizar.
+Signed in with Telegram | Вход через Telegram | واردشده با تلگرام | تم الدخول عبر تيليجرام | Sesión con Telegram
+Playing on this device | Игра на этом устройстве | بازی روی این دستگاه | اللعب على هذا الجهاز | Jugando en este dispositivo
+Rating | Рейтинг | رتبه | التصنيف | Puntuación
+Best streak | Лучшая серия | بهترین زنجیره | أفضل سلسلة | Mejor racha
+Beaten so far | Уже побеждены | تا حالا برده‌اید | هزمتهم حتى الآن | Rivales vencidos
+{a} of {b} | {a} из {b} | {a} از {b} | {a} من {b} | {a} de {b}
+Look | Внешний вид | ظاهر | المظهر | Aspecto
+System | Системная | سیستم | النظام | Sistema
+Dark | Тёмная | تیره | داكن | Oscuro
+Light | Светлая | روشن | فاتح | Claro
+Language | Язык | زبان | اللغة | Idioma
+Board and pieces | Доска и фигуры | صفحه و مهره‌ها | الرقعة والقطع | Tablero y piezas
+Use my Telegram colour | Цвет из моего Telegram | رنگ تلگرام من | استخدم لون تيليجرام الخاص بي | Usar mi color de Telegram
+For buttons and highlights | Для кнопок и акцентов | برای دکمه‌ها و برجسته‌ها | للأزرار والتمييز | Para botones y resaltados
+Playing | Игра | بازی | اللعب | Juego
+Sound | Звук | صدا | الصوت | Sonido
+Vibration | Вибрация | لرزش | الاهتزاز | Vibración
+Show legal moves | Показывать возможные ходы | نمایش حرکت‌های قانونی | إظهار النقلات القانونية | Mostrar jugadas legales
+Board coordinates | Координаты на доске | مختصات صفحه | إحداثيات الرقعة | Coordenadas del tablero
+Premoves | Предварительные ходы | پیش‌حرکت | النقلات المسبقة | Jugadas anticipadas
+Queue your move while the bot thinks | Сделайте ход, пока бот думает | وقتی ربات فکر می‌کند حرکت‌تان را آماده کنید | جهّز نقلتك بينما يفكر البوت | Prepara tu jugada mientras el bot piensa
+Always promote to a queen | Всегда превращать в ферзя | همیشه ارتقا به وزیر | الترقية دائمًا إلى وزير | Coronar siempre dama
+Bots talk during games | Боты говорят во время партии | ربات‌ها هنگام بازی حرف می‌زنند | البوتات تتحدث أثناء اللعب | Los bots hablan en la partida
+Review depth | Глубина разбора | عمق مرور | عمق المراجعة | Profundidad del análisis
+Deeper is more precise, slower, and uses more battery. | Глубже значит точнее, но медленнее и с большим расходом батареи. | عمیق‌تر یعنی دقیق‌تر، کندتر و با مصرف باتری بیشتر. | الأعمق أدق لكنه أبطأ ويستهلك بطارية أكثر. | Más profundo es más preciso, más lento y gasta más batería.
+Your data | Ваши данные | داده‌های شما | بياناتك | Tus datos
+On this device | На этом устройстве | روی این دستگاه | على هذا الجهاز | En este dispositivo
+Your games and ratings are encrypted. Changed or damaged saves are rejected. | Партии и рейтинги зашифрованы. Изменённые или повреждённые сохранения отклоняются. | بازی‌ها و رتبه‌ها رمزنگاری شده‌اند. ذخیره‌های دستکاری‌شده یا خراب پذیرفته نمی‌شوند. | مبارياتك وتصنيفاتك مشفّرة. تُرفض النسخ المعدّلة أو التالفة. | Tus partidas y puntuaciones están cifradas. Se rechazan los datos alterados o dañados.
+Saved without encryption, because this browser does not support it. | Сохранено без шифрования: этот браузер его не поддерживает. | بدون رمزنگاری ذخیره می‌شود، چون این مرورگر پشتیبانی نمی‌کند. | محفوظة بلا تشفير لأن هذا المتصفح لا يدعمه. | Guardado sin cifrar, porque este navegador no lo admite.
+Backup | Резервная копия | پشتیبان | نسخة احتياطية | Copia de seguridad
+Ratings, settings and your last 40 games are saved in Telegram | Рейтинги, настройки и последние 40 партий сохранены в Telegram | رتبه‌ها، تنظیمات و 40 بازی آخر در تلگرام ذخیره شده‌اند | التصنيفات والإعدادات وآخر 40 مباراة محفوظة في تيليجرام | Puntuaciones, ajustes y tus últimas 40 partidas están en Telegram
+Telegram storage did not answer. Your progress is safe on this device. | Хранилище Telegram не ответило. Прогресс сохранён на устройстве. | فضای تلگرام پاسخ نداد. پیشرفت شما روی این دستگاه امن است. | لم تستجب مساحة تيليجرام. تقدمك محفوظ على هذا الجهاز. | El almacenamiento de Telegram no respondió. Tu progreso está a salvo en este dispositivo.
+Open in Telegram to keep progress across devices | Откройте в Telegram, чтобы сохранять прогресс на всех устройствах | برای حفظ پیشرفت در همهٔ دستگاه‌ها در تلگرام باز کنید | افتحه في تيليجرام للاحتفاظ بتقدمك على كل أجهزتك | Ábrela en Telegram para conservar tu progreso en todos tus dispositivos
+Offline play | Игра без интернета | بازی آفلاین | اللعب بلا إنترنت | Jugar sin internet
+Full screen | Полный экран | تمام‌صفحه | ملء الشاشة | Pantalla completa
+Add to home screen | На главный экран | افزودن به صفحهٔ اصلی | إضافة إلى الشاشة الرئيسية | Añadir a la pantalla de inicio
+Invite a friend | Пригласить друга | دعوت از دوست | ادعُ صديقًا | Invitar a un amigo
+About, licences and privacy | О приложении, лицензии и приватность | درباره، مجوزها و حریم خصوصی | حول التطبيق والتراخيص والخصوصية | Acerca de, licencias y privacidad
+Erase my progress | Стереть мой прогресс | پاک کردن پیشرفت من | امحُ تقدمي | Borrar mi progreso
+Play chess against bots that make human mistakes, solve puzzles and review your games. | Играйте в шахматы с ботами, которые ошибаются как люди, решайте задачи и разбирайте партии. | با ربات‌هایی شطرنج بازی کنید که مثل انسان اشتباه می‌کنند، معما حل کنید و بازی‌ها را مرور کنید. | العب الشطرنج ضد بوتات تخطئ كالبشر، وحل الألغاز، وراجع مبارياتك. | Juega al ajedrez contra bots que se equivocan como personas, resuelve problemas y analiza tus partidas.
+It is already on your home screen | Уже на главном экране | همین حالا در صفحهٔ اصلی است | موجود بالفعل على شاشتك الرئيسية | Ya está en tu pantalla de inicio
+Your phone does not support this | Телефон это не поддерживает | گوشی شما پشتیبانی نمی‌کند | هاتفك لا يدعم ذلك | Tu teléfono no lo admite
+Connect to the internet to finish the download. | Подключитесь к интернету, чтобы закончить загрузку. | برای تکمیل دانلود به اینترنت وصل شوید. | اتصل بالإنترنت لإكمال التنزيل. | Conéctate a internet para terminar la descarga.
+Erase everything? | Стереть всё? | همه‌چیز پاک شود؟ | محو كل شيء؟ | ¿Borrar todo?
+Ratings, games, reviews and streaks are deleted from this device and from your Telegram backup. This cannot be undone. | Рейтинги, партии, разборы и серии будут удалены с устройства и из копии в Telegram. Это нельзя отменить. | رتبه‌ها، بازی‌ها، مرورها و زنجیره‌ها از این دستگاه و پشتیبان تلگرام حذف می‌شوند. این کار برگشت‌پذیر نیست. | تُحذف التصنيفات والمباريات والمراجعات والسلاسل من هذا الجهاز ومن نسخة تيليجرام. لا يمكن التراجع عن ذلك. | Se eliminan puntuaciones, partidas, análisis y rachas de este dispositivo y de tu copia en Telegram. No se puede deshacer.
+Same as Telegram | Как в Telegram | مانند تلگرام | مثل تيليجرام | Igual que Telegram
+Same as this device | Как на устройстве | مانند این دستگاه | مثل هذا الجهاز | Igual que este dispositivo
+Board | Доска | صفحه | الرقعة | Tablero
+Pieces | Фигуры | مهره‌ها | القطع | Piezas
+About | О приложении | درباره | حول التطبيق | Acerca de
+Free software | Свободное ПО | نرم‌افزار آزاد | برنامج حر | Software libre
+{app} is free software under the GNU General Public License, version 3 or later. You may use, study, share and change it. It comes with no warranty. | {app} — свободная программа под лицензией GNU GPL версии 3 или новее. Её можно использовать, изучать, распространять и изменять. Гарантий нет. | {app} نرم‌افزار آزاد تحت مجوز GNU GPL نسخهٔ 3 یا بالاتر است. می‌توانید آن را استفاده، مطالعه، منتشر و تغییر دهید. هیچ ضمانتی ندارد. | {app} برنامج حر بموجب رخصة GNU GPL الإصدار 3 أو أحدث. يمكنك استخدامه ودراسته ومشاركته وتعديله. وهو بلا أي ضمان. | {app} es software libre bajo la Licencia Pública General de GNU, versión 3 o posterior. Puedes usarlo, estudiarlo, compartirlo y modificarlo. No tiene garantía.
+Read the licence | Текст лицензии | خواندن مجوز | اقرأ الرخصة | Leer la licencia
+Get the source code | Исходный код | دریافت کد منبع | احصل على الشيفرة المصدرية | Obtener el código fuente
+Built with | Создано на основе | ساخته‌شده با | بُني باستخدام | Hecho con
+The engine behind reviews and the strongest opponents. | Движок для разборов и сильнейших соперников. | موتور مرور بازی و قوی‌ترین حریف‌ها. | المحرك وراء المراجعات وأقوى الخصوم. | El motor de los análisis y de los rivales más fuertes.
+Networks from the University of Toronto that make bots play like people, converted for this app. | Нейросети Университета Торонто, благодаря которым боты играют как люди. Преобразованы для этого приложения. | شبکه‌هایی از دانشگاه تورنتو که باعث می‌شوند ربات‌ها مثل انسان بازی کنند؛ برای این برنامه تبدیل شده‌اند. | شبكات من جامعة تورنتو تجعل البوتات تلعب كالبشر، حُوّلت لهذا التطبيق. | Redes de la Universidad de Toronto que hacen que los bots jueguen como personas, convertidas para esta app.
+Open databases for the puzzles and opening names. Public domain. | Открытые базы задач и названий дебютов. Общественное достояние. | پایگاه‌های باز برای معماها و نام گشایش‌ها. مالکیت عمومی. | قواعد بيانات مفتوحة للألغاز وأسماء الافتتاحيات. ملك عام. | Bases de datos abiertas de problemas y nombres de aperturas. Dominio público.
+Pieces, portraits, icons and sounds were made for this app. The characters are fictional. | Фигуры, портреты, значки и звуки созданы для этого приложения. Персонажи вымышлены. | مهره‌ها، چهره‌ها، نمادها و صداها برای این برنامه ساخته شده‌اند. شخصیت‌ها خیالی‌اند. | صُنعت القطع والصور والأيقونات والأصوات لهذا التطبيق. الشخصيات خيالية. | Las piezas, retratos, iconos y sonidos se hicieron para esta app. Los personajes son ficticios.
+All notices | Все уведомления | همهٔ اعلان‌ها | كل الإشعارات | Todos los avisos
+Independence | Независимость | استقلال | الاستقلالية | Independencia
+{app} is not affiliated with or endorsed by Chess.com, Lichess, Brilliant.org, the Stockfish or Maia teams, or Telegram. Bot ratings are this app's own estimates, not official ratings. | {app} не связано с Chess.com, Lichess, Brilliant.org, командами Stockfish и Maia или Telegram и не одобрено ими. Рейтинги ботов — собственная оценка приложения, а не официальные рейтинги. | {app} وابسته به Chess.com، Lichess، Brilliant.org، تیم‌های Stockfish و Maia یا تلگرام نیست و مورد تأیید آن‌ها هم نیست. رتبهٔ ربات‌ها برآورد خود این برنامه است، نه رتبهٔ رسمی. | {app} غير تابع ولا معتمد من Chess.com أو Lichess أو Brilliant.org أو فريقي Stockfish وMaia أو تيليجرام. تصنيفات البوتات تقديرات خاصة بهذا التطبيق وليست رسمية. | {app} no está afiliada ni respaldada por Chess.com, Lichess, Brilliant.org, los equipos de Stockfish o Maia, ni Telegram. Las puntuaciones de los bots son estimaciones propias, no oficiales.
+Privacy | Приватность | حریم خصوصی | الخصوصية | Privacidad
+Your games, ratings and settings stay on your device, encrypted, with a copy in your own Telegram storage if you play there. There is no account and no analytics. | Партии, рейтинги и настройки хранятся на вашем устройстве в зашифрованном виде, а при игре в Telegram копия есть и в вашем хранилище Telegram. Аккаунтов и аналитики нет. | بازی‌ها، رتبه‌ها و تنظیمات به‌صورت رمزنگاری‌شده روی دستگاه شما می‌مانند و اگر در تلگرام بازی کنید نسخه‌ای هم در فضای تلگرام خودتان است. نه حسابی هست و نه تحلیل رفتار. | تبقى مبارياتك وتصنيفاتك وإعداداتك مشفّرة على جهازك، مع نسخة في مساحتك على تيليجرام إن كنت تلعب هناك. لا حسابات ولا تحليلات. | Tus partidas, puntuaciones y ajustes se quedan cifrados en tu dispositivo, con una copia en tu propio almacenamiento de Telegram si juegas allí. No hay cuentas ni analíticas.
+Privacy policy | Политика конфиденциальности | سیاست حریم خصوصی | سياسة الخصوصية | Política de privacidad
+Welcome, {name} | Добро пожаловать, {name} | خوش آمدید، {name} | أهلًا بك، {name} | Te damos la bienvenida, {name}
+Welcome | Добро пожаловать | خوش آمدید | أهلًا بك | Te damos la bienvenida
+How well do you play? | Как хорошо вы играете? | چقدر خوب بازی می‌کنید؟ | ما مستواك في اللعب؟ | ¿Qué tal juegas?
+This sets your first opponents and puzzles. It adjusts as you go. | От этого зависят первые соперники и задачи. Дальше всё подстроится. | حریف‌ها و معماهای اول را تعیین می‌کند و در ادامه تنظیم می‌شود. | يحدد خصومك وألغازك الأولى، ثم يتكيف معك. | Define tus primeros rivales y problemas. Se ajusta sobre la marcha.
+Home | Главная | خانه | الرئيسية | Inicio
+Mate in 1 | Мат в 1 ход | مات در 1 | مات في 1 | Mate en 1
+Mate in 2 | Мат в 2 хода | مات در 2 | مات في 2 | Mate en 2
+Mate in 3 | Мат в 3 хода | مات در 3 | مات في 3 | Mate en 3
+Forks | Вилки | چنگال | شوكات | Dobles
+Pins | Связки | آچمز | تثبيت | Clavadas
+Skewers | Линейные удары | سیخ | أسياخ | Enfiladas
+Hanging pieces | Незащищённые фигуры | مهره‌های بی‌دفاع | قطع بلا حماية | Piezas colgadas
+Discovered attacks | Вскрытые нападения | حملهٔ برخاسته | هجوم مكشوف | Ataques a la descubierta
+Back rank mates | Мат по последней горизонтали | مات ردیف آخر | مات الصف الأخير | Mates en la última fila
+Sacrifices | Жертвы | قربانی | تضحيات | Sacrificios
+Deflection | Отвлечение | انحراف | إبعاد | Desviación
+Attraction | Завлечение | جذب | استدراج | Atracción
+Trapped pieces | Пойманные фигуры | مهره‌های گرفتار | قطع محاصرة | Piezas atrapadas
+Kingside attacks | Атака на королевском фланге | حمله به جناح شاه | هجوم على جناح الملك | Ataques en el flanco de rey
+Defence | Защита | دفاع | دفاع | Defensa
+Quiet moves | Тихие ходы | حرکت‌های آرام | نقلات هادئة | Jugadas tranquilas
+Advanced pawns | Продвинутые пешки | پیاده‌های پیش‌رفته | بيادق متقدمة | Peones avanzados
+Promotion | Превращение | ارتقا | ترقية | Coronación
+Pawn endgames | Пешечные окончания | آخربازی پیاده | نهايات البيادق | Finales de peones
+Rook endgames | Ладейные окончания | آخربازی رخ | نهايات الرخ | Finales de torres
+Openings | Дебюты | گشایش‌ها | افتتاحيات | Aperturas
+Zugzwang | Цугцванг | زوگ‌زوانگ | زوغزوانغ | Zugzwang
+New to chess | Новичок | تازه‌کار در شطرنج | جديد على الشطرنج | Nuevo en el ajedrez
+I know the rules, more or less | Более-менее знаю правила | قوانین را کم‌وبیش می‌دانم | أعرف القواعد إلى حد ما | Conozco las reglas, más o menos
+Casual | Любитель | تفننی | هاوٍ | Ocasional
+I play now and then | Играю время от времени | گاه‌به‌گاه بازی می‌کنم | ألعب بين حين وآخر | Juego de vez en cuando
+Regular | Опытный | پیگیر | منتظم | Habitual
+I know some openings and tactics | Знаю некоторые дебюты и тактику | چند گشایش و تاکتیک بلدم | أعرف بعض الافتتاحيات والتكتيكات | Conozco algunas aperturas y tácticas
+Strong | Сильный | قوی | قوي | Fuerte
+I play in tournaments or online a lot | Играю в турнирах или много онлайн | در مسابقات یا زیاد آنلاین بازی می‌کنم | ألعب في البطولات أو كثيرًا على الإنترنت | Juego torneos o mucho en línea
+Hints | Подсказки | راهنمایی‌ها | تلميحات | Pistas
+Retry | Ещё раз | دوباره | أعد | Repetir
+Analyse | Анализ | تحلیل | تحليل | Analizar
+Share | Поделиться | اشتراک | مشاركة | Compartir
+Next | Далее | بعدی | التالي | Siguiente
+Skip | Пропустить | رد کردن | تخطَّ | Saltar
+Best line | Лучший | بهترین مسیر | أفضل تسلسل | Mejor línea
+Key move | Важный ход | حرکت کلیدی | نقلة مهمة | Jugada clave
+Back to game | К партии | بازگشت به بازی | عودة للمباراة | Volver
+Give up | Сдаюсь | بی‌خیال | أستسلم | Me rindo
+by checkmate | матом | با مات | بكش مات | por jaque mate
+by resignation | сдача партии | با تسلیم | بالانسحاب | por abandono
+on time | по времени | با اتمام وقت | بانتهاء الوقت | por tiempo
+by stalemate | пат | با پات | بالجمود | por ahogado
+by repetition | троекратное повторение | با تکرار | بالتكرار | por repetición
+by insufficient material | недостаточно материала | به‌دلیل کمبود مهره | لعدم كفاية القطع | por material insuficiente
+by the 50-move rule | правило 50 ходов | با قانون 50 حرکت | بقاعدة الخمسين نقلة | por la regla de 50 jugadas
+by agreement | по соглашению | با توافق | بالاتفاق | por acuerdo
+Harbour | Гавань | بندر | مرفأ | Puerto
+Club green | Клубный зелёный | سبز باشگاهی | أخضر النادي | Verde club
+Walnut | Орех | گردو | جوز | Nogal
+Slate | Сланец | تخته‌سنگ | أردواز | Pizarra
+Plum | Слива | آلو | برقوق | Ciruela
+Clay | Глина | رُس | طين | Arcilla
+Beginner | Новичок | مبتدی | مبتدئ | Principiante
+Intermediate | Средний | متوسط | متوسط | Intermedio
+Advanced | Сильный | پیشرفته | متقدم | Avanzado
+Master | Мастер | استاد | أستاذ | Maestro
+Engine | Движок | موتور | محرك | Motor
+Brilliant | Блестяще | درخشان | رائعة | Brillante
+Great | Отлично | عالی | عظيمة | Genial
+Best | Лучший | بهترین | الأفضل | Mejor
+Excellent | Прекрасно | ممتاز | ممتازة | Excelente
+Good | Хорошо | خوب | جيدة | Buena
+Book | По книге | کتابی | كتابية | De libro
+Forced | Вынужденно | اجباری | إجبارية | Forzada
+Inaccuracy | Неточность | نادقیق | غير دقيقة | Imprecisión
+Mistake | Ошибка | اشتباه | خطأ | Error
+Miss | Упущено | ازدست‌رفته | فرصة ضائعة | Ocasión perdida
+Blunder | Зевок | اشتباه فاحش | خطأ فادح | Error grave
+Wrong | Неверно | نادرست | خاطئ | Incorrecto
+Club | Клуб | باشگاه | النادي | Club
+Marble | Мрамор | مرمر | رخام | Mármol
+Ink | Чернила | مرکب | حبر | Tinta
+Thanks for that. | Спасибо за это. | ممنون بابت این. | شكرًا على ذلك. | Gracias por eso.
+I'll take it. | Беру. | این را برمی‌دارم. | سآخذها. | Me la quedo.
+That was loose. | Она стояла без защиты. | بی‌دفاع بود. | كانت بلا حماية. | Estaba suelta.
+Check. | Шах. | کیش. | كش. | Jaque.
+Careful with the king. | Осторожнее с королём. | مراقب شاه باش. | انتبه للملك. | Cuidado con el rey.
+Ouch. I missed that. | Ой. Вот это просмотр. | آخ. ندیدمش. | آخ. لم أنتبه لذلك. | Ay. No lo vi.
+Okay, that one hurt. | Да, это больно. | خب، این یکی درد داشت. | حسنًا، هذه مؤلمة. | Vale, eso dolió.
+You saw it. Nice. | Вы увидели. Красиво. | دیدیش. آفرین. | رأيتها. جميل. | Lo viste. Bien.
+I'm fine. I think. | Всё в порядке. Наверное. | خوبم. فکر کنم. | أنا بخير. أظن ذلك. | Estoy bien. Creo.
+Good check. | Хороший шах. | کیش خوبی بود. | كش جيد. | Buen jaque.
+Good game! Want another? | Хорошая партия! Ещё одну? | بازی خوبی بود! یکی دیگر؟ | مباراة جيدة! واحدة أخرى؟ | ¡Buena partida! ¿Otra?
+That was fun. Again? | Было весело. Ещё раз? | خوش گذشت. دوباره؟ | كان ذلك ممتعًا. مجددًا؟ | Fue divertido. ¿Otra vez?
+Well played. You earned it. | Отлично сыграно. Победа заслуженная. | خوب بازی کردی. حقت بود. | أحسنت اللعب. تستحقها. | Bien jugado. Te lo ganaste.
+You got me. Rematch? | Поймали. Реванш? | گیرم انداختی. دوباره؟ | أوقعت بي. مباراة ثأر؟ | Me atrapaste. ¿Revancha?
+A fair result. | Справедливый итог. | نتیجهٔ منصفانه‌ای بود. | نتيجة عادلة. | Un resultado justo.
+Neither of us blinked. | Никто из нас не дрогнул. | هیچ‌کدام کم نیاوردیم. | لم يتراجع أحدنا. | Ninguno pestañeó.
+I'd like to play on. | Я хочу играть дальше. | می‌خواهم ادامه بدهم. | أريد أن أكمل اللعب. | Prefiero seguir jugando.
+Not yet. There's still a game here. | Рано. Здесь ещё есть игра. | هنوز نه. بازی ادامه دارد. | ليس بعد. ما زال في المباراة لعب. | Todavía no. Aún hay partida.
+Quick | Быстро | سریع | سريع | Rápido
+Standard | Обычно | معمولی | عادي | Normal
+Deep | Глубоко | عمیق | عميق | Profundo

@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "brilliant-chess-rewards",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "vars": {
+    "BOT_ID": "",                 // the number before ":" in your bot token. Never the token itself.
+    "ALLOWED_ORIGIN": "https://thobilobar.github.io", // no path, no trailing slash
+    "ADSGRAM_ENABLED": "false",
+    "MONETAG_ENABLED": "false",
+    "MONETAG_ZONE_ID": "",
+    "ONCLICKA_ENABLED": "false",  // client-confirmed only, limited to one reward a day
+    "DAILY_LIMIT": "12",
+    "COOLDOWN_SECONDS": "45",
+    "MAX_AUTH_AGE_SECONDS": "86400"
+  },
+  "durable_objects": { "bindings": [{ "name": "REWARDS", "class_name": "RewardLedger" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RewardLedger"] }],
+  "observability": { "enabled": false }
+}

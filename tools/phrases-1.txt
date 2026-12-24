@@ -1,0 +1,208 @@
+You have used today's free {a}. Watch a short ad to get {b} more, or come back tomorrow. | Бесплатный лимит на сегодня исчерпан: {a}. Посмотрите короткую рекламу и получите ещё {b} или возвращайтесь завтра. | سهم رایگان امروز ({a}) تمام شد. با دیدن یک تبلیغ کوتاه {b} مورد دیگر بگیرید یا فردا برگردید. | استهلكت حصتك المجانية اليوم ({a}). شاهد إعلانًا قصيرًا لتحصل على {b} إضافية، أو عد غدًا. | Ya usaste lo gratis de hoy ({a}). Mira un anuncio corto para conseguir {b} más, o vuelve mañana.
+Watch ad | Смотреть рекламу | دیدن تبلیغ | مشاهدة إعلان | Ver anuncio
+Not now | Не сейчас | الان نه | ليس الآن | Ahora no
+Loading ad… | Загружаем рекламу… | در حال بارگذاری تبلیغ… | جارٍ تحميل الإعلان… | Cargando anuncio…
+The ad could not be shown. Try again later. | Не удалось показать рекламу. Попробуйте позже. | تبلیغ نمایش داده نشد. بعداً دوباره امتحان کنید. | تعذر عرض الإعلان. حاول لاحقًا. | No se pudo mostrar el anuncio. Inténtalo más tarde.
+Open the app inside Telegram to watch ads. | Чтобы смотреть рекламу, откройте приложение в Telegram. | برای دیدن تبلیغ، برنامه را داخل تلگرام باز کنید. | افتح التطبيق داخل تيليجرام لمشاهدة الإعلانات. | Abre la app dentro de Telegram para ver anuncios.
+Ads need a connection. Try again when you are online. | Для рекламы нужен интернет. Попробуйте, когда будете в сети. | تبلیغ به اینترنت نیاز دارد. وقتی آنلاین شدید دوباره امتحان کنید. | الإعلانات تحتاج إلى اتصال. حاول عندما تكون متصلًا. | Los anuncios necesitan conexión. Inténtalo cuando tengas internet.
+An ad is already open. | Реклама уже открыта. | یک تبلیغ هم‌اکنون باز است. | هناك إعلان مفتوح بالفعل. | Ya hay un anuncio abierto.
+The ad was closed early, so there is no reward. | Реклама закрыта раньше времени, поэтому награды нет. | تبلیغ زودتر بسته شد، پس جایزه‌ای در کار نیست. | أُغلق الإعلان قبل نهايته، لذلك لا توجد مكافأة. | El anuncio se cerró antes de tiempo, así que no hay recompensa.
+Your reward is being confirmed. It will appear shortly. | Награда подтверждается и скоро появится. | جایزهٔ شما در حال تأیید است و به‌زودی می‌رسد. | يجري تأكيد مكافأتك وستظهر قريبًا. | Estamos confirmando tu recompensa. Aparecerá enseguida.
+No ad is available right now. | Сейчас рекламы нет. | الان تبلیغی موجود نیست. | لا يوجد إعلان متاح الآن. | Ahora no hay anuncios disponibles.
+A damaged save was found and discarded. | Найдено повреждённое сохранение, оно удалено. | یک ذخیرهٔ خراب پیدا و حذف شد. | عُثر على حفظ تالف وتم حذفه. | Se encontró una partida guardada dañada y se descartó.
+Not supported in this browser | Этот браузер не поддерживает | این مرورگر پشتیبانی نمی‌کند | غير مدعوم في هذا المتصفح | Este navegador no lo admite
+Ready. Everything works without internet. | Готово. Всё работает без интернета. | آماده است. همه‌چیز بدون اینترنت کار می‌کند. | جاهز. كل شيء يعمل بلا إنترنت. | Listo. Todo funciona sin internet.
+Downloading, {a} of {b} files | Загрузка: {a} из {b} файлов | در حال دانلود، {a} از {b} فایل | جارٍ التنزيل، {a} من {b} ملفًا | Descargando, {a} de {b} archivos
+{a} of {b} files saved. Tap to finish. | Сохранено {a} из {b} файлов. Нажмите, чтобы закончить. | {a} از {b} فایل ذخیره شده. برای تکمیل بزنید. | حُفظ {a} من {b} ملفًا. اضغط للإكمال. | {a} de {b} archivos guardados. Toca para terminar.
+Connect once to get everything | Подключитесь один раз, чтобы всё загрузить | یک بار وصل شوید تا همه‌چیز دریافت شود | اتصل مرة واحدة لتنزيل كل شيء | Conéctate una vez para tenerlo todo
+Beginner level | Уровень новичка | در سطح مبتدی | مستوى مبتدئ | Nivel principiante
+Club level | Уровень клубного игрока | در سطح باشگاهی | مستوى لاعب نادٍ | Nivel de club
+Master level | Уровень мастера | در سطح استادی | مستوى أستاذ | Nivel de maestro
+Checkmate. Nothing beats that. | Мат. Лучше не бывает. | مات. بهتر از این نمی‌شود. | كش مات. لا شيء أفضل من ذلك. | Jaque mate. Nada supera eso.
+A known opening move. | Известный дебютный ход. | حرکتی شناخته‌شده در گشایش. | نقلة افتتاحية معروفة. | Una jugada de apertura conocida.
+The only legal move. | Единственный возможный ход. | تنها حرکت قانونی. | النقلة القانونية الوحيدة. | La única jugada legal.
+You give up material and it works. The best move on the board. | Вы жертвуете материал, и это работает. Лучший ход на доске. | مهره می‌دهید و جواب می‌دهد. بهترین حرکت روی صفحه. | تضحّي بالمادة وتنجح. أفضل نقلة على الرقعة. | Entregas material y funciona. La mejor jugada del tablero.
+The only move that keeps the mate in {n}. | one=Единственный ход, сохраняющий мат в {n} ход.;;few=Единственный ход, сохраняющий мат в {n} хода.;;other=Единственный ход, сохраняющий мат в {n} ходов. | تنها حرکتی که مات در {n} را حفظ می‌کند. | النقلة الوحيدة التي تحافظ على المات في {n}. | La única jugada que mantiene el mate en {n}.
+The only move that keeps your advantage. | Единственный ход, сохраняющий перевес. | تنها حرکتی که برتری شما را حفظ می‌کند. | النقلة الوحيدة التي تحافظ على أفضليتك. | La única jugada que mantiene tu ventaja.
+The only move that holds the position. | Единственный ход, который держит позицию. | تنها حرکتی که موقعیت را نگه می‌دارد. | النقلة الوحيدة التي تُبقي الموقف متماسكًا. | La única jugada que sostiene la posición.
+Right on track: mate in {n}. | one=Верный путь: мат в {n} ход.;;few=Верный путь: мат в {n} хода.;;other=Верный путь: мат в {n} ходов. | راه درست: مات در {n}. | على الطريق الصحيح: مات في {n}. | Vas bien: mate en {n}.
+Best. This wins {piece}. | Лучший ход. Вы выигрываете {piece}. | بهترین حرکت. {piece} را می‌برید. | الأفضل. تكسب {piece}. | La mejor. Gana {piece}.
+Best. The capture is right. | Лучший ход. Взятие верное. | بهترین حرکت. زدن درست بود. | الأفضل. الأخذ صحيح. | La mejor. La captura es correcta.
+Best. The king is safe and the rook is in play. | Лучший ход. Король в безопасности, ладья в игре. | بهترین حرکت. شاه امن است و رخ وارد بازی شد. | الأفضل. الملك آمن والرخ دخل اللعب. | La mejor. El rey está seguro y la torre entra en juego.
+The strongest move here. | Сильнейший ход в этой позиции. | قوی‌ترین حرکت در این موقعیت. | أقوى نقلة هنا. | La jugada más fuerte aquí.
+This allows checkmate in {n}, starting with {reply}. {best} was needed. | one=Это допускает мат в {n} ход, начиная с {reply}. Нужно было {best}.;;few=Это допускает мат в {n} хода, начиная с {reply}. Нужно было {best}.;;other=Это допускает мат в {n} ходов, начиная с {reply}. Нужно было {best}. | این حرکت اجازهٔ مات در {n} را می‌دهد که با {reply} شروع می‌شود. {best} لازم بود. | هذا يسمح بالمات في {n} بدءًا بـ {reply}. كان {best} ضروريًا. | Esto permite mate en {n}, empezando con {reply}. Hacía falta {best}.
+Still winning, but {best} finishes faster. | Всё ещё выиграно, но {best} завершает быстрее. | هنوز برنده‌اید، اما {best} سریع‌تر تمام می‌کند. | ما زلت فائزًا، لكن {best} أسرع حسمًا. | Sigues ganando, pero {best} termina antes.
+The game was already slipping away. {best} would have made it harder for them. | Партия уже ускользала. {best} усложнило бы задачу сопернику. | بازی داشت از دست می‌رفت. {best} کار حریف را سخت‌تر می‌کرد. | كانت المباراة تفلت منك. {best} كان سيصعّب الأمر على الخصم. | La partida ya se escapaba. {best} se lo habría puesto más difícil.
+Playable, though {best} was cleaner. | Можно и так, но {best} чище. | قابل بازی، هرچند {best} تمیزتر بود. | ممكنة، لكن {best} كان أنظف. | Jugable, aunque {best} era más limpia.
+A sensible move. {best} was a touch stronger. | Разумный ход. {best} чуть сильнее. | حرکتی معقول. {best} کمی قوی‌تر بود. | نقلة معقولة. {best} أقوى قليلًا. | Una jugada sensata. {best} era un poco más fuerte.
+Nearly the best. {best} was a touch stronger. | Почти лучший ход. {best} чуть сильнее. | تقریباً بهترین. {best} کمی قوی‌تر بود. | قريبة من الأفضل. {best} أقوى قليلًا. | Casi la mejor. {best} era un poco más fuerte.
+You had mate in {n} with {best}. | one=Был мат в {n} ход после {best}.;;few=Был мат в {n} хода после {best}.;;other=Был мат в {n} ходов после {best}. | با {best} مات در {n} داشتید. | كان لديك مات في {n} بـ {best}. | Tenías mate en {n} con {best}.
+This loses {piece} on {sq} after {reply}. {best} was better. | Вы теряете {piece} на {sq} после {reply}. {best} лучше. | این حرکت {piece} را در {sq} پس از {reply} از دست می‌دهد. {best} بهتر بود. | تخسر {piece} في {sq} بعد {reply}. {best} كان أفضل. | Pierde {piece} en {sq} tras {reply}. {best} era mejor.
+This drops a pawn after {reply}. {best} was better. | Вы теряете пешку после {reply}. {best} лучше. | این حرکت پس از {reply} یک پیاده از دست می‌دهد. {best} بهتر بود. | تخسر بيدقًا بعد {reply}. {best} كان أفضل. | Pierde un peón tras {reply}. {best} era mejor.
+{best} would have won {piece} on {sq}. | {best} выигрывало {piece} на {sq}. | {best} باعث می‌شد {piece} را در {sq} ببرید. | {best} كان سيكسب {piece} في {sq}. | {best} habría ganado {piece} en {sq}.
+{best} would have won a pawn. | {best} выигрывало пешку. | {best} یک پیاده می‌برد. | {best} كان سيكسب بيدقًا. | {best} habría ganado un peón.
+This loses material after {reply}. {best} was better. | Вы теряете материал после {reply}. {best} лучше. | این حرکت پس از {reply} مهره از دست می‌دهد. {best} بهتر بود. | تخسر مادة بعد {reply}. {best} كان أفضل. | Pierde material tras {reply}. {best} era mejor.
+Most of your advantage is gone. {best} kept it. | Почти весь перевес потерян. {best} его сохраняло. | بیشتر برتری‌تان از دست رفت. {best} آن را حفظ می‌کرد. | ضاع معظم تفوقك. {best} كان يحافظ عليه. | Casi toda tu ventaja se fue. {best} la conservaba.
+{reply} is a strong answer. {best} was better. | {reply} — сильный ответ. {best} лучше. | {reply} پاسخ قوی‌ای است. {best} بهتر بود. | {reply} رد قوي. {best} كان أفضل. | {reply} es una respuesta fuerte. {best} era mejor.
+{best} was better. | {best} лучше. | {best} بهتر بود. | {best} كان أفضل. | {best} era mejor.
+obj.p | пешку | یک پیاده | بيدقًا | un peón
+obj.n | коня | اسب | الحصان | el caballo
+obj.b | слона | فیل | الفيل | el alfil
+obj.r | ладью | رخ | الرخ | la torre
+obj.q | ферзя | وزیر | الوزير | la dama
+You | Вы | شما | أنت | Tú
+Link copied | Ссылка скопирована | پیوند کپی شد | تم نسخ الرابط | Enlace copiado
+Close | Закрыть | بستن | إغلاق | Cerrar
+Cancel | Отмена | لغو | إلغاء | Cancelar
+Back | Назад | قبلی | رجوع | Atrás
+Just now | Только что | همین حالا | الآن | Ahora mismo
+{n} min ago | {n} мин назад | {n} دقیقه پیش | قبل {n} د | Hace {n} min
+{n} h ago | {n} ч назад | {n} ساعت پیش | قبل {n} س | Hace {n} h
+{n} d ago | {n} дн. назад | {n} روز پیش | قبل {n} ي | Hace {n} d
+Daily puzzle streak | Серия задач дня | زنجیرهٔ معمای روز | سلسلة لغز اليوم | Racha del problema diario
+{a} to {b} | от {a} до {b} | {a} تا {b} | من {a} إلى {b} | de {a} a {b}
+Choose {bot} | Выбрать: {bot} | انتخاب {bot} | اختر {bot} | Elegir a {bot}
+I play as | Я играю за | من بازی می‌کنم با | ألعب بـ | Juego con
+White | Белые | سفید | الأبيض | Blancas
+Random | Случайно | تصادفی | عشوائي | Al azar
+Black | Чёрные | سیاه | الأسود | Negras
+Time | Время | زمان | الوقت | Tiempo
+{n} min | {n} мин | {n} دقیقه | {n} د | {n} min
+Mode | Режим | حالت | النمط | Modo
+Rated | На рейтинг | رتبه‌ای | مصنّفة | Con puntuación
+With help | С подсказками | با کمک | مع مساعدة | Con ayuda
+Hints, take-backs and the evaluation bar. Your rating stays put. | Подсказки, возврат ходов и шкала оценки. Рейтинг не меняется. | راهنمایی، پس گرفتن حرکت و نوار ارزیابی. رتبه‌تان ثابت می‌ماند. | تلميحات وتراجع عن النقلات وشريط التقييم. تصنيفك لا يتغير. | Pistas, deshacer jugadas y barra de evaluación. Tu puntuación no cambia.
+Just you and the board. The result moves your rating. | Только вы и доска. Результат меняет рейтинг. | فقط شما و صفحه. نتیجه رتبه‌تان را تغییر می‌دهد. | أنت والرقعة فقط. النتيجة تغيّر تصنيفك. | Solo tú y el tablero. El resultado mueve tu puntuación.
+Play | Играть | بازی | العب | Jugar
+Replace your current game? | Заменить текущую партию? | بازی فعلی جایگزین شود؟ | استبدال مباراتك الحالية؟ | ¿Reemplazar tu partida actual?
+You have an unfinished game. Starting a new one discards it. | У вас есть незаконченная партия. Новая партия удалит её. | یک بازی ناتمام دارید. شروع بازی جدید آن را حذف می‌کند. | لديك مباراة لم تنته. بدء مباراة جديدة يلغيها. | Tienes una partida sin terminar. Si empiezas otra, se descarta.
+Start new game | Начать новую партию | شروع بازی جدید | بدء مباراة جديدة | Empezar partida nueva
+Options | Меню | گزینه‌ها | خيارات | Opciones
+Hint | Подсказка | راهنمایی | تلميح | Pista
+Undo | Вернуть | برگشت | تراجع | Deshacer
+Draw | Ничья | تساوی | تعادل | Tablas
+Resign | Сдаться | تسلیم | انسحاب | Abandonar
+Flip board | Перевернуть доску | چرخاندن صفحه | قلب الرقعة | Girar tablero
+Flip | Развернуть | چرخش | قلب | Girar
+Forward | Вперёд | بعدی | التالي | Adelante
+{bot} is not downloaded yet | {bot}: ещё не загружено | {bot} هنوز دانلود نشده | {bot}: لم يُنزّل بعد | {bot} aún no se ha descargado
+Connect to the internet once and this opponent stays on your phone for good. Your game is saved. | Подключитесь к интернету один раз, и соперник останется на телефоне навсегда. Партия сохранена. | یک بار به اینترنت وصل شوید تا این حریف برای همیشه روی گوشی بماند. بازی‌تان ذخیره شده است. | اتصل بالإنترنت مرة واحدة ليبقى هذا الخصم على هاتفك دائمًا. مباراتك محفوظة. | Conéctate a internet una vez y este rival se queda en tu teléfono. Tu partida está guardada.
+Try again | Повторить | دوباره | حاول مجددًا | Reintentar
+You won | Вы победили | شما بردید | لقد فزت | Ganaste
+{bot} won | Победа: {bot} | {bot} برد | الفائز: {bot} | Ganó {bot}
+Rating {n} | Рейтинг {n} | رتبه {n} | التصنيف {n} | Puntuación {n}
+Game review | Разбор партии | مرور بازی | مراجعة المباراة | Análisis de partida
+Rematch | Реванш | بازی دوباره | مباراة ثأر | Revancha
+New opponent | Новый соперник | حریف جدید | خصم جديد | Otro rival
+Post to your story | Добавить в историю | گذاشتن در استوری | انشر في قصتك | Publicar en tu historia
+Share result | Поделиться результатом | اشتراک نتیجه | شارك النتيجة | Compartir resultado
+I beat {bot} ({r}) in {n} moves on {app}. Your turn? | one=Победа над соперником {bot} ({r}) за {n} ход в {app}. Теперь вы?;;few=Победа над соперником {bot} ({r}) за {n} хода в {app}. Теперь вы?;;other=Победа над соперником {bot} ({r}) за {n} ходов в {app}. Теперь вы? | من {bot} ({r}) را در {n} حرکت در {app} بردم. نوبت توست؟ | هزمت {bot} ({r}) في {n} نقلة على {app}. دورك؟ | Le gané a {bot} ({r}) en {n} jugadas en {app}. ¿Te animas?
+I'm taking on {bot} ({r}) on {app}. Can you beat them? | Играю против {bot} ({r}) в {app}. Сможете победить? | دارم با {bot} ({r}) در {app} بازی می‌کنم. تو می‌توانی ببری؟ | أتحدى {bot} ({r}) على {app}. هل تستطيع الفوز؟ | Estoy jugando contra {bot} ({r}) en {app}. ¿Puedes ganarle?
+I beat {bot} ({r}) on {app} | Победа над {bot} ({r}) в {app} | من {bot} ({r}) را در {app} بردم | هزمت {bot} ({r}) على {app} | Le gané a {bot} ({r}) en {app}
+Leave this game? | Выйти из партии? | از بازی خارج می‌شوید؟ | مغادرة المباراة؟ | ¿Salir de la partida?
+Nothing has been played yet, so it will not count. | Ходов ещё не было, поэтому партия не засчитается. | هنوز حرکتی انجام نشده، پس حساب نمی‌شود. | لم تُلعب أي نقلة بعد، لذلك لن تُحتسب. | Aún no se ha jugado nada, así que no contará.
+Leave game | Выйти | خروج از بازی | مغادرة | Salir
+Leave | Выйти | خروج | مغادرة | Salir
+Resign this game? | Сдать партию? | این بازی را واگذار می‌کنید؟ | الانسحاب من المباراة؟ | ¿Abandonar esta partida?
+{bot} gets the win. | Победа достанется сопернику: {bot}. | برد به {bot} می‌رسد. | سيُحتسب الفوز لـ {bot}. | {bot} se lleva la victoria.
+Offer a draw on your turn. | Предлагайте ничью в свой ход. | در نوبت خودتان پیشنهاد تساوی بدهید. | اعرض التعادل في دورك. | Ofrece tablas en tu turno.
+Let me think… | Дайте подумать… | بگذار فکر کنم… | دعني أفكر… | Déjame pensar…
+Tap Hint again to see the move | Нажмите ещё раз, чтобы увидеть ход | برای دیدن حرکت دوباره راهنمایی را بزنید | اضغط تلميح مجددًا لرؤية النقلة | Toca Pista otra vez para ver la jugada
+Hints need one online visit to download. | Для подсказок нужно один раз подключиться к сети. | راهنمایی یک بار اتصال برای دانلود لازم دارد. | التلميحات تحتاج إلى اتصال واحد للتنزيل. | Las pistas necesitan conectarse una vez para descargarse.
+Offer a draw | Предложить ничью | پیشنهاد تساوی | عرض التعادل | Ofrecer tablas
+Copy PGN | Копировать PGN | کپی PGN | نسخ PGN | Copiar PGN
+Sound off | Выключить звук | قطع صدا | إيقاف الصوت | Quitar sonido
+Sound on | Включить звук | وصل صدا | تشغيل الصوت | Activar sonido
+Save and leave | Сохранить и выйти | ذخیره و خروج | حفظ ومغادرة | Guardar y salir
+Carry on from Home whenever you like | Продолжить можно с главного экрана | هر وقت خواستید از خانه ادامه دهید | تابع من الرئيسية متى شئت | Continúa desde Inicio cuando quieras
+PGN copied | PGN скопирован | PGN کپی شد | تم نسخ PGN | PGN copiado
+Copying is blocked here | Копирование здесь недоступно | کپی کردن اینجا ممکن نیست | النسخ غير متاح هنا | Aquí no se puede copiar
+accuracy | точность | دقت | الدقة | precisión
+Review | Разбор | مرور | مراجعة | Análisis
+Won | Победы | برد | فوز | Ganadas
+Lost | Поражения | باخت | خسارة | Perdidas
+Drawn | Ничьи | تساوی | تعادل | Tablas
+Your game with {bot} | Ваша партия: {bot} | بازی شما با {bot} | مباراتك مع {bot} | Tu partida con {bot}
+Move {n} | Ход {n} | حرکت {n} | النقلة {n} | Jugada {n}
+Just started | Только началась | تازه شروع شده | بدأت للتو | Recién empezada
+Continue | Продолжить | ادامه | متابعة | Continuar
+Daily puzzle | Задача дня | معمای روز | لغز اليوم | Problema diario
+Solved. A new one arrives tomorrow. | Решено. Новая появится завтра. | حل شد. فردا یکی تازه می‌رسد. | تم الحل. لغز جديد غدًا. | Resuelto. Mañana llega otro.
+Same puzzle for everyone today. | Сегодня у всех одна задача. | امروز معمای همه یکی است. | اللغز نفسه للجميع اليوم. | Hoy es el mismo para todos.
+Solved | Решено | حل شد | تم الحل | Resuelto
+Solve it | Решить | حل کن | حلّه | Resolver
+Puzzles | Задачи | معماها | ألغاز | Problemas
+Puzzle rush | Блиц-задачи | معمای سرعتی | سباق الألغاز | Contrarreloj
+Best {n} | Рекорд {n} | بهترین {n} | الأفضل {n} | Récord {n}
+Three strikes, three minutes | Три ошибки, три минуты | سه خطا، سه دقیقه | ثلاثة أخطاء، ثلاث دقائق | Tres fallos, tres minutos
+Recent games | Недавние партии | بازی‌های اخیر | مباريات حديثة | Partidas recientes
+See all | Все | همه | عرض الكل | Ver todas
+Games you finish show up here, ready to review. | Здесь появятся сыгранные партии, готовые к разбору. | بازی‌های تمام‌شده اینجا می‌آیند، آمادهٔ مرور. | تظهر هنا مبارياتك المنتهية جاهزة للمراجعة. | Aquí aparecen tus partidas terminadas, listas para analizar.
+White to move | Ход белых | نوبت سفید | دور الأبيض | Juegan blancas
+Black to move | Ход чёрных | نوبت سیاه | دور الأسود | Juegan negras
+Import a game | Импорт партии | وارد کردن بازی | استيراد مباراة | Importar partida
+See where a game turned, move by move. Works offline. | Узнайте, где решилась партия, ход за ходом. Работает без интернета. | ببینید بازی کجا برگشت، حرکت به حرکت. بدون اینترنت هم کار می‌کند. | اكتشف أين تغيّرت المباراة، نقلة بنقلة. يعمل بلا إنترنت. | Descubre dónde cambió la partida, jugada a jugada. Funciona sin internet.
+Play a game, or bring one from somewhere else. | Сыграйте партию или добавьте чужую. | یک بازی انجام دهید یا از جای دیگر بیاورید. | العب مباراة أو أحضر واحدة من مكان آخر. | Juega una partida o trae una de otro sitio.
+Play a bot | Играть с ботом | بازی با ربات | العب ضد بوت | Jugar contra un bot
+Paste a game | Вставить партию | چسباندن بازی | لصق مباراة | Pegar una partida
+Paste a PGN from any chess site, or a FEN to analyse one position. | Вставьте PGN с любого шахматного сайта или FEN для разбора одной позиции. | یک PGN از هر سایت شطرنج یا یک FEN برای تحلیل یک موقعیت بچسبانید. | الصق PGN من أي موقع شطرنج، أو FEN لتحليل موقف واحد. | Pega un PGN de cualquier sitio de ajedrez, o un FEN para analizar una posición.
+Import | Импортировать | وارد کردن | استيراد | Importar
+Paste a game first. | Сначала вставьте партию. | اول یک بازی بچسبانید. | الصق مباراة أولًا. | Primero pega una partida.
+That FEN is not a legal position. | Этот FEN не является допустимой позицией. | این FEN موقعیت قانونی نیست. | هذا الـ FEN ليس موقفًا قانونيًا. | Ese FEN no es una posición legal.
+That does not read as a PGN. Copy the whole game, including the move numbers. | Это не похоже на PGN. Скопируйте партию целиком, с номерами ходов. | این شبیه PGN نیست. کل بازی را همراه با شماره حرکت‌ها کپی کنید. | هذا لا يبدو PGN. انسخ المباراة كاملة مع أرقام النقلات. | Eso no parece un PGN. Copia la partida completa, con los números de jugada.
+There are no moves in that game. | В этой партии нет ходов. | این بازی حرکتی ندارد. | لا توجد نقلات في هذه المباراة. | Esa partida no tiene jugadas.
+{n} minutes | one={n} минута;;few={n} минуты;;other={n} минут | {n} دقیقه | {n} دقائق | {n} minutos
+No clock | Без часов | بدون ساعت | بلا ساعة | Sin reloj
+Puzzle rating | Рейтинг задач | رتبهٔ معما | تصنيف الألغاز | Puntuación de problemas
+{n} solved, {p} first try | Решено: {n}, с первого раза {p} | {n} حل‌شده، {p} در بار اول | حُلّ {n}، منها {p} من أول محاولة | {n} resueltos, {p} a la primera
+Best run {n} | Лучшая серия {n} | بهترین زنجیره {n} | أفضل سلسلة {n} | Mejor racha {n}
+Your first ten puzzles find your level | Первые десять задач определят ваш уровень | ده معمای اول سطح شما را پیدا می‌کند | أول عشرة ألغاز تحدد مستواك | Los diez primeros problemas encuentran tu nivel
+Solve puzzles | Решать задачи | حل معما | حل الألغاز | Resolver problemas
+Replay today's puzzle | Повторить задачу дня | تکرار معمای امروز | أعد لغز اليوم | Repetir el problema de hoy
+They get harder as you go. Three misses and it ends. | Задачи становятся труднее. Три ошибки, и конец. | رفته‌رفته سخت‌تر می‌شوند. با سه خطا تمام می‌شود. | تزداد صعوبة كلما تقدمت. ثلاثة أخطاء وتنتهي. | Cada vez son más difíciles. Con tres fallos se acaba.
+Not played | Не сыграно | بازی نشده | لم تُلعب | Sin jugar
+Practise a theme | Тренировать тему | تمرین یک موضوع | تدرّب على موضوع | Practicar un tema
+Missed puzzles | Нерешённые задачи | معماهای ازدست‌رفته | الألغاز الفائتة | Problemas fallados
+Find the best move. | Найдите лучший ход. | بهترین حرکت را پیدا کنید. | جد أفضل نقلة. | Encuentra la mejor jugada.
+That's it | Верно | درست است | أحسنت | Eso es
+Keep going. | Продолжайте. | ادامه دهید. | تابع. | Sigue.
+Not that one | Не этот ход | این نه | ليست هذه | Esa no
+Look again, or see the solution. | Подумайте ещё или посмотрите решение. | دوباره نگاه کنید یا راه‌حل را ببینید. | انظر مرة أخرى أو شاهد الحل. | Mira otra vez o ve la solución.
+Daily streak: {d} | Серия: {d} | زنجیرهٔ روزانه: {d} | السلسلة اليومية: {d} | Racha diaria: {d}
+{n} days | one={n} день;;few={n} дня;;other={n} дней | {n} روز | one=يوم واحد;;two=يومان;;few={n} أيام;;other={n} يومًا | one={n} día;;other={n} días
+Correct | Верно | درست | صحيح | Correcto
+Solution | Решение | راه‌حل | الحل | Solución
+Puzzle rating {n} | Рейтинг задачи {n} | رتبهٔ معما {n} | تصنيف اللغز {n} | Puntuación del problema {n}
+{n} in a row | {n} подряд | {n} پیاپی | {n} على التوالي | {n} seguidos
+Puzzles are not downloaded yet | Задачи ещё не загружены | معماها هنوز دانلود نشده‌اند | لم تُنزّل الألغاز بعد | Los problemas aún no se han descargado
+Connect once and they stay on your phone. | Подключитесь один раз, и они останутся на телефоне. | یک بار وصل شوید تا روی گوشی بمانند. | اتصل مرة واحدة لتبقى على هاتفك. | Conéctate una vez y se quedan en tu teléfono.
+Can you solve this one? White to move, rated {n}. | Решите? Ход белых, рейтинг {n}. | می‌توانی این را حل کنی؟ نوبت سفید، رتبهٔ {n}. | هل تستطيع حل هذا؟ دور الأبيض، التصنيف {n}. | ¿Puedes resolverlo? Juegan blancas, puntuación {n}.
+Can you solve this one? Black to move, rated {n}. | Решите? Ход чёрных, рейтинг {n}. | می‌توانی این را حل کنی؟ نوبت سیاه، رتبهٔ {n}. | هل تستطيع حل هذا؟ دور الأسود، التصنيف {n}. | ¿Puedes resolverlo? Juegan negras, puntuación {n}.
+Move this piece | Ходите этой фигурой | این مهره را حرکت دهید | حرّك هذه القطعة | Mueve esta pieza
+Tap Hint again to see where. This one won't change your rating. | Нажмите ещё раз, чтобы увидеть куда. Рейтинг не изменится. | برای دیدن مقصد دوباره راهنمایی را بزنید. رتبه‌تان تغییر نمی‌کند. | اضغط تلميح مجددًا لترى إلى أين. لن يتغير تصنيفك. | Toca Pista otra vez para ver adónde. Esta no cambiará tu puntuación.
+Watch the line. | Смотрите вариант. | این مسیر را ببینید. | شاهد التسلسل. | Mira la línea.
+Time's up | Время вышло | وقت تمام شد | انتهى الوقت | Se acabó el tiempo
+Three strikes | Три ошибки | سه خطا | ثلاثة أخطاء | Tres fallos
+Puzzles need one online visit to download. | Для задач нужно один раз подключиться к сети. | معماها یک بار اتصال برای دانلود لازم دارند. | الألغاز تحتاج إلى اتصال واحد للتنزيل. | Los problemas necesitan conectarse una vez para descargarse.
+New personal best | Новый личный рекорд | رکورد شخصی تازه | رقم شخصي جديد | Nuevo récord personal
+Your best is {n} | Ваш рекорд {n} | بهترین شما {n} است | أفضل نتيجة لك {n} | Tu récord es {n}
+Longest run {n} | Самая длинная серия {n} | بلندترین زنجیره {n} | أطول سلسلة {n} | Racha más larga {n}
+Play again | Ещё раз | دوباره بازی | العب مجددًا | Jugar otra vez
+Go over the {n} you missed | Разобрать ошибки ({n}) | مرور {n} مورد ازدست‌رفته | راجع ما فاتك ({n}) | Repasar los fallados ({n})
+Challenge a friend | Бросить вызов другу | به چالش کشیدن دوست | تحدَّ صديقًا | Retar a un amigo
+I solved {n} in Puzzle rush on {app}. Beat that! | Мой результат в блиц-задачах: {n} в {app}. Побейте! | من در معمای سرعتی {n} تا در {app} حل کردم. رکوردم را بزن! | حللت {n} في سباق الألغاز على {app}. تفوّق عليّ! | Resolví {n} en Contrarreloj en {app}. ¡Supéralo!
+Evaluation through the game | Оценка по ходу партии | ارزیابی در طول بازی | التقييم خلال المباراة | Evaluación durante la partida
+Analysing your game | Анализируем партию | در حال تحلیل بازی شما | جارٍ تحليل مباراتك | Analizando tu partida
+Stockfish is checking every move on your phone. | Stockfish проверяет каждый ход на вашем телефоне. | Stockfish هر حرکت را روی گوشی شما بررسی می‌کند. | يفحص Stockfish كل نقلة على هاتفك. | Stockfish revisa cada jugada en tu teléfono.
+The review engine is not downloaded yet | Движок для разбора ещё не загружен | موتور تحلیل هنوز دانلود نشده | لم يُنزّل محرك المراجعة بعد | El motor de análisis aún no se ha descargado
+Connect once and reviews work offline from then on. | Подключитесь один раз, и дальше разбор работает без сети. | یک بار وصل شوید؛ از آن پس مرور بدون اینترنت کار می‌کند. | اتصل مرة واحدة لتعمل المراجعة بعدها بلا إنترنت. | Conéctate una vez y el análisis funcionará sin internet.
+You found a brilliant move in this one. Let's see it again. | В этой партии вы нашли блестящий ход. Посмотрим ещё раз. | در این بازی حرکتی درخشان پیدا کردید. دوباره ببینیم. | وجدت نقلة رائعة في هذه المباراة. لنرها مجددًا. | Encontraste una jugada brillante. Veámosla otra vez.
+A clean win. Let's look at how you did it. | Чистая победа. Посмотрим, как это вышло. | بردی تمیز. ببینیم چطور انجامش دادید. | فوز نظيف. لنرَ كيف حققته. | Una victoria limpia. Veamos cómo lo hiciste.
+You won, but there were chances to finish sooner. | Вы победили, но могли закончить раньше. | بردید، اما فرصت بود زودتر تمام کنید. | فزت، لكن كانت هناك فرص للحسم أبكر. | Ganaste, pero pudiste terminar antes.
+{n} moves decided this game. Let's find them. | one=Партию решил один ход. Найдём его.;;few=Партию решили {n} хода. Найдём их.;;other=Партию решили {n} ходов. Найдём их. | one=یک حرکت سرنوشت این بازی را تعیین کرد. پیدایش کنیم.;;other={n} حرکت سرنوشت این بازی را تعیین کرد. پیدایشان کنیم. | one=نقلة واحدة حسمت المباراة. لنجدها.;;two=نقلتان حسمتا المباراة. لنجدهما.;;few={n} نقلات حسمت المباراة. لنجدها.;;other={n} نقلة حسمت المباراة. لنجدها. | one=Una jugada decidió esta partida. Vamos a encontrarla.;;other={n} jugadas decidieron esta partida. Vamos a encontrarlas.
+A close game. Small moments made the difference. | Равная партия. Всё решили мелочи. | بازی نزدیکی بود. جزئیات کوچک تفاوت را ساخت. | مباراة متقاربة. لحظات صغيرة صنعت الفارق. | Una partida igualada. Los detalles marcaron la diferencia.
+More | Ещё | بیشتر | المزيد | Más
+Start review | Начать разбор | شروع مرور | ابدأ المراجعة | Empezar análisis
+Analysis | Анализ | تحلیل | تحليل | Análisis
+The starting position | Начальная позиция | موقعیت آغازین | الموقف الابتدائي | La posición inicial
+Step forward, or move a piece to explore on your own. | Листайте вперёд или сделайте свой ход. | جلو بروید یا مهره‌ای را حرکت دهید و خودتان بررسی کنید. | تقدّم للأمام أو حرّك قطعة لتستكشف بنفسك. | Avanza, o mueve una pieza para explorar por tu cuenta.

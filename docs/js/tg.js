@@ -1,0 +1,131 @@
+/* Telegram Mini App layer. The app never waits for it: launch parameters are read
+ * straight from the URL so name and colours are right on the first frame, and the
+ * official SDK is attached when (and if) it arrives.
+ * SPDX-License-Identifier: GPL-3.0-or-later */
+import { CONFIG } from "./config.js";
+import * as store from "./store.js"; import { t } from "./i18n.js";
+
+const launch = (() => {
+  let raw = location.hash.slice(1);
+  try { if (raw.includes("tgWebAppData")) sessionStorage.setItem("brilliant:launch", raw); else raw = sessionStorage.getItem("brilliant:launch") || ""; } catch {}
+  const p = new URLSearchParams(raw), data = new URLSearchParams(p.get("tgWebAppData") || "");
+  const json = (s) => { try { return JSON.parse(s); } catch { return null; } };
+  return { inside: !!p.get("tgWebAppVersion"), user: json(data.get("user")), theme: json(p.get("tgWebAppThemeParams")) || {}, platform: p.get("tgWebAppPlatform") || "", start: data.get("start_param") || new URLSearchParams(location.search).get("startapp") || new URLSearchParams(location.search).get("tgWebAppStartParam") || "" };
+})();
+export const inside = launch.inside, startParam = launch.start;
+export const user = launch.user && Number.isSafeInteger(launch.user.id) ? launch.user : null;
+const tidy = (s, n) => String(s || "").replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g, "").trim().slice(0, n);
+export const known = () => !!tidy(user?.first_name, 32);
+export const firstName = () => tidy(user?.first_name, 32) || t("You");
+export const fullName = () => tidy([user?.first_name, user?.last_name].filter(Boolean).join(" "), 60) || t("You");
+export const username = () => (/^\w{4,32}$/.test(user?.username || "") ? user.username : "");
+export const premium = () => user?.is_premium === true;
+export const language = () => user?.language_code || navigator.language || "en";
+/* Only Telegram's own hosts, so a doctored link cannot make the app call somewhere else. */
+export const photo = () => { try { const u = new URL(user?.photo_url || ""); return u.protocol === "https:" && /(^|\.)(t\.me|telegram\.org|telesco\.pe|cdn-telegram\.org)$/.test(u.hostname) ? u.href : ""; } catch { return ""; } };
+
+export let app = null;
+let theme = launch.theme, backHandler = null, closing = false;
+const themeSubs = new Set();
+export const onTheme = (f) => themeSubs.add(f);
+export const themeParams = () => theme;
+const since = (v) => !!app?.isVersionAtLeast?.(v);
+const attempt = (f) => { try { return f(); } catch { return undefined; } };
+
+export function isDark() {
+  const bg = theme.bg_color;
+  if (/^#[0-9a-f]{6}$/i.test(bg || "")) { const n = parseInt(bg.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 < 140; }
+  return matchMedia("(prefers-color-scheme: dark)").matches || !matchMedia("(prefers-color-scheme: light)").matches;
+}
+export function load() {
+  if (!inside) return;
+  const s = document.createElement("script"); // cached by the service worker, so Telegram features also work offline
+  s.src = "https://telegram.org/js/telegram-web-app.js"; s.async = true;
+  s.onload = attach; document.head.append(s);
+}
+function attach() {
+  app = window.Telegram?.WebApp;
+  if (!app) return;
+  attempt(() => app.ready()); attempt(() => app.expand());
+  if (since("7.7")) attempt(() => app.disableVerticalSwipes()); // dragging a piece must never close the app
+  if (since("8.0")) attempt(() => app.lockOrientation());
+  attempt(() => app.onEvent("themeChanged", () => { theme = app.themeParams || theme; themeSubs.forEach((f) => f()); }));
+  attempt(() => app.BackButton.onClick(() => backHandler?.()));
+  if (since("7.0")) attempt(() => { app.SettingsButton.show(); app.SettingsButton.onClick(() => dispatchEvent(new Event("open-settings"))); });
+  theme = app.themeParams || theme; themeSubs.forEach((f) => f());
+  setBack(backHandler); guardClose(closing);
+  if (store.settings.fullscreen) fullscreen(true);
+  sync();
+}
+export function paint(color, bottom) { // colour Telegram's own header and bars to match the app
+  if (!app) return;
+  attempt(() => since("6.9") ? app.setHeaderColor(color) : app.setHeaderColor("bg_color"));
+  attempt(() => app.setBackgroundColor(color));
+  if (since("7.10")) attempt(() => app.setBottomBarColor(bottom || color));
+}
+export function setBack(f) { backHandler = f; if (app) attempt(() => (f ? app.BackButton.show() : app.BackButton.hide())); }
+export function guardClose(on) { closing = on; if (app && since("6.2")) attempt(() => (on ? app.enableClosingConfirmation() : app.disableClosingConfirmation())); }
+export const canFullscreen = () => since("8.0");
+export function fullscreen(on) { if (since("8.0")) attempt(() => (on ? app.requestFullscreen() : app.exitFullscreen())); }
+
+/** kinds: light medium heavy | success warning error | select */
+export function haptic(kind) {
+  if (!store.settings.haptics) return;
+  const h = app?.HapticFeedback;
+  if (h && since("6.1")) return attempt(() => (kind === "select" ? h.selectionChanged() : ["success", "warning", "error"].includes(kind) ? h.notificationOccurred(kind) : h.impactOccurred(kind)));
+  if (!inside && kind !== "select") attempt(() => navigator.vibrate?.(kind === "error" ? [20, 40, 20] : 8));
+}
+
+export function appLink(param = "") {
+  const q = param ? `?startapp=${encodeURIComponent(param)}` : "";
+  if (CONFIG.botUsername) return `https://t.me/${CONFIG.botUsername}${CONFIG.appShortName ? "/" + CONFIG.appShortName : ""}${q}`;
+  return location.origin + location.pathname + q;
+}
+export async function share(text, param) {
+  const url = appLink(param);
+  if (app) return attempt(() => app.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`));
+  if (navigator.share) return navigator.share({ text, url }).catch(() => {});
+  return copy(text + " " + url).then((ok) => ok && dispatchEvent(new CustomEvent("toast", { detail: t("Link copied") })));
+}
+export const copy = (t) => navigator.clipboard?.writeText(t).then(() => true, () => false) ?? Promise.resolve(false);
+export const canStory = () => since("7.8") && ["ios", "android"].includes(app?.platform);
+export const story = (text) => attempt(() => app.shareToStory(new URL("assets/story.png", location.href).href, { text }));
+export const openLink = (u) => (app ? attempt(() => app.openLink(u)) : open(u, "_blank", "noopener"));
+export const initData = () => app?.initData || "";
+export function homeScreen() { // resolves to "missed" when a shortcut can be offered
+  return new Promise((ok) => { if (!since("8.0")) return ok("unsupported"); attempt(() => app.checkHomeScreenStatus(ok)); setTimeout(() => ok("unknown"), 1500); });
+}
+export const addToHome = () => attempt(() => app.addToHomeScreen());
+
+/* ---------- CloudStorage: profile + latest 40 games follow the player to any device ---------- */
+let cloudState = "off"; // off | ok | error
+export const cloud = () => cloudState;
+const CLOUD_GAMES = 40;
+const cs = (m, ...a) => new Promise((ok, no) => { const wait = setTimeout(() => no(Error("timeout")), 8000); app.CloudStorage[m](...a, (e, v) => { clearTimeout(wait); e ? no(Error(String(e))) : ok(v); }); });
+const slim = ({ left, opts, ...g }) => g;
+async function sync() {
+  if (!since("6.9") || !app.CloudStorage) return;
+  try {
+    const keys = await cs("getKeys");
+    const got = keys.length ? await cs("getItems", keys.filter((k) => k === "profile" || k === "settings" || k.startsWith("g_"))) : {};
+    const parse = (s) => { try { return JSON.parse(s); } catch { return null; } };
+    let changed = store.mergeProfile(parse(got.profile)); if (store.mergeSettings(parse(got.settings))) dispatchEvent(new Event("settings-merged"));
+    const have = new Set(store.games.map((g) => g.id)), gone = new Set(store.read("gone", []));
+    for (const [k, v] of Object.entries(got)) if (k.startsWith("g_")) { const g = store.cleanGame(parse(v)); if (g && !have.has(g.id) && !gone.has(g.id)) { store.saveGame(g); changed = true; } }
+    cloudState = "ok";
+    push("profile"); push("settings");
+    for (const g of store.games.slice(0, CLOUD_GAMES)) if (!got["g_" + g.id]) push("game:" + g.id);
+    const stale = keys.filter((k) => k.startsWith("g_") && !store.games.slice(0, CLOUD_GAMES).some((g) => "g_" + g.id === k));
+    if (stale.length) cs("removeItems", stale).catch(() => {});
+    if (changed) dispatchEvent(new Event("cloud-merged"));
+  } catch { cloudState = "error"; }
+}
+const timers = {};
+function push(what) {
+  if (cloudState !== "ok") return;
+  if (what === "profile" || what === "settings") { clearTimeout(timers[what]); timers[what] = setTimeout(() => cs("setItem", what, JSON.stringify(store[what])).catch(() => {}), 1200); }
+  else if (what.startsWith("game:")) { const g = store.games.find((x) => x.id === what.slice(5)); const s = g && JSON.stringify(slim(g)); if (s && s.length < 4096) cs("setItem", "g_" + g.id, s).catch(() => {}); }
+  else if (what.startsWith("ungame:")) { store.write("gone", [...store.read("gone", []), what.slice(7)].slice(-200)); cs("removeItem", "g_" + what.slice(7)).catch(() => {}); }
+}
+store.onSave(push);
+export async function wipeCloud() { if (cloudState === "ok") { Object.values(timers).forEach(clearTimeout); cloudState = "off"; try { const k = await cs("getKeys"); if (k.length) await cs("removeItems", k); } catch {} } }

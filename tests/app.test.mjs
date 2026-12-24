@@ -1,0 +1,27 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs";
+import { Chess } from "../docs/vendor/chess.js"; import { MaiaNet, POLICY } from "../docs/js/maia-net.js"; import { BOTS, chooseMove } from "../docs/js/bots.js"; import { reviewGame } from "../docs/js/review.js"; import { winPct } from "../docs/js/engine.js"; import { nodeEngine } from "../tools/calibrate.mjs";
+const file = (f) => new URL("../docs/" + f, import.meta.url), net = (r) => { const b = fs.readFileSync(file(`nets/maia-${r}.bin`)); return new MaiaNet(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); };
+const legal = (c) => c.moves({ verbose: true }).map((m) => m.lan);
+test("Maia plays like people do", () => {
+  assert.equal(POLICY.size, 1858); const n = net(1500), c = new Chess(), p = n.policy([c.fen()], legal(c)); assert.equal(p[0].move, "e2e4"); assert.ok(Math.abs(p.reduce((s, x) => s + x.p, 0) - 1) < 1e-5);
+  const f = [c.fen()]; for (const m of ["e4", "d5", "exd5"]) { c.move(m); f.push(c.fen()); } assert.equal(n.policy(f, legal(c))[0].move, "d8d5", "sees the board correctly as Black");
+});
+test("every network loads and handles castling and promotion", () => { for (const r of [1100, 1300, 1500, 1700, 1900]) { const n = net(r); for (const fen of ["r3k2r/8/8/8/8/8/8/R3K2R b KQkq - 0 1", "8/P7/8/8/8/8/p7/k1K5 w - - 0 1", "8/P7/8/8/8/8/p5K1/k7 b - - 0 1"]) { const c = new Chess(fen), p = n.policy([fen], legal(c)); assert.equal(p.length, legal(c).length); assert.ok(p.every((x) => Number.isFinite(x.p))); } } });
+test("a sample of every puzzle pack is legal and starts with the opponent", () => { const m = JSON.parse(fs.readFileSync(file("data/puzzles.json"))); m.bands.forEach((_, i) => { const l = fs.readFileSync(file(`data/puzzles-${i}.txt`), "utf8").split("\n"); assert.equal(l.length, m.counts[i]); for (let k = 0; k < l.length; k += 40) { const [, fen, mv] = l[k].split("|"), c = new Chess(fen), s = mv.split(" "); assert.equal(s.length % 2, 0); for (const u of s) c.move({ from: u.slice(0, 2), to: u.slice(2, 4), promotion: u[4] }); } }); });
+test("every bot returns a legal move, and review finds the blunder", async () => {
+  const engine = nodeEngine(), nets = {}, policy = async (r, f, l) => (nets[r] ||= net(r)).policy(f, l), c = new Chess(), fens = [c.fen()]; for (const m of ["e4", "e5", "Nf3", "Nc6", "Bc4", "Nf6", "d3"]) { c.move(m); fens.push(c.fen()); }
+  for (const b of BOTS) assert.ok(legal(c).includes(await chooseMove(b, fens, c.moves({ verbose: true }), { policy, engine, winPct })), b.id);
+  const r = await reviewGame({ moves: "e2e4 e7e5 d1h5 b8c6 f1c4 g8f6 h5f7" }, engine, { nodes: 20000 }); assert.match(r.moves[5].q, /mistake|blunder/); assert.match(r.moves[5].t[0], /This allows checkmate/); assert.equal(r.moves[5].t[1].n, 1); assert.equal(r.evals[7].over, "1–0"); engine.w.terminate();
+});
+
+test("every language is complete", async () => { const { execFileSync } = await import("node:child_process"); const { fileURLToPath } = await import("node:url"); execFileSync(process.execPath, [fileURLToPath(new URL("../tools/check-lang.mjs", import.meta.url))]); });
+test("saved games are rebuilt field by field", async () => {
+  const { cleanGame } = await import("../docs/js/store.js"), g = { id: "a1", ts: 5, mode: "bot", bot: "kofi", color: "w", moves: "e2e4 e7e5", result: "1-0", reason: "mate", white: { name: "A", rating: 900 }, black: { name: "B", rating: 1100 } };
+  assert.equal(cleanGame(g).moves, "e2e4 e7e5"); assert.equal(cleanGame({ ...g, extra: "<script>" }).extra, undefined); assert.equal(cleanGame({ ...g, white: { rating: 1e9 } }).white.rating, 0);
+  for (const bad of [{ id: "<b>" }, { moves: "e2e4;drop" }, { ts: NaN }, { result: "9-9" }, { bot: "../x" }, { startFen: "<x>" }]) assert.equal(cleanGame({ ...g, ...bad }), null);
+});
+test("the published hashes match the files", async () => {
+  const { createHash } = await import("node:crypto"), sw = fs.readFileSync(file("sw.js"), "utf8"), core = JSON.parse(sw.match(/const core = (.*);/)[1]), pack = JSON.parse(sw.match(/const pack = (.*);/)[1]);
+  for (const [f, h] of Object.entries({ ...core, ...pack })) { let b = fs.readFileSync(file(f)); if (/\.(js|css|html|json|txt|svg|webmanifest)$/.test(f)) b = Buffer.from(b.toString().replace(/\r\n/g, "\n")); assert.equal(createHash("sha256").update(b).digest("hex"), h, f + ": run node tools/build.mjs"); }
+});

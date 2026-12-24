@@ -1,0 +1,63 @@
+/* Per-player reward ledger: a pure state machine, so it can be tested without Cloudflare.
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ *
+ * begin → (fallback)* → complete + provider callback → granted. A reward is granted once per attempt.
+ * `totals` only ever grows; the app subtracts what it has spent, so a lost reply is recovered on the next sync. */
+export const KINDS = { review: 1, hint: 5, rush: 1 };
+export const config = (env) => {
+  const n = (v, d, lo, hi) => Math.min(hi, Math.max(lo, Number(v) || d)), secret = (s) => /^[a-f0-9]{64}$/.test(s || "");
+  return {
+    providers: [["adsgram", env.ADSGRAM_ENABLED === "true" && secret(env.ADSGRAM_CALLBACK_SECRET)], ["monetag", env.MONETAG_ENABLED === "true" && secret(env.MONETAG_CALLBACK_SECRET)], ["onclicka", env.ONCLICKA_ENABLED === "true"]].filter((p) => p[1]).map((p) => p[0]),
+    dailyLimit: n(env.DAILY_LIMIT, 12, 1, 60), cooldownMs: n(env.COOLDOWN_SECONDS, 45, 20, 3600) * 1000, windowMs: 600000, lateMs: 48 * 3600000,
+    clientOnlyDaily: 1, // OnClickA has no server callback, so its rewards are capped hard
+  };
+};
+export const fresh = () => ({ attempts: [], totals: {}, day: "", grants: 0, clientGrants: 0, nextAllowed: 0, lastBegin: 0, budget: {}, metrics: {} });
+export function transition(s, action, input, now, cfg) {
+  const out = (data, status = 200) => ({ data, status }), no = (error, code, status = 409, extra = {}) => out({ error, code, ...extra }, status);
+  const lane = action === "callback" ? "callback" : "client", b = (s.budget[lane] ||= { start: now, n: 0 });
+  if (now - b.start >= 60000 || now < b.start) Object.assign(b, { start: now, n: 0 });
+  if (++b.n > (lane === "callback" ? 30 : 60)) return no("Too many requests. Wait a moment.", "RATE_LIMIT", 429, { retryAfter: Math.ceil((b.start + 60000 - now) / 1000) });
+  const day = new Date(now).toISOString().slice(0, 10); if (s.day !== day) Object.assign(s, { day, grants: 0, clientGrants: 0 });
+  s.attempts = s.attempts.filter((a) => a.createdAt > now - 7 * 864e5).slice(-120);
+  for (const a of s.attempts) if (a.status === "pending" && now > a.expiresAt) a.status = "expired";
+  const count = (p, k) => { ((s.metrics[p] ||= {})[k] = (s.metrics[p][k] || 0) + 1); };
+  const active = s.attempts.find((a) => a.status === "pending" && now <= a.showUntil && !(a.complete && a.provider === "monetag"));
+  const view = (a) => ({ attemptId: a.id, kind: a.kind, provider: a.provider, deliveryId: a.deliveryId, status: a.status, verification: a.provider === "onclicka" ? "client" : "server", totals: s.totals });
+  const settle = (a) => {
+    if (a.status !== "pending" || !a.complete || (a.provider !== "onclicka" && !a.callbackAt)) return;
+    a.status = "granted"; a.grantedAt = now; s.grants++; if (a.provider === "onclicka") s.clientGrants++;
+    s.totals[a.kind] = (s.totals[a.kind] || 0) + KINDS[a.kind]; s.nextAllowed = now + cfg.cooldownMs; count(a.provider, "granted");
+  };
+  const usable = (p) => p !== "onclicka" || s.clientGrants < cfg.clientOnlyDaily;
+  const select = (a, p, id) => { a.provider = p; a.tried.push(p); a.deliveryId = id; a.showUntil = now + cfg.windowMs; a.expiresAt = now + (p === "monetag" ? cfg.lateMs : cfg.windowMs); count(p, "requested"); };
+
+  if (action === "totals") return out({ totals: s.totals, left: Math.max(0, cfg.dailyLimit - s.grants) });
+  if (action === "begin") {
+    if (!Object.hasOwn(KINDS, input.kind)) return no("Unknown reward.", "INVALID", 400);
+    const same = s.attempts.find((a) => a.requestId === input.requestId); if (same) return same.kind === input.kind ? out(view(same)) : no("Reward mismatch.", "MISMATCH");
+    if (active) return no("Another ad is still being confirmed.", "ACTIVE");
+    if (s.grants >= cfg.dailyLimit) return no("You have reached today's ad limit.", "DAILY_LIMIT", 429);
+    if (now < s.nextAllowed || now - s.lastBegin < 8000) return no("Wait a moment before the next ad.", "COOLDOWN", 429, { retryAfter: Math.ceil((Math.max(s.nextAllowed, s.lastBegin + 8000) - now) / 1000) });
+    const p = cfg.providers.find(usable); if (!p) return no("No ad network is available.", "NO_PROVIDER", 503);
+    const a = { id: input.id, requestId: input.requestId, kind: input.kind, createdAt: now, status: "pending", tried: [] }; select(a, p, input.id); s.lastBegin = now; s.attempts.push(a); return out(view(a), 201);
+  }
+  if (action === "callback") {
+    const a = input.deliveryId ? s.attempts.find((x) => x.provider === input.provider && x.deliveryId === input.deliveryId) : s.attempts.find((x) => x.provider === input.provider && x.status === "pending" && now <= x.expiresAt);
+    if (!a || a.status !== "pending") return out({ accepted: true, matched: false });
+    if (!a.callbackAt) { a.callbackAt = now; count(a.provider, "confirmed"); } settle(a); return out({ accepted: true, matched: true });
+  }
+  const a = s.attempts.find((x) => x.id === input.attemptId); if (!a) return no("Reward not found.", "NOT_FOUND", 404);
+  if (action === "status") return out(view(a));
+  if (action !== "cancel" && input.deliveryId !== a.deliveryId) return no("The ad changed. Check again.", "DELIVERY");
+  if (action === "complete") { if (a.status === "pending") a.complete = true; settle(a); return out(view(a)); }
+  if (action === "cancel") { if (a.status === "pending" && !a.complete) { a.status = "cancelled"; s.nextAllowed = Math.max(s.nextAllowed, now + 15000); } return out(view(a)); }
+  if (action === "fallback") {
+    if (!["NO_FILL", "SDK"].includes(input.reason)) return no("Invalid reason.", "INVALID", 400);
+    const p = a.status === "pending" && !a.complete && !a.callbackAt && cfg.providers.find((x) => !a.tried.includes(x) && usable(x));
+    count(a.provider, input.reason === "NO_FILL" ? "noFill" : "sdkFailed");
+    if (!p) { if (a.status === "pending" && !a.callbackAt) a.status = "cancelled"; return no("No ad is available right now.", "NO_AD"); }
+    select(a, p, input.id); return out(view(a));
+  }
+  return no("Unknown action.", "NOT_FOUND", 404);
+}
