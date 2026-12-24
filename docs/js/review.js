@@ -42,7 +42,7 @@ const cpOf = (l) => (l.mate != null ? (l.mate > 0 ? 1 : -1) * (2000 - Math.min(2
 function grade(o) {
   const { m, fen, after, best, second, played, legal, mover, wBefore, wAfter, prevLoss, over } = o, loss = Math.max(0, wBefore - wAfter), isBest = played === best.pv[0];
   if (legal === 1) return "forced";
-  if (o.book) return "book";
+  if (o.book && o.wBefore - o.wAfter < 12) return "book";
   if (isBest || loss < 0.6) {
     const drop = second ? wBefore - winPct(second) : 0;
     if (!over && wAfter > 45 && (wBefore < 97 || (best.mate > 0 && second && !(second.mate > 0))) && sacrifice(fen, m)) return "brilliant";
@@ -89,6 +89,21 @@ function explain(o, q) {
   if (had.net >= 1 && had.won) return had.net >= 2 ? ["{best} would have won {piece} on {sq}.", { best, piece: had.won.captured, sq: had.won.to }] : ["{best} would have won a pawn.", { best }];
   if (lost.net >= 2) return ["This loses material after {reply}. {best} was better.", { reply, best }];
   return wBefore > 60 && wAfter < 55 ? ["Most of your advantage is gone. {best} kept it.", { best }] : reply ? ["{reply} is a strong answer. {best} was better.", { reply, best }] : ["{best} was better.", { best }];
+}
+/** Grades one move during play, for the coach. before: two lines from the mover's view; after: one line from the replier's view. */
+export function assess(m, fen, before, after, prev, book) {
+  const best = before[0], over = new Chess(m.after).isGameOver(), wBefore = winPct(best), wAfter = m.san.includes("#") ? 100 : over ? 50 : 100 - winPct(after);
+  const o = { m, fen, best, second: before[1], played: m.lan, legal: new Chess(fen).moves().length, wBefore, wAfter, prevLoss: 0, over, prevTo: prev?.captured ? prev.to : null, book, lineAfter: after || { cp: 0, mate: null, pv: [] } };
+  o.cpLoss = over ? 0 : cpOf(best) + cpOf(o.lineAfter); const q = m.san.includes("#") ? "best" : grade(o); return { q, t: explain(o, q), best: best.pv[0] };
+}
+/** Splits a game into opening, middlegame and endgame, and grades each side's play in each. */
+export function phases(fens, list, evals) {
+  const big = (f) => (f.split(" ")[0].match(/[nbrqNBRQ]/g) || []).length, n = list.length; let end = fens.findIndex((f) => big(f) <= 6); if (end < 0) end = n + 1;
+  let mid = fens.findIndex((f, i) => i >= 16 && (i >= 24 || big(f) <= 12)); if (mid < 0) mid = n + 1; mid = Math.min(mid, end);
+  const part = (i) => (i >= end ? 2 : i >= mid ? 1 : 0), acc = { w: [[], [], []], b: [[], [], []] };
+  list.forEach((m, i) => { const s = m.color === "w" ? 1 : -1, a = s > 0 ? evals[i].w : 100 - evals[i].w, b = s > 0 ? evals[i + 1].w : 100 - evals[i + 1].w; acc[m.color][part(i)].push(moveAccuracy(a, b)); });
+  const g = (l) => { if (l.length < 3) return null; const a = l.reduce((x, y) => x + y, 0) / l.length; return a >= 95 ? "best" : a >= 88 ? "excellent" : a >= 80 ? "good" : a >= 68 ? "inaccuracy" : "mistake"; };
+  return ["Opening", "Middlegame", "Endgame"].map((name, k) => ({ name, w: g(acc.w[k]), b: g(acc.b[k]) }));
 }
 /** Resolves to the full review, or null when aborted. onProgress(done, total, whiteWin%) */
 export async function reviewGame(game, engine, { nodes = 120000, onProgress, signal, helper } = {}) {

@@ -1,10 +1,10 @@
 /* Everything you may want to change without touching code. No secrets belong here:
  * this file is public. SPDX-License-Identifier: GPL-3.0-or-later */
 export const CONFIG = {
-  version: "1.1.0",
+  version: "1.2.0",
   name: "Brilliant Chess",
   /* Fill these in after creating the bot in @BotFather. They only affect share links. */
-  botUsername: "", // e.g. "BrilliantChessBot" (no @)
+  botUsername: "BrilliantChessGameBot", // e.g. "BrilliantChessBot" (no @)
   appShortName: "", // the Mini App short name, if you made one with /newapp
   /* GPL-3.0 requires a link to this app's source. Put your repository URL here. */
   sourceUrl: "https://github.com/thobilobar/brilliant-chess",

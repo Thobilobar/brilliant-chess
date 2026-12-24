@@ -12,7 +12,7 @@ const walk = (d) => fs.readdirSync(at(d), { withFileTypes: true }).flatMap((e) =
 const isText = (f) => /\.(js|css|html|json|txt|svg|webmanifest)$/.test(f);
 const bytes = (f) => (isText(f) ? Buffer.from(fs.readFileSync(at(f), "utf8").replace(/\r\n/g, "\n")) : fs.readFileSync(at(f)));
 const sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
-const isPack = (f) => /^(nets|data)\//.test(f) || /^vendor\/stockfish\/.*\.(js|wasm)$/.test(f), skip = (f) => ["sw.js", "offline.json", ".nojekyll", "assets/story.png", "assets/icon.svg", "assets/icon-192.png", "assets/icon-512.png"].includes(f) || /LICENSE|NOTICE|Copying|package\.json|privacy/.test(f);
+const isPack = (f) => /^(nets|data)\//.test(f) || /^js\/(pieces|boards)\/(?!staunton|tournament)/.test(f) || /^vendor\/stockfish\/.*\.(js|wasm)$/.test(f), skip = (f) => ["sw.js", "offline.json", ".nojekyll", "assets/story.png", "assets/icon.svg", "assets/icon-192.png", "assets/icon-512.png"].includes(f) || /LICENSE|NOTICE|Copying|package\.json|privacy/.test(f);
 
 const ads = CONFIG.ads.enabled, tgImg = "https://t.me https://*.t.me https://*.telegram.org https://*.telesco.pe https://*.cdn-telegram.org";
 const csp = [
@@ -20,7 +20,7 @@ const csp = [
   `img-src 'self' data: blob: ${ads ? "https:" : tgImg}`, `connect-src 'self'${ads ? " https: wss:" : ""}`, `media-src 'self'${ads ? " blob: data: https:" : ""}`, `frame-src ${ads ? "https:" : "'none'"}`, "worker-src 'self'", "manifest-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'none'",
 ].join("; ");
 let html = fs.readFileSync(at("index.html"), "utf8").replace(/\r\n/g, "\n");
-const mods = walk("js").filter((f) => f.endsWith(".js") && !/lang\/|boot|worker|maia-net/.test(f)).concat("vendor/chess.js");
+const mods = walk("js").filter((f) => f.endsWith(".js") && !/lang\/|pieces\/|boards\/|boot|worker|maia-net/.test(f)).concat("vendor/chess.js");
 html = html.replace(/<!--csp-->.*?<!--\/csp-->/s, `<!--csp--><meta http-equiv="Content-Security-Policy" content="${csp}"><!--/csp-->`).replace(/<!--preload-->.*?<!--\/preload-->/s, `<!--preload-->\n${mods.map((m) => `<link rel="modulepreload" href="${m}">`).join("\n")}\n<!--/preload-->`);
 html = html.replace(/<!--logo-->.*?<!--\/logo-->/s, () => `<!--logo--><img src="data:image/svg+xml,${encodeURIComponent(logoSVG(96))}" alt="${CONFIG.name}" width="96" height="96"><!--/logo-->`);
 fs.writeFileSync(at("index.html"), html);

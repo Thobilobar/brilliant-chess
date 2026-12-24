@@ -8,9 +8,9 @@ export const write = (k, v) => { v = structuredClone(v); mem.set(k, v); vault.pu
 export const drop = (k) => { mem.delete(k); vault.put(k, undefined); };
 export const settled = vault.idle;
 
-const SETTINGS = { at: 0, lang: "auto", theme: "auto", accent: "gold", board: "harbour", pieces: "club", sound: true, haptics: true, coords: true, legal: true, autoQueen: false, premove: true, depth: "standard", fullscreen: false, speech: true };
-const PROFILE = { v: 1, at: 0, since: 0, level: "", bot: 800, botGames: 0, puzzle: 800, puzzleDone: 0, puzzleRight: 0, puzzleBest: 800, run: 0, runBest: 0, rush: {}, daily: { last: "", streak: 0, best: 0 }, w: 0, l: 0, d: 0, beaten: {} };
-const ONE_OF = { theme: ["auto", "dark", "light"], accent: ["gold", "telegram"], lang: ["auto", "en", "ru", "fa", "ar", "es"], board: ["harbour", "green", "walnut", "slate", "plum", "clay"], pieces: ["club", "walnut", "marble", "ink"], depth: ["quick", "standard", "deep"], level: ["", "new", "casual", "club", "strong"] };
+const SETTINGS = { at: 0, lang: "auto", theme: "auto", accent: "gold", look: 0, board: "tournament", pieces: "staunton", sound: true, haptics: true, coords: true, legal: true, autoQueen: false, premove: true, depth: "standard", fullscreen: false, speech: true };
+const PROFILE = { v: 1, at: 0, since: 0, level: "", bot: 800, botGames: 0, puzzle: 800, puzzleDone: 0, puzzleRight: 0, puzzleBest: 800, run: 0, runBest: 0, rush: {}, daily: { last: "", streak: 0, best: 0 }, w: 0, l: 0, d: 0, beaten: {}, crowns: {}, days: {} };
+const ONE_OF = { theme: ["auto", "dark", "light"], accent: ["gold", "telegram"], lang: ["auto", "en", "ru", "fa", "ar", "es"], board: ["tournament", "wood", "stone", "harbour", "green", "walnut", "slate", "plum", "clay"], pieces: ["staunton", "wood", "stone", "metal", "club", "ink"], depth: ["quick", "standard", "deep"], level: ["", "new", "casual", "club", "strong"] };
 const int = (v, lo, hi) => (Number.isFinite(v) && v >= lo && v <= hi ? Math.round(v) : null);
 function shape(def, v) {
   const o = structuredClone(def);
@@ -22,6 +22,8 @@ function shape(def, v) {
   }
   return o;
 }
+/* 1.2 introduced the 3D pieces and textured boards: everyone starts on them once. */
+function freshLook(s) { if (s.look < 2) { s.look = 2; s.board = "tournament"; s.pieces = "staunton"; } return s; }
 const RATE = [100, 4000];
 function cleanProfile(v) {
   const o = shape(PROFILE, v); if (!v || typeof v !== "object") return o;
@@ -29,6 +31,9 @@ function cleanProfile(v) {
   const d = v.daily || {}; o.daily = { last: /^\d{4}-\d\d-\d\d$/.test(d.last) ? d.last : "", streak: int(d.streak, 0, 1e5) ?? 0, best: int(d.best, 0, 1e5) ?? 0 };
   o.rush = {}; for (const k of ["3", "5", "s"]) if (int(v.rush?.[k], 1, 5000)) o.rush[k] = v.rush[k];
   o.beaten = {}; for (const [k, n] of Object.entries(v.beaten || {}).slice(0, 40)) if (/^[a-z]{2,12}$/.test(k) && int(n, 1, 1e6)) o.beaten[k] = n;
+  o.crowns = {}; for (const [k, n] of Object.entries(v.crowns || {}).slice(0, 40)) if (/^[a-z]{2,12}$/.test(k) && int(n, 1, 3)) o.crowns[k] = n;
+  for (const k of Object.keys(o.beaten)) o.crowns[k] = 3; // wins from before crowns existed were all rated
+  o.days = {}; for (const [k, n] of Object.entries(v.days || {}).slice(-90)) if (/^\d{4}-\d\d-\d\d$/.test(k) && int(n, 100, 4000)) o.days[k] = n; // puzzle rating at the end of each day
   return o;
 }
 const RESULTS = ["1-0", "0-1", "1/2-1/2", "*"], REASONS = ["", "mate", "resign", "time", "stalemate", "repetition", "material", "fifty", "agreed"], FEN = /^([rnbqkpRNBQKP1-8]{1,8}\/){7}[rnbqkpRNBQKP1-8]{1,8} [wb] (-|[KQkq]{1,4}) (-|[a-h][36]) \d{1,3} \d{1,4}$/;
@@ -37,13 +42,13 @@ const text = (s, n) => (typeof s === "string" ? s.replace(/[\u0000-\u001f\u202a-
 export function cleanGame(g) {
   if (!g || typeof g !== "object" || typeof g.id !== "string" || !/^[\w-]{1,24}$/.test(g.id) || typeof g.moves !== "string" || g.moves.length > 6000 || !/^([a-h][1-8][a-h][1-8][qrbn]? ?)*$/.test(g.moves) || int(g.ts, 1, 9e15) === null || !RESULTS.includes(g.result)) return null;
   const who = (p) => ({ name: text(p?.name, 40) || "?", rating: int(p?.rating, 0, 4000) ?? 0 }), num = (n) => (Number.isFinite(n) && n >= 0 && n <= 100 ? n : null);
-  const o = { id: g.id, ts: g.ts, mode: g.mode === "bot" ? "bot" : "import", color: g.color === "b" ? "b" : "w", moves: g.moves.trim(), result: g.result, reason: REASONS.includes(g.reason) ? g.reason : "", assist: g.assist === true, white: who(g.white), black: who(g.black) };
+  const o = { id: g.id, ts: g.ts, mode: g.mode === "bot" ? "bot" : "import", color: g.color === "b" ? "b" : "w", moves: g.moves.trim(), result: g.result, reason: REASONS.includes(g.reason) ? g.reason : "", assist: g.assist === true, coach: g.coach === true, white: who(g.white), black: who(g.black) };
   if (typeof g.bot === "string" && /^[a-z]{2,12}$/.test(g.bot)) o.bot = g.bot; else if (o.mode === "bot") return null;
   if (g.tc && int(g.tc.base, 1, 1e5) !== null) o.tc = { base: int(g.tc.base, 1, 1e5), inc: int(g.tc.inc, 0, 600) ?? 0 }; else o.tc = null;
   if (g.startFen) { if (!FEN.test(g.startFen)) return null; o.startFen = g.startFen; }
-  if (g.opening) o.opening = text(g.opening, 80); if (g.acc) o.acc = { w: num(g.acc.w), b: num(g.acc.b) };
+  if (int(g.after, 100, 4000)) o.after = g.after; if (g.opening) o.opening = text(g.opening, 80); if (g.acc) o.acc = { w: num(g.acc.w), b: num(g.acc.b) };
   if (o.tc && g.left) o.left = { w: int(g.left.w, 0, 1e9) ?? o.tc.base * 1000, b: int(g.left.b, 0, 1e9) ?? o.tc.base * 1000 };
-  if (g.opts && typeof g.opts === "object") o.opts = { color: ["w", "b", "r"].includes(g.opts.color) ? g.opts.color : "r", tc: /^\d{1,5}\+\d{1,3}$/.test(g.opts.tc) ? g.opts.tc : "", assist: g.opts.assist === "1" ? "1" : "0" };
+  if (g.opts && typeof g.opts === "object") o.opts = { color: ["w", "b", "r"].includes(g.opts.color) ? g.opts.color : "r", tc: /^\d{1,5}\+\d{1,3}$/.test(g.opts.tc) ? g.opts.tc : "", assist: ["1", "2"].includes(g.opts.assist) ? g.opts.assist : "0" };
   return o;
 }
 export let settings = shape(SETTINGS), profile = cleanProfile(), games = [], seen = new Set();
@@ -53,7 +58,7 @@ const ping = (what) => subs.forEach((f) => f(what));
 
 export async function load(owner) {
   mem = await vault.open(owner ? "u" + owner : "guest");
-  settings = shape(SETTINGS, mem.get("settings")); profile = cleanProfile(mem.get("profile"));
+  settings = freshLook(shape(SETTINGS, mem.get("settings"))); profile = cleanProfile(mem.get("profile"));
   const list = mem.get("games"); games = Array.isArray(list) ? list.map(cleanGame).filter(Boolean).slice(0, MAX_GAMES) : [];
   const ids = mem.get("seen"); seen = new Set(Array.isArray(ids) ? ids.filter((x) => typeof x === "string" && x.length < 9) : []);
   if (!profile.since) { profile.since = Date.now(); write("profile", profile); }
@@ -84,7 +89,7 @@ export function mergeProfile(p) { // newest save wins; records and streak bests 
   for (const [k, v] of Object.entries(old.rush)) profile.rush[k] = Math.max(v, profile.rush[k] || 0);
   write("profile", profile); return true;
 }
-export function mergeSettings(s) { const o = shape(SETTINGS, s); if (o.at <= settings.at || o.at > Date.now() + 864e5) return false; o.fullscreen = settings.fullscreen; settings = o; write("settings", settings); return true; }
+export function mergeSettings(s) { const o = freshLook(shape(SETTINGS, s)); if (o.at <= settings.at || o.at > Date.now() + 864e5) return false; o.fullscreen = settings.fullscreen; settings = o; write("settings", settings); return true; }
 export const wipe = () => { mem = new Map(); return vault.destroy(); };
 
 export const dayKey = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };

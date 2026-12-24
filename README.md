@@ -15,7 +15,7 @@ Double-click **`Start preview.cmd`** (needs [Node.js](https://nodejs.org) 22 or 
    ```powershell
    git init -b main
    git add -A
-   git commit -m "Brilliant Chess 1.1.0"
+   git commit -m "Brilliant Chess 1.2.0"
    git remote add origin https://github.com/thobilobar/brilliant-chess.git
    git push -u origin main
    ```
@@ -52,7 +52,9 @@ If you push by hand, run `node tools/build.mjs` first. Phones check every file a
 | `docs/js/vault.js`, `store.js` | Encrypted saves, and the checks applied to everything read back |
 | `docs/js/i18n.js`, `tools/phrases-*.txt` | Languages. Edit the .txt files, then build |
 | `docs/js/board.js` | The board |
-| `docs/js/art.js` | Pieces, portraits, icons, logo, all drawn in code |
+| `docs/js/art.js` | Flat pieces, portraits, icons, logo, all drawn in code |
+| `docs/js/pieces/`, `docs/js/boards/` | The 3D piece sets and textured boards, ready-made pictures |
+| `tools/pieces3d/` | The source of those pictures: 3D models and the renderer. `python3 tools/pieces3d/make.py` and `boards.py` rebuild them (needs gcc, numpy, scipy, Pillow). Not needed to run or publish the app |
 | `docs/js/ads.js`, `worker/` | Rewarded ads, switched off. See `worker/README.md` |
 | `tools/` | Preview, build, data and network converters, bot ladder |
 

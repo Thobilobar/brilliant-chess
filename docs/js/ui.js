@@ -36,6 +36,12 @@ export const reason = (r) => (r ? t(REASON[r]) : "");
 const REASON = { mate: "by checkmate", resign: "by resignation", time: "on time", stalemate: "by stalemate", repetition: "by repetition", material: "by insufficient material", fifty: "by the 50-move rule", agreed: "by agreement" };
 /** Horizontal move list. quality: optional per-move badge names. */
 export function stripHTML(sans, cur, badge) { return sans.map((s, i) => `${i % 2 ? "" : `<span class="num">${i / 2 + 1}.</span>`}<button data-a="ply" data-v="${i + 1}" class="${i + 1 === cur ? "on" : ""}">${badge?.(i) || ""}${s}</button>`).join(""); }
+/* The move list as a table, two moves to a row, with the current move kept in sight. */
+export function moveTable(el, list, cur, badge) {
+  const rows = []; for (let i = 0; i < list.length; i += 2) rows.push(`<tr><td>${i / 2 + 1}.</td>${[i, i + 1].map((k) => (list[k] ? `<td><button data-a="ply" data-v="${k + 1}" class="${k + 1 === cur ? "on" : ""}">${pieceImg(list[k].piece, list[k].color)}${list[k].san}${badge?.(k) || ""}</button></td>` : "<td></td>")).join("")}</tr>`);
+  el.innerHTML = rows.length ? `<table dir="ltr">${rows.join("")}</table>` : `<p class="soft">${t("Your moves will be listed here.")}</p>`;
+  const on = $(".on", el), a = el.getBoundingClientRect(), b = on?.getBoundingClientRect(); if (b) { if (b.bottom > a.bottom - 40) el.scrollTop += b.bottom - a.bottom + 46; else if (b.top < a.top + 6) el.scrollTop -= a.top + 6 - b.top; }
+}
 export function centerStrip(el) { const b = $(".on", el); if (b) el.scrollTo({ left: b.offsetLeft - el.offsetWidth / 2 + b.offsetWidth / 2, behavior: "smooth" }); }
 export function captured(fen) { // what each side has taken, and who is ahead
   const n = { p: 8, n: 2, b: 2, r: 2, q: 1 }, v = { p: 1, n: 3, b: 3, r: 5, q: 9 }, c = {}; let diff = 0;

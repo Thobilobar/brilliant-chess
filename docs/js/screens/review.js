@@ -1,9 +1,9 @@
 /* Game review and free analysis. SPDX-License-Identifier: GPL-3.0-or-later */
 import { Chess } from "../../vendor/chess.js";
-import { esc, acts, $, icon, bar, botFace, sheet, closeSheet, confirmSheet, toast, stripHTML, centerStrip } from "../ui.js";
+import { esc, acts, $, icon, bar, botFace, sheet, closeSheet, confirmSheet, toast, stripHTML, centerStrip, moveTable } from "../ui.js";
 import { QUALITY, badgeSVG } from "../art.js"; import * as store from "../store.js"; import * as tg from "../tg.js"; import { t as tr, botName, worded } from "../i18n.js"; import * as ads from "../ads.js"; import { back } from "../nav.js"; import { botById } from "../bots.js";
 import { Board } from "../board.js"; import { play, moveSound } from "../sound.js"; import { Engine, engine, winPct, evalText, flipLine } from "../engine.js"; import { loadOpenings, openingOf } from "../openings.js";
-import { reviewGame, replay, split, pvSan, DEPTHS, level } from "../review.js"; import { pgn } from "./home.js";
+import { reviewGame, replay, split, pvSan, DEPTHS, level, phases } from "../review.js"; import { pgn } from "./home.js";
 const ROWS = ["brilliant", "great", "best", "excellent", "good", "book", "inaccuracy", "mistake", "miss", "blunder"], KEY = new Set(["brilliant", "great", "inaccuracy", "mistake", "miss", "blunder"]), BADQ = new Set(["inaccuracy", "mistake", "miss", "blunder"]);
 
 function graph(rv, h = 84) {
@@ -43,13 +43,13 @@ export function review(root, { id, fen, flip, start }) {
     const est = { w: level(rv.str?.w), b: level(rv.str?.b) }, av = (c) => `<div>${esc(nameOf(c))}<strong class="num">${rv.acc[c] ?? "–"}</strong><small class="num">${tr("accuracy")}${est[c] ? `<br>${tr(est[c])}` : ""}</small></div>`;
     root.innerHTML = `${bar(tr("Game review"), `<button class="ib" data-a="more" aria-label="${tr("More")}">${icon("more")}</button>`)}<div class="scroll stack" style="padding-top:4px"><div class="coach" style="padding:0;height:auto">${botFace("okoro")}<div class="say" style="min-height:0">${line}</div></div>
       ${graph(rv)}<div class="acc">${av("w")}${av("b")}</div>${rv.opening ? `<p class="soft">${icon("board", "").replace('class="i ', 'style="display:inline;width:18px;height:18px;vertical-align:-3px" class="i ')} <bdi>${esc(rv.opening.name)}</bdi></p>` : ""}
-      <table class="qt"><tbody>${ROWS.map((q) => `<tr><td>${tr(QUALITY[q].label)}</td><td style="color:${QUALITY[q].color}">${cnt("w", q)}</td><td>${badgeSVG(q)}</td><td style="color:${QUALITY[q].color}">${cnt("b", q)}</td></tr>`).join("")}</tbody></table></div><div class="foot"><button class="btn gold big" data-a="walk">${tr("Start review")}</button></div>`;
+      <table class="qt"><tbody>${ROWS.map((q) => `<tr><td>${tr(QUALITY[q].label)}</td><td style="color:${QUALITY[q].color}">${cnt("w", q)}</td><td>${badgeSVG(q)}</td><td style="color:${QUALITY[q].color}">${cnt("b", q)}</td></tr>`).join("")}</tbody></table><table class="qt ph"><tbody>${phases(fens, list, rv.evals).map((x) => `<tr><td>${tr(x.name)}</td>${["w", "b"].map((c) => `<td>${x[c] ? badgeSVG(x[c]) : "–"}</td>`).join("<td></td>")}</tr>`).join("")}</tbody></table></div><div class="foot"><button class="btn gold big" data-a="walk">${tr("Start review")}</button></div>`;
     $("#cur", root)?.remove();
   }
   /* 3. move by move */
   function walk(at = 0) {
-    stage = "walk"; root.classList.add("play");
-    root.innerHTML = `${bar(rv?.opening ? `<bdi>${esc(rv.opening.name)}</bdi>` : tr(id ? "Review" : "Analysis"), `<button class="ib" data-a="more" aria-label="${tr("More")}">${icon("more")}</button>`)}<div class="mid"><div class="coach"></div><div class="evb"><i></i><b></b></div><div id="bd"></div>${rv ? graph(rv, 44) : ""}${n ? '<div class="strip" dir="ltr"></div>' : ""}</div><div class="tools"></div>`;
+    stage = "walk"; root.classList.add("play", "walk"); root.classList.toggle("tall", !!n && root.clientHeight - Math.min(root.clientWidth, 520) > 48 + 62 + 20 + 44 + 100 + 120);
+    root.innerHTML = `${bar(rv?.opening ? `<bdi>${esc(rv.opening.name)}</bdi>` : tr(id ? "Review" : "Analysis"), `<button class="ib" data-a="more" aria-label="${tr("More")}">${icon("more")}</button>`)}<div class="mid"><div class="coach"></div><div class="evb"><i></i><b></b></div><div id="bd"></div>${rv ? graph(rv, 44) : ""}${n ? '<div class="strip" dir="ltr"></div><div class="deck"></div>' : ""}</div><div class="tools"></div>`;
     board = new Board($("#bd", root), { flip: g.color === "b", can: (c) => c === (branch ? branch.chess.turn() : fens[ply].split(" ")[1]), onMove: tryMove }); show(at, false);
   }
   const bubble = (h, t, ln = "", ev = "", line = false) => { $(".coach", root).innerHTML = `${botFace("okoro")}<div class="say"><h3>${h}${ev ? `<span class="num" dir="ltr">${ev}</span>` : ""}</h3>${line ? `<bdi dir="ltr">${t}</bdi>` : t}${ln ? `<div class="ln">${line ? `<bdi dir="ltr">${ln}</bdi>` : ln}</div>` : ""}</div>`; };
@@ -59,7 +59,7 @@ export function review(root, { id, fen, flip, start }) {
   function show(p, sound = true, o = {}) {
     const fwd = p === ply + 1; ply = p; branch = null; retry = null; shown = false; live?.abort(); const m = list[p - 1], r = rv?.moves[p - 1];
     place(fens[p], m, o); if (sound && fwd && m) moveSound(m, m.color === g.color);
-    if (n) { const st = $(".strip", root); st.innerHTML = stripHTML(sans, p, (i) => (rv && KEY.has(rv.moves[i].q) ? badgeSVG(rv.moves[i].q) : "")); centerStrip(st); }
+    if (n) { const st = $(".strip", root); st.innerHTML = stripHTML(sans, p, (i) => (rv && KEY.has(rv.moves[i].q) ? badgeSVG(rv.moves[i].q) : "")); centerStrip(st); if (root.classList.contains("tall")) moveTable($(".deck", root), list, p, (i) => (rv && rv.moves[i].q !== "forced" ? badgeSVG(rv.moves[i].q) : "")); }
     if (!rv) return liveEval(fens[p]);
     const e = rv.evals[p]; setBar(e.w, evalText(e)); $("#cur", root).setAttribute("d", `M${(p / n) * 360} 0V44`);
     board.setBadges(r && r.q !== "forced" ? [{ sq: m.to, q: r.q }] : []); board.setArrows(r && BADQ.has(r.q) ? [{ from: r.best.slice(0, 2), to: r.best.slice(2, 4), color: "#4fae62" }] : []);

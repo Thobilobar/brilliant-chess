@@ -1,9 +1,10 @@
 /* The board: tap-tap and drag input, premoves, arrows, badges and move animation.
  * SPDX-License-Identifier: GPL-3.0-or-later */
-import { pieceURL, badgeSVG } from "./art.js";
+import { pieceURL, badgeSVG, boardImages } from "./art.js";
 import { settings } from "./store.js";
 
 export const BOARDS = {
+  tournament: { name: "Tournament", light: "#ecebd6", dark: "#6a925e" }, wood: { name: "Wood", light: "#ecca9a", dark: "#a8744a" }, stone: { name: "Stone", light: "#e8e8e4", dark: "#6b7f8d" },
   harbour: { name: "Harbour", light: "#e6ebe6", dark: "#5f8fa3" }, green: { name: "Club green", light: "#ecefd8", dark: "#6b955c" },
   walnut: { name: "Walnut", light: "#eed9b5", dark: "#b0835a" }, slate: { name: "Slate", light: "#d5dae3", dark: "#7583a0" },
   plum: { name: "Plum", light: "#ece3ef", dark: "#8d73a3" }, clay: { name: "Clay", light: "#f3e0d2", dark: "#c07a5b" },
@@ -15,13 +16,13 @@ export function parse(fen) {
   return m;
 }
 export function boardCSS(name, coords, flip) {
-  const { light, dark } = BOARDS[name] || BOARDS.harbour; let s = "";
-  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) if ((x + y) % 2) s += `<rect x="${x * 100}" y="${y * 100}" width="100" height="100" fill="${dark}"/>`;
+  const { light, dark } = BOARDS[name] || BOARDS.harbour; let s = ""; const img = boardImages[name];
+  if (!img) for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) if ((x + y) % 2) s += `<rect x="${x * 100}" y="${y * 100}" width="100" height="100" fill="${dark}"/>`;
   if (coords) for (let i = 0; i < 8; i++) {
     const r = flip ? i + 1 : 8 - i, f = flip ? F[7 - i] : F[i], st = 'font-family="Figtree,Arial,sans-serif" font-weight="700" font-size="22"';
     s += `<text x="5" y="${i * 100 + 23}" ${st} fill="${i % 2 ? light : dark}">${r}</text><text x="${i * 100 + 95}" y="793" text-anchor="end" ${st} fill="${i % 2 ? dark : light}">${f}</text>`;
   }
-  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><rect width="800" height="800" fill="${light}"/>${s}</svg>`)}")`;
+  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">${img ? "" : `<rect width="800" height="800" fill="${light}"/>`}${s}</svg>`)}")${img ? `,url("${img}")` : ""}`;
 }
 /** A static picture of a position, for cards and lists. */
 export function miniBoard(fen, flip = false) {

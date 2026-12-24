@@ -61,7 +61,8 @@ Vazirmatn typeface, Arabic-script subset
 Original to Brilliant Chess
 ------------------------------------------------------------------------------
 
-Chess pieces, bot portraits, icons, badges, logo and all sounds. The bot
+Chess pieces (the 3D sets are modelled and rendered by tools/pieces3d in this
+repository, after the traditional Staunton pattern), board textures, bot portraits, icons, badges, logo and all sounds. The bot
 characters are fictional; any resemblance to real people is coincidental.
 
 ------------------------------------------------------------------------------

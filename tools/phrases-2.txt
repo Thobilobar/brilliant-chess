@@ -181,7 +181,6 @@ Mistake | Ошибка | اشتباه | خطأ | Error
 Miss | Упущено | ازدست‌رفته | فرصة ضائعة | Ocasión perdida
 Blunder | Зевок | اشتباه فاحش | خطأ فادح | Error grave
 Wrong | Неверно | نادرست | خاطئ | Incorrecto
-Club | Клуб | باشگاه | النادي | Club
 Marble | Мрамор | مرمر | رخام | Mármol
 Ink | Чернила | مرکب | حبر | Tinta
 Thanks for that. | Спасибо за это. | ممنون بابت این. | شكرًا على ذلك. | Gracias por eso.
@@ -205,3 +204,38 @@ Not yet. There's still a game here. | Рано. Здесь ещё есть иг�
 Quick | Быстро | سریع | سريع | Rápido
 Standard | Обычно | معمولی | عادي | Normal
 Deep | Глубоко | عمیق | عميق | Profundo
+Coached | С тренером | با مربی | مع مدرب | Con entrenador
+The Professor comments on every move you make. Your rating stays put. | Профессор комментирует каждый ваш ход. Рейтинг не меняется. | پروفسور دربارهٔ هر حرکت شما نظر می‌دهد. رتبه‌تان ثابت می‌ماند. | يعلّق البروفيسور على كل نقلة تلعبها. تصنيفك لا يتغير. | El Profesor comenta cada jugada tuya. Tu puntuación no cambia.
+for a win | за победу | برای برد | عند الفوز | por ganar
+Play your move. I will tell you what I think of it. | Делайте ход. Я скажу, что о нём думаю. | حرکت‌تان را انجام دهید. نظرم را می‌گویم. | العب نقلتك وسأخبرك برأيي فيها. | Haz tu jugada. Te diré qué me parece.
+Your move. | Ваш ход. | نوبت شماست. | دورك. | Te toca.
+Your moves will be listed here. | Здесь появятся ходы. | حرکت‌ها اینجا نوشته می‌شوند. | ستظهر النقلات هنا. | Aquí aparecerán las jugadas.
+Statistics | Статистика | آمار | الإحصاءات | Estadísticas
+{n} opponents, from beginner to engine | Соперников: {n}, от новичка до движка | {n} حریف، از مبتدی تا موتور | {n} خصمًا، من المبتدئ إلى المحرك | {n} rivales, de principiante a motor
+Next rank at {n} | Следующий ранг с {n} | رتبهٔ بعدی از {n} | الرتبة التالية عند {n} | Siguiente rango en {n}
+Highest rank | Высший ранг | بالاترین رتبه | أعلى رتبة | Rango máximo
+Play a few rated games to see your rating move. | Сыграйте несколько партий на рейтинг, чтобы увидеть график. | چند بازی رتبه‌ای انجام دهید تا تغییر رتبه را ببینید. | العب بضع مباريات مصنّفة لترى تغيّر تصنيفك. | Juega algunas partidas con puntuación para ver cómo cambia.
+Solve puzzles on two different days to see your progress. | Решайте задачи в разные дни, чтобы увидеть прогресс. | در دو روز مختلف معما حل کنید تا پیشرفت را ببینید. | حُلّ ألغازًا في يومين مختلفين لترى تقدمك. | Resuelve problemas en dos días distintos para ver tu progreso.
+Results | Результаты | نتایج | النتائج | Resultados
+Won / drawn / lost | Победы / ничьи / поражения | برد / تساوی / باخت | فوز / تعادل / خسارة | Ganadas / tablas / perdidas
+As White | Белыми | با سفید | بالأبيض | Con blancas
+As Black | Чёрными | با سیاه | بالأسود | Con negras
+Average accuracy | Средняя точность | میانگین دقت | متوسط الدقة | Precisión media
+From {n} reviewed games | Разобрано партий: {n} | از {n} بازی مرورشده | من {n} مباراة تمت مراجعتها | De {n} partidas analizadas
+Review a game to measure it. | Разберите партию, чтобы её узнать. | برای سنجش، یک بازی را مرور کنید. | راجع مباراة لقياسها. | Analiza una partida para medirla.
+Openings you play | Ваши дебюты | گشایش‌های شما | افتتاحياتك | Tus aperturas
+Tournament | Турнир | مسابقه | بطولة | Torneo
+Wood | Дерево | چوب | خشب | Madera
+Stone | Камень | سنگ | حجر | Piedra
+Boxwood | Самшит | شمشاد | خشب البقس | Boj
+Metal | Металл | فلز | معدن | Metal
+Flat | Плоские | تخت | مسطّح | Plano
+Pawn | Пешка | پیاده | بيدق | Peón
+Knight | Конь | اسب | حصان | Caballo
+Bishop | Слон | فیل | فيل | Alfil
+Rook | Ладья | رخ | رخ | Torre
+Queen | Ферзь | وزیر | وزير | Dama
+King | Король | شاه | ملك | Rey
+Opening | Дебют | گشایش | الافتتاح | Apertura
+Middlegame | Миттельшпиль | وسط‌بازی | وسط المباراة | Medio juego
+Endgame | Эндшпиль | آخربازی | النهاية | Final

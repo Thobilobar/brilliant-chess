@@ -2,7 +2,7 @@
 import { esc, acts, icon, botFace, myFace, ago, streakBadge, sheet, closeSheet } from "../ui.js";
 import * as store from "../store.js"; import * as tg from "../tg.js"; import { t, botName, botBio } from "../i18n.js";
 import { go, toTab } from "../nav.js"; import { CONFIG } from "../config.js"; import { miniBoard } from "../board.js"; import { BOTS, botById } from "../bots.js";
-import { dailyPuzzle, setup } from "../puzzles.js"; import { Chess } from "../../vendor/chess.js"; import { replay } from "../review.js";
+import { dailyPuzzle, setup } from "../puzzles.js"; import { Chess } from "../../vendor/chess.js"; import { replay } from "../review.js"; import { pieceImg } from "../ui.js"; import { rank } from "./stats.js";
 
 const mine = (g) => (g.result === "*" ? "" : g.result === "1/2-1/2" ? "d" : (g.result === "1-0") === (g.color === "w") ? "w" : "l");
 export function gameRow(g) {
@@ -15,17 +15,17 @@ export function home(root) {
   const p = store.profile, cur = store.current(), done = p.daily.last === store.dayKey(), n = nextBot(), bot = cur && botById(cur.bot);
   if (p.daily.last && !done && p.daily.last !== store.dayKey(Date.now() - 864e5) && p.daily.streak) { p.daily.streak = 0; store.saveProfile(); }
   root.innerHTML = `<div class="scroll stack">
-    <div class="hello">${myFace()}<div class="grow"><h1 class="cut" style="font-size:21px">${esc(tg.known() ? tg.fullName() : CONFIG.name)}</h1><span class="soft num">${t("Rating {n}", { n: p.bot })}</span></div>${streakBadge()}</div>
+    <div class="hello"><button data-a="you" aria-label="${t("You")}">${myFace()}</button><div class="grow"><h1 class="cut" style="font-size:21px">${esc(tg.known() ? tg.fullName() : CONFIG.name)}</h1><span class="soft num">${t("Rating {n}", { n: p.bot })}</span></div><button class="ib" data-a="stats" aria-label="${t("Statistics")}">${icon("chart")}</button>${streakBadge()}</div>
     ${cur ? `<div class="list"><button class="item" data-a="resume">${botFace(cur.bot)}<span class="grow"><b>${t("Your game with {bot}", { bot: esc(botName(bot)) })}</b><small>${cur.moves ? t("Move {n}", { n: Math.floor(cur.moves.split(" ").length / 2) + 1 }) : t("Just started")}</small></span><span class="pill gold" style="margin:0">${t("Continue")}</span></button></div>` : ""}
     <button class="daily" data-a="daily"><span id="dm"><span class="mini" style="display:block;background:var(--card2)"></span></span><span><h2>${t("Daily puzzle")}</h2><span class="soft" id="dt">${done ? t("Solved. A new one arrives tomorrow.") : t("Same puzzle for everyone today.")}</span><br><span class="pill ${done ? "" : "gold"}">${done ? icon("check") + t("Solved") : t("Solve it")}</span></span></button>
-    <button class="btn gold big" data-a="play">${t("Play")}</button>
+    <button class="playcard" data-a="play"><span class="grow"><b>${t("Play")}</b><small>${t("{n} opponents, from beginner to engine", { n: BOTS.length })}</small></span><span class="trio">${pieceImg("n", "w")}${pieceImg("q", "w")}${pieceImg("r", "w")}</span></button>
     <div class="list"><button class="item" data-a="bot" data-v="${n.id}">${botFace(n.id)}<span class="grow"><b>${esc(botName(n))} <span class="soft num">${n.rating}</span></b><small class="cut">${esc(botBio(n))}</small></span>${icon("right", "soft")}</button></div>
-    <div class="duo"><button class="tile" data-a="rated">${icon("puzzle")}<b>${t("Puzzles")}</b><span class="num">${t("Rating {n}", { n: p.puzzle })}</span></button><button class="tile" data-a="rush">${icon("bolt")}<b>${t("Puzzle rush")}</b><span class="num">${p.rush["3"] ? t("Best {n}", { n: p.rush["3"] }) : t("Three strikes, three minutes")}</span></button></div>
+    <div class="duo"><button class="tile" data-a="rated">${pieceImg(rank(p.puzzle).piece, "w", "art")}<b>${t("Puzzles")}</b><span class="num">${t(rank(p.puzzle).name)}, ${p.puzzle}</span></button><button class="tile" data-a="rush">${icon("bolt", "art")}<b>${t("Puzzle rush")}</b><span class="num">${p.rush["3"] ? t("Best {n}", { n: p.rush["3"] }) : t("Three strikes, three minutes")}</span></button></div>
     <div class="head"><h2>${t("Recent games")}</h2>${store.games.length > 4 ? `<button data-a="all">${t("See all")}</button>` : ""}</div>
     ${store.games.length ? `<div class="list">${store.games.slice(0, 4).map(gameRow).join("")}</div>` : `<p class="soft" style="padding:0 2px">${t("Games you finish show up here, ready to review.")}</p>`}
   </div>`;
   dailyPuzzle().then((d) => { const s = setup(d), el = root.querySelector("#dm"); if (el) { el.innerHTML = miniBoard(s.fen, s.side === "b"); if (!done) root.querySelector("#dt").textContent = t(s.side === "w" ? "White to move" : "Black to move"); } }).catch(() => {});
-  acts(root, { resume: () => go("game", { resume: true }), daily: () => go("puzzle", { mode: "daily" }), play: () => toTab("bots"), bot: (v) => go("setup", { bot: v }), rated: () => go("puzzle", { mode: "rated" }), rush: () => toTab("puzzles"), all: () => toTab("games"), game: (v) => go("review", { id: v }) });
+  acts(root, { you: () => toTab("you"), stats: () => go("stats"), resume: () => go("game", { resume: true }), daily: () => go("puzzle", { mode: "daily" }), play: () => toTab("bots"), bot: (v) => go("setup", { bot: v }), rated: () => go("puzzle", { mode: "rated" }), rush: () => toTab("puzzles"), all: () => toTab("games"), game: (v) => go("review", { id: v }) });
 }
 
 export function games(root) {

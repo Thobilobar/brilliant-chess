@@ -3,9 +3,8 @@
 
 /* ---------- Pieces ---------- */
 export const PIECE_SETS = {
-  club:   { name: "Club",   w: ["#fbf7ec", "#ddd5c1", "#42404d"], b: ["#4b5068", "#343849", "#12141d"] },
-  walnut: { name: "Walnut", w: ["#f6dfb4", "#dcb87c", "#5b3a1c"], b: ["#8a5533", "#6a3d22", "#2a150a"] },
-  marble: { name: "Marble", w: ["#ffffff", "#d5deea", "#51617a"], b: ["#2e8177", "#1f6059", "#0c2d2a"] },
+  staunton: { name: "Tournament", raster: true }, wood: { name: "Boxwood", raster: true }, stone: { name: "Marble", raster: true }, metal: { name: "Metal", raster: true },
+  club:   { name: "Flat",   w: ["#fbf7ec", "#ddd5c1", "#42404d"], b: ["#4b5068", "#343849", "#12141d"] },
   ink:    { name: "Ink",    w: ["#ffffff", "#ffffff", "#15171f"], b: ["#23262f", "#23262f", "#000000"] },
 };
 const BODY = {
@@ -23,12 +22,22 @@ const BODY = {
        shade: "M59 33c12-6 26 0 26 13 0 9-8 13-12 18-2 4-1 8 3 12 2 2 3 4 3 6v4H58c4-8 3-15 1-23 9-6 10-20 0-30Z", line: "M27 64c15-4 31-4 46 0M24 76h52M50 61c-1-11-4-21-9-28M50 61c1-11 4-21 9-28" },
 };
 export function pieceSVG(type, color, set = "club") {
-  const [fill, shade, ink] = (PIECE_SETS[set] || PIECE_SETS.club)[color], p = BODY[type];
+  const [fill, shade, ink] = (PIECE_SETS[set]?.w ? PIECE_SETS[set] : PIECE_SETS.club)[color], p = BODY[type];
   const inner = color === "b" ? "#fff" : ink, op = color === "b" ? 0.5 : 0.75;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 3 92 92"><path d="${p.out}" fill="${fill}"/><path d="${p.shade}" fill="${shade}"/><path d="${p.line}" fill="none" stroke="${inner}" stroke-opacity="${op}" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>${(p.dot || []).map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${inner}" fill-opacity="${color === "b" ? 0.85 : 0.9}"/>`).join("")}<path d="${p.out}" fill="none" stroke="${ink}" stroke-width="3.600" stroke-linejoin="round"/></svg>`;
 }
 const uri = (svg) => `data:image/svg+xml,${encodeURIComponent(svg)}`;
 const cache = new Map();
+/* The 3D sets are pictures rendered by tools/pieces3d. They are unpacked once into in-memory files,
+ * which the browser draws faster than long data: addresses. */
+const unpack = (b64) => { const s = atob(b64), a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return URL.createObjectURL(new Blob([a], { type: "image/webp" })); };
+export async function loadPieces(set) {
+  if (!PIECE_SETS[set]?.raster || cache.has("kw" + set)) return;
+  const d = (await import(`./pieces/${set}.js`)).default; for (const [k, v] of Object.entries(d)) cache.set(k + set, unpack(v));
+  await Promise.all(Object.keys(d).map((k) => { const i = new Image(); i.src = cache.get(k + set); return i.decode().catch(() => {}); })); // no flicker on the first board
+}
+export const boardImages = {};
+export async function loadBoard(name) { if (["tournament", "wood", "stone"].includes(name)) boardImages[name] ||= unpack((await import(`./boards/${name}.js`)).default); }
 export function pieceURL(type, color, set) {
   const k = type + color + set;
   if (!cache.has(k)) cache.set(k, uri(pieceSVG(type, color, set)));
@@ -123,7 +132,7 @@ const I = {
   flame: '<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3.500 2-4.500.500 1.500 1.300 2 2 2C10 8 10.500 5 12 3Z" fill="currentColor"/>',
   target: '<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/>',
   calendar: '<rect x="4" y="5.500" width="16" height="14.500" rx="2"/><path d="M4 10.500h16M8.500 3v4M15.500 3v4"/>',
-  star: '<path d="m12 3.500 2.600 5.500 6 .700-4.400 4.100 1.200 6L12 16.800l-5.400 3 1.200-6-4.400-4.100 6-.700Z" fill="currentColor"/>', globe: '<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17"/>', lock: '<rect x="5" y="10.500" width="14" height="9.500" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500M12 14.500v2"/>',
+  crown: '<path d="M4 18.500h16M4.500 15.500 3 7l5 4 4-6.500L16 11l5-4-1.500 8.500Z" fill="currentColor"/>', chart: '<path d="M5 20V11M12 20V4M19 20v-6" stroke-width="3.500"/>', star: '<path d="m12 3.500 2.600 5.500 6 .700-4.400 4.100 1.200 6L12 16.800l-5.400 3 1.200-6-4.400-4.100 6-.700Z" fill="currentColor"/>', globe: '<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17"/>', lock: '<rect x="5" y="10.500" width="14" height="9.500" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500M12 14.500v2"/>',
   search: '<circle cx="10.500" cy="10.500" r="6"/><path d="m15 15 5 5"/>', cloud: '<path d="M7.500 18.500a4 4 0 0 1-.500-8 5.500 5.500 0 0 1 10.500 1 3.500 3.500 0 0 1 0 7Z"/>',
   download: '<path d="M12 4v11M8 11.500l4 4 4-4M5 20h14"/>', trash: '<path d="M5 7h14M9.500 7V4.500h5V7M7 7l1 13h8l1-13"/>', copy: '<rect x="8.500" y="8.500" width="11" height="11" rx="2"/><path d="M15.500 5.500v-1h-11v11h1"/>',
   board: '<path d="M4 4h16v16H4zM4 9.300h16M4 14.600h16M9.300 4v16M14.600 4v16"/>', handshake: '<path d="M3 8.500 7 6l5 2 5-2 4 2.500M3 15l4 1 4 3 6-3 4-1M7.500 12.500l4-3.500 6.500 6"/>', ad: '<rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="M10 9.500v5l4.500-2.500Z" fill="currentColor"/>', phone: '<rect x="7" y="3" width="10" height="18" rx="2.500"/><path d="M11 18h2"/>', info: '<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5M12 8v.1"/>',

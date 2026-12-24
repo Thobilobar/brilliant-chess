@@ -2,12 +2,12 @@
 import { Chess } from "../../vendor/chess.js";
 import { acts, $, icon, bar, sheet, closeSheet, pieceImg, streakBadge, toast, clock } from "../ui.js";
 import * as store from "../store.js"; import * as tg from "../tg.js"; import { t as tr } from "../i18n.js"; import * as ads from "../ads.js"; import { go, back } from "../nav.js";
-import { Board } from "../board.js"; import { CONFIG } from "../config.js"; import { play, moveSound } from "../sound.js"; import { nextPuzzle, puzzleById, dailyPuzzle, setup, THEMES, themeName } from "../puzzles.js"; import { split } from "../review.js";
+import { Board } from "../board.js"; import { CONFIG } from "../config.js"; import { play, moveSound } from "../sound.js"; import { nextPuzzle, puzzleById, dailyPuzzle, setup, THEMES, themeName } from "../puzzles.js"; import { split } from "../review.js"; import { rank, RANKS } from "./stats.js";
 
 export function puzzles(root) {
   const p = store.profile, pct = p.puzzleDone ? Math.round((p.puzzleRight / p.puzzleDone) * 100) + "%" : "–", R = [["3", tr("{n} minutes", { n: 3 })], ["5", tr("{n} minutes", { n: 5 })], ["s", tr("No clock")]];
   root.innerHTML = `<div class="scroll stack"><div class="row"><h1 class="grow">${tr("Puzzles")}</h1>${streakBadge()}</div>
-    <div class="row" style="align-items:flex-end;justify-content:space-between"><div><p class="rate num">${p.puzzle}</p><span class="soft">${tr("Puzzle rating")}</span></div><div style="text-align:right" class="soft num">${p.puzzleDone ? `${tr("{n} solved, {p} first try", { n: p.puzzleRight, p: pct })}<br>${tr("Best run {n}", { n: p.runBest })}` : tr("Your first ten puzzles find your level")}</div></div>
+    <div class="rankcard">${pieceImg(rank(p.puzzle).piece, "w", "art")}<div class="grow"><div class="row"><b class="grow" style="font-size:19px">${tr(rank(p.puzzle).name)}</b><span class="rate num">${p.puzzle}</span></div><div class="prog"><i style="transform:scaleX(${rank(p.puzzle).part})"></i></div><p class="soft num" style="font-size:14px;margin-top:6px">${rank(p.puzzle).next ? tr("Next rank at {n}", { n: rank(p.puzzle).next }) : tr("Highest rank")}</p></div></div><div class="ladder">${RANKS.map(([k, , r]) => `<span class="${p.puzzle >= r ? "got" : ""}">${pieceImg(k, "w")}</span>`).join("")}</div><div class="soft num" style="text-align:center">${p.puzzleDone ? `${tr("{n} solved, {p} first try", { n: p.puzzleRight, p: pct })}<br>${tr("Best run {n}", { n: p.runBest })}` : tr("Your first ten puzzles find your level")}</div>
     <button class="btn gold big" data-a="rated">${tr("Solve puzzles")}</button>
     <button class="btn" data-a="daily">${icon("calendar")}${p.daily.last === store.dayKey() ? tr("Replay today's puzzle") : tr("Daily puzzle")}</button>
     <h2 style="margin-top:26px">${tr("Puzzle rush")}</h2><p class="soft" style="margin-top:4px">${tr("They get harder as you go. Three misses and it ends.")}</p>
@@ -42,17 +42,19 @@ function solver(board, on, quick = false) {
 export function puzzle(root, { mode, theme, id, list: queue }) {
   let p, failed, helped, finished = false, hint = 0, dead = false, delta = 0; const P = store.profile;
   root.classList.add("play");
-  root.innerHTML = `${bar(tr(mode === "daily" ? "Daily puzzle" : mode === "theme" ? themeName(theme) : mode === "list" ? "Missed puzzles" : "Puzzles"), '<span class="ib num" style="width:64px;font-weight:800;color:var(--text)" id="rt"></span>')}<div class="mid"><div id="bd"></div><div class="panel"></div></div><div class="tools"></div>`;
+  root.innerHTML = `${bar(tr(mode === "daily" ? "Daily puzzle" : mode === "theme" ? themeName(theme) : mode === "list" ? "Missed puzzles" : "Puzzles"), '<span class="ib num" style="width:64px;font-weight:800;color:var(--text)" id="rt"></span>')}<div class="mid pz"><div class="panel"></div><div id="bd"></div><div class="trail"></div></div><div class="tools"></div>`;
   const panel = $(".panel", root), tools = $(".tools", root);
   const board = new Board($("#bd", root), { can: (c) => !s.locked && !finished && c === s.side, onMove: (m) => { hint = 0; s.move(m); } });
   const ask = (h, t, c = "", pic = "") => { h = tr(h); t = tr(t); panel.className = "panel " + c; panel.innerHTML = `<div class="ask">${pic || pieceImg("k", s.side || "w")}<div class="grow"><h2>${h}</h2><span class="soft">${t}</span></div></div>`; };
   const buttons = (l) => { tools.innerHTML = l.map(([a, i, t, hot]) => `<button data-a="${a}" class="${hot ? "hot" : ""}">${icon(i)}${tr(t)}</button>`).join(""); };
   const live = () => buttons([["hint", "hint", "Hint"], ["show", "target", "Solution"], ["skip", "right", mode === "daily" ? "Leave" : "Skip"]]);
   const rate = () => { $("#rt", root).textContent = mode === "daily" ? "" : P.puzzle; };
+  /* Under the board: how this sitting is going, and the climb to the next rank. */
+  const past = [], trail = () => { const r = rank(P.puzzle); $(".trail", root).innerHTML = `<div class="runs">${past.slice(-8).map((x) => `<span class="${x.won ? "up" : "dn"}">${icon(x.won ? "check" : "close")}<b class="num">${x.d > 0 ? "+" + x.d : x.d < 0 ? "−" + -x.d : ""}</b></span>`).join("")}${mode === "daily" ? "" : "<span></span>".repeat(Math.max(0, 8 - past.length))}</div>${mode === "rated" || mode === "theme" ? `<div class="climb">${pieceImg(r.piece, "w")}<div class="grow"><p class="row"><b class="grow">${tr(r.name)}</b><span class="soft num">${r.next ? tr("Next rank at {n}", { n: r.next }) : tr("Highest rank")}</span></p><div class="prog"><i style="transform:scaleX(${r.part})"></i></div></div></div>` : ""}`; };
   const score = (won) => {
     store.markSeen(p.id); P.puzzleDone++; if (won) P.puzzleRight++;
-    if (mode === "rated" || mode === "theme") { delta = store.elo(P.puzzle, p.rating, won ? 1 : 0, P.puzzleDone < 20 ? 48 : 20); if (won) delta = Math.max(1, delta); else delta = Math.min(-1, delta); P.puzzle = Math.max(100, P.puzzle + delta); P.puzzleBest = Math.max(P.puzzleBest, P.puzzle); P.run = won ? P.run + 1 : 0; P.runBest = Math.max(P.runBest, P.run); }
-    store.saveProfile(); rate();
+    if (mode === "rated" || mode === "theme") { delta = store.elo(P.puzzle, p.rating, won ? 1 : 0, P.puzzleDone < 20 ? 48 : 20); if (won) delta = Math.max(1, delta); else delta = Math.min(-1, delta); P.puzzle = Math.max(100, P.puzzle + delta); P.puzzleBest = Math.max(P.puzzleBest, P.puzzle); P.run = won ? P.run + 1 : 0; P.runBest = Math.max(P.runBest, P.run); P.days[store.dayKey()] = P.puzzle; }
+    past.push({ won, d: delta }); store.saveProfile(); rate(); trail();
   };
   const s = solver(board, {
     ready: (side) => { finished = false; failed = helped = false; delta = 0; hint = 0; ask(side === "w" ? "White to move" : "Black to move", "Find the best move."); live(); },
@@ -72,7 +74,7 @@ export function puzzle(root, { mode, theme, id, list: queue }) {
     try { p = mode === "daily" ? await dailyPuzzle() : mode === "single" ? (await puzzleById(id)) || (await nextPuzzle(P.puzzle)) : mode === "list" ? await puzzleById(queue.shift()) : await nextPuzzle(P.puzzle, { theme }); if (!dead) s.load(p); }
     catch { if (!dead) { ask("Puzzles are not downloaded yet", "Connect once and they stay on your phone.", "no", icon("cloud")); buttons([["skip", "undo", "Try again", 1]]); } }
   }
-  rate(); load();
+  rate(); trail(); load();
   acts(root, { back: () => back(), skip: () => { if (mode === "daily" && !finished && p) return back(); if (mode === "list" && !queue.length) return back(); if (p && !finished && !failed && !helped) store.markSeen(p.id); s.stop(); load(); }, more: () => go("puzzle", { mode: "rated" }, true),
     again: () => { finished = false; s.again(); failed = true; }, look: () => go("review", { fen: setup(p).fen, flip: s.side === "b" }), share: () => tg.share(tr(s.side === "w" ? "Can you solve this one? White to move, rated {n}." : "Can you solve this one? Black to move, rated {n}.", { n: p.rating }), "p_" + p.id),
     hint: async () => { if (s.locked || finished) return; if (hint) { board.setArrows([{ from: s.next.slice(0, 2), to: s.next.slice(2, 4), color: "#4a86e0" }]); return; } if (!(await ads.gate("hint"))) return; hint = 1; helped = true; board.setMarks([[s.next.slice(0, 2), "hint"]]); ask("Move this piece", "Tap Hint again to see where. This one won't change your rating."); },
