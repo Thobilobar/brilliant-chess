@@ -8,7 +8,7 @@ export const write = (k, v) => { v = structuredClone(v); mem.set(k, v); vault.pu
 export const drop = (k) => { mem.delete(k); vault.put(k, undefined); };
 export const settled = vault.idle;
 
-const SETTINGS = { at: 0, lang: "auto", theme: "auto", accent: "gold", look: 0, board: "tournament", pieces: "staunton", sound: true, haptics: true, coords: true, legal: true, autoQueen: false, premove: true, depth: "standard", fullscreen: true, speech: true };
+const SETTINGS = { at: 0, lang: "auto", theme: "auto", accent: "gold", look: 0, board: "tournament", pieces: "staunton", sound: true, haptics: true, coords: true, legal: true, autoQueen: false, premove: true, depth: "standard", fullscreen: true, speech: true, shareName: true };
 const PROFILE = { v: 1, at: 0, since: 0, level: "", bot: 800, botGames: 0, puzzle: 800, puzzleDone: 0, puzzleRight: 0, puzzleBest: 800, run: 0, runBest: 0, rush: {}, daily: { last: "", streak: 0, best: 0 }, w: 0, l: 0, d: 0, beaten: {}, crowns: {}, days: {} };
 const ONE_OF = { theme: ["auto", "dark", "light"], accent: ["gold", "telegram"], lang: ["auto", "en", "ru", "fa", "ar", "es"], board: ["tournament", "wood", "stone", "harbour", "green", "walnut", "slate", "plum", "clay"], pieces: ["staunton", "wood", "stone", "metal", "club", "ink"], depth: ["quick", "standard", "deep"], level: ["", "new", "casual", "club", "strong"] };
 const int = (v, lo, hi) => (Number.isFinite(v) && v >= lo && v <= hi ? Math.round(v) : null);
@@ -36,7 +36,7 @@ function cleanProfile(v) {
   o.days = {}; for (const [k, n] of Object.entries(v.days || {}).slice(-90)) if (/^\d{4}-\d\d-\d\d$/.test(k) && int(n, 100, 4000)) o.days[k] = n; // puzzle rating at the end of each day
   return o;
 }
-const RESULTS = ["1-0", "0-1", "1/2-1/2", "*"], REASONS = ["", "mate", "resign", "time", "stalemate", "repetition", "material", "fifty", "agreed"], FEN = /^([rnbqkpRNBQKP1-8]{1,8}\/){7}[rnbqkpRNBQKP1-8]{1,8} [wb] (-|[KQkq]{1,4}) (-|[a-h][36]) \d{1,3} \d{1,4}$/;
+const RESULT1 = ["w", "d", "l"], RESULTS = ["1-0", "0-1", "1/2-1/2", "*"], REASONS = ["", "mate", "resign", "time", "stalemate", "repetition", "material", "fifty", "agreed"], FEN = /^([rnbqkpRNBQKP1-8]{1,8}\/){7}[rnbqkpRNBQKP1-8]{1,8} [wb] (-|[KQkq]{1,4}) (-|[a-h][36]) \d{1,3} \d{1,4}$/;
 const text = (s, n) => (typeof s === "string" ? s.replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g, "").slice(0, n) : "");
 /** Rebuilds a game record field by field, or returns null if it is not one. */
 export function cleanGame(g) {
@@ -45,6 +45,7 @@ export function cleanGame(g) {
   const o = { id: g.id, ts: g.ts, mode: g.mode === "bot" ? "bot" : "import", color: g.color === "b" ? "b" : "w", moves: g.moves.trim(), result: g.result, reason: REASONS.includes(g.reason) ? g.reason : "", assist: g.assist === true, coach: g.coach === true, white: who(g.white), black: who(g.black) };
   if (typeof g.bot === "string" && /^[a-z]{2,12}$/.test(g.bot)) o.bot = g.bot; else if (o.mode === "bot") return null;
   if (g.tc && int(g.tc.base, 1, 1e5) !== null) o.tc = { base: int(g.tc.base, 1, 1e5), inc: int(g.tc.inc, 0, 600) ?? 0 }; else o.tc = null;
+  if (g.vs && RESULT1.includes(g.vs.result) && int(g.vs.moves, 0, 1295) !== null) o.vs = { name: text(g.vs.name, 24), moves: int(g.vs.moves, 0, 1295), result: g.vs.result };
   if (g.startFen) { if (!FEN.test(g.startFen)) return null; o.startFen = g.startFen; }
   if (int(g.after, 100, 4000)) o.after = g.after; if (g.opening) o.opening = text(g.opening, 80); if (g.acc) o.acc = { w: num(g.acc.w), b: num(g.acc.b) };
   if (o.tc && g.left) o.left = { w: int(g.left.w, 0, 1e9) ?? o.tc.base * 1000, b: int(g.left.b, 0, 1e9) ?? o.tc.base * 1000 };

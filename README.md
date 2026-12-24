@@ -15,7 +15,7 @@ Double-click **`Start preview.cmd`** (needs [Node.js](https://nodejs.org) 22 or 
    ```powershell
    git init -b main
    git add -A
-   git commit -m "Brilliant Chess 1.3.0"
+   git commit -m "Brilliant Chess 1.4.0"
    git remote add origin https://github.com/thobilobar/brilliant-chess.git
    git push -u origin main
    ```
@@ -26,13 +26,13 @@ If you choose another name or account, change `sourceUrl` in `docs/js/config.js`
 
 ## Then: put it on Telegram
 
-1. In [@BotFather](https://t.me/BotFather) send `/newbot`, then a name and a username ending in `bot`. Keep the token private: this app does not need it, and it must never go into this repository.
+1. In [@BotFather](https://t.me/BotFather) send `/newbot`, then a name and a username ending in `bot`. Keep the token private: it must never go into this repository. Only optional picture sharing uses it, as a Cloudflare secret (`worker/README.md`).
 2. `/mybots`, your bot, **Bot Settings, Configure Mini App, Enable Mini App**, and send the Pages address.
 3. **Bot Settings, Menu Button**, send the same address and a label such as `Play`.
 4. Set the picture (`docs/assets/icon-512.png`), description and privacy policy (`https://thobilobar.github.io/brilliant-chess/privacy.html`) in the bot's settings.
 5. Put the bot's username (no @) in `botUsername` in `docs/js/config.js`, then run `Publish.cmd`. Share links now open the app: `https://t.me/<bot>?startapp`.
 
-Links can point somewhere: `?startapp=daily`, `?startapp=rush`, `?startapp=bot_kofi`.
+Links can point somewhere: `?startapp=daily`, `?startapp=rush`, `?startapp=bot_kofi`. Shared challenges and whole games travel inside the link itself (`docs/js/link.js`).
 
 ## Every update after that
 
@@ -49,6 +49,7 @@ If you push by hand, run `node tools/build.mjs` first. Phones check every file a
 | `docs/js/maia-net.js` | Runs the Maia human-play networks in plain JavaScript |
 | `docs/js/review.js` | Move grading, accuracy, explanations |
 | `docs/js/tg.js` | Everything Telegram: name, photo, theme, haptics, back button, cloud backup, stories |
+| `docs/js/share.js`, `card.js`, `link.js` | Share sheet, the drawn pictures, and what a link carries |
 | `docs/js/vault.js`, `store.js` | Encrypted saves, and the checks applied to everything read back |
 | `docs/js/i18n.js`, `tools/phrases-*.txt` | Languages. Edit the .txt files, then build |
 | `docs/js/board.js` | The board |

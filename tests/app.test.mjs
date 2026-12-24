@@ -25,3 +25,12 @@ test("the published hashes match the files", async () => {
   const { createHash } = await import("node:crypto"), sw = fs.readFileSync(file("sw.js"), "utf8"), core = JSON.parse(sw.match(/const core = (.*);/)[1]), pack = JSON.parse(sw.match(/const pack = (.*);/)[1]);
   for (const [f, h] of Object.entries({ ...core, ...pack })) { let b = fs.readFileSync(file(f)); if (/\.(js|css|html|json|txt|svg|webmanifest)$/.test(f)) b = Buffer.from(b.toString().replace(/\r\n/g, "\n")); assert.equal(createHash("sha256").update(b).digest("hex"), h, f + ": run node tools/build.mjs"); }
 });
+test("shared links survive the trip and reject tampering", async () => {
+  const { pack, unpack } = await import("../docs/js/link.js"); const mk = (moves, o = {}) => ({ bot: "stockfish", color: "w", result: "1-0", reason: "mate", moves, tc: { base: 300, inc: 3 }, white: { rating: 912 }, black: { rating: 1 }, ...o });
+  const c = pack.challenge(mk("e2e4 e7e5 f1c4"), "Дмитрий Александрович Константинопольский"); assert.ok(c.length <= 64, c.length); assert.match(c, /^[\w-]+$/); const u = unpack(c); assert.equal(u.bot, "stockfish"); assert.equal(u.tc, "300+3"); assert.equal(u.moves, 2); assert.match(u.name, /^Дмитрий/);
+  assert.equal(unpack(pack.challenge(mk("e2e4"), "محمد")).name, "محمد"); assert.equal(unpack(pack.challenge(mk("e2e4"), "<b>x</b> t.me/spam @y")).name.match(/[<>@/.]/), null); assert.equal(unpack(pack.challenge(mk("e2e4"), "")).name, "");
+  const { Chess } = await import("../docs/vendor/chess.js"); let seed = 5; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let k = 0; k < 40; k++) { const g = new Chess(), l = []; while (!g.isGameOver() && l.length < 240) { const m = g.moves({ verbose: true }), x = m[(rnd() * m.length) | 0]; l.push(x.lan); g.move(x.san); } const s = pack.game(mk(l.join(" ")), "Thobi"); assert.ok(s.length < 445); const r = unpack(s); assert.equal(r.moves, l.join(" ")); assert.equal(r.rating, 912); assert.equal(unpack(s.slice(0, -5)), null, "cut short"); assert.equal(unpack(s.slice(0, 40) + (s[40] === "A" ? "B" : "A") + s.slice(41)), null); }
+  assert.deepEqual(unpack(pack.rush("3", 27, "Ana")), { kind: "beat", rush: "3", score: 27, name: "Ana" }); assert.equal(unpack(pack.puzzle("00-aB", "Ana")).id, "00-aB");
+  for (const bad of ["", "x", "c1", "g1", "c1ww0010" + "3xyz", "<script>", "bot_nobody", "p_", "a".repeat(600), null]) assert.equal(unpack(bad), null);
+});

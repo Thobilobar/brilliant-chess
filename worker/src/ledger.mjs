@@ -9,6 +9,7 @@ export const config = (env) => {
   return {
     providers: [["adsgram", env.ADSGRAM_ENABLED === "true" && secret(env.ADSGRAM_CALLBACK_SECRET)], ["monetag", env.MONETAG_ENABLED === "true" && secret(env.MONETAG_CALLBACK_SECRET)], ["onclicka", env.ONCLICKA_ENABLED === "true"]].filter((p) => p[1]).map((p) => p[0]),
     dailyLimit: n(env.DAILY_LIMIT, 12, 1, 60), cooldownMs: n(env.COOLDOWN_SECONDS, 45, 20, 3600) * 1000, windowMs: 600000, lateMs: 48 * 3600000,
+    dailyShares: n(env.DAILY_SHARES, 40, 1, 200),
     clientOnlyDaily: 1, // OnClickA has no server callback, so its rewards are capped hard
   };
 };
@@ -18,7 +19,7 @@ export function transition(s, action, input, now, cfg) {
   const lane = action === "callback" ? "callback" : "client", b = (s.budget[lane] ||= { start: now, n: 0 });
   if (now - b.start >= 60000 || now < b.start) Object.assign(b, { start: now, n: 0 });
   if (++b.n > (lane === "callback" ? 30 : 60)) return no("Too many requests. Wait a moment.", "RATE_LIMIT", 429, { retryAfter: Math.ceil((b.start + 60000 - now) / 1000) });
-  const day = new Date(now).toISOString().slice(0, 10); if (s.day !== day) Object.assign(s, { day, grants: 0, clientGrants: 0 });
+  const day = new Date(now).toISOString().slice(0, 10); if (s.day !== day) Object.assign(s, { day, grants: 0, clientGrants: 0, shares: 0 });
   s.attempts = s.attempts.filter((a) => a.createdAt > now - 7 * 864e5).slice(-120);
   for (const a of s.attempts) if (a.status === "pending" && now > a.expiresAt) a.status = "expired";
   const count = (p, k) => { ((s.metrics[p] ||= {})[k] = (s.metrics[p][k] || 0) + 1); };
@@ -32,6 +33,7 @@ export function transition(s, action, input, now, cfg) {
   const usable = (p) => p !== "onclicka" || s.clientGrants < cfg.clientOnlyDaily;
   const select = (a, p, id) => { a.provider = p; a.tried.push(p); a.deliveryId = id; a.showUntil = now + cfg.windowMs; a.expiresAt = now + (p === "monetag" ? cfg.lateMs : cfg.windowMs); count(p, "requested"); };
 
+  if (action === "share") { if ((s.shares || 0) >= cfg.dailyShares) return no("You have shared a lot today. Try again tomorrow.", "SHARE_LIMIT", 429); s.shares = (s.shares || 0) + 1; return out({ ok: true }); }
   if (action === "totals") return out({ totals: s.totals, left: Math.max(0, cfg.dailyLimit - s.grants) });
   if (action === "begin") {
     if (!Object.hasOwn(KINDS, input.kind)) return no("Unknown reward.", "INVALID", 400);

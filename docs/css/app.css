@@ -137,3 +137,9 @@ textarea, input[type=text] { width: 100%; background: var(--card); border: 2px s
 .wait { color: #fff; font-weight: 700; } .pretend { position: fixed; inset: 0; z-index: 90; background: #14324a; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; } .pretend b { font-size: 26px; } .pretend strong { font-size: 54px; }
 @media (max-height: 640px) { .vs .face { width: 56px; height: 56px; } .over h1 { font-size: 25px; } .band { padding-block: 13px 11px; } .sheet.over > * + * { margin-top: 8px; } .over .btn.big { min-height: 54px; } }
 .vs { direction: ltr; }
+
+/* sharing */
+.shot { display: grid; place-items: center; min-height: min(38vh, 330px); } .shot img { width: min(38vh, 330px, 100%); aspect-ratio: 1; border-radius: 18px; background: var(--card); box-shadow: 0 8px 26px rgba(0, 0, 0, .35); } .shot img:not([src]) { visibility: hidden; }
+.trio3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } .trio3 .btn, .share .duo .btn { flex-direction: column; gap: 4px; font-size: 14px; padding: 8px 6px 11px; } .namer { display: flex; align-items: center; width: 100%; padding: 6px 4px; font-weight: 700; text-align: start; }
+.duel { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 800; background: var(--card); border-radius: 14px; padding: 9px 12px; } .duel .i { color: var(--accent); width: 20px; height: 20px; } .peek { width: min(56vw, 240px); margin-inline: auto; } .foot.row { gap: 10px; } .btn.square { width: 64px; flex: none; padding: 8px 0 11px; }
+.bubble { background: #dcf3d0; color: #14251a; border-radius: 18px 18px 5px 18px; padding: 12px 15px; font-weight: 600; } .bubble b { display: block; margin-top: 6px; color: #2268b0; font-size: 14px; }

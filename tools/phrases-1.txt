@@ -94,11 +94,9 @@ Rating {n} | Рейтинг {n} | رتبه {n} | التصنيف {n} | Puntuació
 Game review | Разбор партии | مرور بازی | مراجعة المباراة | Análisis de partida
 Rematch | Реванш | بازی دوباره | مباراة ثأر | Revancha
 New opponent | Новый соперник | حریف جدید | خصم جديد | Otro rival
-Post to your story | Добавить в историю | گذاشتن در استوری | انشر في قصتك | Publicar en tu historia
 Share result | Поделиться результатом | اشتراک نتیجه | شارك النتيجة | Compartir resultado
 I beat {bot} ({r}) in {n} moves on {app}. Your turn? | one=Победа над соперником {bot} ({r}) за {n} ход в {app}. Теперь вы?;;few=Победа над соперником {bot} ({r}) за {n} хода в {app}. Теперь вы?;;other=Победа над соперником {bot} ({r}) за {n} ходов в {app}. Теперь вы? | من {bot} ({r}) را در {n} حرکت در {app} بردم. نوبت توست؟ | هزمت {bot} ({r}) في {n} نقلة على {app}. دورك؟ | Le gané a {bot} ({r}) en {n} jugadas en {app}. ¿Te animas?
 I'm taking on {bot} ({r}) on {app}. Can you beat them? | Играю против {bot} ({r}) в {app}. Сможете победить? | دارم با {bot} ({r}) در {app} بازی می‌کنم. تو می‌توانی ببری؟ | أتحدى {bot} ({r}) على {app}. هل تستطيع الفوز؟ | Estoy jugando contra {bot} ({r}) en {app}. ¿Puedes ganarle?
-I beat {bot} ({r}) on {app} | Победа над {bot} ({r}) в {app} | من {bot} ({r}) را در {app} بردم | هزمت {bot} ({r}) على {app} | Le gané a {bot} ({r}) en {app}
 Leave this game? | Выйти из партии? | از بازی خارج می‌شوید؟ | مغادرة المباراة؟ | ¿Salir de la partida?
 Nothing has been played yet, so it will not count. | Ходов ещё не было, поэтому партия не засчитается. | هنوز حرکتی انجام نشده، پس حساب نمی‌شود. | لم تُلعب أي نقلة بعد، لذلك لن تُحتسب. | Aún no se ha jugado nada, así que no contará.
 Leave game | Выйти | خروج از بازی | مغادرة | Salir

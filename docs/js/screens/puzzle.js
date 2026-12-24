@@ -1,8 +1,8 @@
 /* Puzzles: rated, by theme, daily and rush. SPDX-License-Identifier: GPL-3.0-or-later */
 import { Chess } from "../../vendor/chess.js";
-import { acts, $, icon, bar, sheet, closeSheet, pieceImg, streakBadge, toast, clock, confirmSheet, sheetOpen } from "../ui.js";
+import { acts, esc, $, icon, bar, sheet, closeSheet, pieceImg, streakBadge, toast, clock, confirmSheet, sheetOpen } from "../ui.js";
 import * as store from "../store.js"; import * as tg from "../tg.js"; import { t as tr } from "../i18n.js"; import * as ads from "../ads.js"; import { go, back } from "../nav.js";
-import { Board } from "../board.js"; import { CONFIG } from "../config.js"; import { play, moveSound } from "../sound.js"; import { nextPuzzle, puzzleById, dailyPuzzle, setup, THEMES, themeName } from "../puzzles.js"; import { split } from "../review.js"; import { rank, RANKS } from "./stats.js";
+import { Board } from "../board.js"; import { CONFIG } from "../config.js"; import { play, moveSound } from "../sound.js"; import { nextPuzzle, puzzleById, dailyPuzzle, setup, THEMES, themeName } from "../puzzles.js"; import { split } from "../review.js"; import { sharePuzzle, shareRush, shareStreak } from "../share.js"; import { rank, RANKS } from "./stats.js";
 
 export function puzzles(root) {
   const p = store.profile, pct = p.puzzleDone ? Math.round((p.puzzleRight / p.puzzleDone) * 100) + "%" : "–", R = [["3", tr("{n} minutes", { n: 3 })], ["5", tr("{n} minutes", { n: 5 })], ["s", tr("No clock")]];
@@ -76,13 +76,13 @@ export function puzzle(root, { mode, theme, id, list: queue }) {
   }
   rate(); trail(); load();
   acts(root, { back: () => back(), skip: async () => { if (finished && (mode === "rated" || mode === "theme")) { await ads.pause("puzzle"); if (dead) return; } if (mode === "daily" && !finished && p) return back(); if (mode === "list" && !queue.length) return back(); if (p && !finished && !failed && !helped) store.markSeen(p.id); s.stop(); load(); }, more: () => go("puzzle", { mode: "rated" }, true),
-    again: () => { finished = false; s.again(); failed = true; }, look: () => go("review", { fen: setup(p).fen, flip: s.side === "b" }), share: () => tg.share(tr(s.side === "w" ? "Can you solve this one? White to move, rated {n}." : "Can you solve this one? Black to move, rated {n}.", { n: p.rating }), "p_" + p.id),
+    again: () => { finished = false; s.again(); failed = true; }, look: () => go("review", { fen: setup(p).fen, flip: s.side === "b" }), share: () => (mode === "daily" ? shareStreak(Math.max(1, P.daily.streak)) : sharePuzzle(p, setup(p), finished && !failed && !helped)),
     hint: async () => { if (s.locked || finished) return; if (hint) { board.setArrows([{ from: s.next.slice(0, 2), to: s.next.slice(2, 4), color: "#4a86e0" }]); return; } if (!(await ads.gate("hint"))) return; hint = 1; helped = true; board.setMarks([[s.next.slice(0, 2), "hint"]]); ask("Move this piece", "Tap Hint again to see where. This one won't change your rating."); },
     show: () => { if (s.locked || finished) return; if (!failed && !helped) { failed = true; if (mode !== "list" && mode !== "single") score(false); } ask("Solution", "Watch the line."); s.reveal(); } });
   return { destroy() { dead = true; s.stop(); } };
 }
 
-export function rush(root, { kind }) {
+export function rush(root, { kind, beat }) {
   const limit = { 3: 180, 5: 300, s: 0 }[kind], used = new Set(), missed = []; let gone = false, moving = false, revived = false, n = 0, bad = 0, t0 = 0, over = false, p, combo = 0, bonus = 0;
   root.classList.add("play");
   root.innerHTML = `${bar(tr("Puzzle rush"))}<div class="rushbar"><span class="t num" id="tm" dir="ltr"></span><div class="strikes">${icon("close").repeat(3)}</div><span class="t num" id="sc">0</span></div><div class="mid"><div id="bd"></div><div class="panel"><div class="ask"></div></div></div>`;
@@ -102,8 +102,8 @@ export function rush(root, { kind }) {
   }
   function finish(why) {
     if (over) return; over = true; ads.warm(); s.stop(); clearInterval(timer); tg.guardClose(false); const P = store.profile, best = P.rush[kind] || 0, rec = n > best; if (rec) P.rush[kind] = n; P.puzzleDone += n + bad; P.puzzleRight += n; store.saveProfile(); play(rec ? "win" : "draw"); tg.haptic(rec ? "success" : "warning");
-    sheet(`<h1>${tr(why)}</h1><p class="rate num" style="font-size:72px;margin:10px 0">${n}</p><p class="soft num">${rec ? tr("New personal best") : tr("Your best is {n}", { n: best })}${bonus > 2 ? `<br>${tr("Longest run {n}", { n: bonus })}` : ""}</p><button class="btn gold big" data-a="again">${tr("Play again")}</button>${missed.length ? `<button class="btn" data-a="miss">${tr("Go over the {n} you missed", { n: missed.length })}</button>` : ""}<button class="btn plain" data-a="share">${icon("share")}${tr("Challenge a friend")}</button>`,
-      { again: async () => { if (await ads.gate("rush")) { moving = true; closeSheet(); await ads.pause("rush"); if (gone) return; go("rush", { kind }, true); } }, miss: () => { closeSheet(); go("puzzle", { mode: "list", list: missed }, true); }, share: () => tg.share(tr("I solved {n} in Puzzle rush on {app}. Beat that!", { n, app: CONFIG.name }), "rush") }, { cls: "over", still: true, onClose: () => setTimeout(() => !gone && !moving && !sheetOpen() && back(true)) });
+    sheet(`<h1>${tr(why)}</h1><p class="rate num" style="font-size:72px;margin:10px 0">${n}</p>${beat ? `<p class="duel">${icon(n > beat.score ? "check" : "target")}<span>${n > beat.score ? tr("You did better than {name}!", { name: esc(beat.name || tr("A friend")) }) : tr("To beat: {name}, {n}", { name: esc(beat.name || tr("A friend")), n: beat.score })}</span></p>` : ""}<p class="soft num">${rec ? tr("New personal best") : tr("Your best is {n}", { n: best })}${bonus > 2 ? `<br>${tr("Longest run {n}", { n: bonus })}` : ""}</p><button class="btn gold big" data-a="again">${tr("Play again")}</button>${missed.length ? `<button class="btn" data-a="miss">${tr("Go over the {n} you missed", { n: missed.length })}</button>` : ""}<button class="btn plain" data-a="share">${icon("share")}${tr("Challenge a friend")}</button>`,
+      { again: async () => { if (await ads.gate("rush")) { moving = true; closeSheet(); await ads.pause("rush"); if (gone) return; go("rush", { kind, beat }, true); } }, miss: () => { closeSheet(); go("puzzle", { mode: "list", list: missed }, true); }, share: () => { moving = true; shareRush(kind, n, () => !gone && back(true)); } }, { cls: "over", still: true, onClose: () => setTimeout(() => !gone && !moving && !sheetOpen() && back(true)) });
   }
   const timer = setInterval(draw, 100); draw(); tg.guardClose(true); next(); acts(root, { back: () => back() });
   return { back() { if (over || !t0) return true; confirmSheet(tr("End this run?"), tr("Your score so far will be kept."), tr("End the run"), () => finish("Run ended")); return false; }, destroy() { gone = true; over = true; s.stop(); clearInterval(timer); tg.guardClose(false); } };

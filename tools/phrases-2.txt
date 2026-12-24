@@ -264,3 +264,54 @@ End this run? | Закончить забег? | این دور تمام شود؟
 Your score so far will be kept. | Текущий счёт сохранится. | امتیاز شما تا اینجا حفظ می‌شود. | ستُحفظ نتيجتك حتى الآن. | Se guardará tu puntuación hasta ahora.
 Run ended | Забег окончен | دور تمام شد | انتهت الجولة | Ronda terminada
 Hides your phone's own buttons, where Telegram allows it | Скрывает кнопки телефона, где Telegram это позволяет | دکمه‌های گوشی را پنهان می‌کند، هر جا تلگرام اجازه دهد | يخفي أزرار هاتفك حيث يسمح تيليجرام | Oculta los botones del teléfono donde Telegram lo permite
+Me | Я | من | أنا | Yo
+Challenge | Вызов | چالش | تحدٍّ | Reto
+Full game | Вся партия | کل بازی | المباراة كاملة | Partida completa
+Your friend gets the same opponent and tries to beat your result. | Друг сыграет с тем же соперником и попробует превзойти ваш результат. | دوستتان با همان حریف بازی می‌کند تا نتیجهٔ شما را بزند. | سيواجه صديقك الخصم نفسه ويحاول التفوق على نتيجتك. | Tu amigo juega contra el mismo rival e intenta superar tu resultado.
+Your friend can replay every move of this game. | Друг сможет просмотреть каждый ход этой партии. | دوستتان می‌تواند همهٔ حرکت‌های این بازی را ببیند. | يستطيع صديقك مشاهدة كل نقلات هذه المباراة. | Tu amigo podrá ver todas las jugadas de esta partida.
+Watch my game against {bot} ({r}). | Посмотрите мою партию: соперник {bot} ({r}). | بازی من با {bot} ({r}) را ببین. | شاهد مباراتي ضد {bot} ({r}). | Mira mi partida contra {bot} ({r}).
+Take the challenge | Принять вызов | قبول چالش | اقبل التحدي | Aceptar el reto
+Watch the game | Смотреть партию | تماشای بازی | شاهد المباراة | Ver la partida
+I beat {bot}! | Победа! Соперник: {bot} | {bot} را بردم! | هزمتُ {bot}! | ¡He ganado a {bot}!
+A draw with {bot} | Ничья. Соперник: {bot} | تساوی با {bot} | تعادل مع {bot} | Tablas con {bot}
+{bot} got me | {bot} победил меня | {bot} مرا برد | هزمني {bot} | {bot} me ha ganado
+Can you do it in fewer than {n} moves? | Сможете быстрее, чем за {n} (ходов)? | می‌توانی در کمتر از {n} حرکت ببری؟ | هل تفعلها بأقل من {n} نقلة؟ | ¿Puedes hacerlo en menos de {n} jugadas?
+Can you do better? | Сможете лучше? | تو بهتر بازی می‌کنی؟ | هل تفعل أفضل؟ | ¿Puedes hacerlo mejor?
+Can you beat {bot}? | Победите соперника {bot}? | می‌توانی {bot} را ببری؟ | هل تهزم {bot}؟ | ¿Puedes ganar a {bot}?
+I found it. Can you? | Решение найдено. А вы сможете? | من پیدایش کردم. تو چطور؟ | وجدتُها. وأنت؟ | Yo la encontré. ¿Y tú?
+Can you find the best move? | Найдёте лучший ход? | بهترین حرکت را پیدا می‌کنی؟ | هل تجد أفضل نقلة؟ | ¿Encuentras la mejor jugada?
+Beat my score | Побить рекорд | رکوردم را بزن | تجاوز نتيجتي | Supera mi marca
+Beat that! | Побейте! | اگر می‌توانی بزن! | تفوّق عليها! | ¡Supéralo!
+Daily puzzle streak: {d}. Join me? | Серия задач дня: {d}. Присоединяйтесь! | زنجیرهٔ معمای روز: {d}. تو هم بیا! | سلسلة لغز اليوم: {d}. هل تنضم إليّ؟ | Racha del problema diario: {d}. ¿Te apuntas?
+Solve today's puzzle | Решить задачу дня | حل معمای امروز | حُلّ لغز اليوم | Resolver el problema de hoy
+One puzzle a day, the same for everyone. | Одна задача в день, общая для всех. | هر روز یک معما، برای همه یکسان. | لغز واحد كل يوم، نفسه للجميع. | Un problema al día, el mismo para todos.
+{name} plays chess | {name} играет в шахматы | {name} شطرنج بازی می‌کند | {name} يلعب الشطرنج | {name} juega al ajedrez
+Come and play. | Сыграем? | بیا بازی کنیم. | تعال والعب. | Ven a jugar.
+Send in Telegram | Отправить в Telegram | ارسال در تلگرام | أرسل في تيليجرام | Enviar por Telegram
+Story | История | استوری | قصة | Historia
+Copy link | Ссылка | کپی پیوند | نسخ الرابط | Copiar enlace
+Picture | Картинка | تصویر | صورة | Imagen
+Show my first name | Показывать моё имя | نمایش نام کوچک من | إظهار اسمي الأول | Mostrar mi nombre
+Preparing… | Готовим… | در حال آماده‌سازی… | جارٍ التحضير… | Preparando…
+Shared | Отправлено | فرستاده شد | تمت المشاركة | Compartido
+The picture could not be saved. | Не удалось сохранить картинку. | تصویر ذخیره نشد. | تعذّر حفظ الصورة. | No se pudo guardar la imagen.
+A friend | Друг | یک دوست | صديق | Un amigo
+{name} sent you this puzzle | Эту задачу прислал(а) {name} | {name} این معما را برایتان فرستاد | أرسل إليك {name} هذا اللغز | {name} te ha enviado este problema
+{name} dares you | {name} бросает вызов | {name} شما را به چالش می‌کشد | {name} يتحداك | {name} te reta
+They solved {n} in Puzzle rush. Beat that! | Результат в блиц-задачах: {n}. Побейте! | در مسابقهٔ معما {n} معما حل کرد. بیشتر بزنید! | حلّ {n} في سباق الألغاز. تفوّق عليه! | Resolvió {n} en la contrarreloj. ¡Supéralo!
+Start | Начать | شروع | ابدأ | Empezar
+{name} challenges you | {name} вызывает вас | {name} شما را به چالش می‌کشد | {name} يتحداك | {name} te desafía
+{name} beat {bot} in {n} moves. Can you do it faster? | {name} побеждает: соперник {bot}, ходов: {n}. Сможете быстрее? | {name} در {n} حرکت {bot} را برد. سریع‌تر می‌توانید؟ | هزم {name} {bot} في {n} نقلة. هل تفعلها أسرع؟ | {name} ganó a {bot} en {n} jugadas. ¿Puedes hacerlo más rápido?
+{name} drew with {bot}. Can you win? | {name} и {bot}: ничья. Сможете победить? | {name} با {bot} مساوی کرد. شما می‌برید؟ | تعادل {name} مع {bot}. هل تفوز؟ | {name} hizo tablas con {bot}. ¿Puedes ganar?
+{name} lost to {bot}. Can you win? | {name} уступает сопернику {bot}. Сможете победить? | {name} به {bot} باخت. شما می‌برید؟ | خسر {name} أمام {bot}. هل تفوز؟ | {name} perdió contra {bot}. ¿Puedes ganar?
+Accept the challenge | Принять вызов | قبول چالش | اقبل التحدي | Aceptar el reto
+{name} shared a game | {name} делится партией | {name} یک بازی فرستاد | شارك {name} مباراة | {name} ha compartido una partida
+Against {bot}, {n} moves | Соперник: {bot}, ходов: {n} | مقابل {bot}، {n} حرکت | ضد {bot}، {n} نقلة | Contra {bot}, {n} jugadas
+You did better than {name}! | Ваш результат лучше, чем у {name}! | از {name} بهتر بودید! | تفوّقت على {name}! | ¡Lo has hecho mejor que {name}!
+To beat: {name}, {n} moves | Цель: {name}, ходов: {n} | هدف: {name}، {n} حرکت | الهدف: {name}، {n} نقلة | A superar: {name}, {n} jugadas
+Not this time. Try again? | Не в этот раз. Ещё попытка? | این بار نشد. دوباره؟ | ليس هذه المرة. تحاول مجددًا؟ | Esta vez no. ¿Otra vez?
+To beat: {name}, {n} | Цель: {name}, {n} | هدف: {name}، {n} | الهدف: {name}، {n} | A superar: {name}, {n}
+puzzles solved | решено задач | معمای حل‌شده | ألغاز محلولة | problemas resueltos
+you play White | вы играете белыми | شما سفید هستید | تلعب بالأبيض | juegas con blancas
+you play Black | вы играете чёрными | شما سیاه هستید | تلعب بالأسود | juegas con negras
+vs {bot} | Соперник: {bot} | مقابل {bot} | ضد {bot} | contra {bot}

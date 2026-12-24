@@ -1,6 +1,6 @@
 /* HTTP edge: origin check, Telegram identity, strict bodies, provider callbacks. SPDX-License-Identifier: GPL-3.0-or-later */
 import { timingSafeEqual } from "node:crypto";
-import { verifyTelegram } from "./telegram.mjs"; import { config } from "./ledger.mjs";
+import { verifyTelegram } from "./telegram.mjs"; import { config } from "./ledger.mjs"; import { shareCard, showCard } from "./cards.mjs";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i, UID = /^[1-9]\d{0,15}$/;
 const json = (d, status = 200, extra = {}) => new Response(JSON.stringify(d), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'", ...(d?.retryAfter ? { "Retry-After": String(d.retryAfter) } : {}), ...extra } });
 const same = (a, b) => /^[a-f0-9]{64}$/.test(a || "") && /^[a-f0-9]{64}$/.test(b || "") && timingSafeEqual(new TextEncoder().encode(a), new TextEncoder().encode(b));
@@ -11,7 +11,7 @@ async function body(req) {
   const v = JSON.parse(t + d.decode()); if (!v || typeof v !== "object" || Array.isArray(v)) throw Error("shape"); return v;
 }
 const FIELDS = { totals: [], begin: ["kind", "requestId"], fallback: ["attemptId", "deliveryId", "reason"], complete: ["attemptId", "deliveryId"], status: ["attemptId"], cancel: ["attemptId"] };
-export const createWorker = (authenticate = verifyTelegram) => ({
+export const createWorker = (authenticate = verifyTelegram, call = (...a) => fetch(...a)) => ({
   async fetch(req, env) {
     const url = new URL(req.url), apply = async (uid, action, input) => env.REWARDS.getByName(uid).apply(action, input);
     if (req.url.length > 2048) return json({ error: "Request too long" }, 414);
@@ -28,9 +28,15 @@ export const createWorker = (authenticate = verifyTelegram) => ({
         return json((await apply(m[1], "callback", { provider, deliveryId: m[2] })).data);
       } catch { return json({ error: "Try again" }, 503); }
     }
+    if (url.pathname.startsWith("/card/")) return showCard(req, url, env);
     if (!env.ALLOWED_ORIGIN || req.headers.get("Origin") !== env.ALLOWED_ORIGIN) return json({ error: "Origin not allowed" }, 403);
     const cors = { "Access-Control-Allow-Origin": env.ALLOWED_ORIGIN, Vary: "Origin" };
-    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...cors, "Access-Control-Allow-Methods": "POST", "Access-Control-Allow-Headers": "Content-Type, Authorization", "Access-Control-Max-Age": "86400" } });
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...cors, "Access-Control-Allow-Methods": "POST", "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Card", "Access-Control-Max-Age": "86400" } });
+    if (url.pathname === "/v1/card") {
+      if (req.method !== "POST" || url.search) return json({ error: "Invalid request" }, 405, cors); let uid;
+      try { const h = req.headers.get("Authorization") || ""; if (!h.startsWith("tma ") || h.length > 8200) throw Error("auth"); uid = await authenticate(h.slice(4), String(env.BOT_ID), { maxAge: Number(env.MAX_AUTH_AGE_SECONDS) || 86400 }); } catch { return json({ error: "Close and reopen Brilliant Chess in Telegram.", code: "TELEGRAM" }, 401, cors); }
+      try { const [d, s] = await shareCard(req, url, env, uid, (a, i) => apply(uid, a, i), call); return json(d, s, cors); } catch { return json({ error: "Sharing is busy.", code: "UNAVAILABLE" }, 503, cors); }
+    }
     const action = /^\/v1\/(\w+)$/.exec(url.pathname)?.[1]; if (!Object.hasOwn(FIELDS, action || "")) return json({ error: "Not found" }, 404, cors);
     if (req.method !== "POST" || url.search) return json({ error: "Invalid request" }, 405, cors);
     let input, uid;

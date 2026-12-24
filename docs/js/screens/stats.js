@@ -1,5 +1,5 @@
 /* Statistics: rating over time, results by colour, accuracy, openings. SPDX-License-Identifier: GPL-3.0-or-later */
-import { esc, acts, bar, pieceImg } from "../ui.js"; import * as store from "../store.js"; import { t, date } from "../i18n.js"; import { go, back, toTab } from "../nav.js";
+import { esc, acts, bar, pieceImg, icon } from "../ui.js"; import * as store from "../store.js"; import { t, date } from "../i18n.js"; import { back, toTab } from "../nav.js"; import { shareProfile } from "../share.js";
 export const RANKS = [["p", "Pawn", 0], ["n", "Knight", 900], ["b", "Bishop", 1200], ["r", "Rook", 1500], ["q", "Queen", 1800], ["k", "King", 2100]];
 export function rank(r) { let i = RANKS.length - 1; while (i && r < RANKS[i][2]) i--; const next = RANKS[i + 1], from = i ? RANKS[i][2] : 400; return { piece: RANKS[i][0], name: RANKS[i][1], next: next?.[2], part: next ? Math.max(0.03, Math.min(1, (r - from) / (next[2] - from))) : 1 }; }
 function line(pts, h = 130) {
@@ -11,12 +11,12 @@ export function stats(root) {
   const rated = G.filter((g) => g.after).slice().reverse(), days = Object.entries(store.profile.days), acc = store.games.filter((g) => g.acc?.[g.color] != null).map((g) => g.acc[g.color]), mean = (l) => Math.round((l.reduce((a, b) => a + b, 0) / l.length) * 10) / 10;
   const split = (name, l, img) => { const [w, d, x] = res(l), n = w + d + x; return `<div class="wdl"><p class="row"><span class="wl">${img}</span><b class="grow">${t(name)}</b><span class="num">${w} / ${d} / ${x}</span></p>${n ? `<div class="barwdl" dir="ltr"><i style="flex:${w};background:#3d9a59"></i><i style="flex:${d};background:#8a96ab"></i><i style="flex:${x};background:#cf4a3b"></i></div>` : ""}</div>`; };
   const op = new Map(); for (const g of G) if (g.opening) { const o = op.get(g.opening) || []; o.push(g); op.set(g.opening, o); } const top = [...op].sort((a, b) => b[1].length - a[1].length).slice(0, 5);
-  root.innerHTML = `${bar(t("Statistics"))}<div class="scroll stack" style="padding-top:4px">
+  root.innerHTML = `${bar(t("Statistics"), `<button class="ib" data-a="share" aria-label="${t("Share")}">${icon("share")}</button>`)}<div class="scroll stack" style="padding-top:4px">
     <div class="panelbox"><div class="row"><h2 class="grow">${t("Rating")}</h2><b class="num big">${store.profile.bot}</b></div>${rated.length > 1 ? line(rated.map((g) => [date(g.ts), g.after])) : `<p class="soft">${t("Play a few rated games to see your rating move.")}</p>`}</div>
     <div class="panelbox"><div class="row"><h2 class="grow">${t("Puzzle rating")}</h2><b class="num big">${store.profile.puzzle}</b></div>${days.length > 1 ? line(days.map(([d, r]) => [date(Date.parse(d + "T12:00")), r])) : `<p class="soft">${t("Solve puzzles on two different days to see your progress.")}</p>`}</div>
     <div class="panelbox"><h2>${t("Results")}</h2><p class="soft" style="font-size:14px">${t("Won / drawn / lost")}</p>${split("As White", G.filter((g) => g.color === "w"), pieceImg("k", "w"))}${split("As Black", G.filter((g) => g.color === "b"), pieceImg("k", "b"))}</div>
     <div class="panelbox"><div class="row"><h2 class="grow">${t("Average accuracy")}</h2><b class="num big">${acc.length ? mean(acc) : "–"}</b></div><p class="soft">${acc.length ? t("From {n} reviewed games", { n: acc.length }) : t("Review a game to measure it.")}</p></div>
     ${top.length ? `<div class="panelbox"><h2>${t("Openings you play")}</h2>${top.map(([n, l]) => { const [w, d] = res(l); return `<p class="row" style="padding:7px 0"><bdi class="grow cut" style="font-weight:700">${esc(n)}</bdi><span class="soft num">${l.length}×</span><b class="num" style="min-width:46px;text-align:end">${Math.round(((w + d / 2) / l.length) * 100)}%</b></p>`; }).join("")}</div>` : ""}
     ${G.length ? "" : `<button class="btn gold" data-a="play">${t("Play")}</button>`}</div>`;
-  acts(root, { back: () => back(), play: () => toTab("bots") }); void go;
+  acts(root, { share: () => shareProfile(), back: () => back(), play: () => toTab("bots") });
 }

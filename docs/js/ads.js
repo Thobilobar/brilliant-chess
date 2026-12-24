@@ -15,7 +15,7 @@ import { sheet, closeSheet, toast, icon } from "./ui.js"; import { t } from "./i
 
 /* Practice mode for the developer: http://localhost:8080/?ads=demo shows every placement with a pretend ad. */
 const demo = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get("ads") === "demo";
-const A = CONFIG.ads, B = A.breaks, live = A.enabled && !!A.apiBase, on = () => demo || live, HOUR = 3600e3;
+const A = CONFIG.ads, B = A.breaks, live = A.enabled && !!CONFIG.apiBase, on = () => demo || live, HOUR = 3600e3;
 const fail = (code, msg = "No ad is available right now.") => Object.assign(Error(t(msg)), { code });
 /* used, breaks, grace: today only. totals, spent: for good. lastAd, lastBreak, weight: carried over midnight. */
 const state = () => { const s = store.read("ads", {}), day = store.dayKey(), keep = { totals: s.totals || {}, spent: s.spent || {}, lastAd: s.lastAd || 0, lastBreak: s.lastBreak || 0, server: s.server || {}, synced: !!s.synced, weight: s.weight || 0 }; return s.day === day ? { used: {}, breaks: 0, grace: 0, ...s, ...keep } : { day, used: {}, breaks: 0, grace: 0, ...keep }; };
@@ -81,7 +81,7 @@ async function api(path, body = {}) {
   if (!tg.initData()) throw fail("TELEGRAM", "Open the app inside Telegram to watch ads.");
   const c = new AbortController(), timer = setTimeout(() => c.abort(), 10000);
   try {
-    const r = await fetch(A.apiBase + path, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "tma " + tg.initData() }, body: JSON.stringify(body), signal: c.signal, redirect: "error", referrerPolicy: "no-referrer" });
+    const r = await fetch(CONFIG.apiBase + path, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "tma " + tg.initData() }, body: JSON.stringify(body), signal: c.signal, redirect: "error", referrerPolicy: "no-referrer" });
     const d = await r.json(); if (!r.ok) throw fail(d.code || "SERVER", d.error); return d;
   } catch (e) { throw e.code && typeof e.code === "string" ? e : fail("OFFLINE", "Ads need a connection. Try again when you are online."); } finally { clearTimeout(timer); }
 }

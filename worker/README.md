@@ -1,3 +1,26 @@
+# The Worker: picture sharing and ads
+
+Two separate, optional features share this Worker. Both are off until you switch them on.
+
+## Picture sharing
+
+Without it, sharing sends a text and a link through Telegram's chat picker. With it, a share is a photo message with buttons ("Take the challenge", "Watch the game") that works in chats, groups and channels, and stories use the player's own result.
+
+1. In `wrangler.jsonc` fill in `BOT_ID` (the digits before `:` in the bot token) and check `BOT_USERNAME`.
+2. In PowerShell:
+   ```powershell
+   cd C:\TMA\Chess_App\worker
+   npm install
+   npx wrangler login
+   npx wrangler deploy
+   npx wrangler secret put BOT_TOKEN
+   ```
+   Paste the bot token only when the last command asks for it. It is stored encrypted by Cloudflare. Never write it in a file.
+3. In `docs/js/config.js` set `apiBase` to the address `wrangler deploy` printed, and `richShare: true`. Run `Publish.cmd`.
+4. If shares still go out as plain links, send `/setinline` to @BotFather, choose the bot and give any placeholder text, then try again.
+
+Limits: 40 shares per player per day, pictures up to 700 KB, deleted after three days. Links and handles are removed from captions, because the message carries your bot's name.
+
 # Ads
 
 Ads are **off**. The app loads no ad script and limits nothing until you turn them on. This Worker is separate from Skybound's: do not reuse its secrets, blocks or zones.
@@ -40,7 +63,7 @@ Everything above is set in `docs/js/config.js` (`placements` and `breaks`). `bre
 4. Give each network its callback address. Treat these like passwords:
    - Adsgram Reward block, Reward URL: `https://<worker>/adsgram/reward/<ADSGRAM secret>?user_id=[userId]`
    - Monetag rewarded zone, postback: `https://<worker>/monetag/reward/<MONETAG secret>?ymid={ymid}&zone_id={zone_id}&event_type={event_type}&reward_event_type={reward_event_type}&telegram_id={telegram_id}`
-5. In `docs/js/config.js` set `apiBase` to the Worker address, fill in `adsgram.blockId` and `adsgram.breakBlockId` (and the Monetag zones), and set `ads.enabled: true`. Then run `Publish.cmd`.
+5. In `docs/js/config.js` set `apiBase` (near the top) to the Worker address, fill in `adsgram.blockId` and `adsgram.breakBlockId` (and the Monetag zones), and set `ads.enabled: true`. Then run `Publish.cmd`.
 
 Check `https://<worker>/health`: it lists the networks that are live.
 

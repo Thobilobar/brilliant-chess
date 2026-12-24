@@ -10,9 +10,9 @@ const launch = (() => {
   try { if (raw.includes("tgWebAppData")) sessionStorage.setItem("brilliant:launch", raw); else raw = sessionStorage.getItem("brilliant:launch") || ""; } catch {}
   const p = new URLSearchParams(raw), data = new URLSearchParams(p.get("tgWebAppData") || "");
   const json = (s) => { try { return JSON.parse(s); } catch { return null; } };
-  return { inside: !!p.get("tgWebAppVersion"), user: json(data.get("user")), theme: json(p.get("tgWebAppThemeParams")) || {}, platform: p.get("tgWebAppPlatform") || "", start: data.get("start_param") || new URLSearchParams(location.search).get("startapp") || new URLSearchParams(location.search).get("tgWebAppStartParam") || "" };
+  return { stamp: data.get("auth_date") || "", inside: !!p.get("tgWebAppVersion"), user: json(data.get("user")), theme: json(p.get("tgWebAppThemeParams")) || {}, platform: p.get("tgWebAppPlatform") || "", start: data.get("start_param") || new URLSearchParams(location.search).get("startapp") || new URLSearchParams(location.search).get("tgWebAppStartParam") || "" };
 })();
-export const inside = launch.inside, startParam = launch.start;
+export const inside = launch.inside, startParam = launch.start, launchStamp = launch.stamp;
 export const user = launch.user && Number.isSafeInteger(launch.user.id) ? launch.user : null;
 const tidy = (s, n) => String(s || "").replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g, "").trim().slice(0, n);
 export const known = () => !!tidy(user?.first_name, 32);
@@ -77,9 +77,8 @@ export function haptic(kind) {
 }
 
 export function appLink(param = "") {
-  const q = param ? `?startapp=${encodeURIComponent(param)}` : "";
-  if (CONFIG.botUsername) return `https://t.me/${CONFIG.botUsername}${CONFIG.appShortName ? "/" + CONFIG.appShortName : ""}${q}`;
-  return location.origin + location.pathname + q;
+  if (CONFIG.botUsername) return `https://t.me/${CONFIG.botUsername}${CONFIG.appShortName ? "/" + CONFIG.appShortName : ""}?startapp${param ? "=" + encodeURIComponent(param) : ""}`;
+  return location.origin + location.pathname + (param ? `?startapp=${encodeURIComponent(param)}` : "");
 }
 export async function share(text, param) {
   const url = appLink(param);
@@ -89,7 +88,11 @@ export async function share(text, param) {
 }
 export const copy = (t) => navigator.clipboard?.writeText(t).then(() => true, () => false) ?? Promise.resolve(false);
 export const canStory = () => since("7.8") && ["ios", "android"].includes(app?.platform);
-export const story = (text) => attempt(() => app.shareToStory(new URL("assets/story.png", location.href).href, { text }));
+export const story = (text, url, param = "") => attempt(() => app.shareToStory(url, { text: text.slice(0, 200), ...(premium() ? { widget_link: { url: appLink(param), name: t("Play") } } : {}) })); // Telegram allows links in stories for Premium only
+export const canSendCard = () => since("8.0") && !!app.shareMessage && !!initData();
+/** Opens Telegram's chat picker for a message the Worker prepared. True once it was sent. */
+export const sendCard = (id) => new Promise((ok) => { try { app.shareMessage(id, (sent) => ok(!!sent)); } catch { ok(false); } });
+export const download = (url, file_name) => attempt(() => app.downloadFile({ url, file_name }));
 export const openLink = (u) => (app ? attempt(() => app.openLink(u)) : open(u, "_blank", "noopener"));
 export const initData = () => app?.initData || "";
 export function homeScreen() { // resolves to "missed" when a shortcut can be offered
