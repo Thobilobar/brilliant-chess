@@ -7,10 +7,10 @@ export const KINDS = { review: 2, hint: 5, rush: 2, revive: 1, streak: 1 }; // m
 export const config = (env) => {
   const n = (v, d, lo, hi) => Math.min(hi, Math.max(lo, Number(v) || d)), secret = (s) => /^[a-f0-9]{64}$/.test(s || "");
   return {
-    providers: [["adsgram", env.ADSGRAM_ENABLED === "true" && secret(env.ADSGRAM_CALLBACK_SECRET)], ["monetag", env.MONETAG_ENABLED === "true" && secret(env.MONETAG_CALLBACK_SECRET)], ["onclicka", env.ONCLICKA_ENABLED === "true"]].filter((p) => p[1]).map((p) => p[0]),
+    providers: [["adsgram", env.ADSGRAM_ENABLED === "true" && secret(env.ADSGRAM_CALLBACK_SECRET)], ["monetag", env.MONETAG_ENABLED === "true" && secret(env.MONETAG_CALLBACK_SECRET)], ["richads", env.RICHADS_ENABLED === "true"]].filter((p) => p[1]).map((p) => p[0]),
     dailyLimit: n(env.DAILY_LIMIT, 12, 1, 60), cooldownMs: n(env.COOLDOWN_SECONDS, 45, 20, 3600) * 1000, windowMs: 600000, lateMs: 48 * 3600000,
     dailyShares: n(env.DAILY_SHARES, 40, 1, 200),
-    clientOnlyDaily: 1, // OnClickA has no server callback, so its rewards are capped hard
+    clientOnlyDaily: n(env.CLIENT_ONLY_DAILY, 4, 1, 20), // RichAds has no server callback, so its rewards have a cap of their own
   };
 };
 export const fresh = () => ({ attempts: [], totals: {}, day: "", grants: 0, clientGrants: 0, nextAllowed: 0, lastBegin: 0, budget: {}, metrics: {} });
@@ -23,14 +23,16 @@ export function transition(s, action, input, now, cfg) {
   s.attempts = s.attempts.filter((a) => a.createdAt > now - 7 * 864e5).slice(-120);
   for (const a of s.attempts) if (a.status === "pending" && now > a.expiresAt) a.status = "expired";
   const count = (p, k) => { ((s.metrics[p] ||= {})[k] = (s.metrics[p][k] || 0) + 1); };
-  const active = s.attempts.find((a) => a.status === "pending" && now <= a.showUntil && !(a.complete && a.provider === "monetag"));
-  const view = (a) => ({ attemptId: a.id, kind: a.kind, provider: a.provider, deliveryId: a.deliveryId, status: a.status, verification: a.provider === "onclicka" ? "client" : "server", totals: s.totals });
+  const active = s.attempts.find((a) => a.status === "pending" && now <= a.showUntil && !a.complete);
+  const view = (a) => ({ attemptId: a.id, kind: a.kind, provider: a.provider, deliveryId: a.deliveryId, status: a.status, verification: a.provider === "richads" ? "client" : "server", totals: s.totals });
   const settle = (a) => {
-    if (a.status !== "pending" || !a.complete || (a.provider !== "onclicka" && !a.callbackAt)) return;
-    a.status = "granted"; a.grantedAt = now; s.grants++; if (a.provider === "onclicka") s.clientGrants++;
+    if (a.status !== "pending" || !a.complete || (a.provider !== "richads" && !a.callbackAt)) return;
+    a.status = "granted"; a.grantedAt = now; s.grants++; if (a.provider === "richads") s.clientGrants++;
     s.totals[a.kind] = (s.totals[a.kind] || 0) + KINDS[a.kind]; s.nextAllowed = now + cfg.cooldownMs; count(a.provider, "granted");
   };
-  const usable = (p) => p !== "onclicka" || s.clientGrants < cfg.clientOnlyDaily;
+  const usable = (p) => p !== "richads" || s.clientGrants < cfg.clientOnlyDaily;
+  /* The phone knows which network has been paying and answering lately, so it may ask for an order. Only live networks count. */
+  const ordered = (o) => { const l = String(o || "").split(",").filter((p, i, x) => cfg.providers.includes(p) && x.indexOf(p) === i); return l.length ? l : cfg.providers; };
   const select = (a, p, id) => { a.provider = p; a.tried.push(p); a.deliveryId = id; a.showUntil = now + cfg.windowMs; a.expiresAt = now + (p === "monetag" ? cfg.lateMs : cfg.windowMs); count(p, "requested"); };
 
   /* Puzzle rush: a run is announced at its start and can be handed in once, no faster than a quick player could solve. */
@@ -48,11 +50,11 @@ export function transition(s, action, input, now, cfg) {
     if (active) return no("Another ad is still being confirmed.", "ACTIVE");
     if (s.grants >= cfg.dailyLimit) return no("You have reached today's ad limit.", "DAILY_LIMIT", 429);
     if (now < s.nextAllowed || now - s.lastBegin < 8000) return no("Wait a moment before the next ad.", "COOLDOWN", 429, { retryAfter: Math.ceil((Math.max(s.nextAllowed, s.lastBegin + 8000) - now) / 1000) });
-    const p = cfg.providers.find(usable); if (!p) return no("No ad network is available.", "NO_PROVIDER", 503);
-    const a = { id: input.id, requestId: input.requestId, kind: input.kind, createdAt: now, status: "pending", tried: [] }; select(a, p, input.id); s.lastBegin = now; s.attempts.push(a); return out(view(a), 201);
+    const order = ordered(input.order), p = order.find(usable); if (!p) return no("No ad network is available.", "NO_PROVIDER", 503);
+    const a = { id: input.id, requestId: input.requestId, kind: input.kind, createdAt: now, status: "pending", tried: [], order }; select(a, p, input.id); s.lastBegin = now; s.attempts.push(a); return out(view(a), 201);
   }
   if (action === "callback") {
-    const a = input.deliveryId ? s.attempts.find((x) => x.provider === input.provider && x.deliveryId === input.deliveryId) : s.attempts.find((x) => x.provider === input.provider && x.status === "pending" && now <= x.expiresAt);
+    const a = input.deliveryId ? s.attempts.find((x) => x.provider === input.provider && x.deliveryId === input.deliveryId) : s.attempts.findLast((x) => x.provider === input.provider && x.status === "pending" && now <= x.expiresAt); // without a reference, the newest one
     if (!a || a.status !== "pending") return out({ accepted: true, matched: false });
     if (!a.callbackAt) { a.callbackAt = now; count(a.provider, "confirmed"); } settle(a); return out({ accepted: true, matched: true });
   }
@@ -63,7 +65,7 @@ export function transition(s, action, input, now, cfg) {
   if (action === "cancel") { if (a.status === "pending" && !a.complete) { a.status = "cancelled"; s.nextAllowed = Math.max(s.nextAllowed, now + 15000); } return out(view(a)); }
   if (action === "fallback") {
     if (!["NO_FILL", "SDK"].includes(input.reason)) return no("Invalid reason.", "INVALID", 400);
-    const p = a.status === "pending" && !a.complete && !a.callbackAt && cfg.providers.find((x) => !a.tried.includes(x) && usable(x));
+    const p = a.status === "pending" && !a.complete && !a.callbackAt && (a.order || cfg.providers).find((x) => !a.tried.includes(x) && usable(x));
     count(a.provider, input.reason === "NO_FILL" ? "noFill" : "sdkFailed");
     if (!p) { if (a.status === "pending" && !a.callbackAt) a.status = "cancelled"; return no("No ad is available right now.", "NO_AD"); }
     select(a, p, input.id); return out(view(a));

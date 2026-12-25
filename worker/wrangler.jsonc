@@ -10,10 +10,11 @@
     "APP_URL": "https://thobilobar.github.io/brilliant-chess/",
     "ALLOWED_ORIGIN": "https://thobilobar.github.io", // no path, no trailing slash
     // The bot token is a secret named BOT_TOKEN, set in the Cloudflare dashboard. Never write it here.
-    "ADSGRAM_ENABLED": "false",
-    "MONETAG_ENABLED": "false",
-    "MONETAG_ZONE_ID": "",
-    "ONCLICKA_ENABLED": "false",  // client-confirmed only, limited to one reward a day
+    "ADSGRAM_ENABLED": "true",
+    "MONETAG_ENABLED": "true",
+    "MONETAG_ZONE_ID": "12569317",
+    "RICHADS_ENABLED": "true",
+    "CLIENT_ONLY_DAILY": "4", // RichAds rewards a player can get in a day: that network has no server callback
     "DAILY_LIMIT": "12",
     "COOLDOWN_SECONDS": "45",
     "MAX_AUTH_AGE_SECONDS": "86400"

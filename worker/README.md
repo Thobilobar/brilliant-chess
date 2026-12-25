@@ -8,7 +8,7 @@ One free Cloudflare Worker, `brilliant-chess`, at `https://brilliant-chess.thobi
 | Weekly puzzle rush board | Players join by choice. Kept in the D1 database `brilliant-chess`; old weeks are cleared every Monday |
 | Daily puzzle numbers | "63% of players solved it first time", shown once 10 people have played that day |
 | The bot | Welcomes people who press Start, in 13 languages, answers /help, and offers cards when someone types the bot's name in a chat |
-| Ads | Off. See below |
+| Ads | Confirms rewards. See below |
 
 ## Switching it on
 
@@ -36,9 +36,15 @@ A score needs a signed Telegram identity, a run announced at its start, and a be
 
 # Ads
 
-Ads are **off**. The app loads no ad script and limits nothing until you turn them on. This Worker is separate from Skybound's: do not reuse its secrets, blocks or zones.
+Three networks share the work: **AdsGram, Monetag and RichAds**. `docs/js/mediation.js` picks the next one, `docs/js/networks.js` talks to them, `docs/js/ads.js` decides when an ad may appear.
 
-Try every placement first with pretend ads: run `Start preview.cmd`, then open <http://localhost:8080/?ads=demo>.
+- **Turns:** three views from one network, then the next, counted per player and day. If Monetag reports a price well below the day's best, its turn ends early.
+- **Backup:** nothing to show, no answer or a script that fails to load moves on to the next network. The failing one rests for 1, 4, 15, then 45 minutes. An ad the player closes is never followed by another.
+- **No ad anywhere:** the player gets the reward anyway, up to 5 times a day.
+
+Try every placement with pretend ads: run `Start preview.cmd`, then open <http://localhost:8080/?ads=demo>. Add `&fail=adsgram` to see the backup take over. Real ads never load on localhost.
+
+**On your phone:** open `https://t.me/BrilliantChessGameBot?startapp=adcheck`. It tries each network with test ads where they exist and reports what happened.
 
 ## Where ads appear
 
@@ -50,38 +56,23 @@ Try every placement first with pretend ads: run `Start preview.cmd`, then open <
 | Keep a rush run alive | Rewarded | After the third strike, once per run |
 | Restore a daily streak | Rewarded | After one missed day, at most once a week |
 | Free extras (Home) | Rewarded | Top up any of the above early |
-| Break between games | Automatic | See below |
+| Break between games | Automatic | After 2 finished games (20 puzzles count as 2) |
+| Review loading | Automatic | Every third review, at most 2 a day. The analysis goes on underneath |
 
-The break can appear only when the player leaves a finished game, starts another rush run, or presses Next in puzzles. It needs all of: 2 finished games (20 puzzles count as 2) since the last one, 6 minutes since the last one, fewer than 5 today, no rewarded ad in the last hour, at least 3 games played, and 24 hours since the player first opened the app. It never appears on launch, during play, or before a result or review.
+Every automatic ad also needs: 6 minutes since the last one, fewer than 5 automatic ads today, no rewarded ad in the last hour, at least 3 games played, and 24 hours since the player first opened the app. None appears on launch or during play.
 
-Playing, rated puzzles and the daily puzzle are never limited. If the player is offline or no ad is available, the reward is given anyway, up to 5 times a day.
+All of this is set in `docs/js/config.js`. `ads.enabled: false` switches everything off, `breaks.enabled: false` and `loading.enabled: false` the automatic ones. If you change a `grant`, change `KINDS` in `src/ledger.mjs` too.
 
-Everything above is set in `docs/js/config.js` (`placements` and `breaks`). `breaks.enabled: false` keeps rewarded ads only. If you change a `grant`, change `KINDS` in `src/ledger.mjs` to match.
+## Settings of this Worker
 
-## Turning them on
+`ADSGRAM_ENABLED`, `MONETAG_ENABLED`, `RICHADS_ENABLED`, `MONETAG_ZONE_ID`, `DAILY_LIMIT` (rewarded ads per player and day), `CLIENT_ONLY_DAILY` (how many of them may come from RichAds), `COOLDOWN_SECONDS`. The two callback codes are secrets: `ADSGRAM_CALLBACK_SECRET` and `MONETAG_CALLBACK_SECRET`. <https://brilliant-chess.thobilobar.workers.dev/health> lists the live networks.
 
-1. **Adsgram** (<https://partner.adsgram.ai>): add the app as a platform, then create a **Reward** block and an **Interstitial** block (`int-…`). Ask their support to switch off gambling and adult advertisers for your app.
-   **Monetag** (optional, used when Adsgram has nothing): create one zone for rewarded ads and a second, separate zone for breaks.
-2. Edit `wrangler.jsonc`: `ADSGRAM_ENABLED: "true"`. For Monetag also `MONETAG_ENABLED: "true"` and `MONETAG_ZONE_ID` (the rewarded zone).
-3. In PowerShell:
-   ```powershell
-   cd C:\TMA\Chess_App\worker
-   npm install
-   npx wrangler login
-   npx wrangler deploy
-   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-   npx wrangler secret put ADSGRAM_CALLBACK_SECRET
-   ```
-   Paste the long code from the `node` line when the last command asks. Make a different code for `MONETAG_CALLBACK_SECRET` if you use Monetag.
-4. Give each network its callback address. Treat these like passwords:
-   - Adsgram Reward block, Reward URL: `https://<worker>/adsgram/reward/<ADSGRAM secret>?user_id=[userId]`
-   - Monetag rewarded zone, postback: `https://<worker>/monetag/reward/<MONETAG secret>?ymid={ymid}&zone_id={zone_id}&event_type={event_type}&reward_event_type={reward_event_type}&telegram_id={telegram_id}`
-5. In `docs/js/config.js` set `apiBase` (near the top) to the Worker address, fill in `adsgram.blockId` and `adsgram.breakBlockId` (and the Monetag zones), and set `ads.enabled: true`. Then run `Publish.cmd`.
-
-Check `https://<worker>/health`: it lists the networks that are live.
+Callback addresses, to be treated like passwords:
+- AdsGram Reward block: `https://<worker>/adsgram/reward/<code>?user_id=[userId]`
+- Monetag postback: `https://<worker>/monetag/reward/<code>?ymid={ymid}&zone_id={zone_id}&event_type={event_type}&reward_event_type={reward_event_type}&telegram_id={telegram_id}`
 
 ## What it protects
 
-A reward needs a signed Telegram identity, a finished ad, and the network's own server callback. Each attempt pays once, late Monetag callbacks still count for 48 hours, and there is a daily limit and cooldown. OnClickA offers no server callback, so it is limited to one reward per player per day.
+A reward needs a signed Telegram identity and a finished ad. AdsGram and Monetag also confirm it from their own servers. If that is late, the app gives the reward at once, up to 4 times a day, and does not count it twice later. RichAds has no such confirmation, so it is limited to 4 rewards per player and day. Each attempt pays once.
 
 The free allowance is counted on the phone, so a determined player can reset it. That is acceptable for hints and reviews; do not build anything worth money on it.

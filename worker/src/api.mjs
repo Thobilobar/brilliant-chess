@@ -10,14 +10,14 @@ async function body(req, max = 1024) {
   for (;;) { const { value, done } = await r.read(); if (done) break; if ((n += value.byteLength) > max) { await r.cancel(); throw Error("size"); } t += d.decode(value, { stream: true }); }
   const v = JSON.parse(t + d.decode()); if (!v || typeof v !== "object" || Array.isArray(v)) throw Error("shape"); return v;
 }
-const FIELDS = { totals: [], begin: ["kind", "requestId"], fallback: ["attemptId", "deliveryId", "reason"], complete: ["attemptId", "deliveryId"], status: ["attemptId"], cancel: ["attemptId"] };
+const MAYBE = { begin: ["order"] }, FIELDS = { totals: [], begin: ["kind", "requestId"], fallback: ["attemptId", "deliveryId", "reason"], complete: ["attemptId", "deliveryId"], status: ["attemptId"], cancel: ["attemptId"] };
 export const createWorker = (authenticate = verifyTelegram, call = (...a) => fetch(...a)) => ({
   async scheduled(event, env) { await sweep(env.DB, event.scheduledTime); },
   async fetch(req, env) {
     if (!env.BOT_ID && tokenOk(env)) env = { ...env, BOT_ID: env.BOT_TOKEN.split(":")[0] };
     const url = new URL(req.url), apply = async (uid, action, input) => env.REWARDS.getByName(uid).apply(action, input);
     if (req.url.length > 2048) return json({ error: "Request too long" }, 414);
-    if (url.pathname === "/health") return json({ ok: true, service: "brilliant-chess", version: "1.1.0", providers: config(env).providers, share: tokenOk(env) && !!env.CARDS, board: !!env.BOT_ID && !!env.DB }, 200, { "Access-Control-Allow-Origin": env.ALLOWED_ORIGIN || "null" });
+    if (url.pathname === "/health") return json({ ok: true, service: "brilliant-chess", version: "1.2.0", providers: config(env).providers, share: tokenOk(env) && !!env.CARDS, board: !!env.BOT_ID && !!env.DB }, 200, { "Access-Control-Allow-Origin": env.ALLOWED_ORIGIN || "null" });
     if (url.pathname === "/setup" && req.method === "GET") return new Response(await setup(url.origin, env, call), { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
     if (url.pathname === "/bot") {
       if (req.method !== "POST" || !tokenOk(env) || !same(req.headers.get("X-Telegram-Bot-Api-Secret-Token"), await hookSecret(env))) return json({ error: "Not found" }, 404);
@@ -30,6 +30,7 @@ export const createWorker = (authenticate = verifyTelegram, call = (...a) => fet
       const [, provider, key] = cb, q = url.searchParams; if (!same(key, env[provider === "adsgram" ? "ADSGRAM_CALLBACK_SECRET" : "MONETAG_CALLBACK_SECRET"])) return json({ error: "Unauthorized" }, 401);
       try {
         if (provider === "adsgram") { const uid = q.get("user_id"); if (q.getAll("user_id").length !== 1 || !UID.test(uid)) return json({ error: "Invalid callback" }, 400); return json((await apply(uid, "callback", { provider })).data); }
+        if (!q.get("ymid")) return json({ accepted: true, qualified: false }); // an ad without a reward behind it
         const m = /^([1-9]\d{0,15})\.([0-9a-f-]{36})$/.exec(q.get("ymid") || ""); if (!m || !UUID.test(m[2]) || (q.get("telegram_id") && q.get("telegram_id") !== m[1])) return json({ error: "Invalid callback" }, 400);
         if (q.get("zone_id") !== String(env.MONETAG_ZONE_ID) || q.get("event_type") !== "impression" || q.get("reward_event_type") !== "valued") return json({ accepted: true, qualified: false });
         return json((await apply(m[1], "callback", { provider, deliveryId: m[2] })).data);
@@ -54,7 +55,7 @@ export const createWorker = (authenticate = verifyTelegram, call = (...a) => fet
     const action = /^\/v1\/(\w+)$/.exec(url.pathname)?.[1]; if (!Object.hasOwn(FIELDS, action || "")) return json({ error: "Not found" }, 404, cors);
     if (req.method !== "POST" || url.search) return json({ error: "Invalid request" }, 405, cors);
     let input, uid;
-    try { input = await body(req); if (Object.keys(input).some((k) => !FIELDS[action].includes(k)) || FIELDS[action].some((k) => typeof input[k] !== "string" || (/Id$/.test(k) && !UUID.test(input[k])))) throw Error("fields"); } catch { return json({ error: "Invalid request", code: "INVALID" }, 400, cors); }
+    try { input = await body(req); if (Object.keys(input).some((k) => !FIELDS[action].includes(k) && !(MAYBE[action]?.includes(k) && typeof input[k] === "string" && input[k].length < 64)) || FIELDS[action].some((k) => typeof input[k] !== "string" || (/Id$/.test(k) && !UUID.test(input[k])))) throw Error("fields"); } catch { return json({ error: "Invalid request", code: "INVALID" }, 400, cors); }
     try { const h = req.headers.get("Authorization") || ""; if (!h.startsWith("tma ") || h.length > 8200) throw Error("auth"); uid = await authenticate(h.slice(4), String(env.BOT_ID), { maxAge: Number(env.MAX_AUTH_AGE_SECONDS) || 86400 }); } catch { return json({ error: "Close and reopen Brilliant Chess in Telegram.", code: "TELEGRAM" }, 401, cors); }
     try { const r = await apply(uid, action, { ...input, id: crypto.randomUUID() }), d = r.data; if (d.provider === "monetag") d.ymid = `${uid}.${d.deliveryId}`; return json(d, r.status, cors); } catch { return json({ error: "The reward service is busy.", code: "UNAVAILABLE" }, 503, cors); }
   },

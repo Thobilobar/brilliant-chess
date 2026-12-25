@@ -1,6 +1,6 @@
 import test from "node:test"; import assert from "node:assert/strict"; import { randomUUID as id } from "node:crypto";
 import { transition, fresh, config } from "../src/ledger.mjs"; import { createWorker } from "../src/api.mjs"; import { verifyTelegram } from "../src/telegram.mjs";
-const S = "a".repeat(64), env = { ADSGRAM_ENABLED: "true", ADSGRAM_CALLBACK_SECRET: S, MONETAG_ENABLED: "true", MONETAG_CALLBACK_SECRET: "b".repeat(64), MONETAG_ZONE_ID: "9", ONCLICKA_ENABLED: "true", ALLOWED_ORIGIN: "https://x.github.io", BOT_ID: "1" }, cfg = config(env);
+const S = "a".repeat(64), env = { ADSGRAM_ENABLED: "true", ADSGRAM_CALLBACK_SECRET: S, MONETAG_ENABLED: "true", MONETAG_CALLBACK_SECRET: "b".repeat(64), MONETAG_ZONE_ID: "9", RICHADS_ENABLED: "true", CLIENT_ONLY_DAILY: "1", ALLOWED_ORIGIN: "https://x.github.io", BOT_ID: "1" }, cfg = config(env);
 const T = 1.8e12, go = (s, a, i, t = T) => transition(s, a, { id: id(), ...i }, t, cfg), begin = (s, t, kind = "review") => go(s, "begin", { kind, requestId: id() }, t).data;
 test("a reward needs both the finished ad and the network's callback", () => {
   const s = fresh(), a = begin(s, T); assert.equal(a.provider, "adsgram");
@@ -11,8 +11,15 @@ test("callback may arrive first", () => { const s = fresh(), a = begin(s, T, "hi
 test("a repeated begin is the same attempt, a parallel one is refused", () => { const s = fresh(), r = id(), x = go(s, "begin", { kind: "rush", requestId: r }).data; assert.equal(go(s, "begin", { kind: "rush", requestId: r }).data.attemptId, x.attemptId); assert.equal(go(s, "begin", { kind: "rush", requestId: id() }, T + 9000).data.code, "ACTIVE"); });
 test("fallback walks each network once and old deliveries stop counting", () => {
   const s = fresh(), a = begin(s, T), m = go(s, "fallback", { ...a, reason: "NO_FILL" }).data; assert.equal(m.provider, "monetag"); assert.equal(go(s, "complete", a).data.code, "DELIVERY"); assert.equal(go(s, "callback", { provider: "adsgram" }).data.matched, false);
-  const o = go(s, "fallback", { ...m, reason: "SDK" }).data; assert.equal(o.provider, "onclicka"); assert.equal(go(s, "complete", o).data.status, "granted"); assert.equal(s.clientGrants, 1);
+  const o = go(s, "fallback", { ...m, reason: "SDK" }).data; assert.equal(o.provider, "richads"); assert.equal(go(s, "complete", o).data.status, "granted"); assert.equal(s.clientGrants, 1);
   const b = begin(s, T + 60000), n = go(s, "fallback", { ...b, reason: "NO_FILL" }, T + 60000).data; assert.equal(go(s, "fallback", { ...n, reason: "NO_FILL" }, T + 60000).data.code, "NO_AD", "client-only network is limited to one a day");
+});
+test("the phone may choose the order, but only among live networks", () => {
+  const s = fresh(), a = go(s, "begin", { kind: "hint", requestId: id(), order: "nope,richads,monetag,monetag" }).data; assert.equal(a.provider, "richads"); const m = go(s, "fallback", { ...a, reason: "SDK" }).data; assert.equal(m.provider, "monetag"); assert.equal(go(s, "fallback", { ...m, reason: "SDK" }).data.code, "NO_AD");
+  assert.equal(go(fresh(), "begin", { kind: "hint", requestId: id(), order: "<x>" }).data.provider, "adsgram");
+});
+test("a missing confirmation does not block the next ad, and a confirmation pays the newest one", () => {
+  const s = fresh(), a = begin(s, T); go(s, "complete", a); const b = begin(s, T + 60000, "hint"); assert.equal(b.provider, "adsgram"); go(s, "callback", { provider: "adsgram" }, T + 61000); go(s, "complete", b, T + 62000); assert.deepEqual(s.totals, { hint: 5 });
 });
 test("late Monetag confirmation still pays", () => { const s = fresh(), a = begin(s, T), m = go(s, "fallback", { ...a, reason: "NO_FILL" }).data; go(s, "complete", m); go(s, "callback", { provider: "monetag", deliveryId: m.deliveryId }, T + 20 * 3600e3); assert.equal(s.totals.review, 2); });
 test("cooldown, daily limit, cancel and expiry", () => {

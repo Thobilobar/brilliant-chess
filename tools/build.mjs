@@ -14,9 +14,9 @@ const bytes = (f) => (isText(f) ? Buffer.from(fs.readFileSync(at(f), "utf8").rep
 const sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
 const isLang = (f) => /^js\/lang\/|^assets\/jakarta-.*woff2$/.test(f), isPack = (f) => /^(nets|data)\//.test(f) || /^js\/(pieces|boards)\/(?!classic|tournament)/.test(f) || /^vendor\/stockfish\/.*\.(js|wasm)$/.test(f), skip = (f) => ["sw.js", "offline.json", ".nojekyll", "assets/story.png", "assets/icon.svg", "assets/icon-192.png", "assets/icon-512.png"].includes(f) || /404|LICENSE|NOTICE|Copying|package\.json|privacy/.test(f);
 
-const ads = CONFIG.ads.enabled, tgImg = "https://t.me https://*.t.me https://*.telegram.org https://*.telesco.pe https://*.cdn-telegram.org";
+const ads = CONFIG.ads.enabled /* networks load their ads from addresses that change */, tgImg = "https://t.me https://*.t.me https://*.telegram.org https://*.telesco.pe https://*.cdn-telegram.org";
 const csp = [
-  "default-src 'none'", `script-src 'self' 'wasm-unsafe-eval' https://telegram.org${ads ? " https://sad.adsgram.ai https://*.adsgram.ai https://libtl.com https://js.onclckvd.com" : ""}`, "script-src-attr 'none'", "style-src 'self' 'unsafe-inline'", "font-src 'self'",
+  "default-src 'none'", `script-src 'self' 'wasm-unsafe-eval' https://telegram.org${ads ? " https:" : ""}`, "script-src-attr 'none'", `style-src 'self' 'unsafe-inline'${ads ? " https:" : ""}`, `font-src 'self'${ads ? " data: https:" : ""}`,
   `img-src 'self' data: blob: ${ads ? "https:" : tgImg}`, `connect-src 'self'${ads ? " https: wss:" : (/^https:\/\/[\w.-]+$/.test(CONFIG.apiBase) ? " " + CONFIG.apiBase : "") + " https://api.chess.com https://lichess.org"}`, `media-src 'self'${ads ? " blob: data: https:" : ""}`, `frame-src ${ads ? "https:" : "'none'"}`, "worker-src 'self'", "manifest-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'none'",
 ].join("; ");
 let html = fs.readFileSync(at("index.html"), "utf8").replace(/\r\n/g, "\n");

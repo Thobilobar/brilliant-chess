@@ -14,7 +14,7 @@ let leading = null;
 export function lead(b, secs, run) {
   leading?.(); if (!b || !settings.guide) return; let left = secs * 1000, at = performance.now(); b.classList.add("lead"); b.style.setProperty("--t", secs + "s");
   const stop = () => { clearInterval(timer); removeEventListener("pointerdown", touch, true); removeEventListener("keydown", touch, true); b.classList.remove("lead", "held"); if (leading === stop) leading = null; };
-  const touch = (e) => { if (!b.contains(e.target)) stop(); }, timer = setInterval(() => { const now = performance.now(), dt = now - at; at = now; if (!b.isConnected) return stop(); b.classList.toggle("held", document.hidden); if (document.hidden) return; left -= Math.min(dt, 400); if (left <= 0) { stop(); run ? run() : b.click(); } }, 100);
+  const touch = (e) => { if (!b.contains(e.target)) stop(); }, timer = setInterval(() => { const now = performance.now(), dt = now - at; at = now; if (!b.isConnected) return stop(); const wait = document.hidden || document.documentElement.dataset.ad === "on"; b.classList.toggle("held", wait); if (wait) return; left -= Math.min(dt, 400); if (left <= 0) { stop(); run ? run() : b.click(); } }, 100);
   addEventListener("pointerdown", touch, true); addEventListener("keydown", touch, true); leading = stop; return stop;
 }
 /** A short burst of coloured bits around an element, for things worth celebrating. */

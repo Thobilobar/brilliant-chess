@@ -11,14 +11,14 @@
 import { CONFIG } from "./config.js";
 import * as store from "./store.js";
 import * as tg from "./tg.js";
-import { sheet, closeSheet, toast, icon, pic } from "./ui.js"; import { t } from "./i18n.js";
+import { sheet, closeSheet, toast, icon, pic } from "./ui.js"; import { t } from "./i18n.js"; import * as net from "./networks.js"; import { rank, learn, dawn } from "./mediation.js";
 
 /* Practice mode for the developer: http://localhost:8080/?ads=demo shows every placement with a pretend ad. */
 const demo = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get("ads") === "demo";
-const A = CONFIG.ads, B = A.breaks, live = A.enabled && !!CONFIG.apiBase, on = () => demo || live, HOUR = 3600e3;
+const A = CONFIG.ads, B = A.breaks, local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), live = A.enabled && !!CONFIG.apiBase && !local, L = A.loading, on = () => demo || live, HOUR = 3600e3;
 const fail = (code, msg = "No ad is available right now.") => Object.assign(Error(t(msg)), { code });
-/* used, breaks, grace: today only. totals, spent: for good. lastAd, lastBreak, weight: carried over midnight. */
-const state = () => { const s = store.read("ads", {}), day = store.dayKey(), keep = { totals: s.totals || {}, spent: s.spent || {}, lastAd: s.lastAd || 0, lastBreak: s.lastBreak || 0, server: s.server || {}, synced: !!s.synced, weight: s.weight || 0 }; return s.day === day ? { used: {}, breaks: 0, grace: 0, ...s, ...keep } : { day, used: {}, breaks: 0, grace: 0, ...keep }; };
+/* used, breaks, loads, grace, loans: today only. net: how each network is doing. owed: rewards given before their confirmation. totals, spent: for good. lastAd, lastBreak, weight: carried over midnight. */
+const state = () => { const s = store.read("ads", {}), day = store.dayKey(), keep = { totals: s.totals || {}, spent: s.spent || {}, lastAd: s.lastAd || 0, lastBreak: s.lastBreak || 0, server: s.server || {}, synced: !!s.synced, weight: s.weight || 0, reviews: s.reviews || 0, owed: s.owed || [] }; return s.day === day ? { used: {}, breaks: 0, loads: 0, grace: 0, loans: 0, net: {}, ...s, ...keep } : { day, used: {}, breaks: 0, loads: 0, grace: 0, loans: 0, net: dawn(s.net), ...keep }; };
 const change = (f) => { const s = state(); f(s); store.write("ads", s); };
 export const enabled = on;
 const bought = (s, p) => Math.max(0, (s.totals[p] || 0) - (s.spent[p] || 0));
@@ -56,25 +56,31 @@ export function extras() {
 }
 
 /* BREAKS. An automatic ad only when every line below agrees; otherwise the player goes straight on.
- * Never on launch, during play, before a result or a review, for newcomers, or soon after another ad. */
+ * Never on launch, during play, before a result or a review, for newcomers, or soon after or soon after another ad. */
 const WEIGHT = { game: 1, rush: 1, puzzle: 0.1 };
-const unit = () => (A.adsgram.breakBlockId ? "adsgram" : A.monetag.breakZoneId ? "monetag" : "");
+/* One ad from the best network that has one. Automatic ads try two at most, so nobody waits for an ad they did not ask for. */
+const options = (list, place) => rank(list.filter((k) => demo || net.has(k, place)), state().net, Date.now(), A.turn);
+const broken = demo ? (new URLSearchParams(location.search).get("fail") || "").split(",") : [];
+async function play(name, place, o) { const r = demo ? await pretend(name, place) : await net.play(name, place, o); change((s) => { learn(s.net, name, r.result, Date.now(), r.price); }); return r; }
+async function auto(place, still = () => true) { for (const k of options(A.autoOrder, place).slice(0, 2)) { if (!still()) return false; const r = await play(k, place); if (r.result === "done" || r.result === "skip") return true; } return false; }
+/* What every automatic ad needs, wherever it appears. */
+const allowed = (s, now) => on() && navigator.onLine && s.breaks + s.loads < B.perDay && now - s.lastBreak >= B.minMinutes * 60e3 && now - s.lastAd >= B.quietHoursAfterReward * HOUR && (demo || (tg.inside && now - store.profile.since >= B.newcomerHours * HOUR && store.games.filter((g) => g.bot).length >= 3));
 export async function pause(kind) {
   if (!on() || !B?.enabled) return; change((s) => { s.weight += WEIGHT[kind] || 0; });
-  const s = state(), now = Date.now(); if (s.weight < B.everyGames - 0.001 || s.breaks >= B.perDay || now - s.lastBreak < B.minMinutes * 60e3 || now - s.lastAd < B.quietHoursAfterReward * HOUR || !navigator.onLine) return;
-  if (!demo && (now - store.profile.since < B.newcomerHours * HOUR || store.games.filter((g) => g.bot).length < 3 || !unit())) return;
-  const v = document.createElement("div"); v.className = "veil v-over"; v.innerHTML = `<p class="wait">${t("Short break…")}</p>`; document.body.append(v); change((x) => { x.lastBreak = now; });
-  try { await (demo ? pretend() : interstitial()); change((x) => { x.breaks++; x.weight = 0; }); } catch {} finally { v.remove(); }
+  const s = state(), now = Date.now(); if (s.weight < B.everyGames - 0.001 || !allowed(s, now)) return;
+  const v = document.createElement("div"); v.className = "veil v-over"; v.innerHTML = `<p class="wait">${t("Short break…")}</p>`; document.body.append(v);
+  try { if (await auto("break")) change((x) => { x.breaks++; x.weight = 0; x.lastBreak = Date.now(); }); else change((x) => { x.lastBreak = now - (B.minMinutes - 2) * 60e3; }); } catch {} finally { v.remove(); }
+}
+/** Now and then, an ad while a review is being prepared. still() is false once the review is ready: then no new ad starts. */
+export async function during(still) {
+  if (!on() || !L?.enabled) return; change((s) => { s.reviews++; }); const s = state(); if ((!demo && s.reviews < L.everyReviews) || s.loads >= L.perDay || !allowed(s, Date.now())) return;
+  await new Promise((x) => setTimeout(x, 900)); if (!still()) return; try { if (await auto("loading", still)) change((x) => { x.loads++; x.reviews = 0; x.lastBreak = Date.now(); }); } catch {}
 }
 /* Fetch the ad script while the result card is up, so a break never keeps anyone waiting. */
-export function warm() { if (!live || demo || !navigator.onLine || !B?.enabled || state().breaks >= B.perDay) return; const u = unit(); (u === "adsgram" ? adsgram() : u === "monetag" ? monetag(A.monetag.breakZoneId) : Promise.resolve()).catch(() => {}); }
-async function interstitial() {
-  if (unit() === "monetag") { const f = await monetag(A.monetag.breakZoneId); return f({ type: "end", requestVar: "break", timeout: 5 }); }
-  await adsgram(); const c = window.Adsgram.init({ blockId: A.adsgram.breakBlockId });
-  return new Promise((ok, no) => { const late = setTimeout(() => { c.destroy?.(); no(fail("SDK")); }, 6000); c.addEventListener?.("onStart", () => clearTimeout(late)); c.show().then(ok, no).finally(() => clearTimeout(late)); });
-}
-function pretend() { // developer practice only
-  return new Promise((ok) => { const d = document.createElement("div"); let n = 3; d.className = "pretend"; d.innerHTML = `<b>Pretend ad</b><span>A real one appears here once ads are on.</span><strong>3</strong>`; document.body.append(d); const i = setInterval(() => { d.lastChild.textContent = --n; if (n < 1) { clearInterval(i); d.remove(); ok(); } }, 700); });
+export function warm() { const s = state(); if (!live || !B?.enabled || !allowed({ ...s, lastBreak: 0 }, Date.now())) return; const k = options(A.autoOrder, "break")[0]; if (k && k !== "richads") net.ready(k).catch(() => {}); }
+function pretend(name, place) { // developer practice only: ?ads=demo, and ?ads=demo&fail=adsgram,monetag to see the backup take over
+  if (broken.includes(name)) return new Promise((ok) => setTimeout(() => ok({ result: "none" }), 500));
+  return new Promise((ok) => { const d = document.createElement("div"), end = (result) => { clearInterval(i); d.remove(); delete document.documentElement.dataset.ad; ok({ result }); }; let n = 4; document.documentElement.dataset.ad = "on"; d.className = "pretend"; d.innerHTML = `<b>Pretend ad: ${name}</b><span>${place}. A real one appears here once ads are on.</span><strong>4</strong><button class="btn" style="width:auto">Skip</button>`; d.lastChild.onclick = () => end("skip"); document.body.append(d); const i = setInterval(() => { d.querySelector("strong").textContent = --n; if (n < 1) end("done"); }, 700); });
 }
 
 async function api(path, body = {}) {
@@ -85,49 +91,30 @@ async function api(path, body = {}) {
     const d = await r.json(); if (!r.ok) throw fail(d.code || "SERVER", d.error); return d;
   } catch (e) { throw e.code && typeof e.code === "string" ? e : fail("OFFLINE", "Ads need a connection. Try again when you are online."); } finally { clearTimeout(timer); }
 }
-/* The Worker's count only grows. The first sync on a phone sets the baseline, so moving to a new phone
- * does not hand out old rewards again; after that, any increase we have not seen is credited. */
-const keep = (totals, kind) => { if (totals) change((s) => { for (const [k, n] of Object.entries(totals)) if (Number.isSafeInteger(n) && n > (s.server[k] || 0)) { s.totals[k] = (s.totals[k] || 0) + (s.synced ? n - (s.server[k] || 0) : k === kind ? A.placements[k]?.grant || 1 : 0); s.server[k] = n; } s.synced = true; }); };
+/* The Worker's count only grows. The first sync on a phone sets the baseline, so moving to a new phone does not hand out old
+ * rewards again; after that, any increase we have not seen is credited. A reward already given on trust (see lend) is not given twice. */
+const keep = (totals, kind) => { if (totals) change((s) => { s.owed = s.owed.filter((o) => Date.now() - o.at < 3 * 864e5); for (const [k, n] of Object.entries(totals)) if (Number.isSafeInteger(n) && n > (s.server[k] || 0)) { let more = s.synced ? n - (s.server[k] || 0) : k === kind ? A.placements[k]?.grant || 1 : 0; const sure = k === kind ? A.placements[k]?.grant || 1 : 0; for (const o of s.owed.filter((x) => x.k === k)) if (more - sure >= o.n) { more -= o.n; s.owed.splice(s.owed.indexOf(o), 1); } s.totals[k] = (s.totals[k] || 0) + more; s.server[k] = n; } s.synced = true; }); };
+/* The ad was watched, but the network's confirmation is late. The player gets the reward now; a few times a day at most. */
+const lend = (kind) => { if (state().loans >= 4) return false; change((s) => { const n = A.placements[kind]?.grant || 1; s.loans++; s.owed.push({ k: kind, n, at: Date.now() }); s.totals[kind] = (s.totals[kind] || 0) + n; }); return true; };
+export const identity = () => api("/v1/totals").then(() => "You are recognised", (e) => e.message);
+/** Opened in an ordinary browser, for example by RichAds' connection check. */
+export const presence = () => { if (live && !tg.inside && navigator.onLine) net.showTag(); };
 export const refresh = () => (live && tg.initData() ? api("/v1/totals").then((d) => keep(d.totals)).catch(() => {}) : null);
 let busy = false;
 async function earn(kind) {
   if (busy) throw fail("BUSY", "An ad is already open.");
-  if (demo) { await pretend(); return change((s) => { s.totals[kind] = (s.totals[kind] || 0) + (A.placements[kind]?.grant || 1); }); }
   busy = true;
   try {
-    let a = await api("/v1/begin", { kind, requestId: crypto.randomUUID() });
+    const order = options(A.order, "reward"); if (!order.length) throw fail("NO_AD");
+    if (demo) { for (const k of order) { const r = await play(k, "reward"); if (r.result === "done") return change((s) => { s.totals[kind] = (s.totals[kind] || 0) + (A.placements[kind]?.grant || 1); }); if (r.result === "skip") throw fail("SKIPPED", "The ad was closed early, so there is no reward."); } throw fail("NO_AD"); }
+    let a = await api("/v1/begin", { kind, requestId: crypto.randomUUID(), order: order.join() }), r;
     for (;;) {
-      try { await show(a); break; } catch (e) {
-        if (!["NO_FILL", "SDK"].includes(e.code)) { await api("/v1/cancel", { attemptId: a.attemptId }).catch(() => {}); throw fail("SKIPPED", "The ad was closed early, so there is no reward."); }
-        a = await api("/v1/fallback", { attemptId: a.attemptId, deliveryId: a.deliveryId, reason: e.code });
-      }
+      r = await play(a.provider, "reward", { ymid: a.ymid }); if (r.result === "done") break;
+      if (r.result === "skip") { await api("/v1/cancel", { attemptId: a.attemptId }).catch(() => {}); throw fail("SKIPPED", "The ad was closed early, so there is no reward."); }
+      a = await api("/v1/fallback", { attemptId: a.attemptId, deliveryId: a.deliveryId, reason: r.result === "none" ? "NO_FILL" : "SDK" });
     }
-    let r = await api("/v1/complete", { attemptId: a.attemptId, deliveryId: a.deliveryId });
-    for (let i = 0; i < 12 && r.status !== "granted"; i++) { await new Promise((x) => setTimeout(x, 1500)); r = await api("/v1/status", { attemptId: a.attemptId }); }
-    if (r.status !== "granted") throw fail("PENDING", "Your reward is being confirmed. It will appear shortly.");
-    keep(r.totals, kind);
+    let d = await api("/v1/complete", { attemptId: a.attemptId, deliveryId: a.deliveryId });
+    for (let i = 0; i < 6 && d.status !== "granted" && r.valued !== false; i++) { await new Promise((x) => setTimeout(x, 1300)); d = await api("/v1/status", { attemptId: a.attemptId }); }
+    if (d.status === "granted") keep(d.totals, kind); else if (!lend(kind)) throw fail("PENDING", "Your reward is being confirmed. It will appear shortly.");
   } finally { busy = false; }
-}
-/* ---------- Network adapters ---------- */
-const scripts = new Map();
-function load(src, ready, attrs = {}) {
-  if (ready()) return Promise.resolve(); const id = src + (attrs["data-zone"] || "");
-  if (!scripts.has(id)) { const p = new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.async = true; for (const [k, v] of Object.entries(attrs)) s.setAttribute(k, v); const t = setTimeout(() => no(fail("SDK")), 8000); s.onload = () => { clearTimeout(t); ready() ? ok() : no(fail("SDK")); }; s.onerror = () => { clearTimeout(t); no(fail("SDK")); }; document.head.append(s); }); p.catch(() => scripts.delete(id)); scripts.set(id, p); }
-  return scripts.get(id);
-}
-const adsgram = () => load("https://sad.adsgram.ai/js/sad.min.js", () => !!window.Adsgram?.init);
-async function monetag(zone) { const fn = "show_" + zone; await load("https://libtl.com/sdk.js", () => typeof window[fn] === "function", { "data-zone": zone, "data-sdk": fn }); return window[fn]; }
-const noFill = (e) => /no ads?|not found|empty feed|timeout|network|not ready/i.test(String(e?.description || e?.message || ""));
-async function show(a) {
-  if (a.provider === "adsgram") {
-    await adsgram();
-    try { const r = await window.Adsgram.init({ blockId: A.adsgram.blockId }).show(); if (r?.done !== true || r.error) throw r; } catch (e) { throw fail(noFill(e) ? "NO_FILL" : "SKIPPED"); }
-  } else if (a.provider === "monetag") {
-    const show = await monetag(A.monetag.zoneId);
-    try { await show({ type: "end", ymid: a.ymid, requestVar: a.kind, timeout: 8 }); } catch (e) { throw fail(noFill(e) ? "NO_FILL" : "SKIPPED"); }
-  } else if (a.provider === "onclicka") {
-    await load("https://js.onclckvd.com/in-stream-ad-admanager/tma.js", () => typeof window.initCdTma === "function");
-    let f; try { f = await window.initCdTma({ id: A.onclicka.spotId }); } catch { throw fail("SDK"); }
-    try { await f(); } catch (e) { throw fail(noFill(e) ? "NO_FILL" : "SKIPPED"); }
-  } else throw fail("SDK");
 }

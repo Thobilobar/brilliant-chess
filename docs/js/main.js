@@ -11,7 +11,7 @@ store.checkStreak(); nav.register({ home, games, bots, setup, game, puzzles, puz
 nav.mount(document.getElementById("app")); nav.toTab("home");
 /* A shared link opens its challenge, puzzle or game. One link greets once, not on every reload. */
 const s = tg.startParam, fresh = s && store.read("arrived") !== s + tg.launchStamp; if (fresh) store.write("arrived", s + tg.launchStamp);
-const known = fresh && arrive(s); if (!known && !store.profile.level) welcome(); else if (fresh && !known) toast(t("This link could not be read. It may be cut off or too old."));
+const check = s === "adcheck"; if (check) import("./adcheck.js").then((m) => m.adcheck()); const known = fresh && (check || arrive(s)); if (!known && !store.profile.level) welcome(); else if (fresh && !known) toast(t("This link could not be read. It may be cut off or too old."));
 const idle = () => ["home", "games", "you", "puzzles", "bots"].includes(nav.current()) && !document.querySelector(".veil");
 addEventListener("open-settings", () => { if (nav.current() !== "game") nav.toTab("you"); });
 addEventListener("settings-merged", async () => { await Promise.all([useLanguage(), loadPieces(store.settings.pieces), loadBoard(store.settings.board)]); applyTheme(); if (idle()) nav.refresh(); });
@@ -19,4 +19,4 @@ addEventListener("cloud-merged", () => { if (store.profile.level && (idle() || d
 addEventListener("error", (e) => { if (e.target?.matches?.(".face img")) e.target.remove(); }, true);
 if (damagedCount()) toast(t("A damaged save was found and discarded."));
 watch(idle); navigator.storage?.persist?.().catch(() => {});
-tg.load(); ads.refresh(); online.start(); startOffline();
+tg.load(); ads.refresh(); ads.presence(); online.start(); startOffline();

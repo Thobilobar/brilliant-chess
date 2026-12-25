@@ -29,12 +29,12 @@ export function review(root, { id, fen, flip, watch, at, train, classic }) {
   function absorb() { if (weak || !rv || !id) return; weak = skills.learn(g, fens, list, rv); if (train) { hear(store.profile, rv.str?.[g.color]); store.saveProfile(); T.reviewed(id, weak, Math.min(5, drills.fromReview(g, fens, list, rv).length)); } }
   /* 1. running the engine */
   async function analyse() {
-    stage = "run"; const d = DEPTHS[store.settings.depth] || DEPTHS.standard, two = second();
+    stage = "run"; let share = 0; const d = DEPTHS[store.settings.depth] || DEPTHS.standard, two = second();
     root.classList.add("play"); root.innerHTML = `${bar(tr("Game review"))}<div class="mid"><div class="evb"><i></i></div><div id="bd"></div><div class="panel" style="padding-top:20px"><div class="row"><h2 class="grow">${tr("Analysing your game")}</h2><b class="num" id="pc">0%</b></div><div class="prog" style="margin:12px 0"><i style="transform:scaleX(0)"></i></div><span class="soft">${tr("Stockfish is checking every move on your phone.")}</span></div></div>`;
     const b = new Board($("#bd", root), { flip: g.color === "b" }); b.set(fens[0], { animate: false });
     try {
       await loadOpenings().catch(() => {});
-      const r = await reviewGame(g, engine, { nodes: d.nodes, helper: two, signal: abort.signal, onProgress: (i, t, w, f, m) => { if (dead) return; if (f) b.set(f, { last: m ? [m.from, m.to] : [] }); if (f) $(".evb i", root).style.transform = `scaleX(${w / 100})`; $(".prog i", root).style.transform = `scaleX(${(i + 1) / (t + 1)})`; $("#pc", root).textContent = Math.round(((i + 1) / (t + 1)) * 100) + "%"; } });
+      ads.during(() => !dead && stage === "run" && !rv && share < 0.45); const r = await reviewGame(g, engine, { nodes: d.nodes, helper: two, signal: abort.signal, onProgress: (i, t, w, f, m) => { if (dead) return; share = i / t; if (f) b.set(f, { last: m ? [m.from, m.to] : [] }); if (f) $(".evb i", root).style.transform = `scaleX(${w / 100})`; $(".prog i", root).style.transform = `scaleX(${(i + 1) / (t + 1)})`; $("#pc", root).textContent = Math.round(((i + 1) / (t + 1)) * 100) + "%"; } });
       if (!r || dead) return; rv = r; store.setReview(id, r); drills.add(drills.fromReview(g, fens, list, r)); g.acc = r.acc; if (r.opening) g.opening = r.opening.name.split(":")[0]; store.saveGame(g); play("right"); tg.haptic("success"); summary();
     } catch { if (!dead) $(".panel", root).innerHTML = `<h2>${tr("The review engine is not downloaded yet")}</h2><p class="soft" style="margin:6px 0 12px">${tr("Connect once and reviews work offline from then on.")}</p><button class="btn gold" data-a="redo">${tr("Try again")}</button>${train ? `<button class="btn plain" data-a="pass">${tr("Skip this step")}</button>` : ""}`; }
   }
@@ -145,7 +145,7 @@ export function review(root, { id, fen, flip, watch, at, train, classic }) {
    * player's own the better move is shown on the board, because that is what the next step asks for. Touching anything but
    * the controls stops it, and Continue picks it up again. */
   const PACE = { slow: 1.5, normal: 1, fast: 0.6 }, pace = () => PACE[store.settings.pace] || 1, ownMove = (i) => !g.bot && !g.color ? true : list[i].color === g.color;
-  function hold(ms, f) { clearTimeout(playing); const bubbleEl = $(".coach .say", root); if (ms > 1900 && bubbleEl) { bubbleEl.style.setProperty("--t", ms + "ms"); bubbleEl.classList.add("held"); } playing = setTimeout(function wait() { if (dead) return; if (document.hidden || document.querySelector(".veil")) { playing = setTimeout(wait, 600); return; } f(); }, ms); }
+  function hold(ms, f) { clearTimeout(playing); const bubbleEl = $(".coach .say", root); if (ms > 1900 && bubbleEl) { bubbleEl.style.setProperty("--t", ms + "ms"); bubbleEl.classList.add("held"); } playing = setTimeout(function wait() { if (dead) return; if (document.hidden || document.documentElement.dataset.ad === "on" || document.querySelector(".veil")) { playing = setTimeout(wait, 600); return; } f(); }, ms); }
   function stopPlay() { clearTimeout(playing); playing = 0; running = false; }
   const reading = () => Math.max(2400, Math.min(6200, 1300 + ($(".coach .say", root)?.textContent.length || 0) * 38)) * pace();
   function advance() {

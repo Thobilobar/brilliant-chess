@@ -1,7 +1,7 @@
 /* Everything you may want to change without touching code. No secrets belong here:
  * this file is public. SPDX-License-Identifier: GPL-3.0-or-later */
 export const CONFIG = {
-  version: "1.10.0",
+  version: "1.11.0",
   name: "Brilliant Chess",
   /* Fill these in after creating the bot in @BotFather. They only affect share links. */
   botUsername: "BrilliantChessGameBot", // e.g. "BrilliantChessBot" (no @)
@@ -17,11 +17,13 @@ export const CONFIG = {
   ads: {
     /* Master switch. While false nothing is locked, no ad script is ever loaded,
      * and every feature is unlimited. */
-    enabled: false,
-    /* blockId / zoneId: rewarded ads. breakBlockId ("int-…") / breakZoneId: the rare automatic break. */
-    adsgram: { blockId: "", breakBlockId: "" },
-    monetag: { zoneId: "", breakZoneId: "" },
-    onclicka: { spotId: "" },
+    enabled: true,
+    /* Public IDs only. AdsGram: rewarded, break between games, review loading. The other two use one ID for all places. */
+    adsgram: { blockId: "67992", breakBlockId: "int-67993", loadingBlockId: "int-67994" },
+    monetag: { zoneId: "12569317" },
+    richads: { pubId: "980952", appId: "9894" },
+    /* Starting order. After that the app learns: `turn` views from one network, then the next (js/mediation.js). */
+    order: ["adsgram", "monetag", "richads"], autoOrder: ["adsgram", "richads", "monetag"], turn: 3,
     /* Free allowance per day once ads are on. A rewarded ad adds `grant` more. */
     placements: {
       review: { free: 3, grant: 2, title: "Game review" },
@@ -32,5 +34,7 @@ export const CONFIG = {
     },
     /* The automatic ad between games. All conditions must hold. enabled: false leaves rewarded ads only. */
     breaks: { enabled: true, everyGames: 2, minMinutes: 6, perDay: 5, newcomerHours: 24, quietHoursAfterReward: 1 },
+    /* While a finished game is being analysed. The analysis goes on underneath. Every line of `breaks` holds here too, perDay included. */
+    loading: { enabled: true, everyReviews: 3, perDay: 2 },
   },
 };

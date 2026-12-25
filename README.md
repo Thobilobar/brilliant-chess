@@ -15,7 +15,7 @@ Double-click **`Start preview.cmd`** (needs [Node.js](https://nodejs.org) 22 or 
    ```powershell
    git init -b main
    git add -A
-   git commit -m "Brilliant Chess 1.10.0"
+   git commit -m "Brilliant Chess 1.11.0"
    git remote add origin https://github.com/thobilobar/brilliant-chess.git
    git push -u origin main
    ```
@@ -64,7 +64,7 @@ If you push by hand, run `node tools/build.mjs` first. Phones check every file a
 | `docs/js/pieces/`, `docs/js/boards/` | The 3D piece sets and textured boards, ready-made pictures |
 | `tools/pieces3d/` | The source of the Tournament, Boxwood, Marble and Metal pieces: 3D models and the renderer. `python3 tools/pieces3d/make.py` rebuilds them (needs gcc, numpy, scipy, Pillow). Not needed to run or publish the app |
 | `docs/js/online.js`, `worker/` | Weekly board, daily puzzle numbers, picture sharing, the bot. See `worker/README.md` |
-| `docs/js/ads.js` | Ads, switched off. See `worker/README.md` |
+| `docs/js/ads.js`, `mediation.js`, `networks.js`, `adcheck.js` | Ads: when they appear, which network is next, the networks themselves, and the owner's check. See `worker/README.md` |
 | `tools/` | Preview, build, data and network converters, bot ladder |
 
 ## How the opponents think
@@ -76,7 +76,7 @@ Bots up to 1900 use [Maia](https://github.com/CSSLab/maia-chess), networks train
 - **Saves** are sealed with AES-256-GCM. The key is created on the phone and cannot be exported; an edited or damaged record is rejected.
 - **Backups and links** are treated as hostile: every field is rebuilt from an allowlist.
 - **App files** are checked against SHA-256 hashes before they are stored, and only changed files are downloaded again.
-- **Content Security Policy** is written by the build. With ads off, the app can only talk to its own address and its Worker, and load Telegram's script and photos. Turning ads on loosens this, because ad networks need it.
+- **Content Security Policy** is written by the build. With ads on, scripts and pictures may come from any https address, because ad networks change theirs. With ads off, only from the app itself and Telegram.
 - **What this cannot do:** a player who controls their own phone can still alter their own scores. Keep prizes and money out of local ratings.
 
 ## More puzzles

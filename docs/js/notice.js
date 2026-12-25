@@ -1,7 +1,7 @@
 /* Tells the player what just happened and what to do about it: no connection, a new version, a full phone, a link that
  * cannot be read, or a fault in the app itself. One message at a time, and never the same one twice in a visit.
  * SPDX-License-Identifier: GPL-3.0-or-later */
-import { t } from "./i18n.js"; import { esc, toast, sheet, closeSheet, icon, pic } from "./ui.js"; import * as tg from "./tg.js"; import { CONFIG } from "./config.js"; import { offline } from "./offline.js"; import * as store from "./store.js";
+import { t } from "./i18n.js"; import { esc, toast, sheet, closeSheet, icon, pic } from "./ui.js"; import * as tg from "./tg.js"; import { CONFIG } from "./config.js"; import { offline } from "./offline.js"; import * as store from "./store.js"; import { refused } from "./networks.js";
 const told = new Set(); let last = "";
 export function note(id, text, btn, run) {
   if (told.has(id)) return; told.add(id); document.querySelector(".note")?.remove(); const d = document.createElement("div"); d.className = "note"; d.setAttribute("role", "alert");
@@ -18,7 +18,7 @@ export function crash(root, e, home) {
 }
 const remember = (e) => { last = String(e?.stack || e?.message || e || "").replaceAll(location.origin + location.pathname, "").split("\n").slice(0, 4).join(" / ").slice(0, 400); try { console.error(e); } catch {} };
 /** Everything a report needs and nothing personal: version, phone, language, the last fault. */
-export const details = () => [`${CONFIG.name} ${CONFIG.version}`, `Telegram ${tg.app ? tg.app.version + " " + tg.app.platform : "no"}`, navigator.userAgent, `${document.documentElement.lang}, ${innerWidth}x${innerHeight}, ${navigator.onLine ? "online" : "offline"}, save ${store.trouble() || "ok"}, backup ${tg.cloud()}`, last && "Last fault: " + last].filter(Boolean).join("\n");
+export const details = () => [`${CONFIG.name} ${CONFIG.version}`, `Telegram ${tg.app ? tg.app.version + " " + tg.app.platform : "no"}`, navigator.userAgent, `${document.documentElement.lang}, ${innerWidth}x${innerHeight}, ${navigator.onLine ? "online" : "offline"}, save ${store.trouble() || "ok"}, backup ${tg.cloud()}`, refused.size && "Blocked: " + [...refused].slice(0, 6).join(", "), last && "Last fault: " + last].filter(Boolean).join("\n");
 export function report() {
   const url = CONFIG.supportUrl || (CONFIG.sourceUrl ? CONFIG.sourceUrl + "/issues/new?title=" + encodeURIComponent("Problem in " + CONFIG.version) + "&body=" + encodeURIComponent("What happened:\n\n\nWhat I expected:\n\n\n" + details()) : "");
   sheet(`<h1>${t("Report a problem")}</h1><p>${t("Say what you did and what happened. These technical details help to find it. Your name and games are not in them.")}</p><pre class="tech" dir="ltr">${esc(details())}</pre>${url ? `<button class="btn gold big" data-a="open">${t("Write a report")}</button>` : ""}<button class="btn" data-a="copy">${t("Copy the details")}</button><p class="soft" style="font-size:14px">${t("Closing the app completely and opening it again often helps.")}</p>`,
