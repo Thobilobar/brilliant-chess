@@ -18,6 +18,8 @@ function render() {
 const tab_ = (k) => { stack = [{ name: k }]; render(); };
 export const toTab = tab_;
 export function go(name, params, replace) { if (replace && stack.length > 1) stack.pop(); else if (!tg.inside && stack.length) history.pushState({}, ""); stack.push({ name, params }); render(); }
+/** Opens a screen directly above another one (the training page), whatever lay between. name null: just that one. */
+export function into(base, name, params) { const i = stack.findIndex((x) => x.name === base); if (i >= 0) stack = stack.slice(0, i + 1); else stack = [...stack.slice(0, 1), { name: base }]; if (name) { if (!tg.inside) history.pushState({}, ""); stack.push({ name, params }); } render(); }
 function step(force) { if (!force && live?.back?.() === false) { if (!tg.inside) history.pushState({}, ""); return; } if (stack.length > 1) { stack.pop(); render(); } }
 /** Leave the current screen. force skips the screen's own "are you sure". */
 export function back(force) { if (sheetOpen() && force !== true) return closeSheet(); if (tg.inside) step(force === true); else if (force === true) { live = null; const s = stack.pop(); void s; render(); } else history.back(); }

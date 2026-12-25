@@ -1,14 +1,14 @@
 /* Puzzles: rated, by theme, daily and rush. SPDX-License-Identifier: GPL-3.0-or-later */
 import { Chess } from "../../vendor/chess.js";
 import { due } from "../drills.js"; import { acts, esc, $, icon, pic, bar, sheet, closeSheet, pieceImg, streakBadge, toast, clock, confirmSheet, sheetOpen } from "../ui.js";
-import * as store from "../store.js"; import * as tg from "../tg.js"; import { t as tr } from "../i18n.js"; import * as ads from "../ads.js"; import { go, back } from "../nav.js";
+import * as store from "../store.js"; import * as tg from "../tg.js"; import { t as tr } from "../i18n.js"; import * as ads from "../ads.js"; import { go, back, toTab } from "../nav.js"; import * as S from "../skills.js"; import { lesson, finishRound } from "./train.js"; import { GOAL } from "../train.js";
 import { Board } from "../board.js"; import * as online from "../online.js"; import { CONFIG } from "../config.js"; import { play, moveSound } from "../sound.js"; import { nextPuzzle, puzzleById, dailyPuzzle, setup, THEMES, themeName } from "../puzzles.js"; import { split } from "../review.js"; import { sharePuzzle, shareRush, shareStreak } from "../share.js"; import { rank, RANKS } from "./stats.js";
 
 export function puzzles(root) {
   const fix = due().length, p = store.profile, pct = p.puzzleDone ? Math.round((p.puzzleRight / p.puzzleDone) * 100) + "%" : "–", R = [["3", tr("{n} minutes", { n: 3 })], ["5", tr("{n} minutes", { n: 5 })], ["s", tr("No clock")]];
   root.innerHTML = `<div class="scroll stack"><div class="row"><h1 class="grow">${tr("Puzzles")}</h1>${streakBadge()}</div>
     <div class="rankcard">${pieceImg(rank(p.puzzle).piece, "w", "art")}<div class="grow"><div class="row"><b class="grow" style="font-size:19px">${tr(rank(p.puzzle).name)}</b><span class="rate num">${p.puzzle}</span></div><div class="prog"><i style="transform:scaleX(${rank(p.puzzle).part})"></i></div><p class="soft num" style="font-size:14px;margin-top:6px">${rank(p.puzzle).next ? tr("Next rank at {n}", { n: rank(p.puzzle).next }) : tr("Highest rank")}</p></div></div><div class="ladder">${RANKS.map(([k, , r]) => `<span class="${p.puzzle >= r ? "got" : ""}">${pieceImg(k, "w")}</span>`).join("")}</div><div class="soft num" style="text-align:center">${p.puzzleDone ? `${tr("{n} solved, {p} first try", { n: p.puzzleRight, p: pct })}<br>${tr("Best run {n}", { n: p.runBest })}` : tr("Your first ten puzzles find your level")}</div>
-    <button class="btn gold big" data-a="rated">${tr("Solve puzzles")}</button>
+    <button class="btn gold big" data-a="rated">${tr("Solve puzzles")}</button>${S.known() > 11 ? `<p class="soft" style="text-align:center;font-size:14.5px">${tr("Chosen for you, mostly: {x}", { x: S.weakest(2).map((k) => tr(themeName(k))).join(", ") })}</p>` : ""}
     <button class="btn" data-a="daily">${pic("daily")}${p.daily.last === store.dayKey() ? tr("Replay today's puzzle") : tr("Daily puzzle")}</button>
     <div class="row" style="margin-top:26px">${pic("rush", "md")}<div class="grow"><h2>${tr("Puzzle rush")}</h2><p class="soft" style="margin-top:2px">${tr("They get harder as you go. Three misses and it ends.")}</p></div></div>
     <div class="list">${R.map(([k, l]) => `<button class="item" data-a="rush" data-v="${k}">${icon(k === "s" ? "target" : "clock")}<b class="grow">${l}</b><span class="soft num">${p.rush[k] ? tr("Best {n}", { n: p.rush[k] }) : tr("Not played")}</span></button>`).join("")}</div>${online.can("board") ? `<div class="list" style="margin-top:12px"><button class="item" data-a="ranks">${pic("trophy", "md")}<span class="grow"><b>${tr("This week's best")}</b><small>${tr("See who solved the most")}</small></span>${icon("right", "soft")}</button></div>` : ""}
@@ -40,9 +40,9 @@ function solver(board, on, quick = false) {
 }
 
 export function puzzle(root, { mode, theme, id, list: queue }) {
-  let p, failed, helped, finished = false, hint = 0, dead = false, delta = 0; const P = store.profile;
+  let p, pick = null, count = 0, failed, helped, finished = false, hint = 0, dead = false, delta = 0; const P = store.profile;
   root.classList.add("play");
-  root.innerHTML = `${bar(tr(mode === "daily" ? "Daily puzzle" : mode === "theme" ? themeName(theme) : mode === "list" ? "Missed puzzles" : "Puzzles"), '<span class="ib num" style="width:64px;font-weight:800;color:var(--text)" id="rt"></span>')}<div class="mid pz"><div class="panel"></div><div id="bd"></div><div class="trail"></div></div><div class="tools"></div>`;
+  root.innerHTML = `${bar(tr(mode === "daily" ? "Daily puzzle" : mode === "theme" || mode === "train" ? themeName(theme) : mode === "list" ? "Missed puzzles" : "Puzzles"), '<span class="ib num" style="width:64px;font-weight:800;color:var(--text)" id="rt"></span>')}<div class="mid pz"><div class="panel"></div><div id="bd"></div><div class="trail"></div></div><div class="tools"></div>`;
   const panel = $(".panel", root), tools = $(".tools", root);
   const board = new Board($("#bd", root), { can: (c) => !s.locked && !finished && c === s.side, onMove: (m) => { hint = 0; s.move(m); } });
   const ask = (h, t, c = "", pic = "") => { h = tr(h); t = tr(t); panel.className = "panel " + c; panel.innerHTML = `<div class="ask">${pic || pieceImg("k", s.side || "w")}<div class="grow"><h2>${h}</h2><span class="soft">${t}</span></div></div>`; };
@@ -50,32 +50,35 @@ export function puzzle(root, { mode, theme, id, list: queue }) {
   const live = () => buttons([["hint", "hint", "Hint"], ["show", "target", "Solution"], ["skip", "right", mode === "daily" ? "Leave" : "Skip"]]);
   const rate = () => { $("#rt", root).textContent = mode === "daily" ? "" : P.puzzle; };
   /* Under the board: how this sitting is going, and the climb to the next rank. */
-  const past = [], trail = () => { const r = rank(P.puzzle); $(".trail", root).innerHTML = `<div class="runs">${past.slice(-8).map((x) => `<span class="${x.won ? "up" : "dn"}">${icon(x.won ? "check" : "close")}<b class="num">${x.d > 0 ? "+" + x.d : x.d < 0 ? "−" + -x.d : ""}</b></span>`).join("")}${mode === "daily" ? "" : "<span></span>".repeat(Math.max(0, 8 - past.length))}</div>${mode === "rated" || mode === "theme" ? `<div class="climb">${pieceImg(r.piece, "w")}<div class="grow"><p class="row"><b class="grow">${tr(r.name)}</b><span class="soft num">${r.next ? tr("Next rank at {n}", { n: r.next }) : tr("Highest rank")}</span></p><div class="prog"><i style="transform:scaleX(${r.part})"></i></div></div></div>` : ""}`; };
+  const past = [], used = new Set(), trail = () => { const r = rank(P.puzzle); $(".trail", root).innerHTML = `<div class="runs">${(mode === "train" ? [] : past).slice(-8).map((x) => `<span class="${x.won ? "up" : "dn"}">${icon(x.won ? "check" : "close")}<b class="num">${x.d > 0 ? "+" + x.d : x.d < 0 ? "−" + -x.d : ""}</b></span>`).join("")}${mode === "daily" || mode === "train" ? "" : "<span></span>".repeat(Math.max(0, 8 - past.length))}</div>${mode === "train" ? `<div class="dots">${Array.from({ length: GOAL }, (_, i) => `<i class="${past[i] ? (past[i].won ? "ok" : "no") : i === past.length ? "on" : ""}"></i>`).join("")}</div>` : mode === "rated" || mode === "theme" ? `<div class="climb">${pieceImg(r.piece, "w")}<div class="grow"><p class="row"><b class="grow">${tr(r.name)}</b><span class="soft num">${r.next ? tr("Next rank at {n}", { n: r.next }) : tr("Highest rank")}</span></p><div class="prog"><i style="transform:scaleX(${r.part})"></i></div></div></div>` : ""}`; };
   const score = (won) => {
     store.markSeen(p.id); P.puzzleDone++; if (won) P.puzzleRight++;
-    if (mode === "rated" || mode === "theme") { delta = store.elo(P.puzzle, p.rating, won ? 1 : 0, P.puzzleDone < 20 ? 48 : 20); if (won) delta = Math.max(1, delta); else delta = Math.min(-1, delta); P.puzzle = Math.max(100, P.puzzle + delta); P.puzzleBest = Math.max(P.puzzleBest, P.puzzle); P.run = won ? P.run + 1 : 0; P.runBest = Math.max(P.runBest, P.run); P.days[store.dayKey()] = P.puzzle; }
+    S.remember(p.id, won); S.solved(p, won);
+    if (mode === "rated" || mode === "theme" || mode === "train") { delta = store.elo(P.puzzle, p.rating, won ? 1 : 0, P.puzzleDone < 20 ? 48 : 20); if (won) delta = Math.max(1, delta); else delta = Math.min(-1, delta); P.puzzle = Math.max(100, P.puzzle + delta); P.puzzleBest = Math.max(P.puzzleBest, P.puzzle); P.run = won ? P.run + 1 : 0; P.runBest = Math.max(P.runBest, P.run); P.days[store.dayKey()] = P.puzzle; }
     past.push({ won, d: delta }); store.saveProfile(); rate(); trail();
   };
+  /* Why this puzzle: said after the answer, so the reason gives nothing away. */
+  const because = () => (mode !== "rated" || !pick ? "" : pick.why === "again" ? tr("You missed this one before.") : pick.why === "new" ? tr("Getting to know you: {x}.", { x: tr(themeName(pick.k)) }) : pick.why === "weak" ? tr("Picked for you: {x}.", { x: tr(themeName(pick.k)) }) : "");
   const s = solver(board, {
-    ready: (side) => { finished = false; failed = helped = false; delta = 0; hint = 0; ask(side === "w" ? "White to move" : "Black to move", "Find the best move."); live(); },
+    ready: (side) => { finished = false; failed = helped = false; trail(); delta = 0; hint = 0; ask(side === "w" ? "White to move" : "Black to move", "Find the best move."); live(); },
     step: () => ask("That's it", "Keep going."),
     wrong: () => { ask("Not that one", "Look again, or see the solution.", "no"); if (!failed && !helped && !finished) { failed = true; if (mode !== "list" && mode !== "single") score(false); } },
     solved: () => {
-      finished = true; const clean = !failed && !helped; if (clean && mode !== "list" && mode !== "single") score(true);
+      finished = true; const clean = !failed && !helped; if (mode === "train" && helped && !failed) { past.push({ won: false, d: 0 }); S.remember(p.id, false); trail(); } if (clean && mode !== "list" && mode !== "single") score(true);
       let extra = "";
       if (mode === "daily" && P.daily.last !== store.dayKey()) { const y = store.dayKey(Date.now() - 864e5); P.daily.streak = P.daily.last === y ? P.daily.streak + 1 : 1; P.daily.best = Math.max(P.daily.best, P.daily.streak); P.daily.last = store.dayKey(); store.saveProfile(); online.daily(store.dayKey(), clean).then((x) => { const e = $("#pct", root); if (x != null && e && !dead) e.textContent = tr("{p} of players solved it first time", { p: x + "%" }); }); }
       if (mode === "daily") extra = tr("Daily streak: {d}", { d: tr("{n} days", { n: P.daily.streak }) });
       const d = delta ? `<span class="delta num ${delta > 0 ? "up" : "dn"}">${delta > 0 ? "+" + delta : "−" + -delta}</span>` : "";
-      panel.className = "panel " + (clean ? "ok" : ""); panel.innerHTML = `<div class="ask"><div class="grow"><h2>${tr(clean ? "Correct" : "Solution")} ${d}</h2>${mode === "daily" ? '<span class="soft num" id="pct" style="display:block"></span>' : ""}<span class="soft num">${extra || tr("Puzzle rating {n}", { n: p.rating })}${mode === "rated" && P.run > 2 && clean ? `, ${tr("{n} in a row", { n: P.run })}` : ""}</span></div></div><div class="tags">${p.themes.map(themeName).filter(Boolean).slice(0, 4).map((x) => `<span>${tr(x)}</span>`).join("")}</div>`;
-      buttons([["again", "undo", "Retry"], ["look", "search", "Analyse"], ["share", "share", "Share"], mode === "daily" || mode === "single" ? ["more", "puzzle", "More", 1] : ["skip", "right", "Next", 1]]);
+      panel.className = "panel " + (clean ? "ok" : ""); panel.innerHTML = `<div class="ask"><div class="grow"><h2>${tr(clean ? "Correct" : "Solution")} ${d}</h2>${mode === "daily" ? '<span class="soft num" id="pct" style="display:block"></span>' : ""}<span class="soft num">${extra || tr("Puzzle rating {n}", { n: p.rating })}${mode === "rated" && P.run > 2 && clean ? `, ${tr("{n} in a row", { n: P.run })}` : ""}${because() ? `<br>${because()}` : ""}</span></div></div><div class="tags">${p.themes.map(themeName).filter(Boolean).slice(0, 4).map((x) => `<span>${tr(x)}</span>`).join("")}</div>`;
+      buttons([["again", "undo", "Retry"], ["look", "search", "Analyse"], ["share", "share", "Share"], mode === "train" && past.length >= GOAL ? ["round", "check", "Finish round", 1] : mode === "daily" || mode === "single" ? ["more", "puzzle", "More", 1] : ["skip", "right", "Next", 1]]);
     },
   });
   async function load() {
-    try { p = mode === "daily" ? await dailyPuzzle() : mode === "single" ? (await puzzleById(id)) || (await nextPuzzle(P.puzzle)) : mode === "list" ? await puzzleById(queue.shift()) : await nextPuzzle(P.puzzle, { theme }); if (!dead) s.load(p); }
+    try { p = mode === "daily" ? await dailyPuzzle() : mode === "single" ? (await puzzleById(id)) || (await nextPuzzle(P.puzzle)) : mode === "list" ? await puzzleById(queue.shift()) : (pick = await S.choose({ theme, avoid: used })).p; used.add(p.id); if (!dead) s.load(p); }
     catch { if (!dead) { ask("Puzzles are not downloaded yet", "Connect once and they stay on your phone.", "no", icon("cloud")); buttons([["skip", "undo", "Try again", 1]]); } }
   }
-  rate(); trail(); load();
-  acts(root, { back: () => back(), skip: async () => { if (finished && (mode === "rated" || mode === "theme")) { await ads.pause("puzzle"); if (dead) return; } if (mode === "daily" && !finished && p) return back(); if (mode === "list" && !queue.length) return back(); if (p && !finished && !failed && !helped) store.markSeen(p.id); s.stop(); load(); }, more: () => go("puzzle", { mode: "rated" }, true),
+  rate(); trail(); if (mode === "train" && store.read("met", {})[theme] !== 1) { store.write("met", { ...store.read("met", {}), [theme]: 1 }); lesson(theme, () => !dead && load()); } else load();
+  acts(root, { round: () => finishRound(), back: () => back(), skip: async () => { if (finished && (mode === "rated" || mode === "theme")) { await ads.pause("puzzle"); if (dead) return; } if (mode === "daily" && !finished && p) return back(); if (mode === "list" && !queue.length) return back(); if (mode === "train" && past.length >= GOAL) return finishRound(); if (p && !finished && !failed && !helped) store.markSeen(p.id); s.stop(); load(); }, more: () => go("puzzle", { mode: "rated" }, true),
     again: () => { finished = false; s.again(); failed = true; }, look: () => go("review", { fen: setup(p).fen, flip: s.side === "b" }), share: () => (mode === "daily" ? shareStreak(Math.max(1, P.daily.streak)) : sharePuzzle(p, setup(p), finished && !failed && !helped)),
     hint: async () => { if (s.locked || finished) return; if (hint) { board.setArrows([{ from: s.next.slice(0, 2), to: s.next.slice(2, 4), color: "#4a86e0" }]); return; } if (!(await ads.gate("hint"))) return; hint = 1; helped = true; board.setMarks([[s.next.slice(0, 2), "hint"]]); ask("Move this piece", "Tap Hint again to see where. This one won't change your rating."); },
     show: () => { if (s.locked || finished) return; if (!failed && !helped) { failed = true; if (mode !== "list" && mode !== "single") score(false); } ask("Solution", "Watch the line."); s.reveal(); } });
@@ -90,8 +93,8 @@ export function rush(root, { kind, beat }) {
   let paused = false; const draw = () => { if (paused) return; $("#tm", root).textContent = limit ? clock(left()) : tr("No clock"); if (limit && t0 && !paused && left() <= 0) finish("Time's up"); };
   const s = solver(board, {
     ready: (side) => { $(".ask", root).innerHTML = `${pieceImg("k", side)}<h2>${tr(side === "w" ? "White to move" : "Black to move")}</h2>`; },
-    wrong: () => { missed.push(p.id); combo = 0; root.querySelectorAll(".strikes .i")[bad++].classList.add("hit"); if (bad > 2) setTimeout(() => (ads.enabled() && !revived && n > 2 && !over ? revive() : finish("Three strikes")), 700); else setTimeout(next, 650); },
-    solved: () => { n++; combo++; bonus = Math.max(bonus, combo); $("#sc", root).textContent = n; setTimeout(next, 260); },
+    wrong: () => { missed.push(p.id); S.solved(p, false); S.remember(p.id, false); combo = 0; root.querySelectorAll(".strikes .i")[bad++].classList.add("hit"); if (bad > 2) setTimeout(() => (ads.enabled() && !revived && n > 2 && !over ? revive() : finish("Three strikes")), 700); else setTimeout(next, 650); },
+    solved: () => { n++; combo++; S.solved(p, true); bonus = Math.max(bonus, combo); $("#sc", root).textContent = n; setTimeout(next, 260); },
   }, true);
   async function next() { if (over) return; const want = n < 25 ? 450 + n * 55 : 1825 + (n - 25) * 35; try { p = await nextPuzzle(Math.min(2900, want), { avoid: used, spread: 50 }); } catch { toast(tr("Puzzles need one online visit to download.")); return back(true); } if (over) return; used.add(p.id); store.markSeen(p.id); s.load(p); if (!t0) { t0 = performance.now(); run = online.beginRun(kind); } }
   /* Once per run, a third strike can be taken back for an ad. The clock waits. */

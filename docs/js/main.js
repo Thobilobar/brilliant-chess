@@ -4,10 +4,10 @@
  * License, or (at your option) any later version. SPDX-License-Identifier: GPL-3.0-or-later */
 import * as store from "./store.js"; import * as tg from "./tg.js"; import * as nav from "./nav.js"; import * as ads from "./ads.js";
 import * as online from "./online.js"; import { arrive } from "./share.js"; import { applyTheme } from "./theme.js"; import { startOffline } from "./offline.js"; import { t } from "./i18n.js"; import { damagedCount } from "./vault.js"; import { toast } from "./ui.js"; import { loadArt, loadPieces, loadBoard } from "./art.js";
-import { home } from "./screens/home.js"; import { games } from "./screens/games.js"; import { drill } from "./screens/drill.js"; import { bots, setup, game } from "./screens/game.js"; import { puzzles, puzzle, rush } from "./screens/puzzle.js"; import { review } from "./screens/review.js"; import { stats } from "./screens/stats.js"; import { you, about, welcome, useLanguage } from "./screens/you.js";
+import { home } from "./screens/home.js"; import { games } from "./screens/games.js"; import { drill } from "./screens/drill.js"; import { train, opening, ending } from "./screens/train.js"; import { bots, setup, game } from "./screens/game.js"; import { puzzles, puzzle, rush } from "./screens/puzzle.js"; import { review } from "./screens/review.js"; import { stats } from "./screens/stats.js"; import { you, about, welcome, useLanguage } from "./screens/you.js";
 
 await store.load(tg.user?.id); await Promise.all([useLanguage(), loadArt(), loadPieces(store.settings.pieces), loadBoard(store.settings.board)].map((p) => p.catch(() => {}))); applyTheme();
-store.checkStreak(); nav.register({ home, games, bots, setup, game, puzzles, puzzle, rush, review, you, about, stats, drill });
+store.checkStreak(); nav.register({ home, games, bots, setup, game, puzzles, puzzle, rush, review, you, about, stats, drill, train, opening, ending });
 nav.mount(document.getElementById("app")); nav.toTab("home");
 /* A shared link opens its challenge, puzzle or game. One link greets once, not on every reload. */
 const s = tg.startParam, fresh = s && store.read("arrived") !== s + tg.launchStamp; if (fresh) store.write("arrived", s + tg.launchStamp);

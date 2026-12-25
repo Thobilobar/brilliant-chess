@@ -15,7 +15,7 @@ Double-click **`Start preview.cmd`** (needs [Node.js](https://nodejs.org) 22 or 
    ```powershell
    git init -b main
    git add -A
-   git commit -m "Brilliant Chess 1.7.0"
+   git commit -m "Brilliant Chess 1.8.0"
    git remote add origin https://github.com/thobilobar/brilliant-chess.git
    git push -u origin main
    ```
@@ -54,6 +54,7 @@ If you push by hand, run `node tools/build.mjs` first. Phones check every file a
 | `docs/js/i18n.js`, `tools/phrases-*.txt` | Languages. Edit the .txt files, then build |
 | `docs/js/board.js` | The board |
 | `docs/js/art.js` | Loads the pictures; draws the flat pieces, icons and badges in code |
+| `docs/js/train.js`, `rating.js`, `skills.js`, `tactics.js`, `scan.js`, `lessons.js` | The training loop: placement and rating, skill tracking, naming tactics, learning from online games, lesson texts |
 | `docs/js/imports.js` | Fetches public games from Chess.com and Lichess by username, directly from the phone |
 | `docs/js/drills.js`, `docs/js/screens/drill.js` | The practice deck made from the player's own mistakes |
 | `tools/art/`, `tools/add-items.py` | Drawn pictures added to the menu pictures (run after `import_art.py`) |

@@ -1,7 +1,7 @@
 /* Practising the player's own mistakes: one game's (gid), or everything that is due. SPDX-License-Identifier: GPL-3.0-or-later */
 import { Chess } from "../../vendor/chess.js"; import { acts, $, icon, pic, bar, esc, pieceImg } from "../ui.js"; import * as store from "../store.js"; import * as tg from "../tg.js"; import { t as tr } from "../i18n.js"; import { back, go, toTab } from "../nav.js";
-import { Board } from "../board.js"; import { engine } from "../engine.js"; import { split, pvSan, replay } from "../review.js"; import { play, moveSound } from "../sound.js"; import * as drills from "../drills.js"; import { badgeSVG } from "../art.js";
-export function drill(root, { gid }) {
+import { Board } from "../board.js"; import { engine } from "../engine.js"; import { split, pvSan, replay } from "../review.js"; import { play, moveSound } from "../sound.js"; import * as drills from "../drills.js"; import { badgeSVG } from "../art.js"; import * as T from "../train.js"; import { run as onward } from "./train.js";
+export function drill(root, { gid, train }) {
   let queue = [], total = 0, k = 0, d = null, done = false, missed = false, hint = 0, dead = false, seq = 0, right = 0, busy = false;
   root.classList.add("play"); root.innerHTML = `${bar(tr(gid ? "Learn from your mistakes" : "Fix your mistakes"), '<span class="ib num" style="width:64px;font-weight:800;color:var(--text)" id="ct" dir="ltr"></span>')}<div class="mid pz"><div class="panel"></div><div id="bd"></div><div class="dots"></div></div><div class="tools"></div>`;
   const board = new Board($("#bd", root), { can: (c) => !!d && !done && !busy && c === d.f.split(" ")[1], onMove: tryMove }), marks = [];
@@ -27,15 +27,15 @@ export function drill(root, { gid }) {
   }
   function show() { if (done || busy) return; settle(false); const m = new Chess(d.f).move(split(d.b)); place(m.after, [m.from, m.to]); moveSound(m); board.setBadges([{ sq: m.to, q: "best" }]); finish(false, ""); }
   function end() {
-    d = null; board.setMoves([]); dots(); $("#ct", root).textContent = ""; const left = gid ? 0 : drills.due().length;
-    root.classList.remove("play"); root.innerHTML = `${bar(tr(gid ? "Learn from your mistakes" : "Fix your mistakes"))}<div class="scroll" style="display:grid;place-content:center;text-align:center;gap:10px">${pic(total ? (right === total ? "trophy" : "drill") : "drill", "big")}<h1>${total ? tr("{a} of {b} right first time", { a: right, b: total }) : tr("Nothing to practise right now")}</h1><p class="soft" style="max-width:300px;margin:0 auto">${tr(total ? "Missed ones come back tomorrow, solved ones a little later, until they stick." : "Review a game and its mistakes come here to practise.")}</p></div><div class="foot stack">${left ? `<button class="btn gold big" data-a="next">${tr("Keep going")}</button>` : ""}<button class="btn ${left ? "" : "gold big"}" data-a="out">${tr(total ? "Done" : "Game review")}</button></div>`;
+    d = null; board.setMoves([]); dots(); $("#ct", root).textContent = ""; if (train) T.fixed(); const left = gid ? 0 : drills.due().length;
+    root.classList.remove("play"); root.innerHTML = `${bar(tr(gid ? "Learn from your mistakes" : "Fix your mistakes"))}<div class="scroll" style="display:grid;place-content:center;text-align:center;gap:10px">${pic(total ? (right === total ? "trophy" : "drill") : "drill", "big")}<h1>${total ? tr("{a} of {b} right first time", { a: right, b: total }) : tr("Nothing to practise right now")}</h1><p class="soft" style="max-width:300px;margin:0 auto">${tr(total ? "Missed ones come back tomorrow, solved ones a little later, until they stick." : "Review a game and its mistakes come here to practise.")}</p></div><div class="foot stack">${left ? `<button class="btn gold big" data-a="next">${tr("Keep going")}</button>` : ""}<button class="btn ${left ? "" : "gold big"}" data-a="out">${tr(train ? "Practise what you missed" : total ? "Done" : "Game review")}</button></div>`;
   }
   async function start() {
-    if (gid) { const g = store.games.find((x) => x.id === gid), rv = g && (await store.getReview(gid)); if (dead) return; if (rv?.moves) { const { fens, list } = replay(g.moves, g.startFen); queue = drills.fromReview(g, fens, list, rv); } } else queue = drills.due().slice(0, 12);
+    if (gid) { const g = store.games.find((x) => x.id === gid), rv = g && (await store.getReview(gid)); if (dead) return; if (rv?.moves) { const { fens, list } = replay(g.moves, g.startFen); queue = drills.fromReview(g, fens, list, rv); if (train) queue = queue.sort((a, b) => b.w - a.w).slice(0, 5).sort((a, b) => a.i - b.i); } } else queue = drills.due().slice(0, 12);
     total = queue.length; k = 0; load();
   }
   start();
-  acts(root, { back: () => back(), out: () => (total ? back(true) : toTab("games")), next: () => go("drill", {}, true), skip: () => { k++; load(); }, again: () => { const keep = missed; load(); missed = keep || true; }, show, open: () => go("review", { id: d.g, at: d.i + 1 }),
+  acts(root, { back: () => back(), out: () => (train ? (T.fixed(), onward()) : total ? back(true) : toTab("games")), next: () => go("drill", {}, true), skip: () => { k++; load(); }, again: () => { const keep = missed; load(); missed = keep || true; }, show, open: () => go("review", { id: d.g, at: d.i + 1 }),
     hint: () => { if (done || busy) return; if (hint++) return board.setArrows([{ from: d.b.slice(0, 2), to: d.b.slice(2, 4), color: "#4a86e0" }]); board.setMarks([[d.b.slice(0, 2), "hint"]]); settle(false); ask(tr("Move this piece"), tr("Tap Hint again to see where.")); } });
   return { destroy() { dead = true; seq++; } };
 }

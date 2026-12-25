@@ -139,7 +139,6 @@ Games you finish show up here, ready to review. | Здесь появятся с
 White to move | Ход белых | نوبت سفید | دور الأبيض | Juegan blancas
 Black to move | Ход чёрных | نوبت سیاه | دور الأسود | Juegan negras
 Import a game | Импорт партии | وارد کردن بازی | استيراد مباراة | Importar partida
-See where a game turned, move by move. Works offline. | Узнайте, где решилась партия, ход за ходом. Работает без интернета. | ببینید بازی کجا برگشت، حرکت به حرکت. بدون اینترنت هم کار می‌کند. | اكتشف أين تغيّرت المباراة، نقلة بنقلة. يعمل بلا إنترنت. | Descubre dónde cambió la partida, jugada a jugada. Funciona sin internet.
 Play a game, or bring one from somewhere else. | Сыграйте партию или добавьте чужую. | یک بازی انجام دهید یا از جای دیگر بیاورید. | العب مباراة أو أحضر واحدة من مكان آخر. | Juega una partida o trae una de otro sitio.
 Play a bot | Играть с ботом | بازی با ربات | العب ضد بوت | Jugar contra un bot
 Paste a game | Вставить партию | چسباندن بازی | لصق مباراة | Pegar una partida

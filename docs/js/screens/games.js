@@ -1,6 +1,6 @@
 /* The Review tab: every finished game, wherever it was played. SPDX-License-Identifier: GPL-3.0-or-later */
 import { esc, acts, $, icon, pic, ago, sheet, closeSheet, confirmSheet, toast, seg } from "../ui.js"; import * as store from "../store.js"; import * as tg from "../tg.js"; import { t } from "../i18n.js";
-import { go, toTab, current } from "../nav.js"; import { Chess } from "../../vendor/chess.js"; import { gameRow } from "./home.js"; import * as im from "../imports.js"; import { due } from "../drills.js";
+import { go, toTab, current } from "../nav.js"; import { Chess } from "../../vendor/chess.js"; import { gameRow } from "./home.js"; import * as im from "../imports.js"; import { due } from "../drills.js"; import { trust } from "../rating.js";
 let filter = "all", shown = 25;
 const WHY = { NOBODY: "No player with that name was found there. Check the spelling.", BUSY: "That site is busy. Wait a minute and try again.", OFFLINE: "You are offline. Connect to fetch your games.", DOWN: "The site did not answer. Try again in a moment." };
 const say = (e) => t(WHY[e?.code] || WHY.DOWN);
@@ -53,7 +53,7 @@ export function connectSheet(site = im.connected().includes("chesscom") ? "liche
 function suggest(got) {
   const p = store.profile, r = got.map((g) => g[g.color === "w" ? "white" : "black"].rating).filter((x) => x > 100).slice(0, 10).sort((a, b) => a - b), n = Math.min(2600, Math.round((r[r.length >> 1] || 0) / 50) * 50);
   if (p.botGames || p.w + p.l + p.d || r.length < 3 || Math.abs(n - p.bot) < 150) return false;
-  confirmSheet(t("Start at your own level?"), t("You are around {n} there. Bots and puzzles can start at that level too.", { n }), t("Start at {n}", { n }), () => { p.bot = n; if (!p.puzzleDone) p.puzzle = p.puzzleBest = n; store.saveProfile(); toast(t("Done")); }, "gold"); return true;
+  confirmSheet(t("Start at your own level?"), t("You are around {n} there. Bots and puzzles can start at that level too.", { n }), t("Start at {n}", { n }), () => { trust(p, n); if (!p.puzzleDone) p.puzzle = p.puzzleBest = n; store.saveProfile(); toast(t("Done")); }, "gold"); return true;
 }
 export function importSheet() {
   const s = sheet(`<h1>${t("Import a game")}</h1><p class="soft">${t("Paste a PGN from any chess site, or a FEN to analyse one position.")}</p><textarea dir="ltr" maxlength="60000" rows="7" id="pgn" placeholder="1. e4 e5 2. Nf3 …" spellcheck="false"></textarea><p class="err" id="e" role="alert"></p><button class="btn gold" data-a="ok">${t("Import")}</button>`, {

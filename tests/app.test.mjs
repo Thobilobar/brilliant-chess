@@ -59,3 +59,25 @@ test("insights, practice cards and annotated PGN hold together", () => {
   const p = annotated(g, '[Event "x"]', fens, list, rv), back = new Chess(); back.loadPgn(p); assert.equal(back.history().length, n);
   const f = new Chess("r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1"); assert.equal(forks(f.move("Nc7+")), true); assert.equal(forks(new Chess().move("Nf3")), false);
 });
+
+/* ---------- training ---------- */
+const { step: rstep, NEED, MOST } = await import("../docs/js/rating.js"), { motifs, ending } = await import("../docs/js/tactics.js"), { evidence, SKILLS } = await import("../docs/js/skills.js"), { LESSONS, OPENINGS, ENDINGS } = await import("../docs/js/lessons.js");
+test("placement finds the true level, whatever the player claims", () => {
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647), E = (a, b) => 1 / (1 + 10 ** ((b - a) / 400));
+  for (const [claim, truth, within] of [[2200, 800, 480], [800, 1700, 330], [1200, 1200, 200], [2200, 2200, 220]]) {
+    let off = 0; for (let t = 0; t < 400; t++) { let r = claim, rd = 480, dir = 0, n = 0, w = 0, l = 0, g = 0; while (g < MOST && !(g >= NEED && w && l)) { const o = BOTS.slice().sort((a, b) => Math.abs(a.rating - r) - Math.abs(b.rating - r))[0].rating, s = rnd() < E(truth, o) ? 1 : 0, d = s ? 1 : -1; ({ r, rd } = rstep(r, rd, o, s, w && l ? 0 : d === dir ? n : 0)); n = d === dir ? n + 1 : 1; dir = d; s ? w++ : l++; g++; } off += Math.abs(r - truth); } assert.ok(off / 400 < within, `${claim} -> ${truth}: ${off / 400}`);
+  }
+  const calm = rstep(1500, 60, 1500, 1); assert.ok(calm.r - 1500 < 12, "a settled rating moves gently");
+});
+test("tactics are recognised by name", () => {
+  assert.deepEqual(motifs("6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1", ["a1a8"]).sort(), ["backRankMate", "mateIn1"]); assert.ok(motifs("r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1", ["d5c7", "e8d7", "c7a8"]).includes("fork"));
+  assert.ok(motifs("4k3/8/8/3q4/8/8/8/3RK3 w - - 0 1", ["d1d5"]).includes("hangingPiece")); assert.deepEqual(motifs("4k3/8/8/8/8/8/4P3/4K3 w - - 0 1", ["e2e4"]), []); assert.equal(ending("4k3/8/8/8/8/8/4P3/R3K3 w - - 0 1"), "rookEndgame");
+});
+test("every lesson, opening and ending is playable", () => {
+  for (const [k] of SKILLS) assert.ok(LESSONS[k], k); for (const o of OPENINGS) { const c = new Chess(); for (const s of o.moves.split(" ")) c.move(s); assert.equal(c.isCheck(), false); }
+  for (const e of ENDINGS) { const c = new Chess(e.fen); assert.equal(c.turn(), "w"); assert.ok(c.moves().length); }
+});
+test("a player's profile stays small enough for Telegram's storage", async () => {
+  const { cleanGame } = await import("../docs/js/store.js"); assert.equal(cleanGame({ id: "a", ts: 5, mode: "bot", bot: "kofi", color: "w", moves: "", result: "*", train: true }).train, true);
+  const p = { skills: Object.fromEntries(SKILLS.map(([k]) => [k, [2400, 9999, 9, 999]])), days: Object.fromEntries(Array.from({ length: 80 }, (_, i) => ["2026-01-" + i, 2400])), beaten: Object.fromEntries(BOTS.map((b) => [b.id, 999])), crowns: Object.fromEntries(BOTS.map((b) => [b.id, 3])), rush: {}, daily: {} }; assert.ok(JSON.stringify(p).length < 3700, JSON.stringify(p).length);
+});
