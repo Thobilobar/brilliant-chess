@@ -57,6 +57,10 @@ Vazirmatn typeface, Arabic-script subset
   assets/vazirmatn-*.woff2  Copyright 2015 The Vazirmatn Project Authors
   License: SIL Open Font License 1.1, see assets/vazirmatn-LICENSE.txt
 
+Plus Jakarta Sans typeface, used for Vietnamese
+  assets/jakarta-*.woff2  Copyright 2020 The Plus Jakarta Sans Project Authors
+  License: SIL Open Font License 1.1, see assets/jakarta-LICENSE.txt
+
 ------------------------------------------------------------------------------
 Original to Brilliant Chess
 ------------------------------------------------------------------------------

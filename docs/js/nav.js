@@ -1,6 +1,6 @@
 /* Screen stack. Works with Telegram's back button and with the browser's. SPDX-License-Identifier: GPL-3.0-or-later */
 import * as tg from "./tg.js";
-import { icon, sheetOpen, closeSheet } from "./ui.js"; import { t } from "./i18n.js";
+import { icon, sheetOpen, closeSheet } from "./ui.js"; import { t } from "./i18n.js"; import { crash } from "./notice.js";
 const TABS = [["home", "home", "Home"], ["bots", "play", "Play"], ["puzzles", "puzzle", "Puzzles"], ["games", "review", "Review"], ["you", "user", "You"]];
 const screens = {}; let stack = [], live = null, app;
 export const register = (o) => Object.assign(screens, o);
@@ -10,10 +10,10 @@ export function mount(el) {
 }
 function render() {
   live?.destroy?.(); closeSheet(); const { name, params } = stack[stack.length - 1], root = document.createElement("div"); root.className = "screen";
-  app.replaceChildren(root); live = null; live = screens[name](root, params || {}) || {};
+  app.textContent = ""; app.append(root); live = null; try { live = screens[name](root, params || {}) || {}; } catch (e) { crash(root, e, () => tab_("home")); live = {}; }
   const tab = stack.length === 1 && TABS.some((x) => x[0] === name);
   if (tab) { const n = document.createElement("nav"); n.className = "tabs"; n.innerHTML = TABS.map(([k, i, l]) => `<button data-k="${k}" ${k === name ? 'aria-current="page"' : ""}>${icon(i)}${t(l)}</button>`).join(""); n.onclick = (e) => { const b = e.target.closest("button"); if (b) { tg.haptic("select"); tab_(b.dataset.k); } }; app.append(n); }
-  tg.setBack(stack.length > 1 ? back : tg.android && name !== "home" ? () => (sheetOpen() ? closeSheet() : tab_("home")) : null); // Android's back goes to Home before it leaves the app
+  tg.setBack(stack.length > 1 ? back : tg.android && name !== "home" ? () => (sheetOpen() ? closeSheet() : tab_("home")) : null); dispatchEvent(new Event("screen")); // Android's back goes to Home before it leaves the app
 }
 const tab_ = (k) => { stack = [{ name: k }]; render(); };
 export const toTab = tab_;

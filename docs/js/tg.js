@@ -127,7 +127,7 @@ export const addToHome = () => attempt(() => app.addToHomeScreen());
 
 /* ---------- CloudStorage: profile + latest 40 games follow the player to any device ---------- */
 let cloudState = "off"; // off | ok | error
-export const cloud = () => cloudState;
+export const cloud = () => (cloudState === "off" && app && !since("6.9") ? "old" : cloudState);
 const CLOUD_GAMES = 40;
 const cs = (m, ...a) => new Promise((ok, no) => { const wait = setTimeout(() => no(Error("timeout")), 8000); app.CloudStorage[m](...a, (e, v) => { clearTimeout(wait); e ? no(Error(String(e))) : ok(v); }); });
 const slim = ({ left, opts, clk, ...g }) => g;
@@ -135,13 +135,14 @@ async function sync() {
   if (!since("6.9") || !app.CloudStorage) return;
   try {
     const keys = await cs("getKeys");
-    const got = keys.length ? await cs("getItems", keys.filter((k) => k === "profile" || k === "settings" || k.startsWith("g_"))) : {};
+    const got = keys.length ? await cs("getItems", keys.filter((k) => k === "profile" || k === "settings" || store.travels.includes(k) || k.startsWith("g_"))) : {};
     const parse = (s) => { try { return JSON.parse(s); } catch { return null; } };
     let changed = store.mergeProfile(parse(got.profile)); if (store.mergeSettings(parse(got.settings))) dispatchEvent(new Event("settings-merged"));
+    for (const k of store.travels) if (store.mergeTravel(k, parse(got[k]))) changed = true;
     const have = new Set(store.games.map((g) => g.id)), gone = new Set(store.read("gone", []));
     for (const [k, v] of Object.entries(got)) if (k.startsWith("g_")) { const g = store.cleanGame(parse(v)); if (g && !have.has(g.id) && !gone.has(g.id)) { store.saveGame(g); changed = true; } }
     cloudState = "ok";
-    push("profile"); push("settings");
+    push("profile"); push("settings"); store.travels.forEach(push);
     for (const g of store.games.slice(0, CLOUD_GAMES)) if (!got["g_" + g.id]) push("game:" + g.id);
     const stale = keys.filter((k) => k.startsWith("g_") && !store.games.slice(0, CLOUD_GAMES).some((g) => "g_" + g.id === k));
     if (stale.length) cs("removeItems", stale).catch(() => {});
@@ -151,7 +152,7 @@ async function sync() {
 const timers = {};
 function push(what) {
   if (cloudState !== "ok") return;
-  if (what === "profile" || what === "settings") { clearTimeout(timers[what]); timers[what] = setTimeout(() => cs("setItem", what, JSON.stringify(store[what])).catch(() => {}), 1200); }
+  if (what === "profile" || what === "settings" || store.travels.includes(what)) { clearTimeout(timers[what]); timers[what] = setTimeout(() => { const s = JSON.stringify(store.travels.includes(what) ? store.read(what, {}) : store[what]); if (s.length < 4096) cs("setItem", what, s).catch(() => {}); }, 1200); }
   else if (what.startsWith("game:")) { const g = store.games.find((x) => x.id === what.slice(5)); const s = g && JSON.stringify(slim(g)); if (s && s.length < 4096) cs("setItem", "g_" + g.id, s).catch(() => {}); }
   else if (what.startsWith("ungame:")) { store.write("gone", [...store.read("gone", []), what.slice(7)].slice(-200)); cs("removeItem", "g_" + what.slice(7)).catch(() => {}); }
 }

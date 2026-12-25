@@ -1,6 +1,6 @@
 # Brilliant Chess
 
-A chess Mini App for Telegram: play bots that make human mistakes, solve 13,000 puzzles, and review your games. It runs entirely on the player's phone, works offline, and speaks English, Russian, Persian, Arabic and Spanish.
+A chess Mini App for Telegram: play bots that make human mistakes, solve 13,000 puzzles, and review your games. It runs entirely on the player's phone, works offline, and speaks 13 languages: English, Russian, Ukrainian, Brazilian Portuguese, Spanish, Indonesian, Hindi, Filipino, Turkish, Arabic, Persian, Urdu and Vietnamese. Any other Telegram language gets English.
 
 No framework, no bundler. `docs/` is the whole app. A small free Cloudflare Worker (`worker/`) adds picture sharing, a weekly board and the bot's replies; chess works without it.
 
@@ -15,7 +15,7 @@ Double-click **`Start preview.cmd`** (needs [Node.js](https://nodejs.org) 22 or 
    ```powershell
    git init -b main
    git add -A
-   git commit -m "Brilliant Chess 1.8.0"
+   git commit -m "Brilliant Chess 1.9.0"
    git remote add origin https://github.com/thobilobar/brilliant-chess.git
    git push -u origin main
    ```
@@ -51,10 +51,12 @@ If you push by hand, run `node tools/build.mjs` first. Phones check every file a
 | `docs/js/tg.js` | Everything Telegram: name, photo, theme, haptics, back button, cloud backup, stories |
 | `docs/js/share.js`, `card.js`, `link.js` | Share sheet, the drawn pictures, and what a link carries |
 | `docs/js/vault.js`, `store.js` | Encrypted saves, and the checks applied to everything read back |
-| `docs/js/i18n.js`, `tools/phrases-*.txt` | Languages. Edit the .txt files, then build |
+| `docs/js/i18n.js`, `tools/lang/*.txt` | Languages, one file each. Edit the .txt files, then build. `node tools/check-lang.mjs --all` lists anything missing |
 | `docs/js/board.js` | The board |
 | `docs/js/art.js` | Loads the pictures; draws the flat pieces, icons and badges in code |
 | `docs/js/train.js`, `rating.js`, `skills.js`, `tactics.js`, `scan.js`, `lessons.js` | The training loop: placement and rating, skill tracking, naming tactics, learning from online games, lesson texts |
+| `docs/js/course.js`, `log.js`, `classics.js`, `screens/exercise.js` | Stages and milestones, the daily log and repetition dates, famous games, the short exercises |
+| `docs/js/notice.js`, `boot.js`, `docs/404.html` | Everything that explains a problem: faults, no connection, new version, full phone, old browser, wrong address |
 | `docs/js/imports.js` | Fetches public games from Chess.com and Lichess by username, directly from the phone |
 | `docs/js/drills.js`, `docs/js/screens/drill.js` | The practice deck made from the player's own mistakes |
 | `tools/art/`, `tools/add-items.py` | Drawn pictures added to the menu pictures (run after `import_art.py`) |

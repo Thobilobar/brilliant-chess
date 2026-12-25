@@ -1,12 +1,13 @@
 /* Everything you may want to change without touching code. No secrets belong here:
  * this file is public. SPDX-License-Identifier: GPL-3.0-or-later */
 export const CONFIG = {
-  version: "1.8.0",
+  version: "1.9.0",
   name: "Brilliant Chess",
   /* Fill these in after creating the bot in @BotFather. They only affect share links. */
   botUsername: "BrilliantChessGameBot", // e.g. "BrilliantChessBot" (no @)
   appShortName: "", // the Mini App short name, if you made one with /newapp
   /* GPL-3.0 requires a link to this app's source. Put your repository URL here. */
+  supportUrl: "", // where "Report a problem" goes, e.g. "https://t.me/your_support_chat". Empty: a GitHub issue
   sourceUrl: "https://github.com/thobilobar/brilliant-chess",
   /* Your Cloudflare Worker, e.g. "https://brilliant-chess.<you>.workers.dev". Used by picture sharing, the weekly board and ads. */
   apiBase: "https://brilliant-chess.thobilobar.workers.dev",

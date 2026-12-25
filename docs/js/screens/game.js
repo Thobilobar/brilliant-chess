@@ -3,7 +3,7 @@ import { Chess } from "../../vendor/chess.js";
 import { esc, acts, $, icon, pic, botFace, myFace, sheet, closeSheet, confirmSheet, toast, seg, clock, bar, pieceImg, reason, stripHTML, centerStrip, moveTable, captured } from "../ui.js";
 import * as store from "../store.js"; import * as tg from "../tg.js"; import { t as tr, botName, botBio, botHi, worded } from "../i18n.js"; import * as ads from "../ads.js"; import { go, back, toTab } from "../nav.js";
 import { Board } from "../board.js"; import { CONFIG } from "../config.js"; import { play, moveSound } from "../sound.js"; import { BOTS, TIERS, botById, chooseMove, thinkTime, say, maia } from "../bots.js";
-import { engine, winPct, evalText, flipLine } from "../engine.js"; import { loadOpenings, openingOf, inBook } from "../openings.js"; import { split, assess } from "../review.js"; import { badgeSVG, QUALITY } from "../art.js"; import { nextBot, pgn } from "./home.js"; import { look } from "./you.js"; import { rate, placed } from "../rating.js"; import * as T from "../train.js"; import { run as onward, ratingText } from "./train.js"; import { shareGame, shareBot } from "../share.js";
+import { engine, winPct, evalText, flipLine } from "../engine.js"; import { loadOpenings, openingOf, inBook } from "../openings.js"; import { split, assess } from "../review.js"; import { badgeSVG, QUALITY } from "../art.js"; import { nextBot, pgn } from "./home.js"; import { look } from "./you.js"; import { rate, placed } from "../rating.js"; import * as T from "../train.js"; import * as log from "../log.js"; import { run as onward, ratingText } from "./train.js"; import { shareGame, shareBot } from "../share.js";
 
 /* ---------- opponent picker ---------- */
 /* Three crowns for a rated win, two with help, one with the coach. */
@@ -124,7 +124,7 @@ export function game(root, { game: fresh, resume }) {
     const p = store.profile, s = result === "1/2-1/2" ? 0.5 : (result === "1-0") === (g.color === "w") ? 1 : 0; let d = 0;
     if (!g.assist) { d = rate(p, bot.rating, s); p.botGames++; if (s === 1) p.beaten[g.bot] = (p.beaten[g.bot] || 0) + 1; p[s === 1 ? "w" : s ? "d" : "l"]++; g.after = p.bot; }
     const won = s === 1 ? (g.coach ? 1 : g.assist ? 2 : 3) : 0; if (won > (p.crowns[g.bot] || 0)) p.crowns[g.bot] = won; store.saveProfile();
-    const { left, opts: o, ...keep } = g; void left; store.saveGame(keep); if (g.train) T.played(g.id, d, list.length); clocks(); tools(); show(list.length);
+    const { left, opts: o, ...keep } = g; void left; store.saveGame(keep); log.add("game"); if (g.train) T.played(g.id, d, list.length); clocks(); tools(); show(list.length);
     const e = $(".evb", root); if (e) { e.firstChild.style.transform = `scaleX(${result === "1-0" ? 1 : result === "0-1" ? 0 : 0.5})`; e.lastChild.textContent = result.replace("1/2-1/2", "½–½"); e.classList.toggle("neg", result === "0-1"); }
     const k = s === 1 ? "win" : s ? "draw" : "lose"; setTimeout(() => { play(k); tg.haptic(k === "win" ? "success" : k === "lose" ? "error" : "warning"); }, 250);
     talk(say(k === "win" ? "lose" : k === "lose" ? "win" : "draw"), 0);

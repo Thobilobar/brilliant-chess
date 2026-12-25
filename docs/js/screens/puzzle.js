@@ -1,7 +1,7 @@
 /* Puzzles: rated, by theme, daily and rush. SPDX-License-Identifier: GPL-3.0-or-later */
 import { Chess } from "../../vendor/chess.js";
 import { due } from "../drills.js"; import { acts, esc, $, icon, pic, bar, sheet, closeSheet, pieceImg, streakBadge, toast, clock, confirmSheet, sheetOpen } from "../ui.js";
-import * as store from "../store.js"; import * as tg from "../tg.js"; import { t as tr } from "../i18n.js"; import * as ads from "../ads.js"; import { go, back, toTab } from "../nav.js"; import * as S from "../skills.js"; import { lesson, finishRound } from "./train.js"; import { GOAL } from "../train.js";
+import * as store from "../store.js"; import * as tg from "../tg.js"; import { t as tr } from "../i18n.js"; import * as ads from "../ads.js"; import { go, back, toTab } from "../nav.js"; import * as S from "../skills.js"; import { lesson, finishRound } from "./train.js"; import { GOAL } from "../train.js"; import * as log from "../log.js";
 import { Board } from "../board.js"; import * as online from "../online.js"; import { CONFIG } from "../config.js"; import { play, moveSound } from "../sound.js"; import { nextPuzzle, puzzleById, dailyPuzzle, setup, THEMES, themeName } from "../puzzles.js"; import { split } from "../review.js"; import { sharePuzzle, shareRush, shareStreak } from "../share.js"; import { rank, RANKS } from "./stats.js";
 
 export function puzzles(root) {
@@ -17,7 +17,7 @@ export function puzzles(root) {
 }
 
 /* Plays one puzzle on a board. on: {ready(side), step(), wrong(), solved()} */
-function solver(board, on, quick = false) {
+export function solver(board, on, quick = false) {
   let p, chess, i, side, locked = true, id = 0; const later = (ms, f) => { const my = id; setTimeout(() => my === id && f(), ms); };
   const paint = (m, o = {}) => { board.set(chess.fen(), { last: m ? [m.from, m.to] : [], check: chess.inCheck() ? chess.findPiece({ type: "k", color: chess.turn() })[0] : null, ...o }); board.setMoves(locked ? [] : chess.moves({ verbose: true })); };
   const reply = () => { const m = chess.move(split(p.moves[i++])); moveSound(m, false); locked = false; paint(m); };
@@ -52,7 +52,7 @@ export function puzzle(root, { mode, theme, id, list: queue }) {
   /* Under the board: how this sitting is going, and the climb to the next rank. */
   const past = [], used = new Set(), trail = () => { const r = rank(P.puzzle); $(".trail", root).innerHTML = `<div class="runs">${(mode === "train" ? [] : past).slice(-8).map((x) => `<span class="${x.won ? "up" : "dn"}">${icon(x.won ? "check" : "close")}<b class="num">${x.d > 0 ? "+" + x.d : x.d < 0 ? "−" + -x.d : ""}</b></span>`).join("")}${mode === "daily" || mode === "train" ? "" : "<span></span>".repeat(Math.max(0, 8 - past.length))}</div>${mode === "train" ? `<div class="dots">${Array.from({ length: GOAL }, (_, i) => `<i class="${past[i] ? (past[i].won ? "ok" : "no") : i === past.length ? "on" : ""}"></i>`).join("")}</div>` : mode === "rated" || mode === "theme" ? `<div class="climb">${pieceImg(r.piece, "w")}<div class="grow"><p class="row"><b class="grow">${tr(r.name)}</b><span class="soft num">${r.next ? tr("Next rank at {n}", { n: r.next }) : tr("Highest rank")}</span></p><div class="prog"><i style="transform:scaleX(${r.part})"></i></div></div></div>` : ""}`; };
   const score = (won) => {
-    store.markSeen(p.id); P.puzzleDone++; if (won) P.puzzleRight++;
+    store.markSeen(p.id); P.puzzleDone++; if (won) P.puzzleRight++; log.add("puzzle"); if (won) log.add("right");
     S.remember(p.id, won); S.solved(p, won);
     if (mode === "rated" || mode === "theme" || mode === "train") { delta = store.elo(P.puzzle, p.rating, won ? 1 : 0, P.puzzleDone < 20 ? 48 : 20); if (won) delta = Math.max(1, delta); else delta = Math.min(-1, delta); P.puzzle = Math.max(100, P.puzzle + delta); P.puzzleBest = Math.max(P.puzzleBest, P.puzzle); P.run = won ? P.run + 1 : 0; P.runBest = Math.max(P.runBest, P.run); P.days[store.dayKey()] = P.puzzle; }
     past.push({ won, d: delta }); store.saveProfile(); rate(); trail();
@@ -104,7 +104,7 @@ export function rush(root, { kind, beat }) {
       { yes: async (_, b) => { if (await ads.reward("revive", b)) { ok = true; closeSheet(); } } }, { cls: "over", still: true, onClose: () => { paused = false; if (over) return; if (!ok) return finish("Three strikes"); if (t0) t0 += performance.now() - at; root.querySelectorAll(".strikes .i")[--bad].classList.remove("hit"); next(); } });
   }
   function finish(why) {
-    if (over) return; over = true; ads.warm(); s.stop(); clearInterval(timer); tg.guardClose(false); const P = store.profile, best = P.rush[kind] || 0, rec = n > best; if (rec) P.rush[kind] = n; P.puzzleDone += n + bad; P.puzzleRight += n; store.saveProfile(); play(rec ? "win" : "draw"); tg.haptic(rec ? "success" : "warning");
+    if (over) return; over = true; ads.warm(); s.stop(); clearInterval(timer); tg.guardClose(false); const P = store.profile, best = P.rush[kind] || 0, rec = n > best; if (rec) P.rush[kind] = n; P.puzzleDone += n + bad; P.puzzleRight += n; log.add("puzzle", n + bad); log.add("right", n); store.saveProfile(); play(rec ? "win" : "draw"); tg.haptic(rec ? "success" : "warning");
     sheet(`${pic(rec ? "trophy" : "rush", "big")}<h1>${tr(why)}</h1><p class="rate num" style="font-size:66px;margin:4px 0">${n}</p>${beat ? `<p class="duel">${icon(n > beat.score ? "check" : "target")}<span>${n > beat.score ? tr("You did better than {name}!", { name: esc(beat.name || tr("A friend")) }) : tr("To beat: {name}, {n}", { name: esc(beat.name || tr("A friend")), n: beat.score })}</span></p>` : ""}<p class="soft num">${rec ? tr("New personal best") : tr("Your best is {n}", { n: best })}${bonus > 2 ? `<br>${tr("Longest run {n}", { n: bonus })}` : ""}</p><div id="wk"></div><button class="btn gold big" data-a="again">${tr("Play again")}</button>${missed.length ? `<button class="btn" data-a="miss">${tr("Go over the {n} you missed", { n: missed.length })}</button>` : ""}<button class="btn plain" data-a="share">${icon("share")}${tr("Challenge a friend")}</button>`,
       { join: () => { store.settings.weekly = "on"; store.saveSettings(); post(); }, ranks: () => { moving = true; online.board(kind); }, again: async () => { if (await ads.gate("rush")) { moving = true; closeSheet(); await ads.pause("rush"); if (gone) return; go("rush", { kind, beat }, true); } }, miss: () => { closeSheet(); go("puzzle", { mode: "list", list: missed }, true); }, share: () => { moving = true; shareRush(kind, n, () => !gone && back(true)); } }, { cls: "over", still: true, onClose: () => setTimeout(() => !gone && !moving && !sheetOpen() && back(true)) });
     const wk = () => document.querySelector("#wk"), post = async () => { const e = wk(), id = await run; if (!e) return; if (!id) { e.innerHTML = ""; return; } e.innerHTML = `<p class="soft">${tr("Sending your score…")}</p>`; try { const d = await online.sendScore(id, n); e.innerHTML = d.me ? `<button class="duel" style="width:100%" data-a="ranks">${icon("crown")}<span class="num">${tr("Number {n} this week", { n: d.me.rank })}</span></button>` : ""; } catch { e.innerHTML = ""; } };

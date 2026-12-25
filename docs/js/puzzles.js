@@ -1,6 +1,6 @@
 /* Puzzle packs (Lichess database, CC0) and how the next one is chosen. SPDX-License-Identifier: GPL-3.0-or-later */
 import { Chess } from "../vendor/chess.js";
-import { seen, dayKey, read, write } from "./store.js";
+import { IDEAS, PATTERNS } from "./lessons.js"; import { seen, dayKey, read, write } from "./store.js";
 let index; const packs = new Map();
 const meta = () => (index ||= fetch("data/puzzles.json").then((r) => r.json()).catch((e) => { index = null; throw e; }));
 async function pack(i) {
@@ -13,7 +13,9 @@ export const THEMES = [
   ["backRankMate", "Back rank mates"], ["sacrifice", "Sacrifices"], ["deflection", "Deflection"], ["attraction", "Attraction"], ["trappedPiece", "Trapped pieces"], ["kingsideAttack", "Kingside attacks"], ["defensiveMove", "Defence"], ["quietMove", "Quiet moves"],
   ["advancedPawn", "Advanced pawns"], ["promotion", "Promotion"], ["pawnEndgame", "Pawn endgames"], ["rookEndgame", "Rook endgames"], ["opening", "Openings"], ["zugzwang", "Zugzwang"],
 ];
-export const themeName = (t) => (THEMES.find((x) => x[0] === t) || [])[1];
+const NAMES = new Map([...THEMES, ...IDEAS, ...PATTERNS]); export const themeName = (t) => NAMES.get(t);
+/** How many puzzles carry each theme, once they are on the phone. */
+export async function themeCounts() { const o = {}; for (const p of await all()) for (const k of p.themes) o[k] = (o[k] || 0) + 1; return o; }
 /** An unseen puzzle close to `rating`; widens the net until something fits. */
 export async function nextPuzzle(rating, { theme, avoid = new Set(), spread = 60 } = {}) {
   let pool;

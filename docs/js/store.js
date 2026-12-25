@@ -6,11 +6,11 @@ let mem = new Map();
 export const read = (k, fallback = null) => { const v = mem.get(k); return v == null ? fallback : structuredClone(v); };
 export const write = (k, v) => { v = structuredClone(v); mem.set(k, v); vault.put(k, v); };
 export const drop = (k) => { mem.delete(k); vault.put(k, undefined); };
-export const settled = vault.idle;
+export const settled = vault.idle, trouble = vault.troubled;
 
 const SETTINGS = { at: 0, lang: "auto", theme: "auto", accent: "gold", look: 0, board: "tournament", pieces: "classic", sound: true, haptics: true, coords: true, legal: true, autoQueen: false, premove: true, depth: "standard", fullscreen: true, speech: true, shareName: true, weekly: "ask", chesscom: "", lichess: "", edge: false };
 const PROFILE = { v: 1, at: 0, since: 0, level: "", bot: 800, botGames: 0, puzzle: 800, puzzleDone: 0, puzzleRight: 0, puzzleBest: 800, run: 0, runBest: 0, rush: {}, daily: { last: "", streak: 0, best: 0 }, w: 0, l: 0, d: 0, rd: 0, pg: 0, placed: false, rounds: 0, skills: {}, beaten: {}, crowns: {}, days: {} };
-const ONE_OF = { weekly: ["ask", "on", "off"], theme: ["auto", "dark", "light"], accent: ["gold", "telegram"], lang: ["auto", "en", "ru", "fa", "ar", "es"], board: ["tournament", "wood", "stone", "harbour", "green", "walnut", "slate", "plum", "clay"], pieces: ["classic", "staunton", "wood", "stone", "metal", "club", "ink"], depth: ["quick", "standard", "deep"], level: ["", "new", "casual", "club", "strong", "master"] };
+const ONE_OF = { weekly: ["ask", "on", "off"], theme: ["auto", "dark", "light"], accent: ["gold", "telegram"], lang: ["auto", "en", "ru", "uk", "pt", "es", "id", "hi", "fil", "tr", "ar", "fa", "ur", "vi"], board: ["tournament", "wood", "stone", "harbour", "green", "walnut", "slate", "plum", "clay"], pieces: ["classic", "staunton", "wood", "stone", "metal", "club", "ink"], depth: ["quick", "standard", "deep"], level: ["", "new", "casual", "club", "strong", "master"] };
 const LIKE = { chesscom: /^$|^[\w-]{3,25}$/, lichess: /^$|^[\w-]{2,30}$/ };
 const int = (v, lo, hi) => (Number.isFinite(v) && v >= lo && v <= hi ? Math.round(v) : null);
 function shape(def, v) {
@@ -84,6 +84,14 @@ export function saveGame(raw) {
 export function deleteGame(id) { games = games.filter((g) => g.id !== id); write("games", games); drop("review:" + id); ping("ungame:" + id); }
 export const getReview = (id) => vault.get("review:" + id);
 export const setReview = (id, r) => vault.put("review:" + id, r);
+
+/* Two more records follow the player: the daily log and what is known by heart. */
+const TRAVEL = { log: [/^\d{4}-\d\d-\d\d$/, 5, 90], book: [/^[a-z][a-z0-9-]{0,24}(:[a-z0-9-]{1,16})?$/, 2, 170] };
+export const travels = Object.keys(TRAVEL);
+function tidy(name, v) { const [key, n, max] = TRAVEL[name], o = {}; for (const [k, a] of Object.entries(v && typeof v === "object" ? v : {}).sort().slice(-max)) if (key.test(k) && Array.isArray(a) && a.length === n && a.every((x) => int(x, 0, 1e6) !== null)) o[k] = a.map(Math.round); return o; }
+export function keep(name, v) { write(name, tidy(name, v)); ping(name); }
+/** Joins a copy from another device: the higher number wins, day by day and line by line. */
+export function mergeTravel(name, v) { const a = tidy(name, read(name, {})), b = tidy(name, v); let changed = false; for (const [k, x] of Object.entries(b)) { const y = a[k]; if (!y || x.some((n, i) => n > y[i])) { a[k] = y ? x.map((n, i) => Math.max(n, y[i])) : x; changed = true; } } if (changed) write(name, tidy(name, a)); return changed; }
 
 export function mergeProfile(p) { // newest save wins; records and streak bests never go down
   const o = cleanProfile(p);

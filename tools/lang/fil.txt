@@ -1,0 +1,1074 @@
+# Filipino. Each line: English | translation. Keep every {value}. Plurals: one=...;;few=...;;other=...
+# SPDX-License-Identifier: GPL-3.0-or-later
+No ad right now, so this one is on us. | Walang ad ngayon, kaya libre muna ito.
+The ad could not be shown. Try again later. | Hindi maipakita ang ad. Subukan muli mamaya.
+Loading ad… | Nilo-load ang ad…
+You have used today's free {a}. Watch a short ad to get {b} more, or come back tomorrow. | Nagamit mo na ang libre ngayong araw ({a}). Manood ng maikling ad para sa {b} pa, o bumalik bukas.
+Watch ad | Manood ng ad
+Not now | Huwag muna
+Free extras | Libreng dagdag
+You get a fresh set every day. Want more? One short ad tops one up, and switches off automatic ads for an hour. | May bago kang set araw-araw. Gusto mo pa? Isang maikling ad ang nagpupuno ng isa, at pinapatay nito ang mga awtomatikong ad sa loob ng isang oras.
+{n} left | {n} pa
+Playing, rated puzzles and the daily puzzle are always unlimited. | Laging walang limit ang paglalaro, mga rated na puzzle at ang puzzle ngayong araw.
+Short break… | Sandaling pahinga…
+Open the app inside Telegram to watch ads. | Buksan ang app sa loob ng Telegram para manood ng ad.
+Ads need a connection. Try again when you are online. | Kailangan ng koneksyon ang mga ad. Subukan muli kapag online ka na.
+An ad is already open. | May nakabukas nang ad.
+The ad was closed early, so there is no reward. | Maagang naisara ang ad, kaya walang gantimpala.
+Your reward is being confirmed. It will appear shortly. | Kinukumpirma ang gantimpala mo. Lalabas ito maya-maya.
+A damaged save was found and discarded. | May nakitang sirang save at tinanggal ito.
+Close | Isara
+Try again | Subukan muli
+Copying is blocked here | Bawal mag-copy dito
+Restart | Magsimula ulit
+Not supported in this browser | Hindi suportado sa browser na ito
+Ready. Everything works without internet. | Handa na. Gumagana ang lahat nang walang internet.
+Downloading, {a} of {b} files | Dina-download, {a} sa {b} file
+{a} of {b} files saved. Tap to finish. | {a} sa {b} file ang na-save. I-tap para tapusin.
+Connect once to get everything | Kumonekta nang isang beses para makuha ang lahat
+This week's best | Pinakamagaling ngayong linggo
+{n} min | {n} min
+No clock | Walang orasan
+A new board starts every Monday. | May bagong board tuwing Lunes.
+Take me off the board | Alisin ako sa board
+You are off the board. | Wala ka na sa board.
+The board did not answer. Try again later. | Hindi sumagot ang board. Subukan muli mamaya.
+Loading… | Naglo-load…
+Nobody is on this board yet. Be the first. | Wala pang tao sa board na ito. Mauna ka na.
+Beginner level | Antas ng baguhan
+Club level | Antas ng club
+Master level | Antas ng master
+Checkmate. Nothing beats that. | Checkmate. Wala nang tatalo rito.
+A known opening move. | Kilalang tira sa opening.
+The only legal move. | Ito lang ang legal na tira.
+You give up material and it works. The best move on the board. | Nagsakripisyo ka at gumana. Ang pinakamagandang tira sa board.
+The only move that keeps the mate in {n}. | Ito lang ang tirang nagpapanatili ng mate in {n}.
+The only move that keeps your advantage. | Ito lang ang tirang nagpapanatili ng lamang mo.
+The only move that holds the position. | Ito lang ang tirang sumasalba sa posisyon.
+Right on track: mate in {n}. | Tama ang daan: mate in {n}.
+Best. A fork that wins {piece}. | Pinakamaganda. Isang fork na nakakakuha ng {piece}.
+Best. This wins {piece}. | Pinakamaganda. Nakukuha nito ang {piece}.
+Best. The capture is right. | Pinakamaganda. Tama ang pagkain.
+Best. The king is safe and the rook is in play. | Pinakamaganda. Ligtas ang king at kasali na ang rook.
+The strongest move here. | Ang pinakamalakas na tira dito.
+This allows checkmate in {n}, starting with {reply}. {best} was needed. | Nagbibigay ito ng mate in {n}, simula sa {reply}. {best} ang kailangan.
+Still winning, but {best} finishes faster. | Panalo pa rin, pero mas mabilis matapos sa {best}.
+The game was already slipping away. {best} would have made it harder for them. | Dumudulas na talaga ang laro. Mas mahihirapan sana sila sa {best}.
+Playable, though {best} was cleaner. | Puwede na, pero mas malinis ang {best}.
+A sensible move. {best} was a touch stronger. | Makatwirang tira. Mas malakas nang kaunti ang {best}.
+Nearly the best. {best} was a touch stronger. | Halos pinakamaganda. Mas malakas nang kaunti ang {best}.
+You had mate in {n} with {best}. | May mate in {n} ka sana sa {best}.
+{reply} is a fork and wins {piece}. {best} was better. | Fork ang {reply} at nakukuha ang {piece}. Mas maganda ang {best}.
+This loses {piece} on {sq} after {reply}. {best} was better. | Nawawala nito ang {piece} sa {sq} pagkatapos ng {reply}. Mas maganda ang {best}.
+This drops a pawn after {reply}. {best} was better. | Nawawalan ito ng pawn pagkatapos ng {reply}. Mas maganda ang {best}.
+{best} was a fork, winning {piece}. | Fork ang {best}, nakukuha ang {piece}.
+{best} would have won {piece} on {sq}. | Makukuha sana ng {best} ang {piece} sa {sq}.
+{best} would have won a pawn. | Makakakuha sana ng pawn ang {best}.
+This loses material after {reply}. {best} was better. | Nawawalan ito ng piyesa pagkatapos ng {reply}. Mas maganda ang {best}.
+Most of your advantage is gone. {best} kept it. | Nawala ang karamihan ng lamang mo. Napanatili sana ito ng {best}.
+{reply} is a strong answer. {best} was better. | Malakas na sagot ang {reply}. Mas maganda ang {best}.
+{best} was better. | Mas maganda ang {best}.
+Loose pieces cost you here. Before each move, look at what can be captured next. | Mga piyesang walang bantay ang nagpahirap sa iyo. Bago ang bawat tira, tingnan kung ano ang puwedeng kainin.
+You walked into checkmate. When pieces gather around your king, look for every check first. | Pumasok ka sa checkmate. Kapag nagtitipon ang mga piyesa malapit sa king mo, tingnan muna ang bawat check.
+You had a winning shot and played something else. Look at checks and captures first, then make plans. | May panalong tira ka pero iba ang tinira mo. Tingnan muna ang mga check at pagkain, saka magplano.
+{n} of your mistakes came with almost no time left. Try to save some for the end. | {n} sa mga mali mo ay nangyari nang halos ubos na ang oras. Magtira ng kaunti para sa dulo.
+You played {n} of your mistakes in under four seconds, with plenty of time left. | {n} sa mga mali mo ay tinira nang wala pang apat na segundo, kahit marami pang oras.
+Your opening was the shakiest part. Get your pieces out and castle before anything else. | Ang opening ang pinakamahina. Ilabas ang mga piyesa at mag-castle bago ang iba pa.
+The middlegame was the shakiest part. Puzzles are the quickest way to improve it. | Ang middlegame ang pinakamahina. Mga puzzle ang pinakamabilis na paraan para humusay rito.
+The endgame was the shakiest part. Bring your king forward and push passed pawns. | Ang endgame ang pinakamahina. Ilapit ang king at itulak ang mga passed pawn.
+Only small slips here. Practise them once and move on. | Maliliit na dulas lang dito. Sanayin nang isang beses at magpatuloy.
+No real mistakes on your side. Try a stronger opponent next. | Wala kang totoong mali. Subukan ang mas malakas na kalaban sa susunod.
+Me | Ako
+I beat {bot} ({r}) in {n} moves on {app}. Your turn? | Tinalo ko si {bot} ({r}) sa {n} tira sa {app}. Ikaw naman?
+I'm taking on {bot} ({r}) on {app}. Can you beat them? | Kinakalaban ko si {bot} ({r}) sa {app}. Matatalo mo ba?
+Challenge | Hamon
+Full game | Buong laro
+Your friend gets the same opponent and tries to beat your result. | Pareho ang kalaban ng kaibigan mo at susubukan niyang higitan ang resulta mo.
+Your friend can replay every move of this game. | Mapapanood ng kaibigan mo ang bawat tira ng larong ito.
+Watch my game against {bot} ({r}). | Panoorin ang laro ko laban kay {bot} ({r}).
+Take the challenge | Tanggapin ang hamon
+Watch the game | Panoorin ang laro
+I beat {bot}! | Tinalo ko si {bot}!
+A draw with {bot} | Tabla kami ni {bot}
+{bot} got me | Tinalo ako ni {bot}
+Can you do it in fewer than {n} moves? | Kaya mo ba nang wala pang {n} tira?
+Can you do better? | Kaya mo bang higitan?
+Moves | Mga tira
+accuracy | accuracy
+I played with {n} accuracy. See how well you play on {app}. | Naglaro ako nang may {n} accuracy. Tingnan kung gaano ka kahusay sa {app}.
+Play | Maglaro
+{n} accuracy | {n} accuracy
+How well do you play? | Gaano ka kahusay maglaro?
+Play {bot} | Kalabanin si {bot}
+Can you beat {bot}? | Matatalo mo ba si {bot}?
+Can you solve this one? White to move, rated {n}. | Kaya mo ba ito? White ang titira, rating {n}.
+Can you solve this one? Black to move, rated {n}. | Kaya mo ba ito? Black ang titira, rating {n}.
+Solve it | Lutasin
+White to move | White ang titira
+Black to move | Black ang titira
+I found it. Can you? | Nakita ko na. Ikaw?
+Can you find the best move? | Makikita mo ba ang pinakamagandang tira?
+Rating | Rating
+{n} minutes | {n} minuto
+I solved {n} in Puzzle rush on {app}. Beat that! | Nakalutas ako ng {n} sa Puzzle rush sa {app}. Higitan mo!
+Beat my score | Higitan ang score ko
+Puzzle rush | Puzzle rush
+Beat that! | Higitan mo!
+Time | Oras
+Daily puzzle streak: {d}. Join me? | Sunod-sunod na daily puzzle: {d}. Sali ka?
+{n} days | {n} araw
+Solve today's puzzle | Lutasin ang puzzle ngayon
+Daily puzzle | Puzzle ngayong araw
+One puzzle a day, the same for everyone. | Isang puzzle kada araw, pareho para sa lahat.
+Daily puzzle streak | Sunod-sunod na daily puzzle
+Best | Pinakamahusay
+Play chess against bots that make human mistakes, solve puzzles and review your games. | Mag-chess laban sa mga bot na nagkakamali na parang tao, lumutas ng puzzle at i-review ang mga laro mo.
+{name} plays chess | Naglalaro ng chess si {name}
+Come and play. | Halika, maglaro.
+Puzzles | Mga puzzle
+Beaten so far | Mga natalo mo na
+Best streak | Pinakamahabang streak
+Share | Ibahagi
+Send in Telegram | Ipadala sa Telegram
+Story | Story
+Copy link | Kopyahin ang link
+Picture | Larawan
+Show my first name | Ipakita ang pangalan ko
+Link copied | Nakopya ang link
+Preparing… | Inihahanda…
+Shared | Naibahagi na
+The picture could not be saved. | Hindi na-save ang larawan.
+A friend | Isang kaibigan
+{name} sent you this puzzle | Ipinadala sa iyo ni {name} ang puzzle na ito
+{name} dares you | Hinahamon ka ni {name}
+They solved {n} in Puzzle rush. Beat that! | Nakalutas sila ng {n} sa Puzzle rush. Higitan mo!
+Start | Simulan
+Rating {n} | Rating {n}
+{name} challenges you | Hinahamon ka ni {name} sa laro
+{name} beat {bot} in {n} moves. Can you do it faster? | Tinalo ni {name} si {bot} sa {n} tira. Mas mabilis ka ba?
+{name} drew with {bot}. Can you win? | Tabla sina {name} at {bot}. Mananalo ka ba?
+{name} lost to {bot}. Can you win? | Natalo si {name} kay {bot}. Mananalo ka ba?
+Accept the challenge | Tanggapin ang hamon
+Replace your current game? | Palitan ang laro mo ngayon?
+You have an unfinished game. Starting a new one discards it. | May laro kang hindi pa tapos. Mawawala ito kapag nagsimula ng bago.
+Start new game | Magsimula ng bagong laro
+{name} shared a game | Nagbahagi ng laro si {name}
+Against {bot}, {n} moves | Laban kay {bot}, {n} tira
+You | Ikaw
+Cancel | Kanselahin
+Back | Bumalik
+Just now | Ngayon lang
+{n} min ago | {n} min ang nakaraan
+{n} h ago | {n} oras ang nakaraan
+{n} d ago | {n} araw ang nakaraan
+Your moves will be listed here. | Dito ililista ang mga tira mo.
+Learn from your mistakes | Matuto sa mga mali mo
+Fix your mistakes | Ayusin ang mga mali mo
+You played {m} | Tinira mo ang {m}
+Against {name}. Find something better. | Laban kay {name}. Maghanap ng mas maganda.
+Find something better. | Maghanap ng mas maganda.
+Correct | Tama
+Solution | Sagot
+Checking | Tinitingnan
+One moment… | Sandali lang…
+Good enough to keep your chances. | Sapat na para mapanatili ang tsansa mo.
+Not {m} | Hindi {m}
+That is what you played. Look for another idea. | Iyan ang tinira mo. Maghanap ng ibang ideya.
+Have another look. | Tingnan mo ulit.
+{a} of {b} right first time | {a} sa {b} ang tama sa unang subok
+Nothing to practise right now | Wala pang kailangang sanayin ngayon
+Missed ones come back tomorrow, solved ones a little later, until they stick. | Bumabalik bukas ang mga mali, mas matagal ang mga nalutas, hanggang tumatak.
+Review a game and its mistakes come here to practise. | Mag-review ng laro at darating dito ang mga mali para sanayin.
+Keep going | Magpatuloy
+Practise what you missed | Sanayin ang mga namali mo
+Done | Tapos na
+Game review | Review ng laro
+Move this piece | Igalaw ang piyesang ito
+Tap Hint again to see where. | I-tap ulit ang Hint para makita kung saan.
+New personal best | Bagong personal best
+Your best is {n} | Ang best mo ay {n}
+Finish round | Tapusin ang round
+Again | Ulitin
+Puzzles are not downloaded yet | Hindi pa na-download ang mga puzzle
+Connect once and they stay on your phone. | Kumonekta nang isang beses at mananatili sila sa telepono mo.
+Not that one | Hindi iyan
+That's it | Iyan nga
+Keep going. | Tuloy lang.
+Move {n} | Tira {n}
+{a} to {b} | {a} papuntang {b}
+Choose {bot} | Piliin si {bot}
+I play as | Ang gamit ko ay
+White | White
+Random | Random
+Black | Black
+Mode | Mode
+Rated | Rated
+With help | May tulong
+Coached | May coach
+Just you and the board. The result moves your rating. | Ikaw lang at ang board. Babaguhin ng resulta ang rating mo.
+Hints, take-backs and the evaluation bar. Your rating stays put. | May hint, bawi ng tira at evaluation bar. Hindi magbabago ang rating mo.
+The Professor comments on every move you make. Your rating stays put. | Nagkokomento ang Professor sa bawat tira mo. Hindi magbabago ang rating mo.
+Result | Resulta
+Review | Review
+Rematch | Rematch
+Options | Mga opsyon
+Hint | Hint
+Undo | Bawiin
+Draw | Tabla
+Resign | Sumuko
+Flip board | Baligtarin ang board
+Forward | Pasulong
+Play your move. I will tell you what I think of it. | Tumira ka. Sasabihin ko kung ano ang tingin ko.
+Your move. | Ikaw na ang titira.
+{bot} is not downloaded yet | Hindi pa na-download si {bot}
+Connect to the internet once and this opponent stays on your phone for good. Your game is saved. | Kumonekta sa internet nang isang beses at mananatili ang kalabang ito sa telepono mo. Naka-save ang laro mo.
+You did better than {name}! | Mas mahusay ka kaysa kay {name}!
+To beat: {name}, {n} moves | Dapat higitan: {name}, {n} tira
+Not this time. Try again? | Hindi pa ngayon. Subukan ulit?
+You won | Nanalo ka
+{bot} won | Nanalo si {bot}
+Crowns | Mga korona
+Next step | Susunod na hakbang
+See what it taught you | Tingnan kung ano ang itinuro nito
+New opponent | Bagong kalaban
+Challenge a friend | Hamunin ang kaibigan
+Share result | Ibahagi ang resulta
+Leave this game? | Iwan ang larong ito?
+Nothing has been played yet, so it will not count. | Wala pang natitira, kaya hindi ito bibilangin.
+Leave game | Iwan ang laro
+Resign this game? | Sumuko sa larong ito?
+{bot} gets the win. | Mapupunta kay {bot} ang panalo.
+Offer a draw on your turn. | Mag-alok ng tabla sa turno mo.
+Let me think… | Pag-iisipan ko muna…
+Tap Hint again to see the move | I-tap ulit ang Hint para makita ang tira
+Hints need one online visit to download. | Kailangan ng isang koneksyon para ma-download ang mga hint.
+Offer a draw | Mag-alok ng tabla
+Board and pieces | Board at mga piyesa
+Copy PGN | Kopyahin ang PGN
+Sound off | Patayin ang tunog
+Sound on | Buksan ang tunog
+Save and leave | I-save at umalis
+Carry on from Home whenever you like | Ituloy mula sa Home kung kailan mo gusto
+PGN copied | Nakopya ang PGN
+Leave the board? | Iwan ang board?
+Your game is saved. Carry on from Home whenever you like. | Naka-save ang laro mo. Ituloy mula sa Home kung kailan mo gusto.
+Keep playing | Maglaro pa
+All | Lahat
+Bots | Mga bot
+Import a game | Mag-import ng laro
+Fetch new games | Kunin ang mga bagong laro
+Review your online games | I-review ang mga online na laro mo
+Type your Chess.com or Lichess username. Your latest games appear here, ready to review. No password needed. | I-type ang username mo sa Chess.com o Lichess. Lalabas dito ang mga huli mong laro, handa nang i-review. Hindi kailangan ng password.
+Add my username | Idagdag ang username ko
+Positions from your own games: {n} | Mga posisyon mula sa laro mo: {n}
+Show more | Magpakita pa
+Fetching your games… | Kinukuha ang mga laro mo…
+No finished games here yet. | Wala pang natapos na laro dito.
+Play a game, or bring one from somewhere else. | Maglaro, o magdala ng laro mula sa iba.
+Play a bot | Kalabanin ang bot
+Paste a game | Mag-paste ng laro
+New games: {n} | Mga bagong laro: {n}
+You are up to date | Updated ka na
+Open profile | Buksan ang profile
+Use another username | Gumamit ng ibang username
+Disconnect | Idiskonekta
+By username | Gamit ang username
+Your latest games from Chess.com or Lichess | Mga huli mong laro sa Chess.com o Lichess
+PGN or FEN from anywhere | PGN o FEN mula saanman
+Username | Username
+Get my games | Kunin ang mga laro ko
+Only public games are read, straight from the site to your phone. Never type a password here. | Mga pampublikong laro lang ang binabasa, diretso mula sa site papunta sa telepono mo. Huwag kailanman mag-type ng password dito.
+Type your username first. | I-type muna ang username mo.
+That does not look like a username. | Hindi iyan mukhang username.
+Games ready to review: {n} | Mga larong puwedeng i-review: {n}
+Connected. No finished games there yet. | Konektado na. Wala pang natapos na laro doon.
+Start at your own level? | Magsimula sa sarili mong antas?
+You are around {n} there. Bots and puzzles can start at that level too. | Nasa {n} ka roon. Puwede ring magsimula sa antas na iyan ang mga bot at puzzle.
+Start at {n} | Magsimula sa {n}
+Paste a PGN from any chess site, or a FEN to analyse one position. | Mag-paste ng PGN mula sa kahit anong chess site, o FEN para suriin ang isang posisyon.
+Import | I-import
+Paste a game first. | Mag-paste muna ng laro.
+That FEN is not a legal position. | Hindi legal na posisyon ang FEN na iyan.
+That does not read as a PGN. Copy the whole game, including the move numbers. | Hindi iyan mabasa bilang PGN. Kopyahin ang buong laro, kasama ang mga numero ng tira.
+There are no moves in that game. | Walang tira sa larong iyan.
+Won | Panalo
+Lost | Talo
+Drawn | Tabla
+Statistics | Estadistika
+Your game with {bot} | Ang laro mo kay {bot}
+Just started | Kakasimula lang
+Continue | Ituloy
+You missed a day | Lumaktaw ka ng isang araw
+Keep your streak of {d} | Panatilihin ang streak mong {d}
+Restore | Ibalik
+Solved. A new one arrives tomorrow. | Nalutas na. May bago bukas.
+Same puzzle for everyone today. | Pare-pareho ang puzzle ng lahat ngayon.
+Solved | Nalutas
+Training | Pagsasanay
+Finding your level | Hinahanap ang antas mo
+Round {n} | Round {n}
+Best {n} | Best {n}
+Three strikes, three minutes | Tatlong mali, tatlong minuto
+From Chess.com or Lichess, by username | Mula sa Chess.com o Lichess, gamit ang username
+Top up reviews, hints and rush runs | Dagdagan ang review, hint at rush
+Recent games | Mga huling laro
+See all | Tingnan lahat
+Games you finish show up here, ready to review. | Lalabas dito ang mga natapos mong laro, handa nang i-review.
+Your streak is back | Bumalik ang streak mo
+Next rank at {n} | Susunod na ranggo sa {n}
+Highest rank | Pinakamataas na ranggo
+{n} solved, {p} first try | {n} ang nalutas, {p} sa unang subok
+Best run {n} | Pinakamahabang sunod {n}
+Your first ten puzzles find your level | Hahanapin ng unang sampung puzzle ang antas mo
+Solve puzzles | Lumutas ng puzzle
+Chosen for you, mostly: {x} | Pinili para sa iyo, kadalasan: {x}
+Replay today's puzzle | Ulitin ang puzzle ngayon
+They get harder as you go. Three misses and it ends. | Humihirap habang tumatagal. Tatlong mali at tapos na.
+Not played | Hindi pa nalaro
+See who solved the most | Tingnan kung sino ang may pinakamarami
+Practise a theme | Magsanay ng tema
+Missed puzzles | Mga puzzle na namali
+You missed this one before. | Namali mo na ito dati.
+Getting to know you: {x}. | Kinikilala ka namin: {x}.
+Picked for you: {x}. | Pinili para sa iyo: {x}.
+Find the best move. | Hanapin ang pinakamagandang tira.
+Look again, or see the solution. | Tingnan ulit, o buksan ang sagot.
+{p} of players solved it first time | {p} ng mga manlalaro ang nakalutas nito sa unang subok
+Daily streak: {d} | Araw-araw na streak: {d}
+Puzzle rating {n} | Rating sa puzzle {n}
+{n} in a row | {n} sunod-sunod
+Tap Hint again to see where. This one won't change your rating. | I-tap ulit ang Hint para makita kung saan. Hindi nito babaguhin ang rating mo.
+Watch the line. | Panoorin ang mga tira.
+Time's up | Ubos na ang oras
+Three strikes | Tatlong mali
+Puzzles need one online visit to download. | Kailangan ng isang koneksyon para ma-download ang mga puzzle.
+Keep this run alive? | Ituloy ang rush na ito?
+Watch a short ad to take back your last strike. | Manood ng maikling ad para mabura ang huling mali.
+End the run | Tapusin
+To beat: {name}, {n} | Dapat higitan: {name}, {n}
+Longest run {n} | Pinakamahabang sunod {n}
+Play again | Maglaro ulit
+Go over the {n} you missed | Balikan ang {n} na namali mo
+Sending your score… | Ipinapadala ang score mo…
+Number {n} this week | Pang-{n} ngayong linggo
+Put me on the weekly board | Isama ako sa lingguhang board
+Everyone will see your first name and score. | Makikita ng lahat ang pangalan at score mo.
+End this run? | Tapusin ang rush na ito?
+Your score so far will be kept. | Mananatili ang score mo hanggang ngayon.
+Run ended | Natapos ang rush
+Evaluation through the game | Evaluation sa buong laro
+Analysing your game | Sinusuri ang laro mo
+Stockfish is checking every move on your phone. | Tinitingnan ng Stockfish ang bawat tira sa telepono mo.
+The review engine is not downloaded yet | Hindi pa na-download ang engine para sa review
+Connect once and reviews work offline from then on. | Kumonekta nang isang beses at gagana offline ang mga review mula noon.
+{m} min {s} s | {m} min {s} s
+{s} s | {s} s
+You found a brilliant move in this one. Let's see it again. | May napakatalinong tira ka rito. Tingnan natin ulit.
+A clean win. Let's look at how you did it. | Malinis na panalo. Tingnan natin kung paano mo ginawa.
+You won, but there were chances to finish sooner. | Nanalo ka, pero may tsansang matapos nang mas maaga.
+{n} moves decided this game. Let's find them. | {n} tira ang nagpasya sa larong ito. Hanapin natin.
+A close game. Small moments made the difference. | Dikit na laro. Maliliit na sandali ang nagdala ng pagkakaiba.
+More | Iba pa
+Key moments | Mahahalagang sandali
+What to work on | Mga dapat sanayin
+Added to your training: {x} | Idinagdag sa pagsasanay mo: {x}
+Start review | Simulan ang review
+Time per move | Oras kada tira
+{t} on average | {t} sa karaniwan
+Analysis | Pagsusuri
+The starting position | Ang simulang posisyon
+Step forward, or move a piece to explore on your own. | Umabante, o gumalaw ng piyesa para mag-explore.
+Took {t} | Inabot ng {t}
+{m} is brilliant | Napakatalino ng {m}
+{m} is a great move | Magaling na tira ang {m}
+{m} is the best move | Pinakamagandang tira ang {m}
+{m} is excellent | Napakahusay ng {m}
+{m} is good | Maganda ang {m}
+{m} is a book move | Book move ang {m}
+{m} is forced | Sapilitan ang {m}
+{m} is an inaccuracy | Medyo sablay ang {m}
+{m} is a mistake | Mali ang {m}
+{m} is a missed chance | Nasayang na tsansa ang {m}
+{m} is a blunder | Malaking mali ang {m}
+Alternate line | Ibang linya
+Your moves | Mga tira mo
+Best is {m} | Pinakamaganda ang {m}
+Checkmate | Checkmate
+Black wins in this line. | Panalo ang Black sa linyang ito.
+White wins in this line. | Panalo ang White sa linyang ito.
+Neither side can win from here. | Walang mananalo mula rito.
+Exploring | Nag-e-explore
+Reading the position… | Binabasa ang posisyon…
+Engine unavailable | Hindi magamit ang engine
+Connect once to download it. | Kumonekta nang isang beses para ma-download ito.
+Play from here | Maglaro mula rito
+Pick who plays the other side. Your rating stays put. | Piliin kung sino ang maglalaro sa kabila. Hindi magbabago ang rating mo.
+Your turn | Ikaw na
+Find something better than {m} for White. | Maghanap ng mas maganda sa {m} para sa White.
+Find something better than {m} for Black. | Maghanap ng mas maganda sa {m} para sa Black.
+{m} is right | Tama ang {m}
+That was the best move. | Iyan ang pinakamagandang tira.
+This game | Ang larong ito
+Play through the game | Panoorin ang buong laro
+Take over against a bot | Ituloy laban sa bot
+Copy FEN | Kopyahin ang FEN
+Open on {site} | Buksan sa {site}
+With the review written in | Kasama ang mga nota ng review
+Analyse again, deeper | Suriin ulit, mas malalim
+Takes about four times as long | Mga apat na beses na mas matagal
+Delete game | Burahin ang laro
+FEN copied | Nakopya ang FEN
+Delete this game? | Burahin ang larong ito?
+The game and its review are removed from this account. | Aalisin sa account na ito ang laro at ang review nito.
+There are no moves to review. | Walang tira na mare-review.
+Play a few rated games to see your rating move. | Maglaro ng ilang rated na laro para makitang gumalaw ang rating mo.
+Puzzle rating | Rating sa puzzle
+Solve puzzles on two different days to see your progress. | Lumutas ng puzzle sa dalawang magkaibang araw para makita ang progreso mo.
+Results | Mga resulta
+Won / drawn / lost | Panalo / tabla / talo
+Average accuracy | Karaniwang accuracy
+From {n} reviewed games | Mula sa {n} na-review na laro
+Review a game to measure it. | Mag-review ng laro para masukat ito.
+Openings you play | Mga opening na ginagamit mo
+Continue your game | Ituloy ang laro mo
+Play placement game {n} | Laruin ang placement game {n}
+Play the next game | Laruin ang susunod na laro
+A few games against different bots show your real level. | Ipapakita ng ilang laro laban sa iba-ibang bot ang tunay mong antas.
+{bot}, {r}. A good match for you now. | {bot}, {r}. Bagay sa iyo ngayon.
+See what the game taught you | Tingnan ang itinuro ng laro
+The Professor goes through your last game. | Binabalikan ng Professor ang huli mong laro.
+Find the better move in your own positions. | Hanapin ang mas magandang tira sa sarili mong mga posisyon.
+Practise: {x} | Sanayin: {x}
+Learn an opening | Mag-aral ng opening
+Play out an ending | Laruin ang isang endgame
+Five puzzles on what this round needs most. | Limang puzzle sa pinakakailangan ng round na ito.
+Round {n} done | Tapos na ang round {n}
+Mistakes fixed | Mga naayos na mali
+Still finding your level: game {a} of about {b}. | Hinahanap pa ang antas mo: laro {a} sa mga {b}.
+Play, look, fix, practise. Every round makes the next game easier. | Maglaro, tumingin, ayusin, magsanay. Pinapadali ng bawat round ang susunod na laro.
+Next game | Susunod na laro
+Done for now | Tama na muna
+Your level here | Ang antas mo rito
+Found in games | Nakita sa mga laro
+Missed lately | Namali kamakailan
+Got it | Nakuha ko
+Practise this | Sanayin ito
+How it works | Paano ito gumagana
+Your rating | Ang rating mo
+Rounds | Mga round
+Placement games | Mga placement game
+Win and the next bot is stronger, lose and it is weaker, until the match is even. A question mark means we are not sure yet. | Kapag nanalo ka, mas malakas ang susunod na bot; kapag natalo, mas mahina, hanggang pantay na. Ang tandang pananong ay nangangahulugang hindi pa kami sigurado.
+Clock in training games | Orasan sa mga larong pagsasanay
+Opens at {n} | Bubukas sa {n}
+Work on this | Sanayin mo ito
+Endings to master | Mga endgame na dapat makabisado
+Win it against the engine | Ipanalo laban sa engine
+Hold the draw against the engine | Itabla laban sa engine
+Learning from your online games | Natututo mula sa mga online na laro mo
+How training works | Paano gumagana ang pagsasanay
+Then again, with everything adjusted to how you did. Your games decide which puzzles you get. | Tapos ulit, naka-ayon na sa nagawa mo. Ang mga laro mo ang nagpapasya kung anong puzzle ang makukuha mo.
+Let's go | Tara na
+Now from memory | Ngayon, mula sa memorya
+You play White | White ang gamit mo
+You play Black | Black ang gamit mo
+Not in this line | Wala sa linyang ito
+There may be nothing wrong with it, but here another move comes first. | Baka walang mali riyan, pero may ibang tirang nauuna rito.
+Good. Once more without arrows | Magaling. Isa pa, walang arrow
+You know this line | Alam mo na ang linyang ito
+Nearly there | Malapit na
+Try again soon, until no slip is left. | Subukan ulit sa lalong madaling panahon, hanggang wala nang dulas.
+Win this ending | Ipanalo ang endgame na ito
+Hold the draw | Itabla ito
+Stalemate. Leave the king one square until you give mate. | Stalemate. Magtira ng isang square sa king hanggang sa mag-mate ka.
+That is a draw. | Tabla iyan.
+A safe new queen. The rest you know. | Ligtas na bagong queen. Alam mo na ang iba pa.
+You held it. That is worth half a point every time. | Naitabla mo. Kalahating puntos iyan sa bawat pagkakataon.
+Too many moves. A quicker way exists. | Masyadong maraming tira. May mas mabilis na paraan.
+The win has slipped away with that move. | Nawala ang panalo sa tirang iyan.
+Now the pawn gets through. | Ngayon, makakalusot na ang pawn.
+Well done | Magaling
+Not yet | Hindi pa
+Signed in with Telegram | Naka-sign in gamit ang Telegram
+Playing on this device | Naglalaro sa device na ito
+{a} of {b} | {a} sa {b}
+Look | Itsura
+System | System
+Dark | Madilim
+Light | Maliwanag
+Language | Wika
+Use my Telegram colour | Gamitin ang kulay ko sa Telegram
+For buttons and highlights | Para sa mga button at highlight
+Playing | Paglalaro
+Sound | Tunog
+Vibration | Vibration
+Show legal moves | Ipakita ang mga legal na tira
+Board coordinates | Mga coordinate ng board
+Premoves | Premove
+Queue your move while the bot thinks | Ihanda ang tira mo habang nag-iisip ang bot
+Always promote to a queen | Laging queen ang promotion
+Bots talk during games | Nagsasalita ang mga bot habang naglalaro
+Review depth | Lalim ng review
+Deeper is more precise, slower, and uses more battery. | Mas malalim ay mas eksakto, mas mabagal, at mas malakas sa baterya.
+Your data | Ang data mo
+On this device | Sa device na ito
+Your games and ratings are encrypted. Changed or damaged saves are rejected. | Naka-encrypt ang mga laro at rating mo. Tinatanggihan ang mga binago o sirang save.
+Saved without encryption, because this browser does not support it. | Na-save nang walang encryption, dahil hindi ito suportado ng browser.
+Backup | Backup
+Ratings, settings and your last 40 games are saved in Telegram | Naka-save sa Telegram ang mga rating, setting at huling 40 laro mo
+Telegram storage did not answer. Your progress is safe on this device. | Hindi sumagot ang storage ng Telegram. Ligtas ang progreso mo sa device na ito.
+Open in Telegram to keep progress across devices | Buksan sa Telegram para dala mo ang progreso sa ibang device
+Offline play | Maglaro offline
+Checking… | Tinitingnan…
+Full screen | Buong screen
+Hides your phone's own buttons while you play | Itinatago ang mga button ng telepono habang naglalaro
+More room for the board | Mas malaking espasyo para sa board
+Use the space under the buttons | Gamitin ang espasyo sa ilalim ng mga button
+Moves the menus down to the edge. Switch it off if your phone's buttons cover them. | Ibinababa ang mga menu hanggang gilid. Patayin ito kung natatakpan ng mga button ng telepono mo.
+Add to home screen | Idagdag sa home screen
+Online accounts | Mga online account
+Chess.com and Lichess, to review your games | Chess.com at Lichess, para ma-review ang mga laro mo
+Invite a friend | Mag-imbita ng kaibigan
+About, licences and privacy | Tungkol, mga lisensya at privacy
+Erase my progress | Burahin ang progreso ko
+It is already on your home screen | Nasa home screen mo na ito
+Your phone does not support this | Hindi ito suportado ng telepono mo
+Connect to the internet to finish the download. | Kumonekta sa internet para matapos ang download.
+Erase everything? | Burahin ang lahat?
+Ratings, games, reviews and streaks are deleted from this device and from your Telegram backup. This cannot be undone. | Buburahin sa device na ito at sa backup mo sa Telegram ang mga rating, laro, review at streak. Hindi na ito maibabalik.
+Same as Telegram | Pareho sa Telegram
+Same as this device | Pareho sa device na ito
+Pieces | Mga piyesa
+Board | Board
+About | Tungkol
+Free software | Malayang software
+{app} is free software under the GNU General Public License, version 3 or later. You may use, study, share and change it. It comes with no warranty. | Ang {app} ay malayang software sa ilalim ng GNU General Public License, bersyon 3 o mas bago. Puwede mo itong gamitin, pag-aralan, ibahagi at baguhin. Wala itong garantiya.
+Read the licence | Basahin ang lisensya
+Get the source code | Kunin ang source code
+Built with | Ginawa gamit ang
+The engine behind reviews and the strongest opponents. | Ang engine sa likod ng mga review at pinakamalalakas na kalaban.
+Networks from the University of Toronto that make bots play like people, converted for this app. | Mga network mula sa University of Toronto na nagpapalaro sa mga bot na parang tao, kinonvert para sa app na ito.
+Open databases for the puzzles and opening names. Public domain. | Mga bukas na database para sa mga puzzle at pangalan ng opening. Public domain.
+Pieces, portraits, icons and sounds were made for this app. The characters are fictional. | Ginawa para sa app na ito ang mga piyesa, larawan, icon at tunog. Kathang-isip ang mga tauhan.
+All notices | Lahat ng abiso
+Independence | Kalayaan
+{app} is not affiliated with or endorsed by Chess.com, Lichess, Brilliant.org, the Stockfish or Maia teams, or Telegram. Bot ratings are this app's own estimates, not official ratings. | Hindi konektado o ineendorso ng Chess.com, Lichess, Brilliant.org, mga team ng Stockfish o Maia, o Telegram ang {app}. Sariling tantiya ng app ang rating ng mga bot, hindi opisyal.
+Privacy | Privacy
+Your games, ratings and settings stay on your device, encrypted, with a copy in your own Telegram storage if you play there. There is no account and no analytics. | Nananatili sa device mo ang mga laro, rating at setting mo, naka-encrypt, may kopya sa sarili mong storage sa Telegram kung doon ka naglalaro. Walang account at walang analytics.
+Privacy policy | Patakaran sa privacy
+Welcome, {name} | Maligayang pagdating, {name}
+Welcome | Maligayang pagdating
+This sets your first opponents and puzzles. It adjusts as you go. | Itinatakda nito ang mga unang kalaban at puzzle mo. Umaangkop ito habang tumatagal.
+Let's find your real level | Hanapin natin ang tunay mong antas
+Your answer is only the start. Play a few games against bots of different strengths, and your rating settles where you belong. | Simula lang ang sagot mo. Maglaro ng ilang beses laban sa mga bot na iba-iba ang lakas, at pupunta ang rating mo sa tamang lugar.
+Play the first game | Laruin ang unang laro
+Look around first | Tumingin-tingin muna
+Home | Home
+No player with that name was found there. Check the spelling. | Walang nakitang manlalaro na may ganyang pangalan. Tingnan ang baybay.
+That site is busy. Wait a minute and try again. | Abala ang site na iyan. Maghintay ng isang minuto at subukan ulit.
+You are offline. Connect to fetch your games. | Offline ka. Kumonekta para makuha ang mga laro mo.
+The site did not answer. Try again in a moment. | Hindi sumagot ang site. Subukan ulit maya-maya.
+Fix | Ayusin
+Practise | Magsanay
+A hanging piece has no defender, so it can be taken for free. After every move by your opponent, look at each piece and ask what protects it. | Walang bantay ang hanging piece, kaya libre itong makakain. Pagkatapos ng bawat tira ng kalaban, tingnan ang bawat piyesa at itanong kung ano ang nagbabantay rito.
+A fork attacks two things with one piece, and only one can be saved. Look for checks and jumps that also hit a loose piece. Knights are best at it. | Dalawa ang inaatake ng fork gamit ang isang piyesa, at isa lang ang maisasalba. Humanap ng mga check at talon na tumatama rin sa piyesang walang bantay. Mga knight ang pinakamagaling dito.
+A pinned piece cannot move without exposing something bigger behind it. Put a bishop, rook or queen on that line, then attack the pinned piece again. | Hindi makagalaw ang naka-pin na piyesa nang hindi nalalantad ang mas mahalaga sa likod nito. Maglagay ng bishop, rook o queen sa linyang iyon, saka atakihin ulit ang naka-pin.
+A skewer is a pin turned around: the big piece stands in front, has to move, and leaves the one behind it. Look for a king and queen on the same line. | Ang skewer ay baligtad na pin: nasa harap ang malaking piyesa, kailangang umalis, at naiiwan ang nasa likod. Humanap ng king at queen sa iisang linya.
+Move one piece out of the way and the piece behind it attacks. The piece you moved can make a threat of its own, so two things happen at once. | Alisin ang isang piyesa sa daan at aatake ang nasa likod nito. Puwede ring magbanta ang piyesang ginalaw mo, kaya dalawang bagay ang sabay na nangyayari.
+A trapped piece has no safe square left. When an enemy piece wanders into your side, count its exits before you attack it. | Wala nang ligtas na square ang trapped piece. Kapag napadpad sa panig mo ang piyesa ng kalaban, bilangin ang mga labasan nito bago umatake.
+When one piece guards two things, force it to deal with the first and take the second. Ask what each defender is busy with. | Kapag isang piyesa ang nagbabantay sa dalawa, piliting harapin nito ang una at kunin ang pangalawa. Itanong kung ano ang inaasikaso ng bawat tagabantay.
+Giving up material is right when the forced moves afterwards win more. Look at every check first and follow it to the end. | Tama ang magsakripisyo kapag mas malaki ang nakukuha ng mga sapilitang tira pagkatapos. Tingnan muna ang bawat check at sundan hanggang dulo.
+Before any other thought, look at every check you can give. If the king has no square and nobody can block or capture, the game is over. | Bago ang iba pang ideya, tingnan ang bawat check na puwede mong ibigay. Kung walang square ang king at walang makaharang o makakain, tapos na ang laro.
+The first move takes away the king's last squares, the second gives mate. Prefer checks, because they leave the fewest replies. | Inaalis ng unang tira ang mga huling square ng king, mate ang pangalawa. Unahin ang mga check, dahil kaunti lang ang puwedeng isagot.
+A king behind its own pawns has no way out along the last row. Bring a rook or queen there, and give your own king a little window. | Walang labasan sa huling hanay ang king na nasa likod ng sarili niyang mga pawn. Magdala roon ng rook o queen, at bigyan ng munting bintana ang sarili mong king.
+Look for moves that leave only one reply each time. Work out the final picture first, then find the order that forces it. | Humanap ng mga tirang isa lang ang puwedeng isagot sa bawat pagkakataon. Isipin muna ang huling larawan, saka hanapin ang ayos na pipilit dito.
+Attack the castled king with more pieces than it has defenders. Open a line first, then bring the queen in with support. | Atakihin ang naka-castle na king gamit ang mas maraming piyesa kaysa sa mga tagabantay nito. Magbukas muna ng linya, saka ipasok ang queen nang may suporta.
+Before you play your own idea, find your opponent's best move. If it hurts, stop it first, or make sure your threat is bigger. | Bago itira ang ideya mo, hanapin ang pinakamagandang tira ng kalaban. Kung masakit, pigilan muna, o tiyaking mas malaki ang banta mo.
+Three jobs in the first ten moves: a pawn in the centre, knights and bishops out, king castled. Move each piece once and keep the queen at home. | Tatlong gawain sa unang sampung tira: pawn sa gitna, mga knight at bishop sa labas, naka-castle ang king. Igalaw nang isang beses ang bawat piyesa at iwan muna ang queen.
+Not every strong move is a check or a capture. Sometimes the best one just takes away the last good square and lets the threat grow. | Hindi lahat ng malakas na tira ay check o pagkain. Minsan, inaalis lang ng pinakamaganda ang huling magandang square at hinahayaang lumaki ang banta.
+A pawn close to the last row is worth far more than a pawn. Clear its path, and drive away the piece that blocks it. | Ang pawn na malapit sa huling hanay ay higit pa sa isang pawn ang halaga. Linisin ang daan nito at itaboy ang humaharang.
+With only kings and pawns left, the king is your strongest piece. Walk it in front of your pawn and take the squares the other king needs. | Kapag king at pawn na lang ang natira, ang king ang pinakamalakas mong piyesa. Ilakad ito sa unahan ng pawn at kunin ang mga square na kailangan ng kabilang king.
+Rooks belong behind passed pawns, yours or theirs. Keep your rook active and your king close to the action. | Nasa likod ng mga passed pawn ang lugar ng mga rook, sa iyo man o sa kalaban. Panatilihing aktibo ang rook at malapit sa labanan ang king.
+Aim the bishop at f7, castle early, then prepare d4 with the little pawn move c3. | Itutok ang bishop sa f7, mag-castle nang maaga, saka ihanda ang d4 sa maliit na tirang c3.
+Meet the centre with a pawn of your own, hit e4 with the knight and castle just as fast. | Salubungin ang gitna ng sarili mong pawn, atakihin ang e4 gamit ang knight at mag-castle nang kasimbilis.
+The same calm setup against almost anything: bishop out first, then a solid triangle of pawns. | Parehong kalmadong ayos laban sa halos lahat: bishop muna sa labas, saka matibay na tatsulok ng mga pawn.
+Hold the centre with e6, castle, and let the light bishop out on the long diagonal. | Hawakan ang gitna sa e6, mag-castle, at ilabas ang light-squared bishop sa mahabang diagonal.
+Support d5 with a pawn, trade in the centre and bring the light bishop out before closing the door. | Suportahan ang d5 ng pawn, magpalitan sa gitna at ilabas ang light-squared bishop bago isara ang pinto.
+Offer a side pawn to pull Black away from the centre, then develop with steady pressure on d5. | Mag-alok ng pawn sa gilid para mahila ang Black palayo sa gitna, saka mag-develop nang may tuloy-tuloy na pressure sa d5.
+Trade a side pawn for a centre pawn and play for the half-open file on the queenside. | Ipalit ang pawn sa gilid para sa pawn sa gitna at gamitin ang half-open file sa queenside.
+Let White build a big centre, then strike at it with e5 and attack on the king's side. | Hayaang magtayo ang White ng malaking gitna, saka hampasin ito ng e5 at umatake sa kingside.
+Two rooks | Dalawang rook
+Cut the king off row by row. One rook guards a row while the other gives check on the next. | Putulin ang daan ng king hanay por hanay. Binabantayan ng isang rook ang isang hanay habang nagche-check ang isa sa susunod.
+King and queen | King at queen
+Use the queen to shrink the box, bring your king close, then give mate at the edge. Beware of stalemate. | Gamitin ang queen para paliitin ang kahon, ilapit ang king mo, saka mag-mate sa gilid. Ingat sa stalemate.
+King in front of the pawn | King sa unahan ng pawn
+Lead with the king, not the pawn. Take the square facing the other king and make it step aside. | King ang mauna, hindi ang pawn. Kunin ang square na kaharap ng kabilang king at patabihin ito.
+King and rook | King at rook
+The rook holds a line, the king does the pushing. When the kings face each other, a side check drives him back. | Hawak ng rook ang linya, ang king ang tumutulak. Kapag magkaharap ang mga king, umaatras siya sa check mula sa gilid.
+Hold the pawn | Pigilan ang pawn
+Stay in front of the pawn. When you must step back, go straight back, so you can face the king again. | Manatili sa harap ng pawn. Kapag kailangang umatras, umatras nang diretso, para makaharap mo ulit ang king.
+The far passed pawn | Ang malayong passed pawn
+Your far pawn drags the enemy king away. Then your king walks to the pawns he left behind. | Hinihila ng malayo mong pawn ang king ng kalaban. Saka lalakad ang king mo papunta sa mga pawn na naiwan niya.
+Building a bridge | Pagtatayo ng tulay
+Drive the king one file away, then lift your rook to the fourth row to block the checks. | Itaboy ang king nang isang file, saka iakyat ang rook sa ikaapat na hanay para harangin ang mga check.
+The third-row defence | Ang depensa sa ikatlong hanay
+Keep the rook on the third row so the king cannot come closer. Once the pawn steps forward, check from far behind. | Panatilihin ang rook sa ikatlong hanay para hindi makalapit ang king. Pagsulong ng pawn, mag-check mula sa malayo sa likod.
+Tactics | Mga taktika
+Checkmates | Mga checkmate
+Opening and defence | Opening at depensa
+Endgames | Mga endgame
+fetching games… | kinukuha ang mga laro…
+not fetched yet | hindi pa nakuha
+From memory | Mula sa memorya
+First | Simula
+Back to game | Balik sa laro
+Flip | Baligtarin
+Attraction | Pang-akit
+Zugzwang | Zugzwang
+Promotion | Promotion
+Strong | Malakas
+Mate in 1 | Mate in 1
+Mate in 2 | Mate in 2
+Mate in 3 | Mate in 3
+Forks | Mga fork
+Pins | Mga pin
+Skewers | Mga skewer
+Hanging pieces | Mga hanging piece
+Discovered attacks | Mga discovered attack
+Back rank mates | Mga back rank mate
+Sacrifices | Mga sakripisyo
+Deflection | Deflection
+Trapped pieces | Mga trapped piece
+Kingside attacks | Mga atake sa kingside
+Defence | Depensa
+Quiet moves | Mga tahimik na tira
+Advanced pawns | Mga abanteng pawn
+Pawn endgames | Mga pawn endgame
+Rook endgames | Mga rook endgame
+Openings | Mga opening
+New to chess | Bago sa chess
+I know the rules, more or less | Alam ko ang mga tuntunin, kahit paano
+Casual | Kaswal
+I play now and then | Paminsan-minsan akong naglalaro
+Regular | Regular
+I know some openings and tactics | May alam akong ilang opening at taktika
+I play in tournaments or online a lot | Naglalaro ako sa mga torneo o madalas online
+Master | Master
+I hold a title or play at that level | May titulo ako o naglalaro sa ganoong antas
+Hints | Mga hint
+Retry | Subukan ulit
+Analyse | Suriin
+Next | Susunod
+Best line | Pinakamagandang linya
+Key move | Pangunahing tira
+Give up | Sumuko na
+Game | Laro
+Skip | Laktawan
+by checkmate | sa checkmate
+by resignation | sa pagsuko
+on time | sa oras
+by stalemate | sa stalemate
+by repetition | sa pag-uulit
+by insufficient material | sa kulang na piyesa
+by the 50-move rule | sa 50-move rule
+by agreement | sa kasunduan
+Tournament | Torneo
+Wood | Kahoy
+Stone | Bato
+Harbour | Daungan
+Club green | Berdeng pang-club
+Walnut | Walnut
+Slate | Slate
+Plum | Plum
+Clay | Luwad
+Beginner | Baguhan
+Intermediate | Katamtaman
+Advanced | Mahusay
+Engine | Engine
+Brilliant | Napakatalino
+Great | Magaling
+Excellent | Napakahusay
+Good | Maganda
+Book | Book
+Forced | Sapilitan
+Inaccuracy | Medyo sablay
+Mistake | Mali
+Miss | Nasayang
+Blunder | Malaking mali
+Wrong | Hindi tama
+Classic | Klasiko
+Boxwood | Boxwood
+Marble | Marmol
+Metal | Metal
+Flat | Flat
+Ink | Tinta
+Thanks for that. | Salamat diyan.
+I'll take it. | Kukunin ko ito.
+That was loose. | Walang bantay iyon.
+Check. | Check.
+Careful with the king. | Ingatan ang king.
+Ouch. I missed that. | Aray. Hindi ko nakita iyon.
+Okay, that one hurt. | Sige, masakit iyon.
+You saw it. Nice. | Nakita mo. Ang galing.
+I'm fine. I think. | Ayos lang ako. Yata.
+Good check. | Magandang check.
+Good game! Want another? | Magandang laro! Isa pa?
+That was fun. Again? | Ang saya. Ulit?
+Well played. You earned it. | Magaling ang laro mo. Karapat-dapat ka.
+You got me. Rematch? | Nadali mo ako. Rematch?
+A fair result. | Patas na resulta.
+Neither of us blinked. | Walang kumurap sa atin.
+I'd like to play on. | Gusto ko pang maglaro.
+Not yet. There's still a game here. | Hindi pa. May laban pa rito.
+Quick | Mabilis
+Standard | Karaniwan
+Deep | Malalim
+Leave | Umalis
+Pawn | Pawn
+Knight | Knight
+Bishop | Bishop
+Rook | Rook
+Queen | Queen
+King | King
+Opening | Opening
+Middlegame | Middlegame
+Endgame | Endgame
+for a win | para manalo
+As White | Bilang White
+As Black | Bilang Black
+obj.p | isang pawn
+obj.n | knight
+obj.b | bishop
+obj.r | rook
+obj.q | queen
+This link could not be read. It may be cut off or too old. | Hindi mabasa ang link na ito. Baka naputol ito o masyado nang luma.
+This part is not on your phone yet. Connect to the internet and try again. | Wala pa sa telepono mo ang bahaging ito. Kumonekta sa internet at subukan ulit.
+This page did not open | Hindi nagbukas ang pahinang ito
+Nothing is lost. Your games and ratings are saved. | Walang nawala. Naka-save ang mga laro at rating mo.
+Go to Home | Pumunta sa Home
+Restart the app | I-restart ang app
+Report a problem | Mag-ulat ng problema
+Say what you did and what happened. These technical details help to find it. Your name and games are not in them. | Sabihin kung ano ang ginawa mo at kung ano ang nangyari. Tumutulong ang mga detalyeng teknikal na ito para mahanap ang sanhi. Wala rito ang pangalan at mga laro mo.
+Write a report | Sumulat ng ulat
+Copy the details | Kopyahin ang mga detalye
+Closing the app completely and opening it again often helps. | Madalas makatulong ang isara nang buo ang app at buksan ulit.
+Copied | Nakopya
+Something went wrong here. Nothing is lost. | May nangyaring mali rito. Walang nawala.
+No internet. You can keep playing. | Walang internet. Puwede kang magpatuloy sa paglalaro.
+You are back online. | Online ka na ulit.
+You are offline and some parts are not saved yet. Bots, puzzles or reviews may not open until you connect. | Offline ka at may mga bahaging hindi pa naka-save. Baka hindi magbukas ang mga bot, puzzle o review hangga't hindi ka kumokonekta.
+Your phone could not save this. Free some space, or your newest progress may be lost. | Hindi ito na-save ng telepono mo. Magbakante ng espasyo, dahil baka mawala ang pinakabago mong progreso.
+A new version is ready. | Handa na ang bagong bersyon.
+Update | I-update
+Updated to version {n} | Na-update sa bersyon {n}
+Exercise done | Tapos na ang ehersisyo
+Safe or not? | Ligtas o hindi?
+Is {m} safe? | Ligtas ba ang {m}?
+Look for your opponent's best answer first. | Hanapin muna ang pinakamagandang sagot ng kalaban.
+Look again | Tingnan mo ulit
+{m} is the answer that hurts. | {m} ang sagot na masakit.
+This is the best move here. | Ito ang pinakamagandang tira rito.
+Find the squares | Hanapin ang mga square
+Tap this square on the board. | I-tap ang square na ito sa board.
+Know the board by heart | Kabisaduhin ang board
+Thirty seconds. Tap each square as its name appears. | Tatlumpung segundo. I-tap ang bawat square paglabas ng pangalan nito.
+Slips: {n} | Mga dulas: {n}
+Knight trips | Lakbay ng knight
+Bring the knight to the blue square | Dalhin ang knight sa asul na square
+Shortest way: {n} moves. | Pinakamaikling daan: {n} tira.
+There is a shorter way | May mas maikling daan
+You needed {a} moves, {b} are enough. | Gumamit ka ng {a} tira, sapat na ang {b}.
+Check-up | Pagsusulit
+One try. Take your time. | Isang subok lang. Huwag magmadali.
+On the right: your last check-up. | Sa kanan: ang huli mong pagsusulit.
+The opening | Ang opening
+Watch how the game starts. | Panoorin kung paano nagsisimula ang laro.
+What did {x} play? | Ano ang tinira ni {x}?
+That is the move | Iyan ang tira
+Something else was played | Iba ang tinira
+One more try. The piece is marked. | Isa pang subok. Minarkahan ang piyesa.
+This is what {x} saw. | Ito ang nakita ni {x}.
+Connect once to download the puzzles. | Kumonekta nang isang beses para ma-download ang mga puzzle.
+Famous games | Mga sikat na laro
+Ten moves. Which ones can be played, which ones lose something? | Sampung tira. Alin ang puwede, alin ang may nawawala?
+Twelve puzzles from all areas, to see what has improved. | Labindalawang puzzle mula sa lahat ng bahagi, para makita kung ano ang humusay.
+Training rounds: {n} | Mga round ng pagsasanay: {n}
+{x}: reach {n} | {x}: abutin ang {n}
+Opening lines known: {n} | Mga alam na linya ng opening: {n}
+Endings mastered: {n} | Mga nakabisadong endgame: {n}
+Safe or not: {n} of 10 | Ligtas o hindi: {n} sa 10
+Win a rated game against {n} or more | Manalo ng rated na laro laban sa {n} o higit pa
+Plan | Plano
+Skills | Mga kasanayan
+Library | Aklatan
+Progress | Progreso
+One game | Isang laro
+Ten puzzles | Sampung puzzle
+One exercise | Isang ehersisyo
+Today | Ngayon
+Day complete | Kumpleto ang araw
+Time to repeat | Oras nang ulitin
+Stage {n}: {x} | Yugto {n}: {x}
+See all stages | Tingnan ang lahat ng yugto
+Each skill has its own rating, from your puzzles and your games. Tap one to learn and practise it. | May sariling rating ang bawat kasanayan, mula sa mga puzzle at laro mo. Mag-tap ng isa para matutunan at sanayin.
+Lines known: {a} of {b} | Mga alam na linya: {a} sa {b}
+Chess guide | Gabay sa chess
+Rules, marks and how everything here works | Mga tuntunin, marka at kung paano gumagana ang lahat dito
+Exercises | Mga ehersisyo
+Spot the moves that lose something | Pansinin ang mga tirang may nawawala
+Learn the names of the squares | Matutunan ang pangalan ng mga square
+Find the shortest way for the knight | Hanapin ang pinakamaikling daan para sa knight
+Openings for White | Mga opening para sa White
+Openings for Black | Mga opening para sa Black
+Checkmate patterns | Mga pattern ng checkmate
+More ideas | Iba pang ideya
+This week | Ngayong linggo
+Games | Mga laro
+First try | Unang subok
+Active days: {n} of 7. | Mga aktibong araw: {n} sa 7.
+Your rating went up by {n}. | Tumaas ng {n} ang rating mo.
+Your rating went down by {n}. That happens, keep going. | Bumaba ng {n} ang rating mo. Nangyayari iyan, tuloy lang.
+Nothing yet this week. One game is a good start. | Wala pa ngayong linggo. Magandang simula ang isang laro.
+Strongest: {x}. Weakest: {y}. | Pinakamalakas: {x}. Pinakamahina: {y}.
+Play on two different days to see your line. | Maglaro sa dalawang magkaibang araw para makita ang linya mo.
+Last twelve weeks | Huling labindalawang linggo
+Every square is a day. The brighter, the more you did. | Isang araw ang bawat kahon. Mas maliwanag, mas marami kang nagawa.
+Milestones | Mga tagumpay
+Level {a} of {b} | Antas {a} sa {b}
+Check-ups | Mga pagsusulit
+Known, level {a} of {b} | Alam na, antas {a} sa {b}
+Not learned yet | Hindi pa natutunan
+Your road | Ang daan mo
+Nothing is locked. The stages show what is worth doing next. | Walang naka-lock. Ipinapakita ng mga yugto kung ano ang magandang gawin sa susunod.
+From about {n} | Mula sa mga {n}
+Chess words | Mga salita sa chess
+It comes back for repetition, so it stays with you. | Babalik ito para ulitin, para manatili sa isip mo.
+Update Telegram to keep your progress in its storage | I-update ang Telegram para mapanatili ang progreso mo sa storage nito
+Your own language is not here yet, so you see English. | Wala pa rito ang wika mo, kaya English ang nakikita mo.
+This language needs one online visit to download. | Kailangan ng wikang ito ng isang koneksyon para ma-download.
+Challenge e4 at once, bring the queen to a safe side square and develop around a solid c6. | Hamunin agad ang e4, dalhin ang queen sa ligtas na square sa gilid at mag-develop sa paligid ng matibay na c6.
+Open the centre on move three and use the free lines before Black has finished developing. | Buksan ang gitna sa ikatlong tira at gamitin ang mga bukas na linya bago matapos mag-develop ang Black.
+Against the Sicilian, play c3 and d4 to build the full centre and avoid pages of theory. | Laban sa Sicilian, tirahin ang c3 at d4 para mabuo ang buong gitna at makaiwas sa mahabang teorya.
+Gain space with e5, guard d4 with c3, and keep Black's light bishop locked behind its pawns. | Kumuha ng espasyo sa e5, bantayan ang d4 ng c3, at panatilihing nakakulong ang light-squared bishop ng Black sa likod ng mga pawn nito.
+Develop the queen's knight first and keep the pawn push f4 in reserve for a quick attack. | I-develop muna ang queen's knight at itabi ang tulak na f4 para sa mabilis na atake.
+Press the knight that guards e5, castle, and build slowly with c3 and d4. | Diinan ang knight na nagbabantay sa e5, mag-castle, at dahan-dahang magtayo gamit ang c3 at d4.
+Guard d5 with c6, so the light bishop stays free to come out before you play e6. | Bantayan ang d5 ng c6, para malayang makalabas ang light-squared bishop bago mo itira ang e6.
+Let White take space, then undermine the pawn chain with c5 and f6. | Hayaang kumuha ng espasyo ang White, saka sirain ang tanikala ng mga pawn gamit ang c5 at f6.
+Control d5 from the side with c4 and a long-range bishop on g2, and choose your centre later. | Kontrolin ang d5 mula sa gilid gamit ang c4 at bishop sa g2, at piliin ang gitna mo mamaya.
+Pin the knight on c3, castle quickly, and fight for e4 with pieces instead of pawns. | I-pin ang knight sa c3, mag-castle agad, at ipaglaban ang e4 gamit ang mga piyesa sa halip na mga pawn.
+Open the d-file, develop fast and castle queenside for a race of attacks. | Buksan ang d-file, mag-develop nang mabilis at mag-castle sa queenside para sa karera ng atake.
+Combine c4 with a bishop on g2 and press on Black's queenside for the whole game. | Pagsamahin ang c4 at bishop sa g2 at diinan ang queenside ng Black sa buong laro.
+Catch the pawn | Habulin ang pawn
+Imagine a square from the pawn to its last row. If your king can step into it, you arrive in time. | Isipin ang isang parisukat mula sa pawn hanggang sa huling hanay nito. Kung makakapasok dito ang king mo, aabot ka sa oras.
+The safe corner | Ang ligtas na sulok
+Against a pawn on the edge, the corner in front of it is enough. Stay there and never be chased out. | Laban sa pawn sa gilid, sapat na ang sulok sa harap nito. Manatili roon at huwag magpataboy.
+The wrong bishop | Ang maling bishop
+This bishop cannot control the corner where the pawn wants to queen. Sit in the corner and wait. | Hindi kontrolado ng bishop na ito ang sulok kung saan gustong mag-queen ng pawn. Umupo sa sulok at maghintay.
+Queen against pawn | Queen laban sa pawn
+Check until the king has to stand in front of its own pawn. Each time it does, your king gains a step. | Mag-check hanggang mapilitang tumayo ang king sa harap ng sarili nitong pawn. Tuwing nangyayari iyon, nakakalapit nang isang hakbang ang king mo.
+Breakthrough | Pagsibak
+Offer the middle pawn first. Whichever way Black takes, one of the others runs through. | Ialok muna ang gitnang pawn. Kahit paano kumain ang Black, makakalusot ang isa sa iba.
+Two bishops | Dalawang bishop
+Side by side, the bishops build a wall the king cannot cross. Bring your own king and push him into a corner. | Magkatabi, bumubuo ang mga bishop ng pader na hindi matatawid ng king. Ilapit ang king mo at itulak siya sa sulok.
+Cut the king off | Putulin ang daan ng king
+While your rook keeps the king on the far side of its file, your king and pawn walk up together. | Habang pinipigilan ng rook ang king sa kabila ng file nito, sabay na umaakyat ang king at pawn mo.
+Bishops of opposite colours | Mga bishop na magkaiba ang kulay
+Put your king and bishop on squares the other bishop can never touch, and let the pawns come no further. | Ilagay ang king at bishop mo sa mga square na hindi kailanman maaabot ng kabilang bishop, at huwag nang palapitin ang mga pawn.
+Losing a move | Pagpapasa ng tira
+Walk your king in a small triangle, so the same position comes back with the other side to move. | Ilakad ang king sa munting tatsulok, para bumalik ang parehong posisyon na ang kabila na ang titira.
+Queen against rook | Queen laban sa rook
+Bring your king up, then look for checks that hit king and rook at the same time. | Ilapit ang king mo, saka humanap ng mga check na sabay tumatama sa king at rook.
+Bishop and knight | Bishop at knight
+Mate works only in the corner your bishop controls. Drive the king along the edge toward it, step by step. | Sa sulok lang na kontrolado ng bishop mo gumagana ang mate. Itaboy ang king sa gilid papunta roon, hakbang-hakbang.
+Main line | Pangunahing linya
+you play this | ginagamit mo ito
+from about {n} | mula sa mga {n}
+Smothered mate | Smothered mate
+Opera mate | Opera mate
+Pillsbury's mate | Mate ni Pillsbury
+Epaulette mate | Epaulette mate
+Anastasia's mate | Mate ni Anastasia
+Arabian mate | Arabian mate
+Hook mate | Hook mate
+Swallow's tail mate | Swallow's tail mate
+Dovetail mate | Dovetail mate
+Morphy's mate | Mate ni Morphy
+Corner mate | Corner mate
+Triangle mate | Triangle mate
+Kill box mate | Kill box mate
+Double bishop mate | Mate ng dalawang bishop
+Blind swine mate | Blind swine mate
+Vukovic mate | Mate ni Vukovic
+Boden's mate | Mate ni Boden
+Discovered checks | Mga discovered check
+Double checks | Mga double check
+Clearance | Clearance
+In-between moves | Mga tirang pasingit
+Remove the defender | Alisin ang tagabantay
+Interference | Interference
+X-ray attacks | Mga X-ray na atake
+Exposed king | King na nakalantad
+Attack on f2 or f7 | Atake sa f2 o f7
+Queenside attacks | Mga atake sa queenside
+En passant | En passant
+Castling | Castling
+Bishop endgames | Mga bishop endgame
+Knight endgames | Mga knight endgame
+Queen endgames | Mga queen endgame
+Queen and rook endgames | Mga queen at rook endgame
+First steps | Mga unang hakbang
+Safe pieces | Ligtas na mga piyesa
+Simple tactics | Mga simpleng taktika
+Making plans | Paggawa ng plano
+Club player | Manlalaro ng club
+Deep calculation | Malalim na pagkalkula
+Master class | Klase ng master
+King and rook move together, once per game. Neither may have moved, nothing may stand between them, and the king may not be in check, pass through check or land in it. | Sabay gumagalaw ang king at rook, isang beses sa bawat laro. Hindi pa dapat nakagalaw ang alinman, walang nakaharang sa pagitan, at hindi puwedeng naka-check ang king, dumaan sa check o mapunta sa check.
+When a pawn jumps two squares and lands beside yours, you may take it as if it had moved only one. You can do this only on the very next move. | Kapag tumalon ng dalawang square ang pawn at tumabi sa iyo, puwede mo itong kainin na parang isa lang ang nilakad. Sa mismong susunod na tira lang ito puwede.
+A pawn that reaches the last row becomes a queen, rook, bishop or knight, whichever you choose. You can have more than one queen. | Ang pawn na nakaabot sa huling hanay ay nagiging queen, rook, bishop o knight, ikaw ang pipili. Puwedeng higit sa isa ang queen mo.
+Stalemate | Stalemate
+If a player has no legal move and is not in check, the game is a draw at once. Watch out for it when you are far ahead. | Kung walang legal na tira ang manlalaro at hindi naka-check, tabla agad ang laro. Mag-ingat dito kapag malayo ang lamang mo.
+When a game is drawn | Kailan tabla ang laro
+By agreement, by stalemate, when the same position appears three times, after fifty moves without a capture or pawn move, or when nobody has enough pieces left to give mate. | Sa kasunduan, sa stalemate, kapag tatlong beses lumitaw ang parehong posisyon, pagkatapos ng limampung tirang walang pagkain o galaw ng pawn, o kapag walang may sapat na piyesa para mag-mate.
+What the pieces are worth | Ang halaga ng mga piyesa
+Pawn 1, knight 3, bishop 3, rook 5, queen 9. The number with a plus next to a name shows how far ahead that player is. | Pawn 1, knight 3, bishop 3, rook 5, queen 9. Ipinapakita ng numerong may plus sa tabi ng pangalan kung gaano kalaki ang lamang ng manlalaro.
+Reading moves | Pagbasa ng mga tira
+Files are a to h, rows 1 to 8. N is knight, B bishop, R rook, Q queen, K king, and a pawn has no letter. x means takes, + check, # checkmate, O-O castles short. | Ang mga file ay a hanggang h, ang mga hanay ay 1 hanggang 8. N ang knight, B bishop, R rook, Q queen, K king, at walang letra ang pawn. x ang pagkain, + check, # checkmate, O-O maikling castling.
+What the marks mean | Kahulugan ng mga marka
+What accuracy means | Kahulugan ng accuracy
+It compares each of your moves with the engine's choice. 100% would be perfect play. A calm game scores higher than a wild one, so compare your own games over time. | Inihahambing nito ang bawat tira mo sa pinili ng engine. Perpektong laro ang 100%. Mas mataas ang score ng kalmadong laro kaysa sa magulo, kaya ihambing ang sarili mong mga laro sa paglipas ng panahon.
+The bar above the board | Ang bar sa itaas ng board
+It shows who is better. More white means White is ahead. +1.0 is about one pawn, and M3 means checkmate in three. | Ipinapakita nito kung sino ang lamang. Mas maraming puti, lamang ang White. Mga isang pawn ang +1.0, at mate in three ang M3.
+Trying your own moves | Pagsubok ng sarili mong tira
+Move any piece during a review to open an alternate line. Every move in it is judged too. Tap Back to game to return to where you were. | Gumalaw ng kahit anong piyesa habang nagre-review para magbukas ng ibang linya. Hinuhusgahan din ang bawat tira roon. I-tap ang Balik sa laro para bumalik sa pinanggalingan mo.
+Why my rating has a question mark | Bakit may tandang pananong ang rating ko
+We are still finding your level. After a few games against different bots the question mark disappears and your rating moves in smaller steps. | Hinahanap pa namin ang antas mo. Pagkatapos ng ilang laro laban sa iba-ibang bot, mawawala ang tandang pananong at mas maliit na ang galaw ng rating mo.
+How puzzles are chosen | Paano pinipili ang mga puzzle
+Your games and answers show which ideas you miss. Those come up more often, at a level you can just about solve, and missed puzzles return after one, four and twelve days. | Ipinapakita ng mga laro at sagot mo kung anong mga ideya ang nalalampasan mo. Mas madalas lumabas ang mga iyon, sa antas na halos kaya mo, at bumabalik ang mga namaling puzzle pagkaraan ng isa, apat at labindalawang araw.
+Rated, With help and Coached | Rated, may tulong at may coach
+Rated games change your rating. With help gives you hints and take-backs, and Coached explains every move. Neither of those touches your rating. | Binabago ng mga rated na laro ang rating mo. May hint at bawi ng tira ang may tulong, at ipinaliliwanag ng may coach ang bawat tira. Hindi ginagalaw ng dalawang ito ang rating mo.
+Playing without internet | Paglalaro nang walang internet
+After the first visit, bots, puzzles, training and reviews all work offline. Sharing, the weekly board and online accounts need a connection. | Pagkatapos ng unang bukas, gumagana offline ang mga bot, puzzle, pagsasanay at review. Kailangan ng koneksyon ang pagbabahagi, lingguhang board at mga online account.
+Where my progress is kept | Saan nakatago ang progreso ko
+On this phone, encrypted, with a copy in your Telegram storage. Open the app with the same Telegram account on another phone and your progress follows. | Sa teleponong ito, naka-encrypt, may kopya sa storage mo sa Telegram. Buksan ang app gamit ang parehong Telegram account sa ibang telepono at susunod ang progreso mo.
+Only your public username is needed. The app reads finished public games. It cannot play for you, see messages or change anything there. | Pampublikong username mo lang ang kailangan. Binabasa ng app ang mga natapos na pampublikong laro. Hindi ito makakapaglaro para sa iyo, makakakita ng mensahe o makakapagbago ng anuman doon.
+The phone buttons at the bottom | Ang mga button ng telepono sa ibaba
+In full screen the app keeps them hidden. If they come back after a swipe, tap the board once. You can change this under You, Full screen. | Sa buong screen, itinatago ng app ang mga ito. Kung bumalik sila pagkatapos mag-swipe, i-tap nang isang beses ang board. Mababago mo ito sa Ikaw, Buong screen.
+Something looks wrong | May mukhang mali
+Close the app fully and open it again to get the newest version. Your games are safe. If it stays, use Report a problem under You. | Isara nang buo ang app at buksan ulit para makuha ang pinakabagong bersyon. Ligtas ang mga laro mo. Kung ganoon pa rin, gamitin ang Mag-ulat ng problema sa ilalim ng Ikaw.
+A sacrifice that works and is the best move. | Sakripisyong gumagana at siyang pinakamagandang tira.
+The only good move in the position. | Ang tanging magandang tira sa posisyon.
+The engine's first choice. | Ang unang pinili ng engine.
+Almost as good as the best. | Halos kasingganda ng pinakamaganda.
+Solid, though something better existed. | Matibay, kahit may mas maganda pa.
+Known opening theory. | Kilalang teorya ng opening.
+A small step backwards. | Maliit na hakbang paatras.
+It costs a real part of your chances. | Bawas ito sa totoong tsansa mo.
+Your opponent slipped and it was not punished. | Nadulas ang kalaban at hindi ito naparusahan.
+It changes the game, usually by losing material or allowing mate. | Binabago nito ang laro, kadalasan sa pagkawala ng piyesa o pagpayag sa mate.
+Fork | Fork
+One piece attacks two or more at once. | Isang piyesa ang umaatake sa dalawa o higit pa nang sabay.
+Pin | Pin
+A piece cannot move, because something more valuable stands behind it. | Hindi makagalaw ang piyesa, dahil may mas mahalaga sa likod nito.
+Skewer | Skewer
+The valuable piece is in front. When it moves, the one behind is lost. | Nasa harap ang mahalagang piyesa. Kapag umalis ito, nawawala ang nasa likod.
+Discovered attack | Discovered attack
+One piece steps aside and another behind it attacks. | Tumatabi ang isang piyesa at umaatake ang isa pang nasa likod nito.
+Zwischenzug | Zwischenzug
+A surprise move in between, before the expected capture. | Sorpresang tira sa gitna, bago ang inaasahang pagkain.
+Any move makes things worse, but you must move. | Pinalalala ng bawat tira ang sitwasyon, pero kailangan mong tumira.
+Tempo | Tempo
+One turn. Win a tempo by making a threat while you develop. | Isang turno. Makakuha ng tempo sa pagbabanta habang nagde-develop.
+Fianchetto | Fianchetto
+A bishop placed on b2, g2, b7 or g7, on the longest diagonal. | Bishop na inilagay sa b2, g2, b7 o g7, sa pinakamahabang diagonal.
+Gambit | Gambit
+A pawn offered in the opening for time and space. | Pawn na inialok sa opening kapalit ng oras at espasyo.
+The exchange | Ang exchange
+A rook for a bishop or knight. It is worth about two pawns. | Rook kapalit ng bishop o knight. Mga dalawang pawn ang halaga nito.
+Open file | Open file
+A file with no pawns on it. Rooks belong there. | File na walang pawn. Doon ang lugar ng mga rook.
+Passed pawn | Passed pawn
+No enemy pawn can stop or take it on the way to the last row. | Walang pawn ng kalaban ang makakapigil o makakakain dito papunta sa huling hanay.
+Isolated pawn | Isolated pawn
+No pawn of its own on the files next to it, so pieces must guard it. | Walang kakamping pawn sa mga katabing file, kaya mga piyesa ang dapat magbantay rito.
+Doubled pawns | Doubled pawns
+Two pawns of one colour on the same file. | Dalawang pawn na iisang kulay sa iisang file.
+Outpost | Outpost
+A square for your knight that no enemy pawn can attack. | Square para sa knight mo na hindi maaatake ng anumang pawn ng kalaban.
+Battery | Battery
+Two pieces on one line, such as queen and rook. | Dalawang piyesa sa iisang linya, gaya ng queen at rook.
+Opposition | Opposition
+The kings face each other with one square between. Whoever must move gives way. | Magkaharap ang mga king na may isang square sa pagitan. Ang kailangang tumira ang magbibigay-daan.
+Perpetual check | Perpetual check
+Checks without end. The game becomes a draw. | Walang katapusang check. Nagiging tabla ang laro.
+Fortress | Fortress
+A setup the stronger side cannot break into. | Ayos na hindi mapasok ng mas malakas na panig.
+Blitz and rapid | Blitz at rapid
+Blitz gives each player under ten minutes, rapid ten minutes or more. | Sa blitz, wala pang sampung minuto ang bawat manlalaro, sa rapid sampung minuto o higit pa.
+The oldest trap | Ang pinakamatandang patibong
+A pinned knight can still move if it brings mate. Always ask what happens after your queen is taken. | Puwede pa ring gumalaw ang naka-pin na knight kung magdadala ito ng mate. Laging itanong kung ano ang mangyayari pagkatapos makain ang queen mo.
+The opera game | Ang larong opera
+Every piece joins in before the attack starts. The side that develops faster decides where the fight takes place. | Sumasali ang bawat piyesa bago magsimula ang atake. Ang panig na mas mabilis mag-develop ang nagpapasya kung saan ang labanan.
+Double check in seven moves | Double check sa pitong tira
+A double check forces the king to move. That makes it strong enough to pay for with a queen. | Pinipilit ng double check na gumalaw ang king. Kaya sapat ang lakas nito para bayaran ng queen.
+The king's long walk | Ang mahabang lakad ng king
+One queen sacrifice pulls the king across the whole board. Forcing moves leave no time for defence. | Isang sakripisyo ng queen ang humihila sa king patawid sa buong board. Walang oras para dumepensa sa mga sapilitang tira.
+The immortal game | Ang walang kamatayang laro
+White gives up both rooks and the queen, and mates with three small pieces. Pieces that work together beat pieces that only count. | Ibinibigay ng White ang dalawang rook at ang queen, at nagma-mate gamit ang tatlong maliliit na piyesa. Tinatalo ng mga piyesang nagtutulungan ang mga piyesang lamang lang sa bilang.
+The evergreen game | Ang laging-luntiang laro
+A quiet rook move prepares everything. Sometimes the strongest attacking move does not threaten anything yet. | Isang tahimik na tira ng rook ang naghahanda sa lahat. Minsan, wala pang binabantaan ang pinakamalakas na tirang pang-atake.
+Rubinstein's masterpiece | Ang obra maestra ni Rubinstein
+Black leaves rooks and queen hanging because every line leads to the king. Two bishops on open lines see the whole board. | Iniiwan ng Black na nakabitin ang mga rook at queen dahil bawat linya ay papunta sa king. Nakikita ng dalawang bishop sa bukas na linya ang buong board.
+The game of the century | Ang laro ng siglo
+The queen is left to be taken, and rook, bishop and knight collect everything in return. Active pieces can be worth more than a queen. | Iniiwan ang queen para kainin, at kinokolekta ng rook, bishop at knight ang lahat bilang kapalit. Puwedeng mas mahalaga kaysa sa queen ang mga aktibong piyesa.
+New | Bago
+Learning | Nag-aaral
+Needs work | Kailangang sanayin
+Solid | Matatag
+Games played | Mga larong nalaro
+Puzzles solved | Mga puzzle na nalutas
+Training rounds | Mga round ng pagsasanay
+Opening lines | Mga linya ng opening
+Endings | Mga endgame
+Puzzles in a row | Sunod-sunod na puzzle
+Bots beaten | Mga bot na natalo
+Day streak | Sunod-sunod na araw
+The rules | Ang mga tuntunin
+Training and ratings | Pagsasanay at mga rating
+Using the app | Paggamit ng app
+Play it | Laruin ito
+Safe | Ligtas
+Not safe | Hindi ligtas
+Stop | Itigil
+Watch | Panoorin
+Guess the moves | Hulaan ang mga tira
+Show me | Ipakita
+Finish | Tapusin
+No ad is available right now. | Walang ad na available ngayon.
+puzzles solved | puzzle na nalutas
+vs {bot} | laban kay {bot}
+you play White | White ang gamit mo
+you play Black | Black ang gamit mo
+Play one game against a bot near your level. | Maglaro ng isa laban sa bot na malapit sa antas mo.
+See the moments that decided it. | Tingnan ang mga sandaling nagpasya rito.
+Go back to your own mistakes and find the better move. | Balikan ang sarili mong mga mali at hanapin ang mas magandang tira.
+Practise the one skill you need most. | Sanayin ang kasanayang pinakakailangan mo.
+
+[characters]
+tobi | Tobi | Natuto ng mga tuntunin noong nakaraang linggo. Mahilig igalaw ang queen. / Kakaalam ko lang kung paano gumalaw ang knight!
+lena | Lena | Mabilis maglaro at nakakalimot tumingin sa likod. / Mabilis na laro? Hindi ako nag-iisip nang matagal.
+marco | Marco | Laging gustong mag-checkmate sa apat na tira. / Bantayan mo ang f7, kaibigan.
+amara | Amara | Maingat sa mga piyesa, hindi gaano sa king. / Maglaro tayo nang maganda.
+kofi | Kofi | Nakikipagpalitan tuwing may pagkakataon. / Kukunin ko lahat ng iiwan mong walang bantay.
+sana | Sana | Matibay na opening, matiyagang middlegame. / Huwag magmadali. Ipakita mo ang plano mo.
+diego | Diego | Umaatake muna, saka nagbibilang ng piyesa. / Hindi ako pumunta rito para sa tabla.
+yuki | Yuki | Tahimik na posisyon, matalas na endgame. / Good luck.
+nadia | Nadia | Alam ang Caro-Kann hanggang sampung tira. / May inihanda ako para sa iyo.
+emeka | Emeka | Kampeon ng club. Pinaparusahan ang mga walang bantay. / Regalo ang bawat piyesang walang bantay.
+freya | Freya | Nababasa ang plano mo bago mo matapos. / Tatlong libro ang nabasa ko tungkol sa opening na ito.
+ravi | Ravi | Espesyalista sa blitz na maraming alam na opening. / May tugtog na. Laro na tayo.
+hugo | Hugo | Apatnapung taon ng mga peklat sa torneo. / Nakita ko na ang posisyong ito bago ka pa ipinanganak.
+zainab | Zainab | Nagkakalkula habang nakangiti. / Manalo sana ang pinakamagandang plano.
+viktor | Viktor | Pinipiga ang maliit na lamang sa loob ng animnapung tira. / Hindi mo magugustuhan ang endgame.
+mei | Mei | Nakikita ang tahimik na tirang walang umaasa. / Magpakita ka ng bago.
+okoro | Prof. Okoro | Ipinaliliwanag ang mali mo habang pinasusuko ka. / Simula na ang klase.
+stockfish | Stockfish 19 | Ang open-source na engine na tumatalo sa lahat ng tao. / Sinusuri.

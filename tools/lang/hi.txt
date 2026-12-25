@@ -1,0 +1,1074 @@
+# हिन्दी. Each line: English | translation. Keep every {value}. Plurals: one=...;;few=...;;other=...
+# SPDX-License-Identifier: GPL-3.0-or-later
+No ad right now, so this one is on us. | अभी कोई विज्ञापन नहीं है, इसलिए यह हमारी ओर से मुफ़्त।
+The ad could not be shown. Try again later. | विज्ञापन नहीं दिखाया जा सका। बाद में फिर कोशिश करें।
+Loading ad… | विज्ञापन लोड हो रहा है…
+You have used today's free {a}. Watch a short ad to get {b} more, or come back tomorrow. | आज के मुफ़्त मौक़े ({a}) पूरे हो गए। {b} और पाने के लिए छोटा विज्ञापन देखें, या कल फिर आएँ।
+Watch ad | विज्ञापन देखें
+Not now | अभी नहीं
+Free extras | मुफ़्त अतिरिक्त
+You get a fresh set every day. Want more? One short ad tops one up, and switches off automatic ads for an hour. | आपको हर दिन नया सेट मिलता है। और चाहिए? एक छोटा विज्ञापन एक चीज़ भर देता है और एक घंटे के लिए अपने-आप आने वाले विज्ञापन बंद कर देता है।
+{n} left | {n} बाक़ी
+Playing, rated puzzles and the daily puzzle are always unlimited. | बाज़ियाँ, रेटिंग वाली पहेलियाँ और आज की पहेली हमेशा असीमित हैं।
+Short break… | छोटा विराम…
+Open the app inside Telegram to watch ads. | विज्ञापन देखने के लिए ऐप को Telegram में खोलें।
+Ads need a connection. Try again when you are online. | विज्ञापनों के लिए इंटरनेट चाहिए। ऑनलाइन होने पर फिर कोशिश करें।
+An ad is already open. | एक विज्ञापन पहले से खुला है।
+The ad was closed early, so there is no reward. | विज्ञापन जल्दी बंद हुआ, इसलिए इनाम नहीं मिला।
+Your reward is being confirmed. It will appear shortly. | आपके इनाम की पुष्टि हो रही है। वह जल्द दिखेगा।
+A damaged save was found and discarded. | एक ख़राब सेव मिली और हटा दी गई।
+Close | बंद करें
+Try again | फिर कोशिश करें
+Copying is blocked here | यहाँ कॉपी करना बंद है
+Restart | फिर शुरू करें
+Not supported in this browser | इस ब्राउज़र में उपलब्ध नहीं
+Ready. Everything works without internet. | तैयार। सब कुछ बिना इंटरनेट चलता है।
+Downloading, {a} of {b} files | डाउनलोड हो रहा है, {b} में से {a} फ़ाइलें
+{a} of {b} files saved. Tap to finish. | {b} में से {a} फ़ाइलें सेव हुईं। पूरा करने के लिए दबाएँ।
+Connect once to get everything | सब कुछ पाने के लिए एक बार इंटरनेट से जुड़ें
+This week's best | इस हफ़्ते के सर्वश्रेष्ठ
+{n} min | {n} मिनट
+No clock | बिना घड़ी
+A new board starts every Monday. | हर सोमवार नई सूची शुरू होती है।
+Take me off the board | मुझे सूची से हटाएँ
+You are off the board. | आप सूची से हट गए हैं।
+The board did not answer. Try again later. | सूची ने जवाब नहीं दिया। बाद में फिर कोशिश करें।
+Loading… | लोड हो रहा है…
+Nobody is on this board yet. Be the first. | इस सूची में अभी कोई नहीं है। पहले आप बनें।
+Beginner level | शुरुआती स्तर
+Club level | क्लब स्तर
+Master level | मास्टर स्तर
+Checkmate. Nothing beats that. | शह और मात। इससे बेहतर कुछ नहीं।
+A known opening move. | जानी-पहचानी शुरुआती चाल।
+The only legal move. | इकलौती वैध चाल।
+You give up material and it works. The best move on the board. | आप मोहरा देते हैं और यह काम करता है। बोर्ड की सबसे अच्छी चाल।
+The only move that keeps the mate in {n}. | इकलौती चाल जो {n} चाल में मात बनाए रखती है।
+The only move that keeps your advantage. | इकलौती चाल जो आपकी बढ़त बनाए रखती है।
+The only move that holds the position. | इकलौती चाल जो स्थिति संभालती है।
+Right on track: mate in {n}. | सही राह: {n} चाल में मात।
+Best. A fork that wins {piece}. | सबसे अच्छी। दोहरा वार जो {piece} जीतता है।
+Best. This wins {piece}. | सबसे अच्छी। इससे {piece} मिलता है।
+Best. The capture is right. | सबसे अच्छी। मारना सही है।
+Best. The king is safe and the rook is in play. | सबसे अच्छी। राजा सुरक्षित है और हाथी खेल में आ गया।
+The strongest move here. | यहाँ सबसे मज़बूत चाल।
+This allows checkmate in {n}, starting with {reply}. {best} was needed. | इससे {reply} से शुरू होकर {n} चाल में मात हो जाती है। {best} ज़रूरी था।
+Still winning, but {best} finishes faster. | अब भी जीत है, पर {best} जल्दी ख़त्म करता।
+The game was already slipping away. {best} would have made it harder for them. | बाज़ी पहले ही फिसल रही थी। {best} उनके लिए मुश्किल बढ़ाता।
+Playable, though {best} was cleaner. | चल सकता है, पर {best} ज़्यादा साफ़ था।
+A sensible move. {best} was a touch stronger. | समझदारी की चाल। {best} थोड़ा मज़बूत था।
+Nearly the best. {best} was a touch stronger. | लगभग सबसे अच्छी। {best} थोड़ा मज़बूत था।
+You had mate in {n} with {best}. | {best} से {n} चाल में मात थी।
+{reply} is a fork and wins {piece}. {best} was better. | {reply} दोहरा वार है और {piece} जीतता है। {best} बेहतर था।
+This loses {piece} on {sq} after {reply}. {best} was better. | {reply} के बाद {sq} पर {piece} जाता है। {best} बेहतर था।
+This drops a pawn after {reply}. {best} was better. | {reply} के बाद एक प्यादा जाता है। {best} बेहतर था।
+{best} was a fork, winning {piece}. | {best} दोहरा वार था, जो {piece} जीतता।
+{best} would have won {piece} on {sq}. | {best} से {sq} पर {piece} मिलता।
+{best} would have won a pawn. | {best} से एक प्यादा मिलता।
+This loses material after {reply}. {best} was better. | {reply} के बाद मोहरे जाते हैं। {best} बेहतर था।
+Most of your advantage is gone. {best} kept it. | आपकी ज़्यादातर बढ़त चली गई। {best} उसे बनाए रखता।
+{reply} is a strong answer. {best} was better. | {reply} मज़बूत जवाब है। {best} बेहतर था।
+{best} was better. | {best} बेहतर था।
+Loose pieces cost you here. Before each move, look at what can be captured next. | बिना सुरक्षा वाले मोहरे यहाँ महँगे पड़े। हर चाल से पहले देखें कि आगे क्या मारा जा सकता है।
+You walked into checkmate. When pieces gather around your king, look for every check first. | आप मात में चले गए। जब मोहरे आपके राजा के पास जमा हों, तो पहले हर शह देखें।
+You had a winning shot and played something else. Look at checks and captures first, then make plans. | आपके पास जिताऊ वार था और आपने कुछ और खेला। पहले शह और मार देखें, फिर योजना बनाएँ।
+{n} of your mistakes came with almost no time left. Try to save some for the end. | आपकी {n} ग़लतियाँ तब हुईं जब समय लगभग ख़त्म था। अंत के लिए थोड़ा समय बचाएँ।
+You played {n} of your mistakes in under four seconds, with plenty of time left. | आपकी {n} ग़लतियाँ चार सेकंड से कम में खेली गईं, जबकि समय काफ़ी था।
+Your opening was the shakiest part. Get your pieces out and castle before anything else. | आपकी शुरुआत सबसे कमज़ोर रही। सबसे पहले मोहरे निकालें और किलेबंदी करें।
+The middlegame was the shakiest part. Puzzles are the quickest way to improve it. | मध्य खेल सबसे कमज़ोर रहा। इसे सुधारने का सबसे तेज़ तरीक़ा पहेलियाँ हैं।
+The endgame was the shakiest part. Bring your king forward and push passed pawns. | अंतिम खेल सबसे कमज़ोर रहा। राजा को आगे लाएँ और मुक्त प्यादे बढ़ाएँ।
+Only small slips here. Practise them once and move on. | यहाँ बस छोटी चूकें हैं। एक बार अभ्यास करें और आगे बढ़ें।
+No real mistakes on your side. Try a stronger opponent next. | आपकी ओर से कोई बड़ी ग़लती नहीं। अगली बार ज़्यादा मज़बूत विरोधी चुनें।
+Me | मैं
+I beat {bot} ({r}) in {n} moves on {app}. Your turn? | {app} पर मैंने {bot} ({r}) को {n} चालों में हराया। अब आपकी बारी?
+I'm taking on {bot} ({r}) on {app}. Can you beat them? | {app} पर मेरा मुक़ाबला {bot} ({r}) से है। क्या आप उन्हें हरा सकते हैं?
+Challenge | चुनौती
+Full game | पूरी बाज़ी
+Your friend gets the same opponent and tries to beat your result. | आपके दोस्त को वही विरोधी मिलेगा और वे आपका नतीजा पीछे छोड़ने की कोशिश करेंगे।
+Your friend can replay every move of this game. | आपका दोस्त इस बाज़ी की हर चाल देख सकता है।
+Watch my game against {bot} ({r}). | {bot} ({r}) के ख़िलाफ़ मेरी बाज़ी देखें।
+Take the challenge | चुनौती लें
+Watch the game | बाज़ी देखें
+I beat {bot}! | मैंने {bot} को हराया!
+A draw with {bot} | {bot} के साथ ड्रॉ
+{bot} got me | {bot} ने मुझे हरा दिया
+Can you do it in fewer than {n} moves? | क्या आप {n} से कम चालों में कर सकते हैं?
+Can you do better? | क्या आप बेहतर कर सकते हैं?
+Moves | चालें
+accuracy | सटीकता
+I played with {n} accuracy. See how well you play on {app}. | मैंने {n} सटीकता से खेला। {app} पर देखें कि आप कैसा खेलते हैं।
+Play | खेलें
+{n} accuracy | {n} सटीकता
+How well do you play? | आप कितना अच्छा खेलते हैं?
+Play {bot} | {bot} से खेलें
+Can you beat {bot}? | क्या आप {bot} को हरा सकते हैं?
+Can you solve this one? White to move, rated {n}. | क्या आप इसे हल कर सकते हैं? सफ़ेद की चाल, रेटिंग {n}।
+Can you solve this one? Black to move, rated {n}. | क्या आप इसे हल कर सकते हैं? काले की चाल, रेटिंग {n}।
+Solve it | हल करें
+White to move | सफ़ेद की चाल
+Black to move | काले की चाल
+I found it. Can you? | मुझे मिल गया। और आपको?
+Can you find the best move? | क्या आप सबसे अच्छी चाल ढूँढ सकते हैं?
+Rating | रेटिंग
+{n} minutes | {n} मिनट
+I solved {n} in Puzzle rush on {app}. Beat that! | मैंने {app} की पहेली दौड़ में {n} हल कीं। इसे पीछे छोड़ें!
+Beat my score | मेरा स्कोर पीछे छोड़ें
+Puzzle rush | पहेली दौड़
+Beat that! | इसे पीछे छोड़ें!
+Time | समय
+Daily puzzle streak: {d}. Join me? | आज की पहेली का सिलसिला: {d}। साथ आएँगे?
+{n} days | {n} दिन
+Solve today's puzzle | आज की पहेली हल करें
+Daily puzzle | आज की पहेली
+One puzzle a day, the same for everyone. | हर दिन एक पहेली, सबके लिए वही।
+Daily puzzle streak | आज की पहेली का सिलसिला
+Best | सर्वश्रेष्ठ
+Play chess against bots that make human mistakes, solve puzzles and review your games. | इंसानों जैसी ग़लतियाँ करने वाले बॉट से शतरंज खेलें, पहेलियाँ हल करें और अपनी बाज़ियों की समीक्षा करें।
+{name} plays chess | {name} शतरंज खेलते हैं
+Come and play. | आइए, खेलें।
+Puzzles | पहेलियाँ
+Beaten so far | अब तक हराए
+Best streak | सबसे लंबा सिलसिला
+Share | साझा करें
+Send in Telegram | Telegram में भेजें
+Story | स्टोरी
+Copy link | लिंक कॉपी करें
+Picture | तस्वीर
+Show my first name | मेरा नाम दिखाएँ
+Link copied | लिंक कॉपी हुआ
+Preparing… | तैयार हो रहा है…
+Shared | साझा किया गया
+The picture could not be saved. | तस्वीर सेव नहीं हो सकी।
+A friend | एक दोस्त
+{name} sent you this puzzle | {name} ने आपको यह पहेली भेजी
+{name} dares you | {name} आपको ललकार रहे हैं
+They solved {n} in Puzzle rush. Beat that! | उन्होंने पहेली दौड़ में {n} हल कीं। इसे पीछे छोड़ें!
+Start | शुरू करें
+Rating {n} | रेटिंग {n}
+{name} challenges you | {name} आपको चुनौती देते हैं
+{name} beat {bot} in {n} moves. Can you do it faster? | {name} ने {bot} को {n} चालों में हराया। क्या आप और तेज़ कर सकते हैं?
+{name} drew with {bot}. Can you win? | {name} और {bot} की बाज़ी ड्रॉ रही। क्या आप जीत सकते हैं?
+{name} lost to {bot}. Can you win? | {name} {bot} से हार गए। क्या आप जीत सकते हैं?
+Accept the challenge | चुनौती स्वीकार करें
+Replace your current game? | मौजूदा बाज़ी बदलें?
+You have an unfinished game. Starting a new one discards it. | आपकी एक बाज़ी अधूरी है। नई शुरू करने पर वह हट जाएगी।
+Start new game | नई बाज़ी शुरू करें
+{name} shared a game | {name} ने एक बाज़ी साझा की
+Against {bot}, {n} moves | {bot} के ख़िलाफ़, {n} चालें
+You | आप
+Cancel | रद्द करें
+Back | वापस
+Just now | अभी-अभी
+{n} min ago | {n} मिनट पहले
+{n} h ago | {n} घंटे पहले
+{n} d ago | {n} दिन पहले
+Your moves will be listed here. | आपकी चालें यहाँ दिखेंगी।
+Learn from your mistakes | अपनी ग़लतियों से सीखें
+Fix your mistakes | अपनी ग़लतियाँ सुधारें
+You played {m} | आपने {m} खेला
+Against {name}. Find something better. | {name} के ख़िलाफ़। कुछ बेहतर ढूँढें।
+Find something better. | कुछ बेहतर ढूँढें।
+Correct | सही
+Solution | हल
+Checking | जाँच हो रही है
+One moment… | एक पल…
+Good enough to keep your chances. | आपका मौक़ा बनाए रखने के लिए काफ़ी अच्छा।
+Not {m} | {m} नहीं
+That is what you played. Look for another idea. | आपने यही खेला था। कोई और विचार ढूँढें।
+Have another look. | एक बार और देखें।
+{a} of {b} right first time | पहली बार में सही: {b} में से {a}
+Nothing to practise right now | अभी अभ्यास के लिए कुछ नहीं
+Missed ones come back tomorrow, solved ones a little later, until they stick. | छूटे हुए कल लौटते हैं, हल किए हुए थोड़ा बाद, जब तक याद न हो जाएँ।
+Review a game and its mistakes come here to practise. | किसी बाज़ी की समीक्षा करें, उसकी ग़लतियाँ अभ्यास के लिए यहाँ आएँगी।
+Keep going | जारी रखें
+Practise what you missed | छूटे हुए का अभ्यास करें
+Done | हो गया
+Game review | बाज़ी की समीक्षा
+Move this piece | यह मोहरा चलाएँ
+Tap Hint again to see where. | कहाँ, यह देखने के लिए संकेत फिर दबाएँ।
+New personal best | नया निजी रिकॉर्ड
+Your best is {n} | आपका रिकॉर्ड {n} है
+Finish round | दौर पूरा करें
+Again | फिर से
+Puzzles are not downloaded yet | पहेलियाँ अभी डाउनलोड नहीं हुईं
+Connect once and they stay on your phone. | एक बार इंटरनेट से जुड़ें, वे आपके फ़ोन पर रहेंगी।
+Not that one | यह नहीं
+That's it | बिल्कुल सही
+Keep going. | आगे बढ़ें।
+Move {n} | चाल {n}
+{a} to {b} | {a} से {b}
+Choose {bot} | {bot} चुनें
+I play as | मेरा रंग
+White | सफ़ेद
+Random | कोई भी
+Black | काला
+Mode | मोड
+Rated | रेटिंग वाली
+With help | मदद के साथ
+Coached | कोच के साथ
+Just you and the board. The result moves your rating. | बस आप और बोर्ड। नतीजा आपकी रेटिंग बदलता है।
+Hints, take-backs and the evaluation bar. Your rating stays put. | संकेत, चाल वापसी और मूल्यांकन पट्टी। आपकी रेटिंग नहीं बदलती।
+The Professor comments on every move you make. Your rating stays put. | प्रोफ़ेसर आपकी हर चाल पर टिप्पणी करते हैं। आपकी रेटिंग नहीं बदलती।
+Result | नतीजा
+Review | समीक्षा
+Rematch | दोबारा मुक़ाबला
+Options | विकल्प
+Hint | संकेत
+Undo | वापस लें
+Draw | ड्रॉ
+Resign | हार मानें
+Flip board | बोर्ड पलटें
+Forward | आगे
+Play your move. I will tell you what I think of it. | अपनी चाल चलें। मैं बताऊँगा कि मुझे कैसी लगी।
+Your move. | आपकी चाल।
+{bot} is not downloaded yet | {bot} अभी डाउनलोड नहीं हुए
+Connect to the internet once and this opponent stays on your phone for good. Your game is saved. | एक बार इंटरनेट से जुड़ें, यह विरोधी हमेशा आपके फ़ोन पर रहेगा। आपकी बाज़ी सेव है।
+You did better than {name}! | आपने {name} से बेहतर किया!
+To beat: {name}, {n} moves | पीछे छोड़ना है: {name}, {n} चालें
+Not this time. Try again? | इस बार नहीं। फिर कोशिश करें?
+You won | आप जीत गए
+{bot} won | {bot} जीत गए
+Crowns | ताज
+Next step | अगला क़दम
+See what it taught you | देखें कि इसने क्या सिखाया
+New opponent | नया विरोधी
+Challenge a friend | दोस्त को चुनौती दें
+Share result | नतीजा साझा करें
+Leave this game? | यह बाज़ी छोड़ें?
+Nothing has been played yet, so it will not count. | अभी कुछ खेला नहीं गया, इसलिए यह नहीं गिनी जाएगी।
+Leave game | बाज़ी छोड़ें
+Resign this game? | इस बाज़ी में हार मानें?
+{bot} gets the win. | जीत {bot} को मिलेगी।
+Offer a draw on your turn. | ड्रॉ का प्रस्ताव अपनी बारी में दें।
+Let me think… | सोचने दें…
+Tap Hint again to see the move | चाल देखने के लिए संकेत फिर दबाएँ
+Hints need one online visit to download. | संकेतों के लिए एक बार इंटरनेट से जुड़ना ज़रूरी है।
+Offer a draw | ड्रॉ का प्रस्ताव दें
+Board and pieces | बोर्ड और मोहरे
+Copy PGN | PGN कॉपी करें
+Sound off | आवाज़ बंद करें
+Sound on | आवाज़ चालू करें
+Save and leave | सेव करके निकलें
+Carry on from Home whenever you like | जब चाहें होम से जारी रखें
+PGN copied | PGN कॉपी हुआ
+Leave the board? | बोर्ड छोड़ें?
+Your game is saved. Carry on from Home whenever you like. | आपकी बाज़ी सेव है। जब चाहें होम से जारी रखें।
+Keep playing | खेलते रहें
+All | सभी
+Bots | बॉट
+Import a game | बाज़ी लाएँ
+Fetch new games | नई बाज़ियाँ लाएँ
+Review your online games | अपनी ऑनलाइन बाज़ियों की समीक्षा करें
+Type your Chess.com or Lichess username. Your latest games appear here, ready to review. No password needed. | अपना Chess.com या Lichess यूज़रनेम लिखें। आपकी ताज़ा बाज़ियाँ यहाँ समीक्षा के लिए दिखेंगी। पासवर्ड की ज़रूरत नहीं।
+Add my username | मेरा यूज़रनेम जोड़ें
+Positions from your own games: {n} | आपकी अपनी बाज़ियों की स्थितियाँ: {n}
+Show more | और दिखाएँ
+Fetching your games… | आपकी बाज़ियाँ लाई जा रही हैं…
+No finished games here yet. | यहाँ अभी कोई पूरी बाज़ी नहीं है।
+Play a game, or bring one from somewhere else. | एक बाज़ी खेलें, या कहीं और से लाएँ।
+Play a bot | बॉट से खेलें
+Paste a game | बाज़ी पेस्ट करें
+New games: {n} | नई बाज़ियाँ: {n}
+You are up to date | सब कुछ ताज़ा है
+Open profile | प्रोफ़ाइल खोलें
+Use another username | दूसरा यूज़रनेम लगाएँ
+Disconnect | अलग करें
+By username | यूज़रनेम से
+Your latest games from Chess.com or Lichess | Chess.com या Lichess से आपकी ताज़ा बाज़ियाँ
+PGN or FEN from anywhere | कहीं से भी PGN या FEN
+Username | यूज़रनेम
+Get my games | मेरी बाज़ियाँ लाएँ
+Only public games are read, straight from the site to your phone. Never type a password here. | सिर्फ़ सार्वजनिक बाज़ियाँ पढ़ी जाती हैं, साइट से सीधे आपके फ़ोन पर। यहाँ कभी पासवर्ड न लिखें।
+Type your username first. | पहले अपना यूज़रनेम लिखें।
+That does not look like a username. | यह यूज़रनेम जैसा नहीं लगता।
+Games ready to review: {n} | समीक्षा के लिए तैयार बाज़ियाँ: {n}
+Connected. No finished games there yet. | जुड़ गया। वहाँ अभी कोई पूरी बाज़ी नहीं है।
+Start at your own level? | अपने स्तर से शुरू करें?
+You are around {n} there. Bots and puzzles can start at that level too. | वहाँ आपकी रेटिंग लगभग {n} है। बॉट और पहेलियाँ भी उसी स्तर से शुरू हो सकती हैं।
+Start at {n} | {n} से शुरू करें
+Paste a PGN from any chess site, or a FEN to analyse one position. | किसी भी शतरंज साइट का PGN पेस्ट करें, या एक स्थिति परखने के लिए FEN।
+Import | लाएँ
+Paste a game first. | पहले एक बाज़ी पेस्ट करें।
+That FEN is not a legal position. | यह FEN वैध स्थिति नहीं है।
+That does not read as a PGN. Copy the whole game, including the move numbers. | यह PGN की तरह नहीं पढ़ा जा सका। चाल की संख्याओं सहित पूरी बाज़ी कॉपी करें।
+There are no moves in that game. | इस बाज़ी में कोई चाल नहीं है।
+Won | जीते
+Lost | हारे
+Drawn | ड्रॉ
+Statistics | आँकड़े
+Your game with {bot} | {bot} के साथ आपकी बाज़ी
+Just started | अभी शुरू हुई
+Continue | जारी रखें
+You missed a day | आपसे एक दिन छूट गया
+Keep your streak of {d} | अपना {d} का सिलसिला बनाए रखें
+Restore | वापस पाएँ
+Solved. A new one arrives tomorrow. | हल हो गई। नई कल आएगी।
+Same puzzle for everyone today. | आज सबके लिए वही पहेली।
+Solved | हल हो गई
+Training | प्रशिक्षण
+Finding your level | आपका स्तर पता चल रहा है
+Round {n} | दौर {n}
+Best {n} | सर्वश्रेष्ठ {n}
+Three strikes, three minutes | तीन चूक, तीन मिनट
+From Chess.com or Lichess, by username | Chess.com या Lichess से, यूज़रनेम द्वारा
+Top up reviews, hints and rush runs | समीक्षा, संकेत और दौड़ बढ़ाएँ
+Recent games | हाल की बाज़ियाँ
+See all | सभी देखें
+Games you finish show up here, ready to review. | पूरी हुई बाज़ियाँ यहाँ समीक्षा के लिए दिखती हैं।
+Your streak is back | आपका सिलसिला लौट आया
+Next rank at {n} | अगला दर्जा {n} पर
+Highest rank | सबसे ऊँचा दर्जा
+{n} solved, {p} first try | {n} हल, {p} पहली बार में
+Best run {n} | सबसे लंबी कड़ी {n}
+Your first ten puzzles find your level | पहली दस पहेलियाँ आपका स्तर बताती हैं
+Solve puzzles | पहेलियाँ हल करें
+Chosen for you, mostly: {x} | आपके लिए चुनी गईं, ज़्यादातर: {x}
+Replay today's puzzle | आज की पहेली दोबारा खेलें
+They get harder as you go. Three misses and it ends. | ये कठिन होती जाती हैं। तीन चूक पर ख़त्म।
+Not played | नहीं खेला
+See who solved the most | देखें किसने सबसे ज़्यादा हल कीं
+Practise a theme | एक विषय का अभ्यास करें
+Missed puzzles | छूटी हुई पहेलियाँ
+You missed this one before. | यह आपसे पहले छूट चुकी है।
+Getting to know you: {x}. | आपको जान रहे हैं: {x}।
+Picked for you: {x}. | आपके लिए चुनी गई: {x}।
+Find the best move. | सबसे अच्छी चाल ढूँढें।
+Look again, or see the solution. | फिर देखें, या हल खोलें।
+{p} of players solved it first time | {p} खिलाड़ियों ने पहली बार में हल किया
+Daily streak: {d} | रोज़ का सिलसिला: {d}
+Puzzle rating {n} | पहेली रेटिंग {n}
+{n} in a row | लगातार {n}
+Tap Hint again to see where. This one won't change your rating. | कहाँ, यह देखने के लिए संकेत फिर दबाएँ। इससे आपकी रेटिंग नहीं बदलेगी।
+Watch the line. | आगे की चालें देखें।
+Time's up | समय पूरा
+Three strikes | तीन चूक
+Puzzles need one online visit to download. | पहेलियों के लिए एक बार इंटरनेट से जुड़ना ज़रूरी है।
+Keep this run alive? | यह दौड़ जारी रखें?
+Watch a short ad to take back your last strike. | आख़िरी चूक मिटाने के लिए छोटा विज्ञापन देखें।
+End the run | दौड़ ख़त्म करें
+To beat: {name}, {n} | पीछे छोड़ना है: {name}, {n}
+Longest run {n} | सबसे लंबी कड़ी {n}
+Play again | फिर खेलें
+Go over the {n} you missed | छूटी हुई {n} देखें
+Sending your score… | आपका स्कोर भेजा जा रहा है…
+Number {n} this week | इस हफ़्ते स्थान {n}
+Put me on the weekly board | मुझे साप्ताहिक सूची में डालें
+Everyone will see your first name and score. | सबको आपका नाम और स्कोर दिखेगा।
+End this run? | यह दौड़ ख़त्म करें?
+Your score so far will be kept. | अब तक का स्कोर रखा जाएगा।
+Run ended | दौड़ ख़त्म
+Evaluation through the game | पूरी बाज़ी में मूल्यांकन
+Analysing your game | आपकी बाज़ी का विश्लेषण हो रहा है
+Stockfish is checking every move on your phone. | Stockfish आपके फ़ोन पर हर चाल जाँच रहा है।
+The review engine is not downloaded yet | समीक्षा इंजन अभी डाउनलोड नहीं हुआ
+Connect once and reviews work offline from then on. | एक बार जुड़ें, फिर समीक्षा बिना इंटरनेट चलेगी।
+{m} min {s} s | {m} मिनट {s} सेकंड
+{s} s | {s} सेकंड
+You found a brilliant move in this one. Let's see it again. | इस बाज़ी में आपने एक शानदार चाल ढूँढी। चलिए फिर देखें।
+A clean win. Let's look at how you did it. | साफ़ जीत। देखते हैं आपने यह कैसे किया।
+You won, but there were chances to finish sooner. | आप जीते, पर जल्दी ख़त्म करने के मौक़े थे।
+{n} moves decided this game. Let's find them. | इस बाज़ी का फ़ैसला {n} चाल ने किया। चलिए ढूँढें।
+A close game. Small moments made the difference. | क़रीबी बाज़ी। छोटे पलों ने फ़र्क़ डाला।
+More | और
+Key moments | मुख्य पल
+What to work on | किस पर काम करें
+Added to your training: {x} | आपके प्रशिक्षण में जोड़ा गया: {x}
+Start review | समीक्षा शुरू करें
+Time per move | हर चाल का समय
+{t} on average | औसतन {t}
+Analysis | विश्लेषण
+The starting position | शुरुआती स्थिति
+Step forward, or move a piece to explore on your own. | आगे बढ़ें, या ख़ुद परखने के लिए कोई मोहरा चलाएँ।
+Took {t} | {t} लगे
+{m} is brilliant | {m} शानदार है
+{m} is a great move | {m} बेहतरीन चाल है
+{m} is the best move | {m} सबसे अच्छी चाल है
+{m} is excellent | {m} बहुत बढ़िया है
+{m} is good | {m} अच्छी है
+{m} is a book move | {m} किताबी चाल है
+{m} is forced | {m} मजबूरी की चाल है
+{m} is an inaccuracy | {m} थोड़ी चूक है
+{m} is a mistake | {m} ग़लती है
+{m} is a missed chance | {m} छूटा हुआ मौक़ा है
+{m} is a blunder | {m} भारी ग़लती है
+Alternate line | दूसरी राह
+Your moves | आपकी चालें
+Best is {m} | सबसे अच्छी {m} है
+Checkmate | शह और मात
+Black wins in this line. | इस राह में काला जीतता है।
+White wins in this line. | इस राह में सफ़ेद जीतता है।
+Neither side can win from here. | यहाँ से कोई नहीं जीत सकता।
+Exploring | परख रहे हैं
+Reading the position… | स्थिति पढ़ी जा रही है…
+Engine unavailable | इंजन उपलब्ध नहीं
+Connect once to download it. | डाउनलोड के लिए एक बार जुड़ें।
+Play from here | यहाँ से खेलें
+Pick who plays the other side. Your rating stays put. | चुनें कि दूसरी ओर से कौन खेलेगा। आपकी रेटिंग नहीं बदलती।
+Your turn | आपकी बारी
+Find something better than {m} for White. | सफ़ेद के लिए {m} से बेहतर ढूँढें।
+Find something better than {m} for Black. | काले के लिए {m} से बेहतर ढूँढें।
+{m} is right | {m} सही है
+That was the best move. | वही सबसे अच्छी चाल थी।
+This game | यह बाज़ी
+Play through the game | पूरी बाज़ी चलाएँ
+Take over against a bot | बॉट के ख़िलाफ़ आगे खेलें
+Copy FEN | FEN कॉपी करें
+Open on {site} | {site} पर खोलें
+With the review written in | समीक्षा की टिप्पणियों सहित
+Analyse again, deeper | फिर से, और गहरा विश्लेषण
+Takes about four times as long | लगभग चार गुना समय लगता है
+Delete game | बाज़ी हटाएँ
+FEN copied | FEN कॉपी हुआ
+Delete this game? | यह बाज़ी हटाएँ?
+The game and its review are removed from this account. | बाज़ी और उसकी समीक्षा इस खाते से हट जाएगी।
+There are no moves to review. | समीक्षा के लिए कोई चाल नहीं है।
+Play a few rated games to see your rating move. | रेटिंग बदलती देखने के लिए कुछ रेटिंग वाली बाज़ियाँ खेलें।
+Puzzle rating | पहेली रेटिंग
+Solve puzzles on two different days to see your progress. | प्रगति देखने के लिए दो अलग दिनों पर पहेलियाँ हल करें।
+Results | नतीजे
+Won / drawn / lost | जीत / ड्रॉ / हार
+Average accuracy | औसत सटीकता
+From {n} reviewed games | {n} समीक्षित बाज़ियों से
+Review a game to measure it. | मापने के लिए एक बाज़ी की समीक्षा करें।
+Openings you play | आपकी शुरुआतें
+Continue your game | अपनी बाज़ी जारी रखें
+Play placement game {n} | स्तर वाली बाज़ी {n} खेलें
+Play the next game | अगली बाज़ी खेलें
+A few games against different bots show your real level. | अलग-अलग बॉट से कुछ बाज़ियाँ आपका असली स्तर दिखाती हैं।
+{bot}, {r}. A good match for you now. | {bot}, {r}। अभी आपके लिए सही जोड़।
+See what the game taught you | देखें बाज़ी ने आपको क्या सिखाया
+The Professor goes through your last game. | प्रोफ़ेसर आपकी पिछली बाज़ी समझाते हैं।
+Find the better move in your own positions. | अपनी ही स्थितियों में बेहतर चाल ढूँढें।
+Practise: {x} | अभ्यास: {x}
+Learn an opening | एक शुरुआत सीखें
+Play out an ending | एक अंतिम खेल खेलें
+Five puzzles on what this round needs most. | इस दौर को जिसकी सबसे ज़्यादा ज़रूरत है, उस पर पाँच पहेलियाँ।
+Round {n} done | दौर {n} पूरा
+Mistakes fixed | सुधरी ग़लतियाँ
+Still finding your level: game {a} of about {b}. | स्तर अभी पता चल रहा है: लगभग {b} में से बाज़ी {a}।
+Play, look, fix, practise. Every round makes the next game easier. | खेलें, देखें, सुधारें, अभ्यास करें। हर दौर अगली बाज़ी आसान बनाता है।
+Next game | अगली बाज़ी
+Done for now | अभी के लिए बस
+Your level here | यहाँ आपका स्तर
+Found in games | बाज़ियों में मिला
+Missed lately | हाल में छूटा
+Got it | समझ गए
+Practise this | इसका अभ्यास करें
+How it works | यह कैसे चलता है
+Your rating | आपकी रेटिंग
+Rounds | दौर
+Placement games | स्तर वाली बाज़ियाँ
+Win and the next bot is stronger, lose and it is weaker, until the match is even. A question mark means we are not sure yet. | जीतें तो अगला बॉट मज़बूत, हारें तो कमज़ोर, जब तक मुक़ाबला बराबर न हो। सवालिया निशान का मतलब है कि हम अभी पक्के नहीं हैं।
+Clock in training games | प्रशिक्षण बाज़ियों में घड़ी
+Opens at {n} | {n} पर खुलता है
+Work on this | इस पर काम करें
+Endings to master | सीखने लायक़ अंतिम खेल
+Win it against the engine | इंजन के ख़िलाफ़ जीतें
+Hold the draw against the engine | इंजन के ख़िलाफ़ ड्रॉ बचाएँ
+Learning from your online games | आपकी ऑनलाइन बाज़ियों से सीखा जा रहा है
+How training works | प्रशिक्षण कैसे चलता है
+Then again, with everything adjusted to how you did. Your games decide which puzzles you get. | फिर दोबारा, आपके प्रदर्शन के हिसाब से। आपकी बाज़ियाँ तय करती हैं कि आपको कौन-सी पहेलियाँ मिलें।
+Let's go | चलिए
+Now from memory | अब याद से
+You play White | आप सफ़ेद से खेलते हैं
+You play Black | आप काले से खेलते हैं
+Not in this line | इस राह में नहीं
+There may be nothing wrong with it, but here another move comes first. | शायद इसमें कुछ ग़लत नहीं, पर यहाँ दूसरी चाल पहले आती है।
+Good. Once more without arrows | अच्छा। एक बार और, बिना तीरों के
+You know this line | आपको यह राह याद है
+Nearly there | लगभग पहुँच गए
+Try again soon, until no slip is left. | जल्द फिर कोशिश करें, जब तक कोई चूक न रहे।
+Win this ending | यह अंतिम खेल जीतें
+Hold the draw | ड्रॉ बचाएँ
+Stalemate. Leave the king one square until you give mate. | गतिरोध। मात देने तक राजा के लिए एक ख़ाना छोड़ें।
+That is a draw. | यह ड्रॉ है।
+A safe new queen. The rest you know. | नया वज़ीर सुरक्षित है। बाक़ी आप जानते हैं।
+You held it. That is worth half a point every time. | आपने बचा लिया। हर बार यह आधा अंक देता है।
+Too many moves. A quicker way exists. | बहुत ज़्यादा चालें। इससे तेज़ रास्ता है।
+The win has slipped away with that move. | उस चाल से जीत हाथ से निकल गई।
+Now the pawn gets through. | अब प्यादा निकल जाएगा।
+Well done | बहुत ख़ूब
+Not yet | अभी नहीं
+Signed in with Telegram | Telegram से साइन इन
+Playing on this device | इस डिवाइस पर खेल रहे हैं
+{a} of {b} | {b} में से {a}
+Look | रूप
+System | सिस्टम
+Dark | गहरा
+Light | हल्का
+Language | भाषा
+Use my Telegram colour | मेरा Telegram रंग लगाएँ
+For buttons and highlights | बटन और हाइलाइट के लिए
+Playing | खेल
+Sound | आवाज़
+Vibration | कंपन
+Show legal moves | वैध चालें दिखाएँ
+Board coordinates | बोर्ड के निर्देशांक
+Premoves | पहले से चाल
+Queue your move while the bot thinks | बॉट के सोचते समय अपनी चाल तय करें
+Always promote to a queen | हमेशा वज़ीर बनाएँ
+Bots talk during games | बाज़ी में बॉट बोलते हैं
+Review depth | समीक्षा की गहराई
+Deeper is more precise, slower, and uses more battery. | ज़्यादा गहरा यानी ज़्यादा सटीक, धीमा और ज़्यादा बैटरी।
+Your data | आपका डेटा
+On this device | इस डिवाइस पर
+Your games and ratings are encrypted. Changed or damaged saves are rejected. | आपकी बाज़ियाँ और रेटिंग एन्क्रिप्टेड हैं। बदली या ख़राब सेव अस्वीकार होती हैं।
+Saved without encryption, because this browser does not support it. | बिना एन्क्रिप्शन सेव है, क्योंकि यह ब्राउज़र उसे नहीं देता।
+Backup | बैकअप
+Ratings, settings and your last 40 games are saved in Telegram | रेटिंग, सेटिंग्स और आपकी पिछली 40 बाज़ियाँ Telegram में सेव हैं
+Telegram storage did not answer. Your progress is safe on this device. | Telegram स्टोरेज ने जवाब नहीं दिया। आपकी प्रगति इस डिवाइस पर सुरक्षित है।
+Open in Telegram to keep progress across devices | सभी डिवाइस पर प्रगति रखने के लिए Telegram में खोलें
+Offline play | ऑफ़लाइन खेल
+Checking… | जाँच हो रही है…
+Full screen | पूरी स्क्रीन
+Hides your phone's own buttons while you play | खेलते समय फ़ोन के बटन छिपाता है
+More room for the board | बोर्ड के लिए ज़्यादा जगह
+Use the space under the buttons | बटनों के नीचे की जगह लें
+Moves the menus down to the edge. Switch it off if your phone's buttons cover them. | मेन्यू को किनारे तक नीचे लाता है। अगर फ़ोन के बटन उन्हें ढकें तो बंद करें।
+Add to home screen | होम स्क्रीन पर जोड़ें
+Online accounts | ऑनलाइन खाते
+Chess.com and Lichess, to review your games | Chess.com और Lichess, आपकी बाज़ियों की समीक्षा के लिए
+Invite a friend | दोस्त को बुलाएँ
+About, licences and privacy | जानकारी, लाइसेंस और निजता
+Erase my progress | मेरी प्रगति मिटाएँ
+It is already on your home screen | यह पहले से आपकी होम स्क्रीन पर है
+Your phone does not support this | आपका फ़ोन इसे नहीं चलाता
+Connect to the internet to finish the download. | डाउनलोड पूरा करने के लिए इंटरनेट से जुड़ें।
+Erase everything? | सब कुछ मिटाएँ?
+Ratings, games, reviews and streaks are deleted from this device and from your Telegram backup. This cannot be undone. | रेटिंग, बाज़ियाँ, समीक्षाएँ और सिलसिले इस डिवाइस और आपके Telegram बैकअप से हट जाएँगे। इसे वापस नहीं लाया जा सकता।
+Same as Telegram | Telegram जैसा
+Same as this device | इस डिवाइस जैसा
+Pieces | मोहरे
+Board | बोर्ड
+About | जानकारी
+Free software | मुक्त सॉफ़्टवेयर
+{app} is free software under the GNU General Public License, version 3 or later. You may use, study, share and change it. It comes with no warranty. | {app} GNU General Public License संस्करण 3 या बाद के तहत मुक्त सॉफ़्टवेयर है। आप इसे इस्तेमाल, अध्ययन, साझा और बदल सकते हैं। इसकी कोई गारंटी नहीं है।
+Read the licence | लाइसेंस पढ़ें
+Get the source code | सोर्स कोड पाएँ
+Built with | इनसे बना है
+The engine behind reviews and the strongest opponents. | समीक्षाओं और सबसे मज़बूत विरोधियों के पीछे का इंजन।
+Networks from the University of Toronto that make bots play like people, converted for this app. | टोरंटो विश्वविद्यालय के नेटवर्क, जिनसे बॉट इंसानों की तरह खेलते हैं, इस ऐप के लिए बदले गए।
+Open databases for the puzzles and opening names. Public domain. | पहेलियों और शुरुआतों के नामों के खुले डेटाबेस। सार्वजनिक संपत्ति।
+Pieces, portraits, icons and sounds were made for this app. The characters are fictional. | मोहरे, चित्र, आइकन और आवाज़ें इसी ऐप के लिए बनाई गईं। पात्र काल्पनिक हैं।
+All notices | सभी सूचनाएँ
+Independence | स्वतंत्रता
+{app} is not affiliated with or endorsed by Chess.com, Lichess, Brilliant.org, the Stockfish or Maia teams, or Telegram. Bot ratings are this app's own estimates, not official ratings. | {app} का Chess.com, Lichess, Brilliant.org, Stockfish या Maia टीमों, या Telegram से कोई संबंध या समर्थन नहीं है। बॉट की रेटिंग इस ऐप के अपने अनुमान हैं, आधिकारिक रेटिंग नहीं।
+Privacy | निजता
+Your games, ratings and settings stay on your device, encrypted, with a copy in your own Telegram storage if you play there. There is no account and no analytics. | आपकी बाज़ियाँ, रेटिंग और सेटिंग्स आपके डिवाइस पर एन्क्रिप्टेड रहती हैं, और वहाँ खेलने पर एक कॉपी आपके अपने Telegram स्टोरेज में। न कोई खाता है, न कोई ट्रैकिंग।
+Privacy policy | निजता नीति
+Welcome, {name} | स्वागत है, {name}
+Welcome | स्वागत है
+This sets your first opponents and puzzles. It adjusts as you go. | इससे आपके पहले विरोधी और पहेलियाँ तय होती हैं। आगे यह ख़ुद ढलता जाता है।
+Let's find your real level | आपका असली स्तर पता करें
+Your answer is only the start. Play a few games against bots of different strengths, and your rating settles where you belong. | आपका जवाब बस शुरुआत है। अलग-अलग ताक़त के बॉट से कुछ बाज़ियाँ खेलें, और रेटिंग अपनी सही जगह पहुँच जाएगी।
+Play the first game | पहली बाज़ी खेलें
+Look around first | पहले इधर-उधर देखें
+Home | होम
+No player with that name was found there. Check the spelling. | वहाँ इस नाम का कोई खिलाड़ी नहीं मिला। वर्तनी जाँचें।
+That site is busy. Wait a minute and try again. | वह साइट व्यस्त है। एक मिनट रुककर फिर कोशिश करें।
+You are offline. Connect to fetch your games. | आप ऑफ़लाइन हैं। बाज़ियाँ लाने के लिए इंटरनेट से जुड़ें।
+The site did not answer. Try again in a moment. | साइट ने जवाब नहीं दिया। थोड़ी देर में फिर कोशिश करें।
+Fix | सुधारें
+Practise | अभ्यास
+A hanging piece has no defender, so it can be taken for free. After every move by your opponent, look at each piece and ask what protects it. | लटकते मोहरे का कोई रक्षक नहीं होता, इसलिए वह मुफ़्त में मारा जा सकता है। विरोधी की हर चाल के बाद हर मोहरा देखें और पूछें कि उसे कौन बचा रहा है।
+A fork attacks two things with one piece, and only one can be saved. Look for checks and jumps that also hit a loose piece. Knights are best at it. | दोहरा वार एक मोहरे से दो चीज़ों पर हमला करता है, और सिर्फ़ एक बच सकती है। ऐसी शह और छलाँगें ढूँढें जो किसी असुरक्षित मोहरे पर भी पड़ें। घोड़े इसमें सबसे अच्छे हैं।
+A pinned piece cannot move without exposing something bigger behind it. Put a bishop, rook or queen on that line, then attack the pinned piece again. | बँधा हुआ मोहरा पीछे की बड़ी चीज़ खोले बिना नहीं हिल सकता। उस रेखा पर ऊँट, हाथी या वज़ीर रखें, फिर बँधे मोहरे पर दोबारा हमला करें।
+A skewer is a pin turned around: the big piece stands in front, has to move, and leaves the one behind it. Look for a king and queen on the same line. | सीख उल्टा बंधन है: बड़ा मोहरा आगे होता है, उसे हटना पड़ता है और पीछे वाला छूट जाता है। एक ही रेखा पर राजा और वज़ीर ढूँढें।
+Move one piece out of the way and the piece behind it attacks. The piece you moved can make a threat of its own, so two things happen at once. | एक मोहरा रास्ते से हटाएँ और उसके पीछे वाला हमला करता है। हटाया गया मोहरा भी अपना ख़तरा बना सकता है, यानी दो चीज़ें एक साथ।
+A trapped piece has no safe square left. When an enemy piece wanders into your side, count its exits before you attack it. | फँसे मोहरे के पास कोई सुरक्षित ख़ाना नहीं बचता। जब विरोधी मोहरा आपकी तरफ़ आ जाए, तो हमले से पहले उसके निकास गिनें।
+When one piece guards two things, force it to deal with the first and take the second. Ask what each defender is busy with. | जब एक मोहरा दो चीज़ें बचाता है, तो उसे पहली में उलझाएँ और दूसरी ले लें। पूछें कि हर रक्षक किस काम में लगा है।
+Giving up material is right when the forced moves afterwards win more. Look at every check first and follow it to the end. | मोहरा देना तब सही है जब उसके बाद की मजबूर चालें ज़्यादा जिताएँ। पहले हर शह देखें और उसे अंत तक सोचें।
+Before any other thought, look at every check you can give. If the king has no square and nobody can block or capture, the game is over. | किसी और विचार से पहले हर संभव शह देखें। राजा के पास ख़ाना न हो और कोई रोक या मार न सके, तो बाज़ी ख़त्म।
+The first move takes away the king's last squares, the second gives mate. Prefer checks, because they leave the fewest replies. | पहली चाल राजा के आख़िरी ख़ाने छीनती है, दूसरी मात देती है। शह को प्राथमिकता दें, क्योंकि उनसे सबसे कम जवाब बचते हैं।
+A king behind its own pawns has no way out along the last row. Bring a rook or queen there, and give your own king a little window. | अपने ही प्यादों के पीछे खड़े राजा के पास आख़िरी पंक्ति से निकलने का रास्ता नहीं होता। वहाँ हाथी या वज़ीर लाएँ, और अपने राजा के लिए छोटी खिड़की खोलें।
+Look for moves that leave only one reply each time. Work out the final picture first, then find the order that forces it. | ऐसी चालें ढूँढें जिनका हर बार एक ही जवाब हो। पहले अंतिम तस्वीर सोचें, फिर वह क्रम ढूँढें जो उसे मजबूर करे।
+Attack the castled king with more pieces than it has defenders. Open a line first, then bring the queen in with support. | किलेबंद राजा पर उसके रक्षकों से ज़्यादा मोहरों से हमला करें। पहले रेखा खोलें, फिर सहारे के साथ वज़ीर लाएँ।
+Before you play your own idea, find your opponent's best move. If it hurts, stop it first, or make sure your threat is bigger. | अपना विचार खेलने से पहले विरोधी की सबसे अच्छी चाल ढूँढें। अगर वह चोट करे तो पहले उसे रोकें, या पक्का करें कि आपका ख़तरा बड़ा है।
+Three jobs in the first ten moves: a pawn in the centre, knights and bishops out, king castled. Move each piece once and keep the queen at home. | पहली दस चालों के तीन काम: केंद्र में प्यादा, घोड़े और ऊँट बाहर, राजा की किलेबंदी। हर मोहरा एक बार चलाएँ और वज़ीर को घर रखें।
+Not every strong move is a check or a capture. Sometimes the best one just takes away the last good square and lets the threat grow. | हर मज़बूत चाल शह या मार नहीं होती। कभी सबसे अच्छी चाल बस आख़िरी अच्छा ख़ाना छीनकर ख़तरे को बढ़ने देती है।
+A pawn close to the last row is worth far more than a pawn. Clear its path, and drive away the piece that blocks it. | आख़िरी पंक्ति के पास का प्यादा एक प्यादे से कहीं ज़्यादा क़ीमती है। उसका रास्ता साफ़ करें और रोकने वाले मोहरे को भगाएँ।
+With only kings and pawns left, the king is your strongest piece. Walk it in front of your pawn and take the squares the other king needs. | जब सिर्फ़ राजा और प्यादे बचें, तो राजा आपका सबसे मज़बूत मोहरा है। उसे अपने प्यादे के आगे ले जाएँ और वे ख़ाने लें जो दूसरे राजा को चाहिए।
+Rooks belong behind passed pawns, yours or theirs. Keep your rook active and your king close to the action. | हाथी मुक्त प्यादों के पीछे अच्छे लगते हैं, आपके हों या उनके। हाथी को सक्रिय और राजा को लड़ाई के पास रखें।
+Aim the bishop at f7, castle early, then prepare d4 with the little pawn move c3. | ऊँट को f7 पर साधें, जल्दी किलेबंदी करें, फिर छोटी चाल c3 से d4 की तैयारी करें।
+Meet the centre with a pawn of your own, hit e4 with the knight and castle just as fast. | केंद्र का जवाब अपने प्यादे से दें, घोड़े से e4 पर वार करें और उतनी ही तेज़ी से किलेबंदी करें।
+The same calm setup against almost anything: bishop out first, then a solid triangle of pawns. | लगभग हर चीज़ के ख़िलाफ़ वही शांत ढाँचा: पहले ऊँट बाहर, फिर प्यादों का मज़बूत त्रिकोण।
+Hold the centre with e6, castle, and let the light bishop out on the long diagonal. | e6 से केंद्र थामें, किलेबंदी करें और सफ़ेद ख़ानों वाला ऊँट लंबे विकर्ण पर निकालें।
+Support d5 with a pawn, trade in the centre and bring the light bishop out before closing the door. | d5 को प्यादे से सहारा दें, केंद्र में अदला-बदली करें और दरवाज़ा बंद करने से पहले सफ़ेद ख़ानों वाला ऊँट निकालें।
+Offer a side pawn to pull Black away from the centre, then develop with steady pressure on d5. | काले को केंद्र से हटाने के लिए किनारे का प्यादा दें, फिर d5 पर लगातार दबाव के साथ मोहरे निकालें।
+Trade a side pawn for a centre pawn and play for the half-open file on the queenside. | किनारे का प्यादा देकर केंद्र का प्यादा लें और वज़ीर की ओर की आधी खुली फ़ाइल पर खेलें।
+Let White build a big centre, then strike at it with e5 and attack on the king's side. | सफ़ेद को बड़ा केंद्र बनाने दें, फिर e5 से उस पर वार करें और राजा की ओर हमला करें।
+Two rooks | दो हाथी
+Cut the king off row by row. One rook guards a row while the other gives check on the next. | राजा को पंक्ति दर पंक्ति रोकें। एक हाथी एक पंक्ति थामे, दूसरा अगली पर शह दे।
+King and queen | राजा और वज़ीर
+Use the queen to shrink the box, bring your king close, then give mate at the edge. Beware of stalemate. | वज़ीर से घेरा छोटा करें, अपना राजा पास लाएँ, फिर किनारे पर मात दें। गतिरोध से बचें।
+King in front of the pawn | प्यादे के आगे राजा
+Lead with the king, not the pawn. Take the square facing the other king and make it step aside. | आगे राजा चले, प्यादा नहीं। दूसरे राजा के सामने का ख़ाना लें और उसे हटने पर मजबूर करें।
+King and rook | राजा और हाथी
+The rook holds a line, the king does the pushing. When the kings face each other, a side check drives him back. | हाथी रेखा थामता है, धकेलता राजा है। राजा आमने-सामने हों तो बग़ल से शह उसे पीछे भेजती है।
+Hold the pawn | प्यादे को रोकें
+Stay in front of the pawn. When you must step back, go straight back, so you can face the king again. | प्यादे के सामने रहें। पीछे हटना पड़े तो सीधा पीछे जाएँ, ताकि राजा के फिर सामने आ सकें।
+The far passed pawn | दूर का मुक्त प्यादा
+Your far pawn drags the enemy king away. Then your king walks to the pawns he left behind. | आपका दूर का प्यादा विरोधी राजा को खींच ले जाता है। फिर आपका राजा उन प्यादों तक जाता है जिन्हें वह छोड़ गया।
+Building a bridge | पुल बनाना
+Drive the king one file away, then lift your rook to the fourth row to block the checks. | राजा को एक फ़ाइल दूर भगाएँ, फिर शह रोकने के लिए हाथी को चौथी पंक्ति पर लाएँ।
+The third-row defence | तीसरी पंक्ति का बचाव
+Keep the rook on the third row so the king cannot come closer. Once the pawn steps forward, check from far behind. | हाथी को तीसरी पंक्ति पर रखें ताकि राजा पास न आ सके। प्यादा आगे बढ़ते ही दूर पीछे से शह दें।
+Tactics | दाँव-पेच
+Checkmates | मात
+Opening and defence | शुरुआत और बचाव
+Endgames | अंतिम खेल
+fetching games… | बाज़ियाँ लाई जा रही हैं…
+not fetched yet | अभी नहीं लाई गईं
+From memory | याद से
+First | शुरू में
+Back to game | बाज़ी पर लौटें
+Flip | पलटें
+Attraction | खींचना
+Zugzwang | Zugzwang
+Promotion | पदोन्नति
+Strong | मज़बूत
+Mate in 1 | 1 चाल में मात
+Mate in 2 | 2 चाल में मात
+Mate in 3 | 3 चाल में मात
+Forks | दोहरे वार
+Pins | बंधन
+Skewers | सीख
+Hanging pieces | लटकते मोहरे
+Discovered attacks | खुलते हमले
+Back rank mates | आख़िरी पंक्ति की मात
+Sacrifices | क़ुर्बानियाँ
+Deflection | ध्यान भटकाना
+Trapped pieces | फँसे मोहरे
+Kingside attacks | राजा की ओर हमले
+Defence | बचाव
+Quiet moves | शांत चालें
+Advanced pawns | आगे बढ़े प्यादे
+Pawn endgames | प्यादों का अंत
+Rook endgames | हाथियों का अंत
+Openings | शुरुआतें
+New to chess | शतरंज में नए
+I know the rules, more or less | नियम थोड़े-बहुत आते हैं
+Casual | शौक़िया
+I play now and then | कभी-कभार खेलता हूँ
+Regular | नियमित
+I know some openings and tactics | कुछ शुरुआतें और दाँव आते हैं
+I play in tournaments or online a lot | टूर्नामेंट या ऑनलाइन बहुत खेलता हूँ
+Master | मास्टर
+I hold a title or play at that level | मेरे पास ख़िताब है या उसी स्तर पर खेलता हूँ
+Hints | संकेत
+Retry | दोबारा
+Analyse | विश्लेषण
+Next | आगे
+Best line | सबसे अच्छी राह
+Key move | मुख्य चाल
+Give up | छोड़ दें
+Game | बाज़ी
+Skip | छोड़ें
+by checkmate | मात से
+by resignation | हार मानने से
+on time | समय से
+by stalemate | गतिरोध से
+by repetition | दोहराव से
+by insufficient material | कम मोहरों से
+by the 50-move rule | 50 चाल के नियम से
+by agreement | सहमति से
+Tournament | टूर्नामेंट
+Wood | लकड़ी
+Stone | पत्थर
+Harbour | बंदरगाह
+Club green | क्लब हरा
+Walnut | अख़रोट
+Slate | स्लेट
+Plum | जामुनी
+Clay | मिट्टी
+Beginner | शुरुआती
+Intermediate | मध्यम
+Advanced | उन्नत
+Engine | इंजन
+Brilliant | शानदार
+Great | बेहतरीन
+Excellent | बहुत बढ़िया
+Good | अच्छी
+Book | किताबी
+Forced | मजबूरी
+Inaccuracy | थोड़ी चूक
+Mistake | ग़लती
+Miss | छूटा मौक़ा
+Blunder | भारी ग़लती
+Wrong | ग़लत
+Classic | क्लासिक
+Boxwood | बॉक्सवुड
+Marble | संगमरमर
+Metal | धातु
+Flat | सपाट
+Ink | स्याही
+Thanks for that. | इसके लिए शुक्रिया।
+I'll take it. | यह मेरा हुआ।
+That was loose. | वह असुरक्षित था।
+Check. | शह।
+Careful with the king. | राजा का ध्यान रखें।
+Ouch. I missed that. | उफ़। वह नहीं दिखा।
+Okay, that one hurt. | ठीक है, यह चुभा।
+You saw it. Nice. | आपने देख लिया। बढ़िया।
+I'm fine. I think. | मैं ठीक हूँ। शायद।
+Good check. | अच्छी शह।
+Good game! Want another? | अच्छी बाज़ी! एक और?
+That was fun. Again? | मज़ा आया। फिर से?
+Well played. You earned it. | अच्छा खेले। आप इसके हक़दार हैं।
+You got me. Rematch? | आपने हरा दिया। दोबारा?
+A fair result. | सही नतीजा।
+Neither of us blinked. | हममें से कोई नहीं डिगा।
+I'd like to play on. | मैं आगे खेलना चाहूँगा।
+Not yet. There's still a game here. | अभी नहीं। बाज़ी अभी बाक़ी है।
+Quick | तेज़
+Standard | सामान्य
+Deep | गहरा
+Leave | निकलें
+Pawn | प्यादा
+Knight | घोड़ा
+Bishop | ऊँट
+Rook | हाथी
+Queen | वज़ीर
+King | राजा
+Opening | शुरुआत
+Middlegame | मध्य खेल
+Endgame | अंतिम खेल
+for a win | जीत के लिए
+As White | सफ़ेद से
+As Black | काले से
+obj.p | एक प्यादा
+obj.n | घोड़ा
+obj.b | ऊँट
+obj.r | हाथी
+obj.q | वज़ीर
+This link could not be read. It may be cut off or too old. | यह लिंक नहीं पढ़ा जा सका। शायद यह कटा हुआ या बहुत पुराना है।
+This part is not on your phone yet. Connect to the internet and try again. | यह हिस्सा अभी आपके फ़ोन पर नहीं है। इंटरनेट से जुड़ें और फिर कोशिश करें।
+This page did not open | यह पेज नहीं खुला
+Nothing is lost. Your games and ratings are saved. | कुछ नहीं खोया। आपकी बाज़ियाँ और रेटिंग सेव हैं।
+Go to Home | होम पर जाएँ
+Restart the app | ऐप फिर शुरू करें
+Report a problem | समस्या बताएँ
+Say what you did and what happened. These technical details help to find it. Your name and games are not in them. | बताएँ कि आपने क्या किया और क्या हुआ। ये तकनीकी जानकारियाँ कारण ढूँढने में मदद करती हैं। इनमें आपका नाम या बाज़ियाँ नहीं हैं।
+Write a report | रिपोर्ट लिखें
+Copy the details | जानकारी कॉपी करें
+Closing the app completely and opening it again often helps. | ऐप को पूरी तरह बंद करके फिर खोलने से अक्सर मदद मिलती है।
+Copied | कॉपी हुआ
+Something went wrong here. Nothing is lost. | यहाँ कुछ गड़बड़ हुई। कुछ नहीं खोया।
+No internet. You can keep playing. | इंटरनेट नहीं है। आप खेलते रह सकते हैं।
+You are back online. | आप फिर ऑनलाइन हैं।
+You are offline and some parts are not saved yet. Bots, puzzles or reviews may not open until you connect. | आप ऑफ़लाइन हैं और कुछ हिस्से अभी सेव नहीं हैं। जुड़ने तक बॉट, पहेलियाँ या समीक्षा शायद न खुलें।
+Your phone could not save this. Free some space, or your newest progress may be lost. | आपका फ़ोन इसे सेव नहीं कर सका। जगह ख़ाली करें, वरना आपकी ताज़ा प्रगति खो सकती है।
+A new version is ready. | नया संस्करण तैयार है।
+Update | अपडेट करें
+Updated to version {n} | संस्करण {n} पर अपडेट हुआ
+Exercise done | अभ्यास पूरा
+Safe or not? | सुरक्षित है या नहीं?
+Is {m} safe? | क्या {m} सुरक्षित है?
+Look for your opponent's best answer first. | पहले विरोधी का सबसे अच्छा जवाब ढूँढें।
+Look again | फिर देखें
+{m} is the answer that hurts. | चोट करने वाला जवाब {m} है।
+This is the best move here. | यहाँ यही सबसे अच्छी चाल है।
+Find the squares | ख़ाने ढूँढें
+Tap this square on the board. | बोर्ड पर यह ख़ाना दबाएँ।
+Know the board by heart | बोर्ड को याद कर लें
+Thirty seconds. Tap each square as its name appears. | तीस सेकंड। नाम दिखते ही हर ख़ाना दबाएँ।
+Slips: {n} | चूकें: {n}
+Knight trips | घोड़े की यात्रा
+Bring the knight to the blue square | घोड़े को नीले ख़ाने तक ले जाएँ
+Shortest way: {n} moves. | सबसे छोटा रास्ता: {n} चालें।
+There is a shorter way | इससे छोटा रास्ता है
+You needed {a} moves, {b} are enough. | आपने {a} चालें लीं, {b} काफ़ी हैं।
+Check-up | जाँच परीक्षा
+One try. Take your time. | एक ही मौक़ा। आराम से सोचें।
+On the right: your last check-up. | दाईं ओर: आपकी पिछली जाँच।
+The opening | शुरुआत
+Watch how the game starts. | देखें कि बाज़ी कैसे शुरू होती है।
+What did {x} play? | {x} ने क्या खेला?
+That is the move | यही वह चाल है
+Something else was played | कुछ और खेला गया था
+One more try. The piece is marked. | एक मौक़ा और। मोहरा चिह्नित है।
+This is what {x} saw. | {x} ने यही देखा था।
+Connect once to download the puzzles. | पहेलियाँ डाउनलोड करने के लिए एक बार जुड़ें।
+Famous games | मशहूर बाज़ियाँ
+Ten moves. Which ones can be played, which ones lose something? | दस चालें। कौन-सी खेली जा सकती हैं और कौन-सी कुछ गँवाती हैं?
+Twelve puzzles from all areas, to see what has improved. | सभी हिस्सों से बारह पहेलियाँ, यह देखने के लिए कि क्या सुधरा।
+Training rounds: {n} | प्रशिक्षण के दौर: {n}
+{x}: reach {n} | {x}: {n} तक पहुँचें
+Opening lines known: {n} | याद शुरुआती राहें: {n}
+Endings mastered: {n} | सीखे अंतिम खेल: {n}
+Safe or not: {n} of 10 | सुरक्षित है या नहीं: 10 में से {n}
+Win a rated game against {n} or more | {n} या उससे ऊपर वाले से रेटिंग वाली बाज़ी जीतें
+Plan | योजना
+Skills | कौशल
+Library | पुस्तकालय
+Progress | प्रगति
+One game | एक बाज़ी
+Ten puzzles | दस पहेलियाँ
+One exercise | एक अभ्यास
+Today | आज
+Day complete | दिन पूरा
+Time to repeat | दोहराने का समय
+Stage {n}: {x} | चरण {n}: {x}
+See all stages | सभी चरण देखें
+Each skill has its own rating, from your puzzles and your games. Tap one to learn and practise it. | हर कौशल की अपनी रेटिंग है, आपकी पहेलियों और बाज़ियों से। सीखने और अभ्यास के लिए किसी को दबाएँ।
+Lines known: {a} of {b} | याद राहें: {b} में से {a}
+Chess guide | शतरंज गाइड
+Rules, marks and how everything here works | नियम, निशान और यहाँ सब कुछ कैसे चलता है
+Exercises | अभ्यास
+Spot the moves that lose something | वे चालें पहचानें जो कुछ गँवाती हैं
+Learn the names of the squares | ख़ानों के नाम सीखें
+Find the shortest way for the knight | घोड़े का सबसे छोटा रास्ता ढूँढें
+Openings for White | सफ़ेद की शुरुआतें
+Openings for Black | काले की शुरुआतें
+Checkmate patterns | मात के नमूने
+More ideas | और विचार
+This week | इस हफ़्ते
+Games | बाज़ियाँ
+First try | पहली बार में
+Active days: {n} of 7. | सक्रिय दिन: 7 में से {n}।
+Your rating went up by {n}. | आपकी रेटिंग {n} बढ़ी।
+Your rating went down by {n}. That happens, keep going. | आपकी रेटिंग {n} घटी। ऐसा होता है, लगे रहें।
+Nothing yet this week. One game is a good start. | इस हफ़्ते अभी कुछ नहीं। एक बाज़ी अच्छी शुरुआत है।
+Strongest: {x}. Weakest: {y}. | सबसे मज़बूत: {x}। सबसे कमज़ोर: {y}।
+Play on two different days to see your line. | अपनी रेखा देखने के लिए दो अलग दिनों पर खेलें।
+Last twelve weeks | पिछले बारह हफ़्ते
+Every square is a day. The brighter, the more you did. | हर ख़ाना एक दिन है। जितना चमकीला, उतना ज़्यादा आपने किया।
+Milestones | उपलब्धियाँ
+Level {a} of {b} | स्तर {a}, कुल {b}
+Check-ups | जाँच परीक्षाएँ
+Known, level {a} of {b} | याद है, स्तर {a}, कुल {b}
+Not learned yet | अभी नहीं सीखा
+Your road | आपकी राह
+Nothing is locked. The stages show what is worth doing next. | कुछ भी बंद नहीं है। चरण बताते हैं कि आगे क्या करना अच्छा रहेगा।
+From about {n} | लगभग {n} से
+Chess words | शतरंज के शब्द
+It comes back for repetition, so it stays with you. | यह दोहराने के लिए लौटेगी, ताकि याद रहे।
+Update Telegram to keep your progress in its storage | प्रगति Telegram स्टोरेज में रखने के लिए Telegram अपडेट करें
+Your own language is not here yet, so you see English. | आपकी भाषा अभी यहाँ नहीं है, इसलिए आपको अंग्रेज़ी दिखती है।
+This language needs one online visit to download. | इस भाषा के लिए एक बार इंटरनेट से जुड़ना ज़रूरी है।
+Challenge e4 at once, bring the queen to a safe side square and develop around a solid c6. | e4 को तुरंत चुनौती दें, वज़ीर को किनारे के सुरक्षित ख़ाने पर लाएँ और मज़बूत c6 के इर्द-गिर्द मोहरे निकालें।
+Open the centre on move three and use the free lines before Black has finished developing. | तीसरी चाल पर केंद्र खोलें और काले के मोहरे निकलने से पहले खुली रेखाओं का इस्तेमाल करें।
+Against the Sicilian, play c3 and d4 to build the full centre and avoid pages of theory. | सिसिलियन के ख़िलाफ़ c3 और d4 खेलें, पूरा केंद्र बनाएँ और ढेर सारी थ्योरी से बचें।
+Gain space with e5, guard d4 with c3, and keep Black's light bishop locked behind its pawns. | e5 से जगह लें, c3 से d4 बचाएँ, और काले का सफ़ेद ख़ानों वाला ऊँट उसके प्यादों के पीछे बंद रखें।
+Develop the queen's knight first and keep the pawn push f4 in reserve for a quick attack. | पहले वज़ीर की ओर का घोड़ा निकालें और तेज़ हमले के लिए f4 को बचाकर रखें।
+Press the knight that guards e5, castle, and build slowly with c3 and d4. | e5 की रक्षा करने वाले घोड़े पर दबाव डालें, किलेबंदी करें और c3 व d4 से धीरे-धीरे बनाएँ।
+Guard d5 with c6, so the light bishop stays free to come out before you play e6. | d5 को c6 से बचाएँ, ताकि e6 से पहले सफ़ेद ख़ानों वाला ऊँट निकल सके।
+Let White take space, then undermine the pawn chain with c5 and f6. | सफ़ेद को जगह लेने दें, फिर c5 और f6 से प्यादों की कड़ी तोड़ें।
+Control d5 from the side with c4 and a long-range bishop on g2, and choose your centre later. | c4 और g2 पर दूर तक देखने वाले ऊँट से d5 को बग़ल से थामें, और अपना केंद्र बाद में चुनें।
+Pin the knight on c3, castle quickly, and fight for e4 with pieces instead of pawns. | c3 के घोड़े को बाँधें, जल्दी किलेबंदी करें और e4 के लिए प्यादों की जगह मोहरों से लड़ें।
+Open the d-file, develop fast and castle queenside for a race of attacks. | d फ़ाइल खोलें, तेज़ी से मोहरे निकालें और हमलों की दौड़ के लिए वज़ीर की ओर किलेबंदी करें।
+Combine c4 with a bishop on g2 and press on Black's queenside for the whole game. | c4 को g2 के ऊँट के साथ जोड़ें और पूरी बाज़ी काले की वज़ीर वाली ओर दबाव रखें।
+Catch the pawn | प्यादे को पकड़ें
+Imagine a square from the pawn to its last row. If your king can step into it, you arrive in time. | प्यादे से उसकी आख़िरी पंक्ति तक एक वर्ग सोचें। आपका राजा उसमें क़दम रख सके तो आप समय पर पहुँचेंगे।
+The safe corner | सुरक्षित कोना
+Against a pawn on the edge, the corner in front of it is enough. Stay there and never be chased out. | किनारे के प्यादे के ख़िलाफ़ उसके आगे का कोना काफ़ी है। वहीं रहें और भगाए न जाएँ।
+The wrong bishop | ग़लत ऊँट
+This bishop cannot control the corner where the pawn wants to queen. Sit in the corner and wait. | यह ऊँट उस कोने को नहीं देख सकता जहाँ प्यादा वज़ीर बनना चाहता है। कोने में बैठें और इंतज़ार करें।
+Queen against pawn | प्यादे के ख़िलाफ़ वज़ीर
+Check until the king has to stand in front of its own pawn. Each time it does, your king gains a step. | तब तक शह दें जब तक राजा को अपने ही प्यादे के आगे न खड़ा होना पड़े। हर बार आपका राजा एक क़दम पास आता है।
+Breakthrough | भेदन
+Offer the middle pawn first. Whichever way Black takes, one of the others runs through. | पहले बीच का प्यादा दें। काला जैसे भी मारे, बाक़ी में से एक निकल जाता है।
+Two bishops | दो ऊँट
+Side by side, the bishops build a wall the king cannot cross. Bring your own king and push him into a corner. | साथ-साथ दोनों ऊँट ऐसी दीवार बनाते हैं जिसे राजा पार नहीं कर सकता। अपना राजा लाएँ और उसे कोने में धकेलें।
+Cut the king off | राजा का रास्ता काटें
+While your rook keeps the king on the far side of its file, your king and pawn walk up together. | जब तक आपका हाथी राजा को फ़ाइल के उस पार रखे, आपका राजा और प्यादा साथ ऊपर बढ़ते हैं।
+Bishops of opposite colours | उल्टे रंग के ऊँट
+Put your king and bishop on squares the other bishop can never touch, and let the pawns come no further. | राजा और ऊँट ऐसे ख़ानों पर रखें जिन्हें दूसरा ऊँट कभी छू न सके, और प्यादों को आगे न आने दें।
+Losing a move | एक चाल गँवाना
+Walk your king in a small triangle, so the same position comes back with the other side to move. | राजा को छोटे त्रिकोण में चलाएँ, ताकि वही स्थिति दूसरे की बारी के साथ लौटे।
+Queen against rook | हाथी के ख़िलाफ़ वज़ीर
+Bring your king up, then look for checks that hit king and rook at the same time. | अपना राजा पास लाएँ, फिर ऐसी शह ढूँढें जो राजा और हाथी दोनों पर एक साथ पड़े।
+Bishop and knight | ऊँट और घोड़ा
+Mate works only in the corner your bishop controls. Drive the king along the edge toward it, step by step. | मात सिर्फ़ उसी कोने में होती है जिसे आपका ऊँट देखता है। राजा को किनारे-किनारे क़दम दर क़दम वहाँ ले जाएँ।
+Main line | मुख्य राह
+you play this | आप यह खेलते हैं
+from about {n} | लगभग {n} से
+Smothered mate | दमघोंटू मात
+Opera mate | ओपेरा मात
+Pillsbury's mate | पिल्सबरी की मात
+Epaulette mate | एपोलेट मात
+Anastasia's mate | अनास्तासिया की मात
+Arabian mate | अरबी मात
+Hook mate | हुक मात
+Swallow's tail mate | अबाबील-पूँछ मात
+Dovetail mate | फ़ाख़्ता-पूँछ मात
+Morphy's mate | मॉर्फ़ी की मात
+Corner mate | कोने की मात
+Triangle mate | त्रिकोण मात
+Kill box mate | डिब्बा मात
+Double bishop mate | दो ऊँटों की मात
+Blind swine mate | अंधे सूअरों की मात
+Vukovic mate | वुकोविच की मात
+Boden's mate | बोडेन की मात
+Discovered checks | खुलती शह
+Double checks | दोहरी शह
+Clearance | रास्ता साफ़ करना
+In-between moves | बीच की चालें
+Remove the defender | रक्षक हटाएँ
+Interference | रुकावट
+X-ray attacks | एक्स-रे हमले
+Exposed king | खुला राजा
+Attack on f2 or f7 | f2 या f7 पर हमला
+Queenside attacks | वज़ीर की ओर हमले
+En passant | En passant
+Castling | किलेबंदी
+Bishop endgames | ऊँटों का अंत
+Knight endgames | घोड़ों का अंत
+Queen endgames | वज़ीरों का अंत
+Queen and rook endgames | वज़ीर और हाथी का अंत
+First steps | पहले क़दम
+Safe pieces | सुरक्षित मोहरे
+Simple tactics | आसान दाँव
+Making plans | योजना बनाना
+Club player | क्लब खिलाड़ी
+Deep calculation | गहरी गणना
+Master class | मास्टर कक्षा
+King and rook move together, once per game. Neither may have moved, nothing may stand between them, and the king may not be in check, pass through check or land in it. | राजा और हाथी साथ चलते हैं, बाज़ी में एक बार। दोनों पहले न चले हों, बीच में कुछ न हो, और राजा शह में न हो, शह से न गुज़रे और शह में न पहुँचे।
+When a pawn jumps two squares and lands beside yours, you may take it as if it had moved only one. You can do this only on the very next move. | जब कोई प्यादा दो ख़ाने कूदकर आपके प्यादे के बग़ल में आए, तो उसे ऐसे मार सकते हैं जैसे वह एक ही चला हो। यह सिर्फ़ ठीक अगली चाल पर हो सकता है।
+A pawn that reaches the last row becomes a queen, rook, bishop or knight, whichever you choose. You can have more than one queen. | आख़िरी पंक्ति पर पहुँचा प्यादा आपकी पसंद से वज़ीर, हाथी, ऊँट या घोड़ा बनता है। एक से ज़्यादा वज़ीर हो सकते हैं।
+Stalemate | गतिरोध
+If a player has no legal move and is not in check, the game is a draw at once. Watch out for it when you are far ahead. | अगर खिलाड़ी के पास वैध चाल न हो और वह शह में न हो, तो बाज़ी तुरंत ड्रॉ है। बड़ी बढ़त होने पर इससे सावधान रहें।
+When a game is drawn | बाज़ी कब ड्रॉ होती है
+By agreement, by stalemate, when the same position appears three times, after fifty moves without a capture or pawn move, or when nobody has enough pieces left to give mate. | सहमति से, गतिरोध से, वही स्थिति तीन बार आने पर, बिना मार और प्यादे की चाल के पचास चालों बाद, या जब किसी के पास मात के लिए काफ़ी मोहरे न हों।
+What the pieces are worth | मोहरों की क़ीमत
+Pawn 1, knight 3, bishop 3, rook 5, queen 9. The number with a plus next to a name shows how far ahead that player is. | प्यादा 1, घोड़ा 3, ऊँट 3, हाथी 5, वज़ीर 9। नाम के पास प्लस वाली संख्या बताती है कि वह खिलाड़ी कितना आगे है।
+Reading moves | चालें पढ़ना
+Files are a to h, rows 1 to 8. N is knight, B bishop, R rook, Q queen, K king, and a pawn has no letter. x means takes, + check, # checkmate, O-O castles short. | फ़ाइलें a से h, पंक्तियाँ 1 से 8। N घोड़ा, B ऊँट, R हाथी, Q वज़ीर, K राजा है, प्यादे का कोई अक्षर नहीं। x यानी मारना, + शह, # मात, O-O छोटी किलेबंदी।
+What the marks mean | निशानों का मतलब
+What accuracy means | सटीकता का मतलब
+It compares each of your moves with the engine's choice. 100% would be perfect play. A calm game scores higher than a wild one, so compare your own games over time. | यह आपकी हर चाल की तुलना इंजन की पसंद से करती है। 100% यानी बिल्कुल सही खेल। शांत बाज़ी में यह ज़्यादा आती है, इसलिए समय के साथ अपनी ही बाज़ियों की तुलना करें।
+The bar above the board | बोर्ड के ऊपर की पट्टी
+It shows who is better. More white means White is ahead. +1.0 is about one pawn, and M3 means checkmate in three. | यह बताती है कि कौन बेहतर है। ज़्यादा सफ़ेद यानी सफ़ेद आगे है। +1.0 लगभग एक प्यादा है, और M3 यानी तीन चाल में मात।
+Trying your own moves | अपनी चालें आज़माना
+Move any piece during a review to open an alternate line. Every move in it is judged too. Tap Back to game to return to where you were. | समीक्षा में कोई भी मोहरा चलाकर दूसरी राह खोलें। उसकी हर चाल भी परखी जाती है। वहीं लौटने के लिए बाज़ी पर लौटें दबाएँ।
+Why my rating has a question mark | मेरी रेटिंग पर सवालिया निशान क्यों है
+We are still finding your level. After a few games against different bots the question mark disappears and your rating moves in smaller steps. | हम अभी आपका स्तर पता कर रहे हैं। अलग-अलग बॉट से कुछ बाज़ियों के बाद निशान हट जाता है और रेटिंग छोटे क़दमों में बदलती है।
+How puzzles are chosen | पहेलियाँ कैसे चुनी जाती हैं
+Your games and answers show which ideas you miss. Those come up more often, at a level you can just about solve, and missed puzzles return after one, four and twelve days. | आपकी बाज़ियाँ और जवाब बताते हैं कि कौन-से विचार आपसे छूटते हैं। वे ज़्यादा आते हैं, उस स्तर पर जिसे आप मुश्किल से हल कर सकें, और छूटी पहेलियाँ एक, चार और बारह दिन बाद लौटती हैं।
+Rated, With help and Coached | रेटिंग वाली, मदद के साथ और कोच के साथ
+Rated games change your rating. With help gives you hints and take-backs, and Coached explains every move. Neither of those touches your rating. | रेटिंग वाली बाज़ियाँ रेटिंग बदलती हैं। मदद के साथ संकेत और चाल वापसी मिलती है, और कोच के साथ हर चाल समझाई जाती है। ये दोनों रेटिंग को नहीं छूते।
+Playing without internet | बिना इंटरनेट खेलना
+After the first visit, bots, puzzles, training and reviews all work offline. Sharing, the weekly board and online accounts need a connection. | पहली बार के बाद बॉट, पहेलियाँ, प्रशिक्षण और समीक्षा ऑफ़लाइन चलते हैं। साझा करने, साप्ताहिक सूची और ऑनलाइन खातों के लिए इंटरनेट चाहिए।
+Where my progress is kept | मेरी प्रगति कहाँ रहती है
+On this phone, encrypted, with a copy in your Telegram storage. Open the app with the same Telegram account on another phone and your progress follows. | इस फ़ोन पर, एन्क्रिप्टेड, और एक कॉपी आपके Telegram स्टोरेज में। दूसरे फ़ोन पर उसी Telegram खाते से ऐप खोलें और प्रगति साथ आएगी।
+Only your public username is needed. The app reads finished public games. It cannot play for you, see messages or change anything there. | सिर्फ़ आपका सार्वजनिक यूज़रनेम चाहिए। ऐप पूरी हो चुकी सार्वजनिक बाज़ियाँ पढ़ता है। वह आपकी जगह खेल नहीं सकता, संदेश नहीं देख सकता और वहाँ कुछ नहीं बदल सकता।
+The phone buttons at the bottom | नीचे वाले फ़ोन के बटन
+In full screen the app keeps them hidden. If they come back after a swipe, tap the board once. You can change this under You, Full screen. | पूरी स्क्रीन में ऐप उन्हें छिपाए रखता है। स्वाइप के बाद लौट आएँ तो बोर्ड को एक बार दबाएँ। इसे आप, पूरी स्क्रीन में बदल सकते हैं।
+Something looks wrong | कुछ ग़लत दिख रहा है
+Close the app fully and open it again to get the newest version. Your games are safe. If it stays, use Report a problem under You. | नया संस्करण पाने के लिए ऐप पूरी तरह बंद करके फिर खोलें। आपकी बाज़ियाँ सुरक्षित हैं। फिर भी रहे तो आप के नीचे समस्या बताएँ चुनें।
+A sacrifice that works and is the best move. | ऐसी क़ुर्बानी जो काम करती है और सबसे अच्छी चाल है।
+The only good move in the position. | स्थिति की इकलौती अच्छी चाल।
+The engine's first choice. | इंजन की पहली पसंद।
+Almost as good as the best. | लगभग सबसे अच्छी जितनी अच्छी।
+Solid, though something better existed. | ठोस, हालाँकि इससे बेहतर मौजूद थी।
+Known opening theory. | जानी-पहचानी शुरुआती थ्योरी।
+A small step backwards. | पीछे की ओर छोटा क़दम।
+It costs a real part of your chances. | इससे आपका मौक़ा सचमुच घटता है।
+Your opponent slipped and it was not punished. | विरोधी चूका और उसे सज़ा नहीं मिली।
+It changes the game, usually by losing material or allowing mate. | यह बाज़ी बदल देती है, अक्सर मोहरा गँवाकर या मात होने देकर।
+Fork | दोहरा वार
+One piece attacks two or more at once. | एक मोहरा एक साथ दो या ज़्यादा पर हमला करता है।
+Pin | बंधन
+A piece cannot move, because something more valuable stands behind it. | मोहरा नहीं हिल सकता, क्योंकि उसके पीछे कुछ ज़्यादा क़ीमती है।
+Skewer | सीख
+The valuable piece is in front. When it moves, the one behind is lost. | क़ीमती मोहरा आगे होता है। उसके हटते ही पीछे वाला चला जाता है।
+Discovered attack | खुलता हमला
+One piece steps aside and another behind it attacks. | एक मोहरा हटता है और उसके पीछे वाला दूसरा हमला करता है।
+Zwischenzug | बीच की चाल
+A surprise move in between, before the expected capture. | अपेक्षित मार से पहले बीच में आई चौंकाने वाली चाल।
+Any move makes things worse, but you must move. | हर चाल हालत बिगाड़ती है, पर चलना ज़रूरी है।
+Tempo | टेम्पो
+One turn. Win a tempo by making a threat while you develop. | एक बारी। मोहरे निकालते हुए ख़तरा बनाकर टेम्पो जीतें।
+Fianchetto | फ़ियानकेटो
+A bishop placed on b2, g2, b7 or g7, on the longest diagonal. | b2, g2, b7 या g7 पर, सबसे लंबे विकर्ण पर रखा ऊँट।
+Gambit | गैम्बिट
+A pawn offered in the opening for time and space. | समय और जगह के बदले शुरुआत में दिया गया प्यादा।
+The exchange | एक्सचेंज
+A rook for a bishop or knight. It is worth about two pawns. | ऊँट या घोड़े के बदले हाथी। इसकी क़ीमत लगभग दो प्यादे है।
+Open file | खुली फ़ाइल
+A file with no pawns on it. Rooks belong there. | बिना प्यादों की फ़ाइल। हाथी वहीं अच्छे हैं।
+Passed pawn | मुक्त प्यादा
+No enemy pawn can stop or take it on the way to the last row. | आख़िरी पंक्ति के रास्ते में इसे कोई विरोधी प्यादा न रोक सकता है, न मार सकता है।
+Isolated pawn | अकेला प्यादा
+No pawn of its own on the files next to it, so pieces must guard it. | बग़ल की फ़ाइलों पर अपना कोई प्यादा नहीं, इसलिए मोहरों को इसे बचाना पड़ता है।
+Doubled pawns | दोहरे प्यादे
+Two pawns of one colour on the same file. | एक ही फ़ाइल पर एक रंग के दो प्यादे।
+Outpost | चौकी
+A square for your knight that no enemy pawn can attack. | आपके घोड़े का वह ख़ाना जिस पर कोई विरोधी प्यादा हमला नहीं कर सकता।
+Battery | बैटरी
+Two pieces on one line, such as queen and rook. | एक ही रेखा पर दो मोहरे, जैसे वज़ीर और हाथी।
+Opposition | विरोध
+The kings face each other with one square between. Whoever must move gives way. | दोनों राजा एक ख़ाने की दूरी पर आमने-सामने होते हैं। जिसे चलना पड़े, वही रास्ता देता है।
+Perpetual check | लगातार शह
+Checks without end. The game becomes a draw. | अंतहीन शह। बाज़ी ड्रॉ हो जाती है।
+Fortress | क़िला
+A setup the stronger side cannot break into. | ऐसी जमावट जिसे मज़बूत पक्ष तोड़ नहीं सकता।
+Blitz and rapid | ब्लिट्ज़ और रैपिड
+Blitz gives each player under ten minutes, rapid ten minutes or more. | ब्लिट्ज़ में हर खिलाड़ी को दस मिनट से कम मिलते हैं, रैपिड में दस या ज़्यादा।
+The oldest trap | सबसे पुराना जाल
+A pinned knight can still move if it brings mate. Always ask what happens after your queen is taken. | बँधा हुआ घोड़ा भी चल सकता है अगर उससे मात होती हो। हमेशा पूछें कि वज़ीर मारे जाने के बाद क्या होगा।
+The opera game | ओपेरा वाली बाज़ी
+Every piece joins in before the attack starts. The side that develops faster decides where the fight takes place. | हमला शुरू होने से पहले हर मोहरा शामिल होता है। जो पक्ष तेज़ी से मोहरे निकालता है, वही तय करता है कि लड़ाई कहाँ होगी।
+Double check in seven moves | सात चालों में दोहरी शह
+A double check forces the king to move. That makes it strong enough to pay for with a queen. | दोहरी शह राजा को चलने पर मजबूर करती है। इसलिए वह इतनी मज़बूत है कि उसके लिए वज़ीर दिया जा सकता है।
+The king's long walk | राजा की लंबी सैर
+One queen sacrifice pulls the king across the whole board. Forcing moves leave no time for defence. | वज़ीर की एक क़ुर्बानी राजा को पूरे बोर्ड के पार खींच लाती है। मजबूर चालें बचाव का समय नहीं छोड़तीं।
+The immortal game | अमर बाज़ी
+White gives up both rooks and the queen, and mates with three small pieces. Pieces that work together beat pieces that only count. | सफ़ेद दोनों हाथी और वज़ीर दे देता है और तीन छोटे मोहरों से मात देता है। साथ काम करते मोहरे सिर्फ़ गिनती वाले मोहरों को हराते हैं।
+The evergreen game | सदाबहार बाज़ी
+A quiet rook move prepares everything. Sometimes the strongest attacking move does not threaten anything yet. | हाथी की एक शांत चाल सब तैयार कर देती है। कभी सबसे मज़बूत हमलावर चाल अभी कोई ख़तरा नहीं बनाती।
+Rubinstein's masterpiece | रूबिनस्टीन की उत्कृष्ट बाज़ी
+Black leaves rooks and queen hanging because every line leads to the king. Two bishops on open lines see the whole board. | काला हाथी और वज़ीर लटकते छोड़ता है क्योंकि हर राह राजा तक जाती है। खुली रेखाओं पर दो ऊँट पूरा बोर्ड देखते हैं।
+The game of the century | सदी की बाज़ी
+The queen is left to be taken, and rook, bishop and knight collect everything in return. Active pieces can be worth more than a queen. | वज़ीर मारे जाने के लिए छोड़ा जाता है, और हाथी, ऊँट व घोड़ा बदले में सब बटोर लेते हैं। सक्रिय मोहरे वज़ीर से ज़्यादा क़ीमती हो सकते हैं।
+New | नया
+Learning | सीख रहे हैं
+Needs work | अभ्यास चाहिए
+Solid | ठोस
+Games played | खेली गई बाज़ियाँ
+Puzzles solved | हल की गई पहेलियाँ
+Training rounds | प्रशिक्षण के दौर
+Opening lines | शुरुआती राहें
+Endings | अंतिम खेल
+Puzzles in a row | लगातार पहेलियाँ
+Bots beaten | हराए गए बॉट
+Day streak | दिनों का सिलसिला
+The rules | नियम
+Training and ratings | प्रशिक्षण और रेटिंग
+Using the app | ऐप का इस्तेमाल
+Play it | खेलकर देखें
+Safe | सुरक्षित
+Not safe | असुरक्षित
+Stop | रोकें
+Watch | देखें
+Guess the moves | चालें बूझें
+Show me | दिखाएँ
+Finish | पूरा करें
+No ad is available right now. | अभी कोई विज्ञापन नहीं है।
+puzzles solved | पहेलियाँ हल
+vs {bot} | बनाम {bot}
+you play White | आप सफ़ेद से खेलते हैं
+you play Black | आप काले से खेलते हैं
+Play one game against a bot near your level. | अपने स्तर के पास वाले बॉट से एक बाज़ी खेलें।
+See the moments that decided it. | वे पल देखें जिन्होंने फ़ैसला किया।
+Go back to your own mistakes and find the better move. | अपनी ग़लतियों पर लौटें और बेहतर चाल ढूँढें।
+Practise the one skill you need most. | जिस कौशल की सबसे ज़्यादा ज़रूरत है, उसका अभ्यास करें।
+
+[characters]
+tobi | टोबी | पिछले हफ़्ते नियम सीखे। वज़ीर चलाना पसंद है। / मैंने अभी सीखा कि घोड़ा कैसे चलता है!
+lena | लेना | तेज़ खेलती है और पीछे देखना भूल जाती है। / तेज़ बाज़ी? मैं ज़्यादा नहीं सोचती।
+marco | मार्को | हर बार चार चालों में मात चाहता है। / अपने f7 का ध्यान रखना, दोस्त।
+amara | अमारा | मोहरों का ध्यान रखती है, राजा का कम। / चलो, एक अच्छी बाज़ी हो जाए।
+kofi | कोफ़ी | मौक़ा मिलते ही अदला-बदली करता है। / जो भी असुरक्षित छोड़ोगे, ले लूँगा।
+sana | सना | ठोस शुरुआत, धैर्य वाला मध्य खेल। / कोई जल्दी नहीं। अपनी योजना दिखाओ।
+diego | डिएगो | पहले हमला, मोहरों की गिनती बाद में। / मैं यहाँ ड्रॉ के लिए नहीं आया।
+yuki | यूकी | शांत स्थितियाँ, तीखे अंतिम खेल। / शुभकामनाएँ।
+nadia | नादिया | कारो-कान दस चाल गहराई तक जानती है। / मैंने तुम्हारे लिए कुछ तैयार किया है।
+emeka | एमेका | क्लब चैंपियन। असुरक्षित मोहरों को सज़ा देता है। / हर असुरक्षित मोहरा एक तोहफ़ा है।
+freya | फ़्रेया | योजना पूरी होने से पहले पढ़ लेती है। / मैंने इस शुरुआत पर तीन किताबें पढ़ी हैं।
+ravi | रवि | ब्लिट्ज़ का माहिर, शुरुआतों का बड़ा भंडार। / संगीत चालू। चलो खेलें।
+hugo | ह्यूगो | चालीस साल के टूर्नामेंट के ज़ख़्म। / यह स्थिति मैंने तुम्हारे जन्म से पहले देखी है।
+zainab | ज़ैनब | मुस्कुराते हुए गणना करती है। / सबसे अच्छी योजना जीते।
+viktor | विक्टर | साठ चालों तक ज़रा-सी बढ़त निचोड़ता है। / अंतिम खेल तुम्हें अच्छा नहीं लगेगा।
+mei | मेई | वह शांत चाल ढूँढती है जिसकी किसी को उम्मीद नहीं। / मुझे कुछ नया दिखाओ।
+okoro | प्रो. ओकोरो | हार मनवाते हुए ग़लती भी समझाते हैं। / कक्षा शुरू होती है।
+stockfish | Stockfish 19 | ओपन-सोर्स इंजन जो हर इंसान को हरा देता है। / आकलन जारी।

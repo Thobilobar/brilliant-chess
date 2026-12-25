@@ -27,7 +27,7 @@ export function home(root) {
     <div class="head"><h2>${t("Recent games")}</h2>${store.games.length > 4 ? `<button data-a="all">${t("See all")}</button>` : ""}</div>
     ${store.games.length ? `<div class="list">${store.games.slice(0, 4).map(gameRow).join("")}</div>` : `<p class="soft" style="padding:0 2px">${t("Games you finish show up here, ready to review.")}</p>`}
   </div>`;
-  dailyPuzzle().then((d) => { const s = setup(d), el = root.querySelector("#dm"); if (el) { el.innerHTML = miniBoard(s.fen, s.side === "b"); if (!done) root.querySelector("#dt").textContent = t(s.side === "w" ? "White to move" : "Black to move"); } }).catch(() => {});
+  dailyPuzzle().then((d) => { const s = setup(d), el = root.querySelector("#dm"); if (el) { el.innerHTML = miniBoard(s.fen, s.side === "b"); if (!done) root.querySelector("#dt").textContent = t(s.side === "w" ? "White to move" : "Black to move"); } }).catch(() => { const e = root.querySelector("#dt"); if (e && !done) e.textContent = t("Connect once to download the puzzles."); });
   acts(root, { drill: () => go("drill"), bring: () => connectSheet(), extras: () => ads.extras(), fix: async (_, b) => { if (await ads.reward("streak", b.querySelector(".pill"))) { store.repairStreak(); tg.haptic("success"); refresh(); toast(t("Your streak is back")); } }, you: () => toTab("you"), stats: () => go("stats"), resume: () => go("game", { resume: true }), daily: () => go("puzzle", { mode: "daily" }), train: () => go("train"), play: () => toTab("bots"), bot: (v) => go("setup", { bot: v }), rated: () => go("puzzle", { mode: "rated" }), rush: () => toTab("puzzles"), all: () => toTab("games"), game: (v) => go("review", { id: v }) });
 }
 

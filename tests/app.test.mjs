@@ -74,10 +74,25 @@ test("tactics are recognised by name", () => {
   assert.ok(motifs("4k3/8/8/3q4/8/8/8/3RK3 w - - 0 1", ["d1d5"]).includes("hangingPiece")); assert.deepEqual(motifs("4k3/8/8/8/8/8/4P3/4K3 w - - 0 1", ["e2e4"]), []); assert.equal(ending("4k3/8/8/8/8/8/4P3/R3K3 w - - 0 1"), "rookEndgame");
 });
 test("every lesson, opening and ending is playable", () => {
-  for (const [k] of SKILLS) assert.ok(LESSONS[k], k); for (const o of OPENINGS) { const c = new Chess(); for (const s of o.moves.split(" ")) c.move(s); assert.equal(c.isCheck(), false); }
+  for (const [k] of SKILLS) assert.ok(LESSONS[k], k); for (const o of OPENINGS) { const c = new Chess(); void c; for (const [n, l] of o.lines) { const d = new Chess(); assert.ok(n); for (const s of l.split(" ")) d.move(s); assert.equal(d.isCheck(), false); } }
   for (const e of ENDINGS) { const c = new Chess(e.fen); assert.equal(c.turn(), "w"); assert.ok(c.moves().length); }
 });
 test("a player's profile stays small enough for Telegram's storage", async () => {
   const { cleanGame } = await import("../docs/js/store.js"); assert.equal(cleanGame({ id: "a", ts: 5, mode: "bot", bot: "kofi", color: "w", moves: "", result: "*", train: true }).train, true);
   const p = { skills: Object.fromEntries(SKILLS.map(([k]) => [k, [2400, 9999, 9, 999]])), days: Object.fromEntries(Array.from({ length: 80 }, (_, i) => ["2026-01-" + i, 2400])), beaten: Object.fromEntries(BOTS.map((b) => [b.id, 999])), crowns: Object.fromEntries(BOTS.map((b) => [b.id, 3])), rush: {}, daily: {} }; assert.ok(JSON.stringify(p).length < 3700, JSON.stringify(p).length);
+});
+test("famous games are legal and their guessing range fits", async () => {
+  const { CLASSICS } = await import("../docs/js/classics.js"); for (const g of CLASSICS) { const c = new Chess(), l = g.moves.split(" "); for (const m of l) c.move(m); assert.ok(g.from < (g.to || l.length) && (g.to || 0) <= l.length, g.id); assert.ok(c.isCheckmate() || g.id === "rotlewi", g.id); }
+});
+test("an unsupported Telegram language falls back to English", async () => {
+  const { match, LANGS } = await import("../docs/js/i18n.js"); assert.equal(Object.keys(LANGS).length, 13);
+  for (const [a, b] of [["de", "en"], ["kk", "en"], ["uz", "en"], ["be", "en"], ["", "en"], [undefined, "en"], ["pt-br", "pt"], ["PT-BR", "pt"], ["in", "id"], ["tl", "fil"], ["fil", "fil"], ["uk", "uk"], ["ur-PK", "ur"]]) assert.equal(match(a), b, String(a));
+});
+test("the daily log and the repetition list survive joining two devices", async () => {
+  const s = await import("../docs/js/store.js"); s.write("book", { "italian:0": [2, 100], ladder: [1, 50] }); assert.equal(s.mergeTravel("book", { "italian:0": [3, 90], "caro:1": [1, 60], "<b>": [1, 1], ladder: "x" }), true);
+  assert.deepEqual(s.read("book"), { "caro:1": [1, 60], "italian:0": [3, 100], ladder: [1, 50] }); assert.equal(s.mergeTravel("book", { ladder: [1, 50] }), false); assert.equal(s.mergeTravel("log", null), false);
+  const full = Object.fromEntries(Array.from({ length: 90 }, (_, i) => [`2026-${String(1 + ((i / 28) | 0)).padStart(2, "0")}-${String(1 + (i % 28)).padStart(2, "0")}`, [12, 120, 100, 14, 2400]])); assert.ok(JSON.stringify(full).length < 4096, "fits Telegram's storage: " + JSON.stringify(full).length);
+});
+test("every opening line and every course goal can be reached", async () => {
+  const { lines } = await import("../docs/js/log.js"), { STAGES } = await import("../docs/js/lessons.js"), n = lines().length; for (const x of STAGES) { assert.ok(x.lines <= n && x.ends <= ENDINGS.length && x.safe <= 10, x.name); assert.ok(BOTS.some((b) => b.rating >= x.beat), x.name); for (const k of x.skills) assert.ok(LESSONS[k], k); }
 });

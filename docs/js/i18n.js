@@ -1,8 +1,8 @@
 /* Languages. The English text is the key, so a missing translation falls back to readable English.
- * To add a language: add a column in tools/phrases-*.txt and tools/bots-lang.txt, then add its code to LANGS here and to ONE_OF.lang in store.js.
+ * To add a language: add tools/lang/<code>.txt (see tools/build-lang.mjs), then its code to LANGS here, to ONE_OF.lang in store.js and to boot.js.
  * SPDX-License-Identifier: GPL-3.0-or-later */
-export const LANGS = { en: "English", ru: "Русский", fa: "فارسی", ar: "العربية", es: "Español" };
-const RTL = new Set(["fa", "ar"]);
+export const LANGS = { en: "English", ru: "Русский", uk: "Українська", pt: "Português (Brasil)", es: "Español", id: "Bahasa Indonesia", hi: "हिन्दी", fil: "Filipino", tr: "Türkçe", ar: "العربية", fa: "فارسی", ur: "اردو", vi: "Tiếng Việt" };
+const RTL = new Set(["fa", "ar", "ur"]), SAME = { in: "id", tl: "fil" }; // older codes for the same languages
 /* English plurals and names of pieces as the object of a sentence. */
 const EN = {
   "obj.p": "a pawn", "obj.n": "the knight", "obj.b": "the bishop", "obj.r": "the rook", "obj.q": "the queen",
@@ -12,7 +12,7 @@ const EN = {
 };
 export let lang = "en"; let D = {}, rules = new Intl.PluralRules("en");
 export const rtl = () => RTL.has(lang);
-export const match = (code) => { const c = String(code || "").toLowerCase().split(/[-_]/)[0]; return LANGS[c] ? c : { uk: "ru", be: "ru", kk: "ru", ky: "ru", uz: "ru", tg: "ru", tk: "ru", az: "ru", hy: "ru", ps: "fa", ku: "fa", ca: "es", gl: "es", eu: "es" }[c] || "en"; };
+export const match = (code) => { const c = String(code || "").toLowerCase().split(/[-_]/)[0]; return LANGS[c] ? c : SAME[c] || "en"; }; // anything else: English
 export async function setLang(code) {
   if (!LANGS[code]) code = "en";
   try { D = code === "en" ? {} : (await import(`./lang/${code}.js`)).default; lang = code; } catch { D = {}; lang = "en"; }
@@ -24,9 +24,10 @@ export function t(key, p) {
   if (typeof s === "object") s = s[rules.select(p?.n ?? 0)] ?? s.other;
   return p ? s.replace(/\{(\w+)\}/g, (m, k) => (p[k] === undefined ? m : rtl() && !String(p[k]).startsWith("<") ? `\u2068${p[k]}\u2069` : String(p[k]))) : s;
 }
+export const comma = () => (rtl() ? "، " : ", ");
 export const botName = (b) => D.names?.[b.id] ?? b.name;
 export const botBio = (b) => D.bots?.[b.id]?.[0] ?? b.bio;
 export const botHi = (b) => D.bots?.[b.id]?.[1] ?? b.hi;
 /** Review sentences are stored as [key, values] and worded only when shown. */
 export const worded = ([k, p]) => t(k, p?.piece ? { ...p, piece: t("obj." + p.piece) } : p);
-export const date = (ts) => new Date(ts).toLocaleDateString(lang === "fa" || lang === "ar" ? lang + "-u-nu-latn" : lang, { day: "numeric", month: "short", year: "numeric" });
+export const date = (ts) => new Date(ts).toLocaleDateString(lang + "-u-nu-latn-ca-gregory", { day: "numeric", month: "short", year: "numeric" });

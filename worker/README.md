@@ -7,7 +7,7 @@ One free Cloudflare Worker, `brilliant-chess`, at `https://brilliant-chess.thobi
 | Picture sharing | Photo messages with buttons for chats, groups, channels and stories. Pictures are deleted after three days |
 | Weekly puzzle rush board | Players join by choice. Kept in the D1 database `brilliant-chess`; old weeks are cleared every Monday |
 | Daily puzzle numbers | "63% of players solved it first time", shown once 10 people have played that day |
-| The bot | Welcomes people who press Start, in five languages, and offers cards when someone types the bot's name in a chat |
+| The bot | Welcomes people who press Start, in 13 languages, answers /help, and offers cards when someone types the bot's name in a chat |
 | Ads | Off. See below |
 
 ## Switching it on

@@ -16,9 +16,9 @@ const validReview = (r, n) => r?.v === 2 && Array.isArray(r.moves) && r.moves.le
 /* Phones with cores to spare check both halves of a game at once. */
 let spare; const second = () => ((navigator.hardwareConcurrency || 1) >= 4 && (navigator.deviceMemory || 4) >= 3 ? (spare ||= new Engine()) : null);
 
-export function review(root, { id, fen, flip, watch, at, train }) {
-  const g = id ? store.games.find((x) => x.id === id) : { moves: "", startFen: fen, color: flip ? "b" : "w", white: { name: "White" }, black: { name: "Black" }, result: "*", ts: Date.now() };
-  if (!g) { setTimeout(() => back(true)); return; }
+export function review(root, { id, fen, flip, watch, at, train, classic }) {
+  const g = classic || (id ? store.games.find((x) => x.id === id) : { moves: "", startFen: fen, color: flip ? "b" : "w", white: { name: "White" }, black: { name: "Black" }, result: "*", ts: Date.now() });
+  const own = id || classic; if (!g) { setTimeout(() => back(true)); return; }
   const { fens, list } = replay(g.moves, g.startFen), abort = new AbortController(); let rv = null, dead = false, stage = "";
   let ply = 0, branch = null, board, live = null, retry = null, shown = false, tips = null, playing = 0, weak = null; const lines = [], known = new Map(), grades = new Map(); /* lines: the player's own side lines; known: engine answers by position */ const n = list.length, sans = list.map((m) => m.san);
   loadOpenings().catch(() => {});
@@ -62,7 +62,7 @@ export function review(root, { id, fen, flip, watch, at, train }) {
   /* 3. move by move */
   function walk(at = 0) {
     stage = "walk"; root.classList.add("play", "walk"); root.classList.toggle("tall", !!n && root.clientHeight - Math.min(root.clientWidth, 520) > 48 + 62 + 20 + 36 + 60 + 100 + 76);
-    root.innerHTML = `${bar(rv?.opening ? `<bdi>${esc(rv.opening.name)}</bdi>` : tr(id ? "Review" : "Analysis"), `<button class="ib" data-a="more" aria-label="${tr("More")}">${icon("more")}</button>`)}<div class="mid"><div class="coach"></div><div class="who" id="wt"></div><div class="evb"><i></i><b></b></div><div id="bd"></div><div class="who" id="wb"></div>${rv ? graph(rv, 36) : ""}<div class="strip" dir="ltr"></div>${n ? '<div class="deck"></div>' : ""}</div><div class="tools"></div>`;
+    root.innerHTML = `${bar(rv?.opening ? `<bdi>${esc(rv.opening.name)}</bdi>` : tr(classic ? "Famous games" : id ? "Review" : "Analysis"), `<button class="ib" data-a="more" aria-label="${tr("More")}">${icon("more")}</button>`)}<div class="mid"><div class="coach"></div><div class="who" id="wt"></div><div class="evb"><i></i><b></b></div><div id="bd"></div><div class="who" id="wb"></div>${rv ? graph(rv, 36) : ""}<div class="strip" dir="ltr"></div>${n ? '<div class="deck"></div>' : ""}</div><div class="tools"></div>`;
     board = new Board($("#bd", root), { flip: g.color === "b", can: (c) => c === here().split(" ")[1], onMove: tryMove }); show(at, false);
   }
   const bubble = (h, t, ln = "", ev = "", line = false) => { $(".coach", root).innerHTML = `${botFace("okoro")}<div class="say"><h3>${h}${ev ? `<span class="num" dir="ltr">${ev}</span>` : ""}</h3>${line ? `<bdi dir="ltr">${t}</bdi>` : t}${ln ? `<div class="ln">${line ? `<bdi dir="ltr">${ln}</bdi>` : ln}</div>` : ""}</div>`; };
@@ -70,7 +70,7 @@ export function review(root, { id, fen, flip, watch, at, train }) {
   const tools = (l) => { $(".tools", root).innerHTML = l.map(([a, i, t, hot, off]) => `<button data-a="${a}" class="${hot ? "hot" : ""}" ${off ? "disabled" : ""}>${icon(i)}${tr(t)}</button>`).join(""); };
   /* Who sits where: colour, name, what they have taken, and who is ahead. */
   function seats() {
-    const x = captured(here()), put = (el, c) => { const k = c === "w" ? "white" : "black", t = g.clk && !branch ? g.clk.slice(0, ply).filter((_, i) => list[i].color === c).at(-1) ?? (g.tc ? g.tc.base * 10 : null) : null, turn = here().split(" ")[1] === c; el.className = `who ${turn ? "turn" : ""}`; el.innerHTML = `${pieceImg("k", c)}<b class="cut"><bdi>${esc(id ? nameOf(c) : tr(c === "w" ? "White" : "Black"))}</bdi></b><span class="num soft">${g[k]?.rating || ""}</span><span class="caps">${x[c]}</span>${t != null ? `<span class="num tm">${clock(t * 100)}</span>` : ""}`; };
+    const x = captured(here()), put = (el, c) => { const k = c === "w" ? "white" : "black", t = g.clk && !branch ? g.clk.slice(0, ply).filter((_, i) => list[i].color === c).at(-1) ?? (g.tc ? g.tc.base * 10 : null) : null, turn = here().split(" ")[1] === c; el.className = `who ${turn ? "turn" : ""}`; el.innerHTML = `${pieceImg("k", c)}<b class="cut"><bdi>${esc(own ? nameOf(c) : tr(c === "w" ? "White" : "Black"))}</bdi></b><span class="num soft">${g[k]?.rating || ""}</span><span class="caps">${x[c]}</span>${t != null ? `<span class="num tm">${clock(t * 100)}</span>` : ""}`; };
     put($("#wt", root), board.flip ? "w" : "b"); put($("#wb", root), board.flip ? "b" : "w");
   }
   const flipIt = () => { board.setFlip(!board.flip); seats(); };
@@ -93,12 +93,12 @@ export function review(root, { id, fen, flip, watch, at, train }) {
    * Any move that is not the game's own opens a side line. It has its own strip under the board, every move in it is
    * judged like the game's moves, the bar follows, and it stays available until the review is closed. */
   const mineAt = (p) => { const l = lines.filter((x) => x.at === p).at(-1); return l ? `<button class="mine" data-a="reopen"><bdi dir="ltr">${icon("link")}${l.moves.slice(0, 4).map((m) => m.san).join(" ")}</bdi></button>` : ""; };
-  const varTools = () => tools([...(id ? [["ret", "close", "Back to game", 1]] : []), ["flipb", "flip", "Flip"], ["first", "first", "First", 0, !branch.cur], ["prev", "left", "Back", 0, !branch.cur && !id], ["next", "right", "Next", 0, branch.cur >= branch.line.moves.length]]);
+  const varTools = () => tools([...(own ? [["ret", "close", "Back to game", 1]] : []), ["flipb", "flip", "Flip"], ["first", "first", "First", 0, !branch.cur], ["prev", "left", "Back", 0, !branch.cur && !id], ["next", "right", "Next", 0, branch.cur >= branch.line.moves.length]]);
   function varStrip() {
-    const st = $(".strip", root), l = branch.line; st.className = "strip side"; st.innerHTML = `<em>${tr(id ? "Alternate line" : "Your moves")}</em>` + l.moves.map((m, i) => { const [, turn, , , , no] = m.before.split(" "), q = grades.get(m.after + m.lan)?.q; return `${turn === "w" ? `<span class="num">${no}.</span>` : i ? "" : `<span class="num">${no}…</span>`}<button data-a="vply" data-v="${i + 1}" class="${i + 1 === branch.cur ? "on" : ""}">${q ? badgeSVG(q) : ""}${m.san}</button>`; }).join(""); centerStrip(st);
+    const st = $(".strip", root), l = branch.line; st.className = "strip side"; st.innerHTML = `<em>${tr(own ? "Alternate line" : "Your moves")}</em>` + l.moves.map((m, i) => { const [, turn, , , , no] = m.before.split(" "), q = grades.get(m.after + m.lan)?.q; return `${turn === "w" ? `<span class="num">${no}.</span>` : i ? "" : `<span class="num">${no}…</span>`}<button data-a="vply" data-v="${i + 1}" class="${i + 1 === branch.cur ? "on" : ""}">${q ? badgeSVG(q) : ""}${m.san}</button>`; }).join(""); centerStrip(st);
   }
   function enter(line, cur, o = {}) {
-    stopPlay(); retry = null; branch = { line, cur, from: branch?.from ?? ply }; root.classList.toggle("alt", !!id); const m = line.moves[cur - 1]; if (m && o.sound !== false) moveSound(m, true);
+    stopPlay(); retry = null; branch = { line, cur, from: branch?.from ?? ply }; root.classList.toggle("alt", !!own); const m = line.moves[cur - 1]; if (m && o.sound !== false) moveSound(m, true);
     place(here(), m || list[line.at - 1], { dropped: o.dropped }); varStrip(); varTools(); liveEval(here(), m);
   }
   async function liveEval(f, m) {
@@ -133,7 +133,7 @@ export function review(root, { id, fen, flip, watch, at, train }) {
     if (cur < line.moves.length && cur) { const l = { at: line.at, moves: [...line.moves.slice(0, cur), m] }; lines.push(l); return enter(l, cur + 1, o); } // a side line of the side line starts its own
     line.moves = [...line.moves.slice(0, cur), m]; enter(line, cur + 1, o);
   }
-  const stepBack = () => { if (!branch) return ply && show(ply - 1, false); if (branch.cur > (id ? 1 : 0)) return enter(branch.line, branch.cur - 1, { sound: false }); if (id) show(branch.line.at, false); };
+  const stepBack = () => { if (!branch) return ply && show(ply - 1, false); if (branch.cur > (own ? 1 : 0)) return enter(branch.line, branch.cur - 1, { sound: false }); if (own) show(branch.line.at, false); };
   const stepOn = () => { if (!branch) return ply < n && show(ply + 1); if (branch.cur < branch.line.moves.length) enter(branch.line, branch.cur + 1); };
   /* Hands-free: the game plays itself, lingering on the moves that mattered. */
   function stopPlay() { clearTimeout(playing); playing = 0; }

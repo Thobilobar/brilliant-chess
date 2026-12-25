@@ -15,6 +15,8 @@ const done = (t) => new Promise((ok, no) => { t.oncomplete = ok; t.onabort = t.o
 const range = (p) => IDBKeyRange.bound(p, p + "\uffff");
 const store = (mode) => db.transaction("kv", mode, { durability: "relaxed" }).objectStore("kv");
 export const encrypted = () => !!key;
+let bad = ""; const trouble = (why) => { if (!bad) { bad = why; globalThis.dispatchEvent?.(new Event("storage-trouble")); } };
+export const troubled = () => bad;
 export const damagedCount = () => damaged;
 
 function openDB() {
@@ -62,10 +64,10 @@ export const idle = () => (queue.size ? (running ||= Promise.resolve().then(flus
 async function flush() {
   while (queue.size) {
     const batch = queue; queue = new Map();
-    if (!key) { for (const [n, v] of batch) try { v === undefined ? localStorage.removeItem(`${plain}${ns}:${n}`) : localStorage.setItem(`${plain}${ns}:${n}`, JSON.stringify(v)); } catch {} continue; }
+    if (!key) { for (const [n, v] of batch) try { v === undefined ? localStorage.removeItem(`${plain}${ns}:${n}`) : localStorage.setItem(`${plain}${ns}:${n}`, JSON.stringify(v)); } catch { trouble("no room"); } continue; }
     const rows = await Promise.all([...batch].map(async ([n, v]) => [path(n), v === undefined ? null : await seal(path(n), v)]));
     const write = async () => { const t = db.transaction("kv", "readwrite", { durability: "relaxed" }), s = t.objectStore("kv"); for (const [n, r] of rows) r ? s.put(r, ns + "/" + n) : s.delete(ns + "/" + n); await done(t); };
-    try { await write(); } catch { try { const t = db.transaction("kv", "readwrite"); t.objectStore("kv").delete(range(ns + "/r/")); await done(t); await write(); } catch {} } // out of space: reviews can be remade, saves cannot
+    try { await write(); } catch { try { const t = db.transaction("kv", "readwrite"); t.objectStore("kv").delete(range(ns + "/r/")); await done(t); await write(); } catch { trouble("no room"); } } // out of space: reviews can be remade, saves cannot
   }
 }
 export async function get(name) {
