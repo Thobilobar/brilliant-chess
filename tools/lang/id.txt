@@ -180,7 +180,6 @@ Nothing to practise right now | Belum ada yang perlu dilatih
 Missed ones come back tomorrow, solved ones a little later, until they stick. | Yang terlewat kembali besok, yang terpecahkan sedikit nanti, sampai melekat.
 Review a game and its mistakes come here to practise. | Ulas sebuah permainan dan kesalahannya muncul di sini untuk dilatih.
 Keep going | Lanjutkan
-Practise what you missed | Latih yang terlewat
 Done | Selesai
 Game review | Ulasan permainan
 Move this piece | Gerakkan buah ini
@@ -301,9 +300,7 @@ Continue | Lanjutkan
 You missed a day | Kamu melewatkan sehari
 Keep your streak of {d} | Pertahankan rentetan {d}
 Restore | Pulihkan
-Solved. A new one arrives tomorrow. | Terpecahkan. Yang baru datang besok.
 Same puzzle for everyone today. | Puzzle yang sama untuk semua hari ini.
-Solved | Terpecahkan
 Training | Latihan
 Finding your level | Mencari tingkatmu
 Round {n} | Ronde {n}
@@ -441,7 +438,6 @@ Find the better move in your own positions. | Temukan langkah yang lebih baik di
 Practise: {x} | Latih: {x}
 Learn an opening | Pelajari pembukaan
 Play out an ending | Mainkan babak akhir
-Five puzzles on what this round needs most. | Lima puzzle tentang yang paling dibutuhkan ronde ini.
 Round {n} done | Ronde {n} selesai
 Mistakes fixed | Kesalahan diperbaiki
 Still finding your level: game {a} of about {b}. | Masih mencari tingkatmu: permainan {a} dari sekitar {b}.
@@ -522,8 +518,6 @@ Checking… | Memeriksa…
 Full screen | Layar penuh
 Hides your phone's own buttons while you play | Menyembunyikan tombol ponsel selama bermain
 More room for the board | Lebih banyak ruang untuk papan
-Use the space under the buttons | Pakai ruang di bawah tombol
-Moves the menus down to the edge. Switch it off if your phone's buttons cover them. | Menurunkan menu sampai ke tepi. Matikan jika tertutup tombol ponselmu.
 Add to home screen | Tambahkan ke layar utama
 Online accounts | Akun online
 Chess.com and Lichess, to review your games | Chess.com dan Lichess, untuk mengulas permainanmu
@@ -1052,6 +1046,40 @@ Play one game against a bot near your level. | Mainkan satu permainan melawan bo
 See the moments that decided it. | Lihat momen yang menentukannya.
 Go back to your own mistakes and find the better move. | Kembali ke kesalahanmu dan temukan langkah yang lebih baik.
 Practise the one skill you need most. | Latih satu kemampuan yang paling kamu butuhkan.
+Open the game with one tap, like any other app. | Buka game dengan satu ketukan, seperti aplikasi lain.
+Add | Tambah
+Review your last game | Tinjau partai terakhirmu
+Connect | Hubungkan
+Added | Ditambahkan
+You will find the game on your home screen. | Game ini ada di layar utamamu.
+Waiting for your phone… | Menunggu ponselmu…
+Is it there? | Sudah muncul?
+Your phone did not say whether it worked. | Ponselmu tidak memberi tahu apakah berhasil.
+Yes, it is there | Ya, sudah muncul
+Skip this step | Lewati langkah ini
+Continue the review | Lanjutkan tinjauan
+Go through the game | Telusuri partainya
+Skip to your mistakes | Langsung ke kesalahanmu
+Skip to the puzzles | Langsung ke puzzle
+Look at the game again | Lihat partainya lagi
+Better was {m} | Lebih baik {m}
+Remember this one. You will be asked for it. | Ingat langkah ini. Nanti kamu harus menemukannya.
+Now find them yourself | Sekarang temukan sendiri
+Nothing big to fix | Tidak ada kesalahan besar
+The same positions again. This time you make the better move. | Posisi yang sama sekali lagi. Kali ini kamu yang membuat langkah lebih baik.
+Stay on this game | Tetap di partai ini
+That was the game | Itulah partainya
+Moves to put right while they are fresh: {n} | Langkah untuk diperbaiki selagi masih segar: {n}
+Speed when it plays by itself | Kecepatan saat berjalan sendiri
+Slow | Lambat
+Normal | Normal
+Fast | Cepat
+Puzzles on what this round needs most: {n} | Puzzle untuk hal yang paling dibutuhkan ronde ini: {n}
+One more thing | Satu lagi
+Skip it | Lewati
+Lead me through training | Pandu latihanku
+Each step opens the next one by itself. Touch the screen to stay. | Setiap langkah membuka langkah berikutnya. Sentuh layar untuk tetap di sini.
+Pause | Jeda
 
 [characters]
 tobi | Tobi | Baru belajar aturan minggu lalu. Suka menggerakkan menteri. / Aku baru tahu cara kuda melangkah!

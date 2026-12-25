@@ -55,6 +55,7 @@ function attach() {
   theme = app.themeParams || theme; themeSubs.forEach((f) => f());
   setBack(backHandler); guardClose(closing);
   startFullscreen();
+  attempt(() => app.onEvent("homeScreenAdded", () => { shortcut = "added"; dispatchEvent(new Event("home-added")); })); checkHome().then(() => dispatchEvent(new Event("home-checked")));
   sync();
 }
 export function paint(color, bottom) { // colour Telegram's own header and bars to match the app
@@ -82,12 +83,22 @@ export function hideButtons(wait = 350) {
   if (!canHideButtons() || !isFull()) return; clearTimeout(hidTimer);
   hidTimer = setTimeout(() => { if (typing() || document.hidden) return; hidAt = Date.now(); attempt(() => window.Telegram.WebView.postEvent("web_app_setup_main_button", false, { is_visible: false })); }, Math.max(wait, 1600 - (Date.now() - hidAt)));
 }
-const edge = () => { document.documentElement.dataset.edge = store.settings.edge && canHideButtons() && isFull() ? "on" : "off"; };
+/* The strip under the phone's buttons is never used for anything, whether the buttons show or not: they can come back at any
+ * moment, for example after minimising. Telegram sometimes reports that strip as zero (while a keyboard is open, or just
+ * after returning), so the largest value seen on this phone counts; before there is one, the height of three buttons. */
+const inset = () => Math.min(96, Math.max(0, Math.round((app?.safeAreaInset?.bottom || 0) + (app?.contentSafeAreaInset?.bottom || 0))));
+function edge() {
+  if (!android) return; const now = inset(), full = isFull(); let known = +store.read("strip", 0) || 0; if (full && now > known) store.write("strip", (known = now));
+  document.documentElement.style.setProperty("--keep", full ? (known || 48) + "px" : "0px");
+}
+/* After coming back, sizes are asked for again instead of trusting the old ones. */
+const measure = () => { for (const k of ["web_app_request_safe_area", "web_app_request_content_safe_area", "web_app_request_viewport"]) attempt(() => window.Telegram.WebView.postEvent(k)); edge(); };
 export function fullscreen(on) { if (canFullscreen()) attempt(() => (on ? !isFull() && app.requestFullscreen() : app.exitFullscreen())); edge(); }
 function startFullscreen() {
   attempt(() => app.onEvent("fullscreenFailed", (e) => { if (e?.error === "UNSUPPORTED") refused = true; }));
-  attempt(() => app.onEvent("fullscreenChanged", () => { edge(); if (isFull()) { attempt(() => app.lockOrientation()); hideButtons(600); } }));
-  const again = () => { if (store.settings.fullscreen && !isFull()) fullscreen(true); hideButtons(500); };
+  attempt(() => app.onEvent("fullscreenChanged", () => { edge(); if (isFull()) { attempt(() => app.lockOrientation()); hideButtons(600); } setTimeout(measure, 300); }));
+  for (const k of ["safeAreaChanged", "contentSafeAreaChanged", "viewportChanged"]) attempt(() => app.onEvent(k, edge));
+  const again = () => { if (store.settings.fullscreen && !isFull()) fullscreen(true); hideButtons(500); measure(); setTimeout(measure, 900); };
   attempt(() => app.onEvent("activated", again)); document.addEventListener("visibilitychange", () => !document.hidden && again());
   addEventListener("pointerup", () => hideButtons(), { passive: true, capture: true }); addEventListener("focusout", () => hideButtons(700));
   if (store.settings.fullscreen) fullscreen(true); edge();
@@ -124,6 +135,8 @@ export function homeScreen() { // resolves to "missed" when a shortcut can be of
   return new Promise((ok) => { if (!since("8.0")) return ok("unsupported"); attempt(() => app.checkHomeScreenStatus(ok)); setTimeout(() => ok("unknown"), 1500); });
 }
 export const addToHome = () => attempt(() => app.addToHomeScreen());
+export let shortcut = ""; // the last known answer: added, missed, unknown or unsupported
+export const checkHome = () => homeScreen().then((x) => (shortcut = shortcut === "added" ? shortcut : x));
 
 /* ---------- CloudStorage: profile + latest 40 games follow the player to any device ---------- */
 let cloudState = "off"; // off | ok | error

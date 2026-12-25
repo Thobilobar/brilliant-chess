@@ -1,5 +1,5 @@
 /* The training page and its exercises: openings to learn, endings to play out. SPDX-License-Identifier: GPL-3.0-or-later */
-import { Chess } from "../../vendor/chess.js"; import { acts, $, icon, pic, bar, esc, botFace, pieceImg, sheet, closeSheet, confirmSheet, toast, sheetOpen } from "../ui.js"; import * as store from "../store.js"; import * as tg from "../tg.js"; import { t as tr, botName } from "../i18n.js"; import { back, go, into, refresh, current } from "../nav.js";
+import { Chess } from "../../vendor/chess.js"; import { acts, $, icon, pic, bar, esc, botFace, pieceImg, sheet, closeSheet, confirmSheet, toast, sheetOpen, lead } from "../ui.js"; import * as store from "../store.js"; import * as tg from "../tg.js"; import { t as tr, botName } from "../i18n.js"; import { back, go, into, refresh, current } from "../nav.js";
 import * as T from "../train.js"; import * as R from "../rating.js"; import * as S from "../skills.js"; import * as scan from "../scan.js"; import { themeName, themeCounts, nextPuzzle, setup } from "../puzzles.js"; import { LESSONS, OPENINGS, ENDINGS } from "../lessons.js"; import { botById } from "../bots.js"; import { Board } from "../board.js"; import { engine, winPct } from "../engine.js"; import { split } from "../review.js"; import { play, moveSound } from "../sound.js"; import { miniBoard } from "../board.js"; import { newGame } from "./game.js"; import { connected } from "../imports.js"; import * as log from "../log.js"; import * as C from "../course.js"; import { PATTERNS, IDEAS, STAGES, GUIDE, MARKS, WORDS } from "../lessons.js"; import { CLASSICS } from "../classics.js"; import { line as chart } from "./stats.js"; import { date, comma } from "../i18n.js"; import { seg } from "../ui.js"; import { QUALITY, badgeSVG } from "../art.js"; import { due as mistakes } from "../drills.js"; import * as ads from "../ads.js";
 const NAMES = { play: "Play", review: "Review", fix: "Fix", work: "Practise" }, ICONS = { play: "play", review: "review", fix: "undo", work: "target" };
 export const ratingText = () => "\u200e" + store.profile.bot + (R.shaky(store.profile) ? "?\u200e" : "");
@@ -8,10 +8,10 @@ const item = (w) => (w.kind === "opening" ? OPENINGS : ENDINGS).find((x) => x.id
 export function headline() {
   const s = T.now(), p = store.profile, b = s.resume ? botById(s.bot) : T.foe();
   if (s.step === "play") return { s, go: tr(s.resume ? "Continue your game" : T.finding() ? "Play placement game {n}" : "Play the next game", { n: Math.min(R.MOST, p.pg + 1) }), why: s.resume ? tr("Your game with {bot}", { bot: botName(b) }) : T.finding() ? tr("A few games against different bots show your real level.") : tr("{bot}, {r}. A good match for you now.", { bot: botName(b), r: b.rating }), bot: b };
-  if (s.step === "review") return { s, go: tr("See what the game taught you"), why: tr("The Professor goes through your last game.") };
+  if (s.step === "review") return { s, go: tr(s.ready ? "Continue the review" : "See what the game taught you"), why: tr("The Professor goes through your last game.") };
   if (s.step === "fix") return { s, go: tr("Fix your mistakes"), why: tr("Find the better move in your own positions.") };
-  const w = s.work || T.plan(); if (w.kind === "safe") return { s, go: tr("Safe or not?"), why: tr("Ten moves. Which ones can be played, which ones lose something?") }; if (w.kind === "checkup") return { s, go: tr("Check-up"), why: tr("Twelve puzzles from all areas, to see what has improved.") };
-  return { s, go: w.kind === "puzzles" ? tr("Practise: {x}", { x: tr(themeName(w.id)) }) : w.kind === "opening" ? tr("Learn an opening") : tr("Play out an ending"), why: w.kind === "puzzles" ? tr("Five puzzles on what this round needs most.") : w.kind === "opening" ? item(w).name : tr(item(w).name) };
+  const w = s.work || T.plan().work; if (w.kind === "safe") return { s, go: tr("Safe or not?"), why: tr("Ten moves. Which ones can be played, which ones lose something?") }; if (w.kind === "checkup") return { s, go: tr("Check-up"), why: tr("Twelve puzzles from all areas, to see what has improved.") };
+  return { s, go: w.kind === "puzzles" ? tr("Practise: {x}", { x: tr(themeName(w.id)) }) : w.kind === "opening" ? tr("Learn an opening") : tr("Play out an ending"), why: w.kind === "puzzles" ? tr("Puzzles on what this round needs most: {n}", { n: Math.max(1, (w.mix?.length || T.GOAL) - (w.past?.length || 0)) }) : w.kind === "opening" ? item(w).name : tr(item(w).name) };
 }
 /** Opens whatever comes next in the round, in place of the finished screen. */
 export async function run() {
@@ -23,14 +23,25 @@ export async function run() {
   }
   if (s.step === "review") return into("train", "review", { id: s.gid, train: true });
   if (s.step === "fix") return into("train", "drill", { gid: s.gid, train: true });
-  const w = s.work || T.plan(); into("train", w.kind === "puzzles" ? "puzzle" : w.kind, w.kind === "puzzles" ? { mode: "train", theme: w.id, train: true } : { id: w.id, line: w.line, train: true });
+  const w = s.work || T.plan().work; into("train", w.kind === "puzzles" ? "puzzle" : w.kind, w.kind === "puzzles" ? { mode: "train", theme: w.id, mix: w.mix, train: true } : { id: w.id, line: w.line, train: true });
 }
 /** Called when the round's last exercise ends. */
-export function finishRound() { const r = T.complete(); into("train", null); if (r) cheer(r); }
+export function finishRound() {
+  if (T.more()) { into("train", null); const h = headline(); return bridge(tr("One more thing"), `<b>${h.go}</b><br>${esc(h.why)}`, h.go, () => run(), tr("Skip it"), () => finishRound()); }
+  const r = T.complete(); into("train", null); if (r) cheer(r);
+}
+/** Between two steps: where the round stands and what comes next. It moves on by itself unless the player touches it. */
+export function bridge(title, text, label, onGo, other, onOther) {
+  const at = T.STEPS.indexOf(T.state().step); let went = false; tg.haptic("success");
+  const s = sheet(`<ol class="steps moving">${T.STEPS.map((k, i) => `<li class="${i < at ? "done" : i === at ? "on" : ""}"><span>${icon(i < at ? "check" : ICONS[k])}</span>${tr(NAMES[k])}</li>`).join("")}</ol><h1>${title}</h1><p class="soft">${text}</p><button class="btn gold big" data-a="next">${label}</button><button class="btn plain" data-a="other">${other}</button>`,
+    { next: () => { went = true; closeSheet(); onGo(); }, other: () => { went = true; closeSheet(); onOther?.(); } }, { cls: "over", still: true, onClose: () => void went });
+  lead($("[data-a=next]", s.el), 5);
+}
 function cheer(r) {
   const p = store.profile, w = r.work, gain = w?.kind === "puzzles" ? r.now - w.was : 0; tg.haptic("success"); play("win");
-  sheet(`${pic("train", "big")}<h1>${tr("Round {n} done", { n: r.round })}</h1><div class="facts num"><div><small>${tr("Rating")}</small><b>${ratingText()} <span class="delta ${r.change >= 0 ? "up" : "dn"}">${r.change >= 0 ? "+" + r.change : "−" + -r.change}</span></b></div>${w?.kind === "puzzles" ? `<div><small>${tr(themeName(w.id))}</small><b>${r.now} <span class="delta ${gain >= 0 ? "up" : "dn"}">${gain >= 0 ? "+" + gain : "−" + -gain}</span></b></div>` : ""}<div><small>${tr("Mistakes fixed")}</small><b>${r.errors}</b></div></div>
+  const box = sheet(`${pic("train", "big")}<h1>${tr("Round {n} done", { n: r.round })}</h1><div class="facts num"><div><small>${tr("Rating")}</small><b>${ratingText()} <span class="delta ${r.change >= 0 ? "up" : "dn"}">${r.change >= 0 ? "+" + r.change : "−" + -r.change}</span></b></div>${w?.kind === "puzzles" ? `<div><small>${tr(themeName(w.id))}</small><b>${r.now} <span class="delta ${gain >= 0 ? "up" : "dn"}">${gain >= 0 ? "+" + gain : "−" + -gain}</span></b></div>` : ""}<div><small>${tr("Mistakes fixed")}</small><b>${r.errors}</b></div></div>
     <p class="soft">${T.finding() ? tr("Still finding your level: game {a} of about {b}.", { a: p.pg, b: Math.max(R.NEED, p.pg + 1) }) : tr("Play, look, fix, practise. Every round makes the next game easier.")}</p><button class="btn gold big" data-a="next">${tr("Next game")}</button><button class="btn plain" data-a="close">${tr("Done for now")}</button>`, { next: () => { closeSheet(); run(); } }, { cls: "over", still: true });
+  if (!store.read("traintc", "") && !store.current()) lead($("[data-a=next]", box.el), 9); // a game on the clock never starts unasked
 }
 /** One skill: what it is, how the player is doing, and a way to practise it. */
 export async function lesson(k, onGo) {
@@ -139,7 +150,7 @@ export function opening(root, { id, line: at = 0, train: inRound }) {
   function hint() { if (locked) return; const m = new Chess(c.fen()).move(line[i]); if (hinted++) board.setArrows([{ from: m.from, to: m.to, color: "#4a86e0" }]); else board.setMarks([[m.from, "hint"]]); slips ||= 1; }
   function end() {
     locked = true; board.setMoves([]); play("right"); tg.haptic("success"); if (!round) { ask(tr("Good. Once more without arrows"), tr(o.idea), "ok", face()); return tools([["memory", "right", "From memory", 1]]); }
-    const clean = !slips; log.know(key, clean); log.add("exercise"); ask(clean ? tr("You know this line") : tr("Nearly there"), clean ? tr("It comes back for repetition, so it stays with you.") : tr("Try again soon, until no slip is left."), clean ? "ok" : "", face()); tools([["again2", "undo", "Again"], ["bot", "play", "Play it"], ["out", "right", inRound ? "Finish round" : "Done", 1]]);
+    const clean = !slips; log.know(key, clean); log.add("exercise"); ask(clean ? tr("You know this line") : tr("Nearly there"), clean ? tr("It comes back for repetition, so it stays with you.") : tr("Try again soon, until no slip is left."), clean ? "ok" : "", face()); tools([["again2", "undo", "Again"], ["bot", "play", "Play it"], ["out", "right", inRound ? "Finish round" : "Done", 1]]); if (inRound) lead($("[data-a=out]", root), 5);
   }
   start(); acts(root, { back: () => back(), hint, again: () => start(), again2: () => { round = 1; start(); }, memory: () => { round = 1; start(); }, bot: () => { const b = T.foe(), run = () => go("game", { game: { ...newGame(b, { color: o.side, tc: "", assist: "0" }), moves: new Chess().moves().length ? movesOf(line) : "" } }); if (store.current()) confirmSheet(tr("Replace your current game?"), tr("You have an unfinished game. Starting a new one discards it."), tr("Start new game"), run); else run(); }, out: () => (inRound ? finishRound() : back(true)) });
   return { destroy() { dead = true; seq++; } };
@@ -161,7 +172,7 @@ export function ending(root, { id, train: inRound }) {
     const w = 100 - winPct(e.lines[0]), lost = o.pure && c.fen().split(" ")[0].replace(/[^QRBN]/g, "").length < o.fen.split(" ")[0].replace(/[^QRBN]/g, "").length; if (o.goal === "win" ? (o.pure ? lost : w < 58) : w < 12) { return finish(false, o.goal === "win" ? "The win has slipped away with that move." : "Now the pawn gets through."); }
     await new Promise((ok) => setTimeout(ok, 380)); if (dead || my !== seq) return; const r = c.move(split(e.best)); moveSound(r, false); place(c, r); if (await judge(r)) return; ready();
   }
-  function finish(ok, text) { over = true; locked = true; board.setMoves([]); play(ok ? "win" : "wrong"); tg.haptic(ok ? "success" : "error"); log.know(o.id, ok && !helped); if (ok) log.add("exercise"); if (o.k) { S.solved({ rating: 900 + o.from / 2, themes: [o.k] }, ok && !helped); store.saveProfile(); } ask(ok ? tr("Well done") : tr("Not yet"), text ? tr(text) : tr(ok ? "Checkmate. Nothing beats that." : o.tip), ok ? "ok" : "no", face); tools(ok ? [["again", "undo", "Again"], ["out", "right", inRound ? "Finish round" : "Done", 1]] : [["again", "undo", "Try again", 1], ["out", "right", inRound ? "Finish round" : "Done"]]); return true; }
+  function finish(ok, text) { over = true; locked = true; board.setMoves([]); play(ok ? "win" : "wrong"); tg.haptic(ok ? "success" : "error"); log.know(o.id, ok && !helped); if (ok) log.add("exercise"); if (o.k) { S.solved({ rating: 900 + o.from / 2, themes: [o.k] }, ok && !helped); store.saveProfile(); } ask(ok ? tr("Well done") : tr("Not yet"), text ? tr(text) : tr(ok ? "Checkmate. Nothing beats that." : o.tip), ok ? "ok" : "no", face); tools(ok ? [["again", "undo", "Again"], ["out", "right", inRound ? "Finish round" : "Done", 1]] : [["again", "undo", "Try again", 1], ["out", "right", inRound ? "Finish round" : "Done"]]); if (ok && inRound) lead($("[data-a=out]", root), 5); return true; }
   async function hint() { if (locked || over) return; const my = seq, f = c.fen(); helped = true; if (hinted && hinted !== 1) return board.setArrows([{ from: hinted.slice(0, 2), to: hinted.slice(2, 4), color: "#4a86e0" }]); hinted = 1; try { const e = await engine.go({ fen: f, nodes: 150000 }); if (dead || my !== seq || c.fen() !== f || !e) return; hinted = e.best; board.setMarks([[e.best.slice(0, 2), "hint"]]); } catch { hinted = 0; } }
   start(); acts(root, { back: () => back(), hint, again: () => start(), out: () => (inRound ? finishRound() : back(true)) });
   return { destroy() { dead = true; seq++; } };

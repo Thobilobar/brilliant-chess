@@ -180,7 +180,6 @@ Nothing to practise right now | لا شيء للتدرّب عليه الآن
 Missed ones come back tomorrow, solved ones a little later, until they stick. | ما فاتك يعود غدًا، وما حللته يعود لاحقًا حتى يثبت.
 Review a game and its mistakes come here to practise. | راجع مباراة لتأتي أخطاؤها هنا للتدرّب.
 Keep going | واصل
-Practise what you missed | تدرّب على ما فاتك
 Done | تم
 Game review | مراجعة المباراة
 Move this piece | حرّك هذه القطعة
@@ -301,9 +300,7 @@ Continue | متابعة
 You missed a day | فاتك يوم
 Keep your streak of {d} | حافظ على سلسلتك: {d}
 Restore | استعادة
-Solved. A new one arrives tomorrow. | تم الحل. لغز جديد غدًا.
 Same puzzle for everyone today. | اللغز نفسه للجميع اليوم.
-Solved | تم الحل
 Training | التدريب
 Finding your level | نحدد مستواك
 Round {n} | الجولة {n}
@@ -441,7 +438,6 @@ Find the better move in your own positions. | جد النقلة الأفضل ف�
 Practise: {x} | تدرّب: {x}
 Learn an opening | تعلّم افتتاحًا
 Play out an ending | العب نهاية
-Five puzzles on what this round needs most. | خمسة ألغاز على أهم ما تحتاجه هذه الجولة.
 Round {n} done | انتهت الجولة {n}
 Mistakes fixed | أخطاء صُحّحت
 Still finding your level: game {a} of about {b}. | ما زلنا نحدد مستواك: المباراة {a} من نحو {b}.
@@ -522,8 +518,6 @@ Checking… | جارٍ التحقق…
 Full screen | ملء الشاشة
 Hides your phone's own buttons while you play | يخفي أزرار هاتفك أثناء اللعب
 More room for the board | مساحة أكبر للرقعة
-Use the space under the buttons | استخدم المساحة تحت الأزرار
-Moves the menus down to the edge. Switch it off if your phone's buttons cover them. | يُنزل القوائم إلى الحافة. أوقفه إن غطّتها أزرار هاتفك.
 Add to home screen | إضافة إلى الشاشة الرئيسية
 Online accounts | الحسابات على الإنترنت
 Chess.com and Lichess, to review your games | Chess.com وLichess لمراجعة مبارياتك
@@ -1052,6 +1046,40 @@ Play one game against a bot near your level. | العب مباراة ضد روب
 See the moments that decided it. | شاهد اللحظات التي حسمتها.
 Go back to your own mistakes and find the better move. | عد إلى أخطائك وجد النقلة الأفضل.
 Practise the one skill you need most. | تدرّب على المهارة التي تحتاجها أكثر.
+Open the game with one tap, like any other app. | افتح اللعبة بلمسة واحدة مثل أي تطبيق آخر.
+Add | إضافة
+Review your last game | راجع مباراتك الأخيرة
+Connect | ربط
+Added | تمت الإضافة
+You will find the game on your home screen. | ستجد اللعبة على شاشتك الرئيسية.
+Waiting for your phone… | في انتظار هاتفك…
+Is it there? | هل ظهرت؟
+Your phone did not say whether it worked. | لم يخبرنا هاتفك هل نجح الأمر.
+Yes, it is there | نعم، ظهرت
+Skip this step | تخطي هذه الخطوة
+Continue the review | متابعة المراجعة
+Go through the game | استعراض المباراة
+Skip to your mistakes | الانتقال إلى أخطائك
+Skip to the puzzles | الانتقال إلى الألغاز
+Look at the game again | شاهد المباراة مرة أخرى
+Better was {m} | الأفضل كان {m}
+Remember this one. You will be asked for it. | تذكر هذه النقلة. سيُطلب منك إيجادها.
+Now find them yourself | والآن جدها بنفسك
+Nothing big to fix | لا شيء كبير لإصلاحه
+The same positions again. This time you make the better move. | الأوضاع نفسها مرة أخرى. هذه المرة تلعب أنت النقلة الأفضل.
+Stay on this game | البقاء في هذه المباراة
+That was the game | كانت هذه المباراة
+Moves to put right while they are fresh: {n} | نقلات لتصحيحها وهي حاضرة في ذهنك: {n}
+Speed when it plays by itself | سرعة العرض التلقائي
+Slow | بطيئة
+Normal | عادية
+Fast | سريعة
+Puzzles on what this round needs most: {n} | ألغاز على أكثر ما تحتاجه هذه الجولة: {n}
+One more thing | شيء أخير
+Skip it | تخطي
+Lead me through training | أرشدني خلال التدريب
+Each step opens the next one by itself. Touch the screen to stay. | كل خطوة تفتح التالية تلقائيًا. المس الشاشة للبقاء.
+Pause | إيقاف مؤقت
 
 [characters]
 tobi | توبي | تعلّم القواعد الأسبوع الماضي. يحب تحريك الوزير. / تعلمت للتو كيف يتحرك الحصان!

@@ -21,8 +21,11 @@ export async function nextPuzzle(rating, { theme, avoid = new Set(), spread = 60
   let pool;
   if (theme) pool = (await all()).filter((p) => p.themes.includes(theme));
   else { const { bands } = await meta(), want = new Set(bands.map((b, i) => (rating + 150 >= b && rating - 150 < (bands[i + 1] || 9999) ? i : -1)).filter((i) => i >= 0)); pool = (await Promise.all([...want].map(pack))).flat(); }
-  for (const fresh of [true, false]) for (let s = spread; s <= 3200; s *= 2) { const c = pool.filter((p) => Math.abs(p.rating - rating) <= s && !avoid.has(p.id) && (!fresh || !seen.has(p.id))); if (c.length > (s < 400 ? 4 : 0)) return c[(Math.random() * c.length) | 0]; }
-  return pool[(Math.random() * pool.length) | 0];
+  const near = (s, ok) => pool.filter((p) => Math.abs(p.rating - rating) <= s && !avoid.has(p.id) && ok(p)), any = (l) => l[(Math.random() * l.length) | 0], fresh = (p) => !seen.has(p.id);
+  for (let s = spread; s <= 500; s *= 2) { const c = near(s, fresh); if (c.length > (s < 400 ? 4 : 0)) return any(c); }
+  const when = new Map([...seen].map((id, i) => [id, i])), old = near(500, (p) => when.has(p.id) && when.get(p.id) < seen.size - 80).sort((a, b) => when.get(a.id) - when.get(b.id)).slice(0, 8); if (old.length) return any(old); // solved long ago
+  for (const ok of [fresh, () => true]) for (let s = 1000; s <= 4000; s *= 2) { const c = near(s, ok); if (c.length) return any(c); }
+  if (pool.length) return any(pool); if (theme) return nextPuzzle(rating, { avoid, spread }); throw Error("empty");
 }
 export const puzzleById = async (id) => (/^[\w-]{4,8}$/.test(id) ? (await all()).find((p) => p.id === id) : null);
 /** Same puzzle for everyone on the same calendar day, no server needed. */

@@ -8,6 +8,20 @@ export const $ = (s, r = document) => r.querySelector(s);
 /** One click listener per screen; buttons carry data-a="name" and optional data-v. */
 export function acts(root, map) { root.addEventListener("click", (e) => { const b = e.target.closest("[data-a]"); if (!b || b.disabled || !root.contains(b)) return; const f = map[b.dataset.a]; if (f) { f(b.dataset.v, b, e); } }); }
 export function toast(t) { $(".toast")?.remove(); const d = document.createElement("div"); d.className = "toast"; d.setAttribute("role", "status"); d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 2300); }
+/** Leads on by itself: the button fills up and then presses itself. Any touch elsewhere leaves it as a plain button, and
+ * time stands still while the app is in the background. The player can switch this off in the settings. */
+let leading = null;
+export function lead(b, secs, run) {
+  leading?.(); if (!b || !settings.guide) return; let left = secs * 1000, at = performance.now(); b.classList.add("lead"); b.style.setProperty("--t", secs + "s");
+  const stop = () => { clearInterval(timer); removeEventListener("pointerdown", touch, true); removeEventListener("keydown", touch, true); b.classList.remove("lead", "held"); if (leading === stop) leading = null; };
+  const touch = (e) => { if (!b.contains(e.target)) stop(); }, timer = setInterval(() => { const now = performance.now(), dt = now - at; at = now; if (!b.isConnected) return stop(); b.classList.toggle("held", document.hidden); if (document.hidden) return; left -= Math.min(dt, 400); if (left <= 0) { stop(); run ? run() : b.click(); } }, 100);
+  addEventListener("pointerdown", touch, true); addEventListener("keydown", touch, true); leading = stop; return stop;
+}
+/** A short burst of coloured bits around an element, for things worth celebrating. */
+export function burst(el, n = 22) {
+  const r = el.getBoundingClientRect(), d = document.createElement("div"); d.className = "burst"; d.style.left = r.left + r.width / 2 + "px"; d.style.top = r.top + r.height / 2 + "px";
+  d.innerHTML = Array.from({ length: n }, (_, i) => { const a = (i / n) * 6.283 + Math.random() * 0.3, k = 70 + Math.random() * 90; return `<i style="--x:${(Math.cos(a) * k).toFixed(0)}px;--y:${(Math.sin(a) * k - 24).toFixed(0)}px;--r:${(Math.random() * 540 - 270).toFixed(0)}deg;background:${["#ffb938", "#4fae62", "#4a86e0", "#e4502c", "#fff3d0"][i % 5]}"></i>`; }).join(""); document.body.append(d); setTimeout(() => d.remove(), 1300);
+}
 addEventListener("toast", (e) => toast(e.detail));
 let openSheet = null;
 export const sheetOpen = () => !!openSheet;

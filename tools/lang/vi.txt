@@ -180,7 +180,6 @@ Nothing to practise right now | Hiện chưa có gì để luyện
 Missed ones come back tomorrow, solved ones a little later, until they stick. | Câu sai quay lại vào ngày mai, câu đúng quay lại muộn hơn, đến khi bạn nhớ.
 Review a game and its mistakes come here to practise. | Phân tích một ván và lỗi trong đó sẽ đến đây để luyện.
 Keep going | Tiếp tục
-Practise what you missed | Luyện những câu đã sai
 Done | Xong
 Game review | Phân tích ván cờ
 Move this piece | Đi quân này
@@ -301,9 +300,7 @@ Continue | Tiếp tục
 You missed a day | Bạn đã bỏ lỡ một ngày
 Keep your streak of {d} | Giữ chuỗi {d} của bạn
 Restore | Khôi phục
-Solved. A new one arrives tomorrow. | Đã giải. Câu mới sẽ có vào ngày mai.
 Same puzzle for everyone today. | Hôm nay ai cũng cùng một câu đố.
-Solved | Đã giải
 Training | Luyện tập
 Finding your level | Đang tìm trình độ của bạn
 Round {n} | Vòng {n}
@@ -441,7 +438,6 @@ Find the better move in your own positions. | Tìm nước tốt hơn trong chí
 Practise: {x} | Luyện: {x}
 Learn an opening | Học một khai cuộc
 Play out an ending | Chơi một tàn cuộc
-Five puzzles on what this round needs most. | Năm câu đố về điều vòng này cần nhất.
 Round {n} done | Xong vòng {n}
 Mistakes fixed | Lỗi đã sửa
 Still finding your level: game {a} of about {b}. | Vẫn đang tìm trình độ: ván {a} trong khoảng {b}.
@@ -522,8 +518,6 @@ Checking… | Đang kiểm tra…
 Full screen | Toàn màn hình
 Hides your phone's own buttons while you play | Ẩn các nút của điện thoại khi bạn chơi
 More room for the board | Thêm chỗ cho bàn cờ
-Use the space under the buttons | Dùng khoảng trống dưới các nút
-Moves the menus down to the edge. Switch it off if your phone's buttons cover them. | Đưa menu xuống sát mép. Hãy tắt nếu nút của điện thoại che mất.
 Add to home screen | Thêm vào màn hình chính
 Online accounts | Tài khoản trực tuyến
 Chess.com and Lichess, to review your games | Chess.com và Lichess, để phân tích ván của bạn
@@ -1052,6 +1046,40 @@ Play one game against a bot near your level. | Chơi một ván với bot gần 
 See the moments that decided it. | Xem những khoảnh khắc quyết định ván cờ.
 Go back to your own mistakes and find the better move. | Quay lại lỗi của chính bạn và tìm nước tốt hơn.
 Practise the one skill you need most. | Luyện kỹ năng bạn cần nhất.
+Open the game with one tap, like any other app. | Mở trò chơi chỉ với một chạm, như mọi ứng dụng khác.
+Add | Thêm
+Review your last game | Xem lại ván gần nhất
+Connect | Kết nối
+Added | Đã thêm
+You will find the game on your home screen. | Trò chơi đã có trên màn hình chính của bạn.
+Waiting for your phone… | Đang chờ điện thoại…
+Is it there? | Đã thấy chưa?
+Your phone did not say whether it worked. | Điện thoại không cho biết đã thành công hay chưa.
+Yes, it is there | Có, đã thấy
+Skip this step | Bỏ qua bước này
+Continue the review | Tiếp tục xem lại
+Go through the game | Đi qua ván cờ
+Skip to your mistakes | Đến ngay các lỗi của bạn
+Skip to the puzzles | Đến ngay câu đố
+Look at the game again | Xem lại ván cờ lần nữa
+Better was {m} | {m} tốt hơn
+Remember this one. You will be asked for it. | Hãy nhớ nước này. Bạn sẽ phải tìm lại nó.
+Now find them yourself | Giờ hãy tự tìm
+Nothing big to fix | Không có lỗi lớn cần sửa
+The same positions again. This time you make the better move. | Vẫn những thế cờ đó. Lần này bạn đi nước tốt hơn.
+Stay on this game | Ở lại ván này
+That was the game | Ván cờ là như vậy
+Moves to put right while they are fresh: {n} | Số nước cần sửa khi còn nhớ rõ: {n}
+Speed when it plays by itself | Tốc độ khi tự chạy
+Slow | Chậm
+Normal | Bình thường
+Fast | Nhanh
+Puzzles on what this round needs most: {n} | Câu đố về điều vòng này cần nhất: {n}
+One more thing | Còn một điều nữa
+Skip it | Bỏ qua
+Lead me through training | Dẫn tôi qua buổi luyện tập
+Each step opens the next one by itself. Touch the screen to stay. | Mỗi bước tự mở bước tiếp theo. Chạm màn hình để ở lại.
+Pause | Tạm dừng
 
 [characters]
 tobi | Tobi | Mới học luật tuần trước. Thích đi hậu. / Tôi vừa biết con mã đi thế nào!

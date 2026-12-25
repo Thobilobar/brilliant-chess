@@ -180,7 +180,6 @@ Nothing to practise right now | فعلاً چیزی برای تمرین نیست
 Missed ones come back tomorrow, solved ones a little later, until they stick. | حل‌نشده‌ها فردا برمی‌گردند و حل‌شده‌ها کمی بعدتر، تا در ذهن بمانند.
 Review a game and its mistakes come here to practise. | یک بازی را مرور کنید تا اشتباهاتش برای تمرین اینجا بیاید.
 Keep going | ادامه دهید
-Practise what you missed | تمرین آنچه از دست دادید
 Done | انجام شد
 Game review | مرور بازی
 Move this piece | این مهره را حرکت دهید
@@ -301,9 +300,7 @@ Continue | ادامه
 You missed a day | یک روز را از دست دادید
 Keep your streak of {d} | زنجیرهٔ {d} را حفظ کنید
 Restore | بازگردانی
-Solved. A new one arrives tomorrow. | حل شد. فردا یکی تازه می‌رسد.
 Same puzzle for everyone today. | امروز معمای همه یکی است.
-Solved | حل شد
 Training | تمرین
 Finding your level | یافتن سطح شما
 Round {n} | دور {n}
@@ -441,7 +438,6 @@ Find the better move in your own positions. | حرکت بهتر را در موق
 Practise: {x} | تمرین: {x}
 Learn an opening | یادگیری یک گشایش
 Play out an ending | بازی کردن یک پایان
-Five puzzles on what this round needs most. | پنج معما دربارهٔ آنچه این دور بیش از همه لازم دارد.
 Round {n} done | دور {n} تمام شد
 Mistakes fixed | اشتباهات درست‌شده
 Still finding your level: game {a} of about {b}. | هنوز در حال یافتن سطح شما: بازی {a} از حدود {b}.
@@ -522,8 +518,6 @@ Checking… | در حال بررسی…
 Full screen | تمام‌صفحه
 Hides your phone's own buttons while you play | دکمه‌های گوشی را هنگام بازی پنهان می‌کند
 More room for the board | جای بیشتر برای صفحه
-Use the space under the buttons | استفاده از فضای زیر دکمه‌ها
-Moves the menus down to the edge. Switch it off if your phone's buttons cover them. | منوها را تا لبه پایین می‌برد. اگر دکمه‌های گوشی رویشان می‌افتد، خاموشش کنید.
 Add to home screen | افزودن به صفحهٔ اصلی
 Online accounts | حساب‌های آنلاین
 Chess.com and Lichess, to review your games | Chess.com و Lichess، برای مرور بازی‌هایتان
@@ -1052,6 +1046,40 @@ Play one game against a bot near your level. | یک بازی با رباتی ن�
 See the moments that decided it. | لحظه‌هایی را که آن را تعیین کردند ببینید.
 Go back to your own mistakes and find the better move. | به اشتباهات خودتان برگردید و حرکت بهتر را پیدا کنید.
 Practise the one skill you need most. | مهارتی را که بیش از همه لازم دارید تمرین کنید.
+Open the game with one tap, like any other app. | بازی را مثل هر برنامهٔ دیگری با یک لمس باز کنید.
+Add | افزودن
+Review your last game | آخرین بازی‌تان را بررسی کنید
+Connect | اتصال
+Added | اضافه شد
+You will find the game on your home screen. | بازی را در صفحهٔ اصلی گوشی می‌بینید.
+Waiting for your phone… | در انتظار گوشی شما…
+Is it there? | آنجا هست؟
+Your phone did not say whether it worked. | گوشی نگفت که انجام شد یا نه.
+Yes, it is there | بله، هست
+Skip this step | رد کردن این مرحله
+Continue the review | ادامهٔ بررسی
+Go through the game | مرور بازی
+Skip to your mistakes | رفتن به اشتباه‌های شما
+Skip to the puzzles | رفتن به معماها
+Look at the game again | دیدن دوبارهٔ بازی
+Better was {m} | {m} بهتر بود
+Remember this one. You will be asked for it. | این را به خاطر بسپارید. باید آن را پیدا کنید.
+Now find them yourself | حالا خودتان پیدا کنید
+Nothing big to fix | چیز بزرگی برای اصلاح نیست
+The same positions again. This time you make the better move. | دوباره همان موقعیت‌ها. این بار حرکت بهتر را شما انجام می‌دهید.
+Stay on this game | ماندن در این بازی
+That was the game | این هم از بازی
+Moves to put right while they are fresh: {n} | حرکت‌هایی که تا تازه‌اند باید اصلاح شوند: {n}
+Speed when it plays by itself | سرعت پخش خودکار
+Slow | آهسته
+Normal | معمولی
+Fast | سریع
+Puzzles on what this round needs most: {n} | معما دربارهٔ مهم‌ترین نیاز این دور: {n}
+One more thing | یک چیز دیگر
+Skip it | رد کردن
+Lead me through training | راهنمایی من در تمرین
+Each step opens the next one by itself. Touch the screen to stay. | هر مرحله خودش مرحلهٔ بعد را باز می‌کند. برای ماندن صفحه را لمس کنید.
+Pause | مکث
 
 [characters]
 tobi | توبی | هفتهٔ پیش قوانین را یاد گرفت. عاشق حرکت دادن وزیر است. / تازه یاد گرفتم اسب چطور حرکت می‌کند!

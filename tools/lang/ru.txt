@@ -180,7 +180,6 @@ Nothing to practise right now | Сейчас нечего тренировать
 Missed ones come back tomorrow, solved ones a little later, until they stick. | Нерешённые вернутся завтра, решённые — чуть позже, пока не запомнятся.
 Review a game and its mistakes come here to practise. | Разберите партию, и её ошибки появятся здесь для тренировки.
 Keep going | Продолжить
-Practise what you missed | Отработать упущенное
 Done | Готово
 Game review | Разбор партии
 Move this piece | Ходите этой фигурой
@@ -301,9 +300,7 @@ Continue | Продолжить
 You missed a day | Вы пропустили день
 Keep your streak of {d} | Сохраните серию: {d}
 Restore | Вернуть
-Solved. A new one arrives tomorrow. | Решено. Новая появится завтра.
 Same puzzle for everyone today. | Сегодня у всех одна задача.
-Solved | Решено
 Training | Тренировка
 Finding your level | Определяем ваш уровень
 Round {n} | Раунд {n}
@@ -441,7 +438,6 @@ Find the better move in your own positions. | Найдите лучший ход
 Practise: {x} | Тренировать: {x}
 Learn an opening | Выучить дебют
 Play out an ending | Разыграть эндшпиль
-Five puzzles on what this round needs most. | Пять задач на то, что сейчас важнее всего.
 Round {n} done | Раунд {n} завершён
 Mistakes fixed | Ошибок исправлено
 Still finding your level: game {a} of about {b}. | Ещё определяем уровень: партия {a} примерно из {b}.
@@ -522,8 +518,6 @@ Checking… | Проверяем…
 Full screen | Полный экран
 Hides your phone's own buttons while you play | Скрывает кнопки телефона во время игры
 More room for the board | Больше места для доски
-Use the space under the buttons | Занять место под кнопками
-Moves the menus down to the edge. Switch it off if your phone's buttons cover them. | Опускает меню к самому краю. Выключите, если кнопки телефона их закрывают.
 Add to home screen | На главный экран
 Online accounts | Онлайн-аккаунты
 Chess.com and Lichess, to review your games | Chess.com и Lichess, для разбора ваших партий
@@ -1052,6 +1046,40 @@ Play one game against a bot near your level. | Сыграйте партию с 
 See the moments that decided it. | Посмотрите моменты, которые её решили.
 Go back to your own mistakes and find the better move. | Вернитесь к своим ошибкам и найдите лучший ход.
 Practise the one skill you need most. | Тренируйте навык, который нужнее всего.
+Open the game with one tap, like any other app. | Открывайте игру одним касанием, как любое приложение.
+Add | Добавить
+Review your last game | Разберите последнюю партию
+Connect | Подключить
+Added | Добавлено
+You will find the game on your home screen. | Игра теперь на главном экране.
+Waiting for your phone… | Ждём ответа телефона…
+Is it there? | Значок появился?
+Your phone did not say whether it worked. | Телефон не сообщил, получилось ли.
+Yes, it is there | Да, появился
+Skip this step | Пропустить этот шаг
+Continue the review | Продолжить разбор
+Go through the game | Пройти по партии
+Skip to your mistakes | Сразу к ошибкам
+Skip to the puzzles | Сразу к задачам
+Look at the game again | Посмотреть партию ещё раз
+Better was {m} | Лучше было {m}
+Remember this one. You will be asked for it. | Запомните этот ход. Его нужно будет найти.
+Now find them yourself | Теперь найдите сами
+Nothing big to fix | Серьёзных ошибок нет
+The same positions again. This time you make the better move. | Те же позиции ещё раз. Теперь лучший ход делаете вы.
+Stay on this game | Остаться в этой партии
+That was the game | Партия разобрана
+Moves to put right while they are fresh: {n} | Ходы, которые стоит исправить сейчас: {n}
+Speed when it plays by itself | Скорость автопоказа
+Slow | Медленно
+Normal | Обычно
+Fast | Быстро
+Puzzles on what this round needs most: {n} | Задачи на то, что нужнее всего в этом круге: {n}
+One more thing | И ещё одно
+Skip it | Пропустить
+Lead me through training | Вести меня по тренировке
+Each step opens the next one by itself. Touch the screen to stay. | Каждый шаг сам открывает следующий. Коснитесь экрана, чтобы остаться.
+Pause | Пауза
 
 [characters]
 tobi | Тоби | Выучил правила на прошлой неделе. Обожает ходить ферзём. / Я только что узнал, как ходит конь!

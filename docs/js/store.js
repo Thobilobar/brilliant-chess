@@ -8,9 +8,9 @@ export const write = (k, v) => { v = structuredClone(v); mem.set(k, v); vault.pu
 export const drop = (k) => { mem.delete(k); vault.put(k, undefined); };
 export const settled = vault.idle, trouble = vault.troubled;
 
-const SETTINGS = { at: 0, lang: "auto", theme: "auto", accent: "gold", look: 0, board: "tournament", pieces: "classic", sound: true, haptics: true, coords: true, legal: true, autoQueen: false, premove: true, depth: "standard", fullscreen: true, speech: true, shareName: true, weekly: "ask", chesscom: "", lichess: "", edge: false };
+const SETTINGS = { at: 0, lang: "auto", theme: "auto", accent: "gold", look: 0, board: "tournament", pieces: "classic", sound: true, haptics: true, coords: true, legal: true, autoQueen: false, premove: true, depth: "standard", fullscreen: true, speech: true, shareName: true, weekly: "ask", chesscom: "", lichess: "", edge: false, guide: true, pace: "normal" };
 const PROFILE = { v: 1, at: 0, since: 0, level: "", bot: 800, botGames: 0, puzzle: 800, puzzleDone: 0, puzzleRight: 0, puzzleBest: 800, run: 0, runBest: 0, rush: {}, daily: { last: "", streak: 0, best: 0 }, w: 0, l: 0, d: 0, rd: 0, pg: 0, placed: false, rounds: 0, skills: {}, beaten: {}, crowns: {}, days: {} };
-const ONE_OF = { weekly: ["ask", "on", "off"], theme: ["auto", "dark", "light"], accent: ["gold", "telegram"], lang: ["auto", "en", "ru", "uk", "pt", "es", "id", "hi", "fil", "tr", "ar", "fa", "ur", "vi"], board: ["tournament", "wood", "stone", "harbour", "green", "walnut", "slate", "plum", "clay"], pieces: ["classic", "staunton", "wood", "stone", "metal", "club", "ink"], depth: ["quick", "standard", "deep"], level: ["", "new", "casual", "club", "strong", "master"] };
+const ONE_OF = { pace: ["slow", "normal", "fast"], weekly: ["ask", "on", "off"], theme: ["auto", "dark", "light"], accent: ["gold", "telegram"], lang: ["auto", "en", "ru", "uk", "pt", "es", "id", "hi", "fil", "tr", "ar", "fa", "ur", "vi"], board: ["tournament", "wood", "stone", "harbour", "green", "walnut", "slate", "plum", "clay"], pieces: ["classic", "staunton", "wood", "stone", "metal", "club", "ink"], depth: ["quick", "standard", "deep"], level: ["", "new", "casual", "club", "strong", "master"] };
 const LIKE = { chesscom: /^$|^[\w-]{3,25}$/, lichess: /^$|^[\w-]{2,30}$/ };
 const int = (v, lo, hi) => (Number.isFinite(v) && v >= lo && v <= hi ? Math.round(v) : null);
 function shape(def, v) {
@@ -102,7 +102,7 @@ export function mergeProfile(p) { // newest save wins; records and streak bests 
   for (const [k, v] of Object.entries(old.rush)) profile.rush[k] = Math.max(v, profile.rush[k] || 0);
   write("profile", profile); return true;
 }
-export function mergeSettings(s) { const o = freshLook(shape(SETTINGS, s)); if (o.at <= settings.at || o.at > Date.now() + 864e5) return false; o.fullscreen = settings.fullscreen; o.edge = settings.edge; settings = o; write("settings", settings); return true; }
+export function mergeSettings(s) { const o = freshLook(shape(SETTINGS, s)); if (o.at <= settings.at || o.at > Date.now() + 864e5) return false; o.fullscreen = settings.fullscreen; o.edge = false; settings = o; write("settings", settings); return true; }
 export const wipe = () => { mem = new Map(); return vault.destroy(); };
 
 export const dayKey = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };

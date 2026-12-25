@@ -7,8 +7,8 @@
   --accent: var(--gold); --bg: #1b2333; --bar: #161d2b; --card: #263147; --card2: #324059; --line: #3a4964; --text: #f3f5f9; --soft: #aab6cb;
   --gold: #ffb938; --gold2: #c57f06; --on-gold: #2b1c00; --good: #5fc17c; --bad: #f0705f; --blue: #7fb2f2; --shade: rgba(8, 12, 20, .62);
   --top: max(env(safe-area-inset-top, 0px), calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)));
-  --bot: max(env(safe-area-inset-bottom, 0px), calc(var(--tg-safe-area-inset-bottom, 0px) + var(--tg-content-safe-area-inset-bottom, 0px)));
-  --vh: var(--tg-viewport-stable-height, 100dvh); --w: min(100vw, 520px); --board: min(var(--w), calc(var(--vh) - var(--top) - var(--bot) - 262px)); color-scheme: dark;
+  --bot: max(var(--keep, 0px), env(safe-area-inset-bottom, 0px), calc(var(--tg-safe-area-inset-bottom, 0px) + var(--tg-content-safe-area-inset-bottom, 0px)));
+  --vh: min(var(--tg-viewport-stable-height, 100dvh), 100dvh); --w: min(100vw, 520px); --board: min(var(--w), calc(var(--vh) - var(--top) - var(--bot) - 262px)); color-scheme: dark;
 }
 [data-mode=light] { --accent: #9a5f00; } :root[data-mode=light] { --bg: #eef1f7; --bar: #ffffff; --card: #ffffff; --card2: #e2e8f2; --line: #ccd5e3; --text: #1b2333; --soft: #57647b; --gold2: #d08a0c; --good: #2c8a4b; --bad: #c93d2e; --blue: #2b6fc7; --shade: rgba(27, 35, 51, .45); color-scheme: light; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -169,7 +169,6 @@ textarea, input[type=text] { width: 100%; background: var(--card); border: 2px s
 .tips p { display: flex; gap: 10px; padding: 9px 0; font-weight: 600; line-height: 1.4; } .tips p + p { border-top: 1px solid var(--line); } .tips p .i { color: var(--accent); width: 21px; height: 21px; margin-top: 1px; } .tips .btn { margin-top: 8px; } .tips .btn .num { background: rgba(43, 28, 0, .16); border-radius: 9px; padding: 1px 9px; }
 .qt td button { width: 100%; min-height: 34px; font-weight: 800; color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
 .times { width: 100%; height: 96px; display: block; margin: 8px 0 4px; touch-action: none; }
-[data-edge=on] { --bot: 8px; }
 .dots { display: flex; justify-content: center; gap: 7px; padding: 14px; flex-wrap: wrap; } .dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--line); } .dots i.on { background: var(--accent); transform: scale(1.25); } .dots i.ok { background: #3d9a59; } .dots i.no { background: #cf4a3b; } .panel .ask > .q { width: 40px; height: 40px; }
 
 /* who sits where, alternate lines */
@@ -204,3 +203,16 @@ textarea, input[type=text] { width: 100%; background: var(--card); border: 2px s
 .crash h1, .splash p { margin: 0; } .splash { padding: 24px; text-align: center; } .splash p { max-width: 330px; color: var(--soft); }
 .list .item > img[class=""] { background: #7d8aa3; border-radius: 9px; padding: 2px; } .words p { padding: 8px 0; color: var(--soft); } .words p + p { border-top: 1px solid var(--line); } .words b { display: block; color: var(--text); }
 .note ~ .toast { bottom: calc(186px + var(--bot)); }
+
+/* leading on: a button that fills up and presses itself, and the guided walk */
+.lead { position: relative; overflow: hidden; isolation: isolate; } .lead::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255, 255, 255, .42); transform-origin: left; animation: fillup var(--t) linear both; pointer-events: none; } [dir=rtl] .lead::after { transform-origin: right; } .tools .lead::after { background: color-mix(in srgb, var(--accent) 26%, transparent); border-radius: 12px; } .lead.held::after { animation-play-state: paused; }
+@keyframes fillup { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.coach .say.held { overflow: hidden; } .coach .say.held::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--gold); transform-origin: left; animation: fillup var(--t) linear both; } [dir=rtl] .coach .say.held::after { transform-origin: right; }
+#bd.flash .board { animation: flash 1s ease-out; } @keyframes flash { 0% { box-shadow: 0 0 0 0 var(--fl); } 25% { box-shadow: 0 0 0 7px var(--fl); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.steps.moving { margin: 34px 0 18px; } .steps.moving .on span { animation: pop .5s .15s cubic-bezier(.2, 1.6, .4, 1) both; } .steps.moving .done span { animation: pop .35s cubic-bezier(.2, 1.4, .4, 1) both; } @keyframes pop { from { transform: scale(.4); opacity: .2; } to { transform: scale(1); opacity: 1; } }
+/* the place of the daily puzzle once it is solved */
+.slot { overflow: hidden; position: relative; min-height: 132px; grid-template-columns: 92px 1fr; } .slot .pic.big { width: 92px; height: 92px; margin: 0; } .slot .dayside { min-width: 0; } .slot .row { gap: 4px; flex-wrap: wrap; } .slot button.pill { min-height: 40px; padding-inline: 20px; } .slot .later { min-height: 40px; padding: 0 12px; margin-top: 10px; color: var(--soft); font-weight: 700; font-size: 14.5px; }
+.slot.yes { background: color-mix(in srgb, var(--good) 24%, var(--card)); } .slot.yes .pic { animation: hop .7s cubic-bezier(.2, 1.4, .4, 1); } @keyframes hop { 0% { transform: scale(1); } 35% { transform: scale(1.16) rotate(-5deg); } 100% { transform: none; } } .tickoff { position: absolute; top: 12px; inset-inline-end: 12px; width: 38px; height: 38px; border-radius: 50%; background: #3d9a59; color: #fff; display: grid; place-items: center; animation: pop .45s .1s cubic-bezier(.2, 1.6, .4, 1) both; }
+.slot.gone { opacity: 0; transform: scale(.94); transition: opacity .3s, transform .3s; } .slot.fresh { animation: come .4s ease-out; } @keyframes come { from { opacity: 0; transform: translateY(14px); } }
+.burst { position: fixed; z-index: 90; pointer-events: none; } .burst i { position: absolute; width: 9px; height: 13px; border-radius: 2px; animation: burst 1.15s cubic-bezier(.15, .7, .4, 1) both; } @keyframes burst { 0% { transform: translate(0, 0) scale(.3); opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(var(--x), calc(var(--y) + 60px)) rotate(var(--r)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .burst { display: none; } }

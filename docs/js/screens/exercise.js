@@ -1,5 +1,5 @@
 /* Short exercises: is this move safe, find the squares, knight trips, and the check-up. SPDX-License-Identifier: GPL-3.0-or-later */
-import { Chess } from "../../vendor/chess.js"; import { acts, $, icon, pic, bar, esc, pieceImg, sheet, closeSheet, clock, toast } from "../ui.js"; import * as store from "../store.js"; import * as tg from "../tg.js"; import { t as tr } from "../i18n.js"; import { back, go } from "../nav.js";
+import { Chess } from "../../vendor/chess.js"; import { acts, $, icon, pic, bar, esc, pieceImg, sheet, closeSheet, clock, toast, lead } from "../ui.js"; import * as store from "../store.js"; import * as tg from "../tg.js"; import { t as tr } from "../i18n.js"; import { back, go } from "../nav.js";
 import { Board, boardCSS } from "../board.js"; import { split } from "../review.js"; import { nextPuzzle, themeName } from "../puzzles.js"; import * as S from "../skills.js"; import * as log from "../log.js"; import { play, moveSound } from "../sound.js"; import { CLASSICS, asGame } from "../classics.js"; import { finishRound } from "./train.js"; import { solver } from "./puzzle.js";
 function frame(root, title, opts = {}) {
   root.classList.add("play"); root.innerHTML = `${bar(title, '<span class="ib num" style="width:64px;font-weight:800;color:var(--text)" id="ct" dir="ltr"></span>')}<div class="mid pz"><div class="panel"></div><div id="bd"></div><div class="dots"></div></div><div class="tools"></div>`;
@@ -10,8 +10,8 @@ function frame(root, title, opts = {}) {
 /** The end of any exercise: the score, the best so far, and the way on. */
 function result(key, n, of, again, inRound, extra = "") {
   const old = log.score(key, n), rec = n > old; log.add("exercise"); play(rec || n === of ? "win" : "right"); tg.haptic("success");
-  sheet(`${pic(rec ? "trophy" : "drill", "big")}<h1>${tr("Exercise done")}</h1><p class="rate num" style="font-size:62px;margin:4px 0" dir="ltr">${n}${of ? `<small style="font-size:28px;color:var(--soft)">/${of}</small>` : ""}</p><p class="soft num">${rec ? tr("New personal best") : tr("Your best is {n}", { n: Math.max(old, n) })}</p>${extra}<button class="btn gold big" data-a="${inRound ? "out" : "again"}">${tr(inRound ? "Finish round" : "Again")}</button><button class="btn plain" data-a="${inRound ? "again" : "out"}">${tr(inRound ? "Again" : "Done")}</button>`,
-    { again: () => { closeSheet(); again(); }, out: () => { closeSheet(); inRound ? finishRound() : back(true); } }, { cls: "over", still: true, locked: true });
+  const box = sheet(`${pic(rec ? "trophy" : "drill", "big")}<h1>${tr("Exercise done")}</h1><p class="rate num" style="font-size:62px;margin:4px 0" dir="ltr">${n}${of ? `<small style="font-size:28px;color:var(--soft)">/${of}</small>` : ""}</p><p class="soft num">${rec ? tr("New personal best") : tr("Your best is {n}", { n: Math.max(old, n) })}</p>${extra}<button class="btn gold big" data-a="${inRound ? "out" : "again"}">${tr(inRound ? "Finish round" : "Again")}</button><button class="btn plain" data-a="${inRound ? "again" : "out"}">${tr(inRound ? "Again" : "Done")}</button>`,
+    { again: () => { closeSheet(); again(); }, out: () => { closeSheet(); inRound ? finishRound() : back(true); } }, { cls: "over", still: true, locked: true }); if (inRound) lead($("[data-a=out]", box.el), 6);
 }
 const noNet = (ask) => ask(tr("Puzzles are not downloaded yet"), tr("Connect once and they stay on your phone."), "no", icon("cloud"));
 

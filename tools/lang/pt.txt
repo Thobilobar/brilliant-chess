@@ -180,7 +180,6 @@ Nothing to practise right now | Nada para praticar agora
 Missed ones come back tomorrow, solved ones a little later, until they stick. | Os que você errou voltam amanhã, os resolvidos um pouco depois, até fixar.
 Review a game and its mistakes come here to practise. | Analise uma partida e os erros dela aparecem aqui para praticar.
 Keep going | Continuar
-Practise what you missed | Praticar o que errei
 Done | Pronto
 Game review | Análise da partida
 Move this piece | Mova esta peça
@@ -301,9 +300,7 @@ Continue | Continuar
 You missed a day | Você perdeu um dia
 Keep your streak of {d} | Mantenha sua sequência de {d}
 Restore | Restaurar
-Solved. A new one arrives tomorrow. | Resolvido. Amanhã chega outro.
 Same puzzle for everyone today. | Hoje, o mesmo problema para todos.
-Solved | Resolvido
 Training | Treino
 Finding your level | Encontrando seu nível
 Round {n} | Rodada {n}
@@ -441,7 +438,6 @@ Find the better move in your own positions. | Ache o melhor lance nas suas próp
 Practise: {x} | Praticar: {x}
 Learn an opening | Aprender uma abertura
 Play out an ending | Jogar um final
-Five puzzles on what this round needs most. | Cinco problemas sobre o que esta rodada mais precisa.
 Round {n} done | Rodada {n} concluída
 Mistakes fixed | Erros corrigidos
 Still finding your level: game {a} of about {b}. | Ainda achando seu nível: partida {a} de cerca de {b}.
@@ -522,8 +518,6 @@ Checking… | Verificando…
 Full screen | Tela cheia
 Hides your phone's own buttons while you play | Esconde os botões do celular enquanto você joga
 More room for the board | Mais espaço para o tabuleiro
-Use the space under the buttons | Usar o espaço sob os botões
-Moves the menus down to the edge. Switch it off if your phone's buttons cover them. | Leva os menus até a borda. Desligue se os botões do celular os cobrirem.
 Add to home screen | Adicionar à tela inicial
 Online accounts | Contas online
 Chess.com and Lichess, to review your games | Chess.com e Lichess, para analisar suas partidas
@@ -1052,6 +1046,40 @@ Play one game against a bot near your level. | Jogue uma partida contra um bot p
 See the moments that decided it. | Veja os momentos que a decidiram.
 Go back to your own mistakes and find the better move. | Volte aos seus próprios erros e ache o lance melhor.
 Practise the one skill you need most. | Pratique a habilidade de que você mais precisa.
+Open the game with one tap, like any other app. | Abra o jogo com um toque, como qualquer outro app.
+Add | Adicionar
+Review your last game | Analise sua última partida
+Connect | Conectar
+Added | Adicionado
+You will find the game on your home screen. | O jogo está na sua tela inicial.
+Waiting for your phone… | Aguardando o celular…
+Is it there? | Apareceu lá?
+Your phone did not say whether it worked. | O celular não informou se deu certo.
+Yes, it is there | Sim, apareceu
+Skip this step | Pular esta etapa
+Continue the review | Continuar a análise
+Go through the game | Percorrer a partida
+Skip to your mistakes | Ir para seus erros
+Skip to the puzzles | Ir para os problemas
+Look at the game again | Ver a partida de novo
+Better was {m} | Melhor era {m}
+Remember this one. You will be asked for it. | Guarde este lance. Você vai precisar encontrá-lo.
+Now find them yourself | Agora encontre você
+Nothing big to fix | Nada grave para corrigir
+The same positions again. This time you make the better move. | As mesmas posições de novo. Desta vez, você faz o lance melhor.
+Stay on this game | Ficar nesta partida
+That was the game | Essa foi a partida
+Moves to put right while they are fresh: {n} | Lances para corrigir enquanto estão frescos: {n}
+Speed when it plays by itself | Velocidade da reprodução automática
+Slow | Lenta
+Normal | Normal
+Fast | Rápida
+Puzzles on what this round needs most: {n} | Problemas sobre o que esta rodada mais pede: {n}
+One more thing | Só mais uma coisa
+Skip it | Pular
+Lead me through training | Guiar meu treino
+Each step opens the next one by itself. Touch the screen to stay. | Cada etapa abre a próxima sozinha. Toque na tela para ficar.
+Pause | Pausar
 
 [characters]
 tobi | Tobi | Aprendeu as regras semana passada. Adora mover a dama. / Acabei de aprender como o cavalo anda!

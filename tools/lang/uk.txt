@@ -180,7 +180,6 @@ Nothing to practise right now | Зараз немає чого повторюв�
 Missed ones come back tomorrow, solved ones a little later, until they stick. | Пропущені повертаються завтра, розв'язані трохи пізніше, доки не запам'ятаються.
 Review a game and its mistakes come here to practise. | Розберіть партію, і її помилки з'являться тут для повторення.
 Keep going | Продовжити
-Practise what you missed | Повторити пропущене
 Done | Готово
 Game review | Розбір партії
 Move this piece | Ходіть цією фігурою
@@ -301,9 +300,7 @@ Continue | Продовжити
 You missed a day | Ви пропустили день
 Keep your streak of {d} | Збережіть серію: {d}
 Restore | Відновити
-Solved. A new one arrives tomorrow. | Розв'язано. Нова буде завтра.
 Same puzzle for everyone today. | Сьогодні однакова для всіх.
-Solved | Розв'язано
 Training | Тренування
 Finding your level | Визначаємо ваш рівень
 Round {n} | Раунд {n}
@@ -441,7 +438,6 @@ Find the better move in your own positions. | Знайдіть кращий хі
 Practise: {x} | Тренувати: {x}
 Learn an opening | Вивчити дебют
 Play out an ending | Розіграти ендшпіль
-Five puzzles on what this round needs most. | П'ять задач на те, що зараз найпотрібніше.
 Round {n} done | Раунд {n} завершено
 Mistakes fixed | Виправлені помилки
 Still finding your level: game {a} of about {b}. | Ще визначаємо рівень: партія {a} приблизно з {b}.
@@ -522,8 +518,6 @@ Checking… | Перевірка…
 Full screen | На весь екран
 Hides your phone's own buttons while you play | Ховає кнопки телефона під час гри
 More room for the board | Більше місця для дошки
-Use the space under the buttons | Використовувати місце під кнопками
-Moves the menus down to the edge. Switch it off if your phone's buttons cover them. | Опускає меню до краю. Вимкніть, якщо кнопки телефона їх закривають.
 Add to home screen | Додати на головний екран
 Online accounts | Онлайн-акаунти
 Chess.com and Lichess, to review your games | Chess.com і Lichess, щоб розбирати ваші партії
@@ -1052,6 +1046,40 @@ Play one game against a bot near your level. | Зіграйте партію з 
 See the moments that decided it. | Подивіться на моменти, що її вирішили.
 Go back to your own mistakes and find the better move. | Поверніться до своїх помилок і знайдіть кращий хід.
 Practise the one skill you need most. | Потренуйте навичку, яка вам зараз найпотрібніша.
+Open the game with one tap, like any other app. | Відкривайте гру одним дотиком, як будь-який застосунок.
+Add | Додати
+Review your last game | Розберіть останню партію
+Connect | Підключити
+Added | Додано
+You will find the game on your home screen. | Гра тепер на головному екрані.
+Waiting for your phone… | Чекаємо на телефон…
+Is it there? | Значок з’явився?
+Your phone did not say whether it worked. | Телефон не повідомив, чи вийшло.
+Yes, it is there | Так, з’явився
+Skip this step | Пропустити цей крок
+Continue the review | Продовжити розбір
+Go through the game | Пройти партію
+Skip to your mistakes | Одразу до помилок
+Skip to the puzzles | Одразу до задач
+Look at the game again | Переглянути партію ще раз
+Better was {m} | Краще було {m}
+Remember this one. You will be asked for it. | Запам’ятайте цей хід. Його треба буде знайти.
+Now find them yourself | Тепер знайдіть самі
+Nothing big to fix | Серйозних помилок немає
+The same positions again. This time you make the better move. | Ті самі позиції ще раз. Тепер кращий хід робите ви.
+Stay on this game | Залишитися в цій партії
+That was the game | Партію розібрано
+Moves to put right while they are fresh: {n} | Ходи, які варто виправити зараз: {n}
+Speed when it plays by itself | Швидкість автопоказу
+Slow | Повільно
+Normal | Звичайно
+Fast | Швидко
+Puzzles on what this round needs most: {n} | Задачі на те, що найпотрібніше в цьому колі: {n}
+One more thing | І ще одне
+Skip it | Пропустити
+Lead me through training | Вести мене тренуванням
+Each step opens the next one by itself. Touch the screen to stay. | Кожен крок сам відкриває наступний. Торкніться екрана, щоб залишитися.
+Pause | Пауза
 
 [characters]
 tobi | Тобі | Вивчив правила минулого тижня. Любить ходити ферзем. / Я щойно дізнався, як ходить кінь!

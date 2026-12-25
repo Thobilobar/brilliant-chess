@@ -180,7 +180,6 @@ Nothing to practise right now | Şu an çalışacak bir şey yok
 Missed ones come back tomorrow, solved ones a little later, until they stick. | Kaçırdıkların yarın, çözdüklerin biraz sonra geri gelir, ta ki yerleşene kadar.
 Review a game and its mistakes come here to practise. | Bir oyunu incele, hataları çalışman için buraya gelir.
 Keep going | Devam et
-Practise what you missed | Kaçırdıklarını çalış
 Done | Bitti
 Game review | Oyun analizi
 Move this piece | Bu taşı oyna
@@ -301,9 +300,7 @@ Continue | Devam
 You missed a day | Bir gün kaçırdın
 Keep your streak of {d} | Serini koru: {d}
 Restore | Geri getir
-Solved. A new one arrives tomorrow. | Çözüldü. Yenisi yarın gelir.
 Same puzzle for everyone today. | Bugün herkese aynı bulmaca.
-Solved | Çözüldü
 Training | Antrenman
 Finding your level | Seviyen bulunuyor
 Round {n} | {n}. tur
@@ -441,7 +438,6 @@ Find the better move in your own positions. | Kendi konumlarında daha iyi hamle
 Practise: {x} | Çalış: {x}
 Learn an opening | Bir açılış öğren
 Play out an ending | Bir oyun sonu oyna
-Five puzzles on what this round needs most. | Bu turun en çok ihtiyaç duyduğu konuda beş bulmaca.
 Round {n} done | {n}. tur bitti
 Mistakes fixed | Düzeltilen hatalar
 Still finding your level: game {a} of about {b}. | Seviyen hâlâ aranıyor: yaklaşık {b} oyundan {a}.
@@ -522,8 +518,6 @@ Checking… | Kontrol ediliyor…
 Full screen | Tam ekran
 Hides your phone's own buttons while you play | Oynarken telefonunun düğmelerini gizler
 More room for the board | Tahta için daha fazla yer
-Use the space under the buttons | Düğmelerin altındaki alanı kullan
-Moves the menus down to the edge. Switch it off if your phone's buttons cover them. | Menüleri kenara kadar indirir. Telefonunun düğmeleri üstlerini kapatıyorsa kapat.
 Add to home screen | Ana ekrana ekle
 Online accounts | Çevrimiçi hesaplar
 Chess.com and Lichess, to review your games | Oyunlarını incelemek için Chess.com ve Lichess
@@ -1052,6 +1046,40 @@ Play one game against a bot near your level. | Seviyene yakın bir bota karşı 
 See the moments that decided it. | Oyunu belirleyen anları gör.
 Go back to your own mistakes and find the better move. | Kendi hatalarına dön ve daha iyi hamleyi bul.
 Practise the one skill you need most. | En çok ihtiyacın olan beceriyi çalış.
+Open the game with one tap, like any other app. | Oyunu diğer uygulamalar gibi tek dokunuşla aç.
+Add | Ekle
+Review your last game | Son oyununu incele
+Connect | Bağla
+Added | Eklendi
+You will find the game on your home screen. | Oyunu ana ekranında bulacaksın.
+Waiting for your phone… | Telefonun bekleniyor…
+Is it there? | Orada mı?
+Your phone did not say whether it worked. | Telefonun işe yarayıp yaramadığını bildirmedi.
+Yes, it is there | Evet, orada
+Skip this step | Bu adımı atla
+Continue the review | İncelemeye devam et
+Go through the game | Oyunun üzerinden geç
+Skip to your mistakes | Hatalarına geç
+Skip to the puzzles | Bulmacalara geç
+Look at the game again | Oyuna tekrar bak
+Better was {m} | {m} daha iyiydi
+Remember this one. You will be asked for it. | Bunu aklında tut. Birazdan senden istenecek.
+Now find them yourself | Şimdi kendin bul
+Nothing big to fix | Düzeltilecek büyük bir şey yok
+The same positions again. This time you make the better move. | Aynı konumlar yeniden. Bu kez daha iyi hamleyi sen yapıyorsun.
+Stay on this game | Bu oyunda kal
+That was the game | Oyun buraya kadardı
+Moves to put right while they are fresh: {n} | Tazeyken düzeltilecek hamleler: {n}
+Speed when it plays by itself | Kendi kendine oynatma hızı
+Slow | Yavaş
+Normal | Normal
+Fast | Hızlı
+Puzzles on what this round needs most: {n} | Bu turda en çok gereken konuda bulmacalar: {n}
+One more thing | Bir şey daha
+Skip it | Atla
+Lead me through training | Antrenmanda bana yol göster
+Each step opens the next one by itself. Touch the screen to stay. | Her adım sıradakini kendisi açar. Kalmak için ekrana dokun.
+Pause | Duraklat
 
 [characters]
 tobi | Tobi | Kuralları geçen hafta öğrendi. Veziri oynamaya bayılır. / Atın nasıl gittiğini yeni öğrendim!
