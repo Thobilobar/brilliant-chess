@@ -20,6 +20,12 @@ export function shareGame(g) {
     card: () => ({ tone: won ? "win" : won === null ? "tie" : "loss", title: won ? t("I beat {bot}!", v) : won === null ? t("A draw with {bot}", v) : t("{bot} got me", v), sub: won ? t("Can you do it in fewer than {n} moves?", v) : t("Can you do better?"), fen: fens.at(-1), flip: g.color === "b", last: last && [last.from, last.to], people: [{ ...mine(), crown: won === true }, { bot: g.bot, name: botName(b), note: String(b.rating), crown: won === false }], facts: [[t("Moves"), n], ...(acc != null ? [[t("accuracy"), Math.round(acc) + "%"]] : [])] }),
   });
 }
+/** A reviewed game from anywhere: the final position, both accuracies, and the way in. */
+export function shareReview(g, rv, fens, list) {
+  const me_ = g.color, a = Math.round(rv.acc[me_]), foe = g[me_ === "w" ? "black" : "white"], won = g.result === "1/2-1/2" || g.result === "*" ? null : (g.result === "1-0") === (me_ === "w"), last = list.at(-1);
+  open({ text: () => "📈 " + t("I played with {n} accuracy. See how well you play on {app}.", { n: a + "%", app: CONFIG.name }), param: () => "", buttons: () => [[t("Play"), ""]],
+    card: () => ({ tone: won ? "win" : won === null ? "tie" : "loss", title: t("{n} accuracy", { n: a + "%" }), sub: t("How well do you play?"), fen: fens.at(-1), flip: me_ === "b", last: last && [last.from, last.to], people: [{ ...mine(), note: String(g[me_ === "w" ? "white" : "black"].rating || ""), crown: won === true }, { letter: [...foe.name][0]?.toUpperCase() || "?", name: foe.name, note: String(foe.rating || ""), crown: won === false }], facts: [[t("Moves"), Math.ceil(list.length / 2)]] }) });
+}
 export const shareBot = (id) => { const b = botById(id), v = { bot: botName(b), r: b.rating, app: CONFIG.name }; open({ text: () => "♟️ " + t("I'm taking on {bot} ({r}) on {app}. Can you beat them?", v), param: () => "bot_" + id, buttons: () => [[t("Play {bot}", v), "bot_" + id]], card: () => ({ tone: "tie", title: t("Can you beat {bot}?", v), sub: CONFIG.name, fen: "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1", people: [{ bot: id, name: botName(b), note: String(b.rating) }] }) }); };
 export const sharePuzzle = (p, pos, solved) => open({
   text: () => "🧩 " + t(pos.side === "w" ? "Can you solve this one? White to move, rated {n}." : "Can you solve this one? Black to move, rated {n}.", { n: p.rating }), param: () => pack.puzzle(p.id, me()), buttons: () => [[t("Solve it"), pack.puzzle(p.id, me())]],

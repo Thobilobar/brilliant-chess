@@ -155,3 +155,15 @@ textarea, input[type=text] { width: 100%; background: var(--card); border: 2px s
 .sheet.over:has(.band) > .ib { top: 134px; color: var(--soft); } .vs > div { position: relative; } .vs .worn { position: absolute; z-index: 1; width: 40px; height: 40px; top: -25px; left: calc(50% - 20px); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .4)); } .band + .vs { padding-top: 16px; }
 .tile > .art { margin-bottom: 10px; } .tile > b { margin-top: auto; }
 @media (max-height: 640px) { .over .band { min-height: 96px; } .sheet.over:has(.band) > .ib { top: 102px; } .pic.big { width: 64px; height: 64px; } }
+
+/* online games, key moments, practice */
+.letter { font-size: 17px; color: #fff; background: #5b6b8a; } .letter.chesscom { background: #4f7f45; } .letter.lichess { background: #7a5b9c; }
+.invite { display: flex; gap: 14px; background: var(--card); border-radius: 20px; padding: 16px 14px; align-items: flex-start; } .invite .pic.big { width: 72px; height: 72px; margin: 0; } .invite p { font-size: 15px; margin: 4px 0 12px; }
+.field { display: block; } .field span { display: block; font-weight: 700; margin-bottom: 6px; } .field input { font-size: 18px; font-weight: 600; min-height: 52px; text-align: start; } .err:empty { display: none; }
+.spin .i { animation: spin 1s linear infinite; } @keyframes spin { to { transform: rotate(360deg); } }
+.moments { display: grid; grid-auto-flow: column; grid-auto-columns: 124px; gap: 10px; overflow-x: auto; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; } .moments::-webkit-scrollbar { display: none; } .moments button { background: var(--card); border-radius: 14px; padding: 8px; text-align: start; } .moments .row { gap: 6px; margin-top: 7px; font-size: 15px; } .moments .q { width: 19px; height: 19px; }
+.tips p { display: flex; gap: 10px; padding: 9px 0; font-weight: 600; line-height: 1.4; } .tips p + p { border-top: 1px solid var(--line); } .tips p .i { color: var(--accent); width: 21px; height: 21px; margin-top: 1px; } .tips .btn { margin-top: 8px; } .tips .btn .num { background: rgba(43, 28, 0, .16); border-radius: 9px; padding: 1px 9px; }
+.qt td button { width: 100%; min-height: 34px; font-weight: 800; color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+.times { width: 100%; height: 96px; display: block; margin: 8px 0 4px; touch-action: none; }
+[data-edge=on] { --bot: 8px; }
+.dots { display: flex; justify-content: center; gap: 7px; padding: 14px; flex-wrap: wrap; } .dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--line); } .dots i.on { background: var(--accent); transform: scale(1.25); } .dots i.ok { background: #3d9a59; } .dots i.no { background: #cf4a3b; } .panel .ask > .q { width: 40px; height: 40px; }

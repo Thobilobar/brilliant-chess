@@ -8,16 +8,17 @@ export const write = (k, v) => { v = structuredClone(v); mem.set(k, v); vault.pu
 export const drop = (k) => { mem.delete(k); vault.put(k, undefined); };
 export const settled = vault.idle;
 
-const SETTINGS = { at: 0, lang: "auto", theme: "auto", accent: "gold", look: 0, board: "tournament", pieces: "classic", sound: true, haptics: true, coords: true, legal: true, autoQueen: false, premove: true, depth: "standard", fullscreen: true, speech: true, shareName: true, weekly: "ask" };
+const SETTINGS = { at: 0, lang: "auto", theme: "auto", accent: "gold", look: 0, board: "tournament", pieces: "classic", sound: true, haptics: true, coords: true, legal: true, autoQueen: false, premove: true, depth: "standard", fullscreen: true, speech: true, shareName: true, weekly: "ask", chesscom: "", lichess: "", edge: false };
 const PROFILE = { v: 1, at: 0, since: 0, level: "", bot: 800, botGames: 0, puzzle: 800, puzzleDone: 0, puzzleRight: 0, puzzleBest: 800, run: 0, runBest: 0, rush: {}, daily: { last: "", streak: 0, best: 0 }, w: 0, l: 0, d: 0, beaten: {}, crowns: {}, days: {} };
 const ONE_OF = { weekly: ["ask", "on", "off"], theme: ["auto", "dark", "light"], accent: ["gold", "telegram"], lang: ["auto", "en", "ru", "fa", "ar", "es"], board: ["tournament", "wood", "stone", "harbour", "green", "walnut", "slate", "plum", "clay"], pieces: ["classic", "staunton", "wood", "stone", "metal", "club", "ink"], depth: ["quick", "standard", "deep"], level: ["", "new", "casual", "club", "strong"] };
+const LIKE = { chesscom: /^$|^[\w-]{3,25}$/, lichess: /^$|^[\w-]{2,30}$/ };
 const int = (v, lo, hi) => (Number.isFinite(v) && v >= lo && v <= hi ? Math.round(v) : null);
 function shape(def, v) {
   const o = structuredClone(def);
   if (v && typeof v === "object") for (const k of Object.keys(def)) {
     const x = v[k]; if (typeof x !== typeof def[k]) continue;
     if (typeof x === "number") { if (int(x, 0, 9e15) !== null) o[k] = Math.round(x); }
-    else if (typeof x === "string") { if (ONE_OF[k]?.includes(x)) o[k] = x; }
+    else if (typeof x === "string") { if (ONE_OF[k]?.includes(x) || LIKE[k]?.test(x)) o[k] = x; }
     else if (typeof x === "boolean") o[k] = x;
   }
   return o;
@@ -46,6 +47,8 @@ export function cleanGame(g) {
   if (typeof g.bot === "string" && /^[a-z]{2,12}$/.test(g.bot)) o.bot = g.bot; else if (o.mode === "bot") return null;
   if (g.tc && int(g.tc.base, 1, 1e5) !== null) o.tc = { base: int(g.tc.base, 1, 1e5), inc: int(g.tc.inc, 0, 600) ?? 0 }; else o.tc = null;
   if (g.vs && RESULT1.includes(g.vs.result) && int(g.vs.moves, 0, 1295) !== null) o.vs = { name: text(g.vs.name, 24), moves: int(g.vs.moves, 0, 1295), result: g.vs.result };
+  if (["chesscom", "lichess"].includes(g.site)) o.site = g.site;
+  if (Array.isArray(g.clk) && g.clk.length < 900 && g.clk.every((n) => int(n, 0, 9e6) !== null)) o.clk = g.clk; // time left after each move, in tenths of a second
   if (g.startFen) { if (!FEN.test(g.startFen)) return null; o.startFen = g.startFen; }
   if (int(g.after, 100, 4000)) o.after = g.after; if (g.opening) o.opening = text(g.opening, 80); if (g.acc) o.acc = { w: num(g.acc.w), b: num(g.acc.b) };
   if (o.tc && g.left) o.left = { w: int(g.left.w, 0, 1e9) ?? o.tc.base * 1000, b: int(g.left.b, 0, 1e9) ?? o.tc.base * 1000 };
@@ -90,7 +93,7 @@ export function mergeProfile(p) { // newest save wins; records and streak bests 
   for (const [k, v] of Object.entries(old.rush)) profile.rush[k] = Math.max(v, profile.rush[k] || 0);
   write("profile", profile); return true;
 }
-export function mergeSettings(s) { const o = freshLook(shape(SETTINGS, s)); if (o.at <= settings.at || o.at > Date.now() + 864e5) return false; o.fullscreen = settings.fullscreen; settings = o; write("settings", settings); return true; }
+export function mergeSettings(s) { const o = freshLook(shape(SETTINGS, s)); if (o.at <= settings.at || o.at > Date.now() + 864e5) return false; o.fullscreen = settings.fullscreen; o.edge = settings.edge; settings = o; write("settings", settings); return true; }
 export const wipe = () => { mem = new Map(); return vault.destroy(); };
 
 export const dayKey = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };

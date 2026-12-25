@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<!--csp--><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://telegram.org; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://t.me https://*.t.me https://*.telegram.org https://*.telesco.pe https://*.cdn-telegram.org; connect-src 'self' https://brilliant-chess.thobilobar.workers.dev; media-src 'self'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><!--/csp-->
+<!--csp--><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://telegram.org; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://t.me https://*.t.me https://*.telegram.org https://*.telesco.pe https://*.cdn-telegram.org; connect-src 'self' https://brilliant-chess.thobilobar.workers.dev https://api.chess.com https://lichess.org; media-src 'self'; frame-src 'none'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"><!--/csp-->
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#1b2333">
 <meta name="description" content="Play chess against bots that make human mistakes, solve 13,000 puzzles and review your games. Works offline.">
@@ -26,8 +26,10 @@
 <link rel="modulepreload" href="js/brand.js">
 <link rel="modulepreload" href="js/card.js">
 <link rel="modulepreload" href="js/config.js">
+<link rel="modulepreload" href="js/drills.js">
 <link rel="modulepreload" href="js/engine.js">
 <link rel="modulepreload" href="js/i18n.js">
+<link rel="modulepreload" href="js/imports.js">
 <link rel="modulepreload" href="js/link.js">
 <link rel="modulepreload" href="js/main.js">
 <link rel="modulepreload" href="js/nav.js">
@@ -37,7 +39,9 @@
 <link rel="modulepreload" href="js/pieces/classic.js">
 <link rel="modulepreload" href="js/puzzles.js">
 <link rel="modulepreload" href="js/review.js">
+<link rel="modulepreload" href="js/screens/drill.js">
 <link rel="modulepreload" href="js/screens/game.js">
+<link rel="modulepreload" href="js/screens/games.js">
 <link rel="modulepreload" href="js/screens/home.js">
 <link rel="modulepreload" href="js/screens/puzzle.js">
 <link rel="modulepreload" href="js/screens/review.js">

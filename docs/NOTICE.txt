@@ -64,7 +64,8 @@ Original to Brilliant Chess
 The "Classic" chess pieces, the bot portraits, the logo, the menu, reward and
 result pictures, the wallpapers and the materials of the Tournament, Wood and
 Stone boards were generated with ChatGPT from prompts written for this project,
-then retouched and prepared by tools/import_art.py. The Tournament, Boxwood,
+then retouched and prepared by tools/import_art.py. The import and practice
+pictures are drawn in tools/art/. The Tournament, Boxwood,
 Marble and Metal pieces are modelled and rendered by tools/pieces3d, after the
 traditional Staunton pattern. The Flat and Ink pieces, small icons, badges and
 all sounds were made in code. The bot characters are fictional; any resemblance
@@ -73,6 +74,9 @@ to real people is coincidental.
 ------------------------------------------------------------------------------
 Trademarks and independence
 ------------------------------------------------------------------------------
+
+Chess.com and Lichess are named in the app so players can say where their own
+public games are. The games are read from the public interfaces of those sites.
 
 Brilliant Chess is not affiliated with, sponsored by or endorsed by Chess.com,
 Lichess, Brilliant.org, the Stockfish or Maia projects, or Telegram. Their names are used only

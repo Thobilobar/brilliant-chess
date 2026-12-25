@@ -15,7 +15,7 @@ Double-click **`Start preview.cmd`** (needs [Node.js](https://nodejs.org) 22 or 
    ```powershell
    git init -b main
    git add -A
-   git commit -m "Brilliant Chess 1.6.0"
+   git commit -m "Brilliant Chess 1.7.0"
    git remote add origin https://github.com/thobilobar/brilliant-chess.git
    git push -u origin main
    ```
@@ -54,6 +54,9 @@ If you push by hand, run `node tools/build.mjs` first. Phones check every file a
 | `docs/js/i18n.js`, `tools/phrases-*.txt` | Languages. Edit the .txt files, then build |
 | `docs/js/board.js` | The board |
 | `docs/js/art.js` | Loads the pictures; draws the flat pieces, icons and badges in code |
+| `docs/js/imports.js` | Fetches public games from Chess.com and Lichess by username, directly from the phone |
+| `docs/js/drills.js`, `docs/js/screens/drill.js` | The practice deck made from the player's own mistakes |
+| `tools/art/`, `tools/add-items.py` | Drawn pictures added to the menu pictures (run after `import_art.py`) |
 | `docs/js/art/`, `docs/js/brand.js`, `docs/js/pieces/classic.js` | Portraits, menu and result pictures, wallpapers, logo and the Classic pieces. `python3 tools/import_art.py <folder>` rebuilds them and the three textured boards from the full-size artwork |
 | `docs/js/pieces/`, `docs/js/boards/` | The 3D piece sets and textured boards, ready-made pictures |
 | `tools/pieces3d/` | The source of the Tournament, Boxwood, Marble and Metal pieces: 3D models and the renderer. `python3 tools/pieces3d/make.py` rebuilds them (needs gcc, numpy, scipy, Pillow). Not needed to run or publish the app |

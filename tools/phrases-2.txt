@@ -263,7 +263,6 @@ End the run | Закончить | پایان دور | إنهاء الجولة |
 End this run? | Закончить забег? | این دور تمام شود؟ | إنهاء هذه الجولة؟ | ¿Terminar esta ronda?
 Your score so far will be kept. | Текущий счёт сохранится. | امتیاز شما تا اینجا حفظ می‌شود. | ستُحفظ نتيجتك حتى الآن. | Se guardará tu puntuación hasta ahora.
 Run ended | Забег окончен | دور تمام شد | انتهت الجولة | Ronda terminada
-Hides your phone's own buttons, where Telegram allows it | Скрывает кнопки телефона, где Telegram это позволяет | دکمه‌های گوشی را پنهان می‌کند، هر جا تلگرام اجازه دهد | يخفي أزرار هاتفك حيث يسمح تيليجرام | Oculta los botones del teléfono donde Telegram lo permite
 Me | Я | من | أنا | Yo
 Challenge | Вызов | چالش | تحدٍّ | Reto
 Full game | Вся партия | کل بازی | المباراة كاملة | Partida completa
@@ -329,3 +328,87 @@ Number {n} this week | Место на этой неделе: {n} | رتبهٔ {
 Put me on the weekly board | Добавить меня в таблицу недели | مرا به جدول هفته اضافه کن | أضفني إلى لائحة الأسبوع | Ponerme en la tabla semanal
 Everyone will see your first name and score. | Все увидят ваше имя и результат. | همه نام کوچک و امتیاز شما را می‌بینند. | سيرى الجميع اسمك الأول ونتيجتك. | Todos verán tu nombre y tu resultado.
 Classic | Классика | کلاسیک | كلاسيكي | Clásico
+Best. A fork that wins {piece}. | Лучший ход. Вилка, и вы выигрываете {piece}. | بهترین حرکت. چنگالی که {piece} را می‌برد. | الأفضل. شوكة تكسب {piece}. | La mejor. Una horquilla que gana {piece}.
+{reply} is a fork and wins {piece}. {best} was better. | {reply} — вилка, и вы теряете {piece}. {best} лучше. | {reply} چنگال است و {piece} را می‌برد. {best} بهتر بود. | {reply} شوكة تكسب {piece}. {best} كان أفضل. | {reply} es una horquilla y gana {piece}. {best} era mejor.
+{best} was a fork, winning {piece}. | {best} — это вилка, которая выигрывала {piece}. | {best} چنگالی بود که {piece} را می‌برد. | {best} كانت شوكة تكسب {piece}. | {best} era una horquilla que ganaba {piece}.
+Loose pieces cost you here. Before each move, look at what can be captured next. | Здесь подвели незащищённые фигуры. Перед каждым ходом смотрите, что можно взять в ответ. | مهره‌های بی‌دفاع اینجا به شما ضربه زدند. پیش از هر حرکت ببینید بعدش چه چیزی زده می‌شود. | القطع غير المحمية كلّفتك هنا. قبل كل نقلة انظر ما الذي يمكن أخذه بعدها. | Las piezas sueltas te costaron caro. Antes de cada jugada, mira qué pueden capturar después.
+You walked into checkmate. When pieces gather around your king, look for every check first. | Вы попали под мат. Когда фигуры собираются у вашего короля, сначала проверьте все шахи. | گرفتار مات شدید. وقتی مهره‌ها دور شاه شما جمع می‌شوند، اول همهٔ کیش‌ها را ببینید. | وقعت في كش مات. عندما تتجمع القطع حول ملكك، ابحث عن كل الكشات أولًا. | Caíste en jaque mate. Cuando las piezas rodean a tu rey, busca primero todos los jaques.
+You had a winning shot and played something else. Look at checks and captures first, then make plans. | У вас был выигрывающий удар, но вы сыграли иначе. Сначала смотрите шахи и взятия, потом стройте планы. | ضربهٔ برنده داشتید و حرکت دیگری کردید. اول کیش‌ها و زدن‌ها را ببینید، بعد نقشه بکشید. | كانت لديك ضربة رابحة ولعبت غيرها. انظر إلى الكشات والأخذ أولًا ثم ضع الخطط. | Tenías un golpe ganador y jugaste otra cosa. Mira primero jaques y capturas, y luego haz planes.
+{n} of your mistakes came with almost no time left. Try to save some for the end. | Ошибок почти без времени на часах: {n}. Берегите время на конец партии. | {n} اشتباه شما وقتی بود که تقریباً زمانی نمانده بود. کمی زمان برای پایان نگه دارید. | عدد أخطائك والوقت يكاد ينفد: {n}. وفّر بعض الوقت للنهاية. | {n} de tus errores llegaron casi sin tiempo. Guarda un poco para el final.
+You played {n} of your mistakes in under four seconds, with plenty of time left. | Ошибок быстрее чем за четыре секунды: {n}, хотя времени было достаточно. | {n} اشتباه را در کمتر از چهار ثانیه بازی کردید، با اینکه زمان زیادی داشتید. | عدد أخطائك في أقل من أربع ثوانٍ: {n}، رغم وجود وقت كافٍ. | Jugaste {n} de tus errores en menos de cuatro segundos, con tiempo de sobra.
+Your opening was the shakiest part. Get your pieces out and castle before anything else. | Слабее всего был дебют. Сначала выведите фигуры и сделайте рокировку. | ضعیف‌ترین بخش شما گشایش بود. اول مهره‌ها را بیرون بیاورید و قلعه بروید. | الافتتاح كان أضعف جزء. أخرج قطعك وبيّت قبل أي شيء. | La apertura fue lo más flojo. Saca tus piezas y enroca antes que nada.
+The middlegame was the shakiest part. Puzzles are the quickest way to improve it. | Слабее всего был миттельшпиль. Быстрее всего его улучшают задачи. | ضعیف‌ترین بخش وسط بازی بود. معماها سریع‌ترین راه بهتر شدن آن است. | وسط المباراة كان أضعف جزء. الألغاز أسرع طريقة لتحسينه. | El medio juego fue lo más flojo. Los puzles son la forma más rápida de mejorarlo.
+The endgame was the shakiest part. Bring your king forward and push passed pawns. | Слабее всего был эндшпиль. Выводите короля вперёд и двигайте проходные пешки. | ضعیف‌ترین بخش پایان بازی بود. شاه را جلو بیاورید و پیاده‌های رونده را پیش ببرید. | النهاية كانت أضعف جزء. قدّم ملكك وادفع البيادق السالكة. | El final fue lo más flojo. Adelanta tu rey y avanza los peones pasados.
+Only small slips here. Practise them once and move on. | Здесь лишь мелкие промахи. Разберите их один раз и идите дальше. | اینجا فقط لغزش‌های کوچک بود. یک بار تمرینشان کنید و پیش بروید. | مجرد هفوات صغيرة هنا. تدرّب عليها مرة وواصل. | Solo pequeños deslices. Practícalos una vez y sigue adelante.
+No real mistakes on your side. Try a stronger opponent next. | Серьёзных ошибок у вас нет. Попробуйте соперника посильнее. | از شما اشتباه جدی سر نزد. دفعهٔ بعد حریف قوی‌تری امتحان کنید. | لا أخطاء حقيقية من جانبك. جرّب خصمًا أقوى في المرة القادمة. | Ningún error serio por tu parte. Prueba con un rival más fuerte.
+I played with {n} accuracy. See how well you play on {app}. | Моя точность — {n}. Узнайте свою в {app}. | با دقت {n} بازی کردم. ببینید خودتان در {app} چطور بازی می‌کنید. | لعبت بدقة {n}. اكتشف مستوى لعبك في {app}. | Jugué con {n} de precisión. Descubre qué tal juegas en {app}.
+{n} accuracy | Точность {n} | دقت {n} | دقة {n} | {n} de precisión
+Learn from your mistakes | Учиться на своих ошибках | از اشتباهاتتان بیاموزید | تعلّم من أخطائك | Aprende de tus errores
+Fix your mistakes | Исправить свои ошибки | اشتباهاتتان را درست کنید | صحّح أخطاءك | Corrige tus errores
+You played {m} | Вы сыграли {m} | شما {m} بازی کردید | لعبت {m} | Jugaste {m}
+Against {name}. Find something better. | Против {name}. Найдите ход лучше. | مقابل {name}. حرکت بهتری پیدا کنید. | ضد {name}. جد ما هو أفضل. | Contra {name}. Encuentra algo mejor.
+Find something better. | Найдите ход лучше. | حرکت بهتری پیدا کنید. | جد ما هو أفضل. | Encuentra algo mejor.
+That is what you played. Look for another idea. | Так вы и сыграли. Поищите другую идею. | همین را بازی کرده بودید. دنبال ایدهٔ دیگری باشید. | هذا ما لعبته. ابحث عن فكرة أخرى. | Eso es lo que jugaste. Busca otra idea.
+{a} of {b} right first time | С первого раза: {a} из {b} | {a} از {b} در بار اول درست | {a} من {b} صحيحة من أول مرة | {a} de {b} bien a la primera
+Nothing to practise right now | Сейчас нечего тренировать | فعلاً چیزی برای تمرین نیست | لا شيء للتدرّب عليه الآن | Nada que practicar por ahora
+Missed ones come back tomorrow, solved ones a little later, until they stick. | Нерешённые вернутся завтра, решённые — чуть позже, пока не запомнятся. | حل‌نشده‌ها فردا برمی‌گردند و حل‌شده‌ها کمی بعدتر، تا در ذهن بمانند. | ما فاتك يعود غدًا، وما حللته يعود لاحقًا حتى يثبت. | Las falladas vuelven mañana y las resueltas un poco después, hasta que se te queden.
+Review a game and its mistakes come here to practise. | Разберите партию, и её ошибки появятся здесь для тренировки. | یک بازی را مرور کنید تا اشتباهاتش برای تمرین اینجا بیاید. | راجع مباراة لتأتي أخطاؤها هنا للتدرّب. | Revisa una partida y sus errores vendrán aquí para practicar.
+Keep going | Продолжить | ادامه دهید | واصل | Seguir
+Done | Готово | انجام شد | تم | Listo
+Tap Hint again to see where. | Нажмите «Подсказка» ещё раз, чтобы увидеть куда. | دوباره راهنمایی را بزنید تا ببینید کجا. | اضغط التلميح مجددًا لترى إلى أين. | Toca Pista otra vez para ver adónde.
+All | Все | همه | الكل | Todas
+Bots | Боты | ربات‌ها | الروبوتات | Bots
+Fetch new games | Загрузить новые партии | دریافت بازی‌های جدید | جلب المباريات الجديدة | Buscar partidas nuevas
+Review your online games | Разбор ваших онлайн-партий | مرور بازی‌های آنلاین شما | راجع مبارياتك على الإنترنت | Revisa tus partidas en línea
+Type your Chess.com or Lichess username. Your latest games appear here, ready to review. No password needed. | Введите имя на Chess.com или Lichess. Последние партии появятся здесь, готовые к разбору. Пароль не нужен. | نام کاربری Chess.com یا Lichess خود را بنویسید. آخرین بازی‌هایتان اینجا آمادهٔ مرور می‌شود. رمز لازم نیست. | اكتب اسمك على Chess.com أو Lichess. ستظهر أحدث مبارياتك هنا جاهزة للمراجعة. لا حاجة لكلمة مرور. | Escribe tu usuario de Chess.com o Lichess. Tus últimas partidas aparecerán aquí, listas para revisar. Sin contraseña.
+Add my username | Добавить моё имя | افزودن نام کاربری من | أضف اسم المستخدم | Añadir mi usuario
+Positions from your own games: {n} | Позиций из ваших партий: {n} | موقعیت‌ها از بازی‌های خودتان: {n} | مواقف من مبارياتك: {n} | Posiciones de tus partidas: {n}
+Show more | Показать ещё | نمایش بیشتر | عرض المزيد | Ver más
+Fetching your games… | Загружаем ваши партии… | در حال دریافت بازی‌های شما… | جارٍ جلب مبارياتك… | Buscando tus partidas…
+fetching games… | загружаем партии… | در حال دریافت… | جارٍ الجلب… | buscando partidas…
+not fetched yet | ещё не загружено | هنوز دریافت نشده | لم تُجلب بعد | aún sin cargar
+No finished games here yet. | Здесь пока нет завершённых партий. | هنوز بازی تمام‌شده‌ای اینجا نیست. | لا مباريات منتهية هنا بعد. | Aún no hay partidas terminadas.
+New games: {n} | Новых партий: {n} | بازی‌های جدید: {n} | مباريات جديدة: {n} | Partidas nuevas: {n}
+You are up to date | Всё уже загружено | همه چیز به‌روز است | كل شيء محدّث | Todo al día
+Open profile | Открыть профиль | باز کردن پروفایل | افتح الملف الشخصي | Abrir perfil
+Use another username | Указать другое имя | نام کاربری دیگر | استخدم اسمًا آخر | Usar otro usuario
+Disconnect | Отключить | قطع اتصال | إلغاء الربط | Desconectar
+By username | По имени игрока | با نام کاربری | باسم المستخدم | Por usuario
+Your latest games from Chess.com or Lichess | Последние партии с Chess.com или Lichess | آخرین بازی‌هایتان از Chess.com یا Lichess | أحدث مبارياتك من Chess.com أو Lichess | Tus últimas partidas de Chess.com o Lichess
+PGN or FEN from anywhere | PGN или FEN откуда угодно | PGN یا FEN از هر جا | PGN أو FEN من أي مكان | PGN o FEN de cualquier sitio
+Username | Имя игрока | نام کاربری | اسم المستخدم | Usuario
+Get my games | Загрузить мои партии | بازی‌هایم را بیاور | اجلب مبارياتي | Traer mis partidas
+Only public games are read, straight from the site to your phone. Never type a password here. | Читаются только открытые партии, прямо с сайта на ваш телефон. Никогда не вводите здесь пароль. | فقط بازی‌های عمومی، مستقیم از سایت به گوشی شما خوانده می‌شود. هرگز اینجا رمز ننویسید. | تُقرأ المباريات العامة فقط، مباشرة من الموقع إلى هاتفك. لا تكتب كلمة مرور هنا أبدًا. | Solo se leen partidas públicas, directamente del sitio a tu teléfono. Nunca escribas aquí una contraseña.
+Type your username first. | Сначала введите имя. | اول نام کاربری را بنویسید. | اكتب اسم المستخدم أولًا. | Escribe primero tu usuario.
+That does not look like a username. | Это не похоже на имя игрока. | این شبیه نام کاربری نیست. | هذا لا يبدو اسم مستخدم. | Eso no parece un usuario.
+Games ready to review: {n} | Партий готово к разбору: {n} | بازی‌های آمادهٔ مرور: {n} | مباريات جاهزة للمراجعة: {n} | Partidas listas para revisar: {n}
+Connected. No finished games there yet. | Подключено. Завершённых партий там пока нет. | وصل شد. هنوز بازی تمام‌شده‌ای آنجا نیست. | تم الربط. لا مباريات منتهية هناك بعد. | Conectado. Aún no hay partidas terminadas.
+Start at your own level? | Начать на своём уровне? | از سطح خودتان شروع کنید؟ | هل تبدأ من مستواك؟ | ¿Empezar a tu nivel?
+You are around {n} there. Bots and puzzles can start at that level too. | Там у вас около {n}. Боты и задачи могут начать с того же уровня. | آنجا حدود {n} هستید. ربات‌ها و معماها هم می‌توانند از همان سطح شروع شوند. | تصنيفك هناك نحو {n}. يمكن للروبوتات والألغاز أن تبدأ من المستوى نفسه. | Allí rondas los {n}. Los bots y los puzles pueden empezar en ese nivel.
+Start at {n} | Начать с {n} | شروع از {n} | ابدأ من {n} | Empezar en {n}
+From Chess.com or Lichess, by username | С Chess.com или Lichess, по имени | از Chess.com یا Lichess، با نام کاربری | من Chess.com أو Lichess باسم المستخدم | De Chess.com o Lichess, con tu usuario
+{m} min {s} s | {m} мин {s} с | {m} دقیقه و {s} ثانیه | {m} د {s} ث | {m} min {s} s
+{s} s | {s} с | {s} ثانیه | {s} ث | {s} s
+Key moments | Ключевые моменты | لحظه‌های کلیدی | اللحظات الحاسمة | Momentos clave
+What to work on | Над чем поработать | روی چه کار کنید | ما الذي تعمل عليه | En qué trabajar
+Time per move | Время на ход | زمان هر حرکت | الوقت لكل نقلة | Tiempo por jugada
+{t} on average | в среднем {t} | میانگین {t} | {t} في المتوسط | {t} de media
+Took {t} | Заняло {t} | {t} طول کشید | استغرقت {t} | Tardó {t}
+Play from here | Играть отсюда | بازی از اینجا | العب من هنا | Jugar desde aquí
+Pick who plays the other side. Your rating stays put. | Выберите, кто сыграет за другую сторону. Рейтинг не изменится. | انتخاب کنید طرف دیگر را چه کسی بازی کند. امتیازتان تغییر نمی‌کند. | اختر من يلعب الجانب الآخر. تصنيفك لن يتغير. | Elige quién juega el otro bando. Tu puntuación no cambia.
+Play through the game | Проиграть партию автоматически | پخش خودکار بازی | شغّل المباراة تلقائيًا | Reproducir la partida
+Take over against a bot | Продолжить против бота | ادامه مقابل ربات | تابع ضد روبوت | Sigue tú contra un bot
+Open on {site} | Открыть на {site} | باز کردن در {site} | افتح على {site} | Abrir en {site}
+With the review written in | Вместе с разбором | همراه با مرور | مع المراجعة مكتوبة فيه | Con la revisión incluida
+Hides your phone's own buttons while you play | Скрывает кнопки телефона во время игры | دکمه‌های گوشی را هنگام بازی پنهان می‌کند | يخفي أزرار هاتفك أثناء اللعب | Oculta los botones del teléfono mientras juegas
+More room for the board | Больше места для доски | جای بیشتر برای صفحه | مساحة أكبر للرقعة | Más espacio para el tablero
+Use the space under the buttons | Занять место под кнопками | استفاده از فضای زیر دکمه‌ها | استخدم المساحة تحت الأزرار | Usar el espacio de los botones
+Moves the menus down to the edge. Switch it off if your phone's buttons cover them. | Опускает меню к самому краю. Выключите, если кнопки телефона их закрывают. | منوها را تا لبه پایین می‌برد. اگر دکمه‌های گوشی رویشان می‌افتد، خاموشش کنید. | يُنزل القوائم إلى الحافة. أوقفه إن غطّتها أزرار هاتفك. | Baja los menús hasta el borde. Desactívalo si los botones del teléfono los tapan.
+Online accounts | Онлайн-аккаунты | حساب‌های آنلاین | الحسابات على الإنترنت | Cuentas en línea
+Chess.com and Lichess, to review your games | Chess.com и Lichess, для разбора ваших партий | Chess.com و Lichess، برای مرور بازی‌هایتان | Chess.com وLichess لمراجعة مبارياتك | Chess.com y Lichess, para revisar tus partidas
+No player with that name was found there. Check the spelling. | Игрок с таким именем там не найден. Проверьте написание. | بازیکنی با این نام آنجا پیدا نشد. املای آن را بررسی کنید. | لم يُعثر على لاعب بهذا الاسم هناك. تحقق من الكتابة. | No se encontró a nadie con ese nombre. Revisa cómo está escrito.
+That site is busy. Wait a minute and try again. | Сайт перегружен. Подождите минуту и попробуйте снова. | آن سایت شلوغ است. یک دقیقه صبر کنید و دوباره امتحان کنید. | الموقع مشغول. انتظر دقيقة ثم حاول مجددًا. | El sitio está ocupado. Espera un minuto e inténtalo de nuevo.
+You are offline. Connect to fetch your games. | Вы не в сети. Подключитесь, чтобы загрузить партии. | آفلاین هستید. برای دریافت بازی‌ها وصل شوید. | أنت غير متصل. اتصل لجلب مبارياتك. | Estás sin conexión. Conéctate para traer tus partidas.
+The site did not answer. Try again in a moment. | Сайт не ответил. Попробуйте чуть позже. | سایت پاسخ نداد. کمی بعد دوباره امتحان کنید. | لم يستجب الموقع. حاول بعد قليل. | El sitio no respondió. Inténtalo en un momento.
+Finish | Завершить | پایان | إنهاء | Terminar
+Game | Партия | بازی | المباراة | Partida

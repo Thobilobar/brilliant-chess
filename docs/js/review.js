@@ -25,6 +25,13 @@ function gain(fen, pv, plies) {
   return { net, won: took.filter((m) => Math.abs(VAL[m.captured] - net) <= 1).sort((x, y) => Math.abs(VAL[x.captured] - net) - Math.abs(VAL[y.captured] - net))[0] || null };
 }
 
+/* Does the piece that just moved hit two bigger or loose targets at once? */
+export function forks(m) {
+  const c = new Chess(m.after), foe = m.color === "w" ? "b" : "w"; let n = 0; if (c.attackers(m.to, foe).length && VAL[m.promotion || m.piece] > 3) return false;
+  for (const row of c.board()) for (const s of row) if (s && s.color === foe && s.type !== "p" && (s.type === "k" || VAL[s.type] > VAL[m.promotion || m.piece] || !c.attackers(s.square, foe).length) && c.attackers(s.square, m.color).includes(m.to)) n++;
+  return n > 1;
+}
+const first = (fen, u) => { try { return new Chess(fen).move(split(u)); } catch { return null; } };
 export const moveAccuracy = (before, after) => Math.max(0, Math.min(100, 103.1668 * Math.exp(-0.04354 * Math.max(0, before - after)) - 3.1669));
 function gameAccuracy(wins, accs, side, first) { // volatility-weighted and harmonic means, averaged
   const mine = accs.map((a, i) => [a, i]).filter(([, i]) => (i + first) % 2 === side); if (!mine.length) return null;
@@ -79,14 +86,14 @@ function explain(o, q) {
   if (q === "forced") return ["The only legal move."];
   if (q === "brilliant") return ["You give up material and it works. The best move on the board."];
   if (q === "great") return line.mate > 0 ? ["The only move that keeps the mate in {n}.", { n: line.mate }] : [wBefore > 60 ? "The only move that keeps your advantage." : "The only move that holds the position."];
-  if (q === "best") { const g = gain(fen, line.pv, 3); return line.mate > 0 ? ["Right on track: mate in {n}.", { n: line.mate }] : g.net >= 2 && g.won ? ["Best. This wins {piece}.", { piece: g.won.captured }] : [m.captured ? "Best. The capture is right." : /^O/.test(m.san) ? "Best. The king is safe and the rook is in play." : "The strongest move here."]; }
+  if (q === "best") { const g = gain(fen, line.pv, 3); return line.mate > 0 ? ["Right on track: mate in {n}.", { n: line.mate }] : g.net >= 2 && g.won ? [forks(m) ? "Best. A fork that wins {piece}." : "Best. This wins {piece}.", { piece: g.won.captured }] : [m.captured ? "Best. The capture is right." : /^O/.test(m.san) ? "Best. The king is safe and the rook is in play." : "The strongest move here."]; }
   if (lineAfter.mate > 0 && !(line.mate < 0)) return ["This allows checkmate in {n}, starting with {reply}. {best} was needed.", { n: lineAfter.mate, reply, best }];
   if (q === "good" && o.cpLoss > 150) return [wBefore > 90 ? "Still winning, but {best} finishes faster." : wBefore < 10 ? "The game was already slipping away. {best} would have made it harder for them." : "Playable, though {best} was cleaner.", { best }];
   if (q === "excellent" || q === "good") return [q === "good" ? "A sensible move. {best} was a touch stronger." : "Nearly the best. {best} was a touch stronger.", { best }];
   if (line.mate > 0) return ["You had mate in {n} with {best}.", { n: line.mate, best }];
   const lost = gain(m.after, lineAfter.pv || [], 3), had = gain(fen, line.pv, 3);
-  if (lost.net >= 1 && lost.won) return lost.net >= 2 ? ["This loses {piece} on {sq} after {reply}. {best} was better.", { piece: lost.won.captured, sq: lost.won.to, reply, best }] : ["This drops a pawn after {reply}. {best} was better.", { reply, best }];
-  if (had.net >= 1 && had.won) return had.net >= 2 ? ["{best} would have won {piece} on {sq}.", { best, piece: had.won.captured, sq: had.won.to }] : ["{best} would have won a pawn.", { best }];
+  if (lost.net >= 1 && lost.won) return lost.net >= 2 ? forks(first(m.after, lineAfter.pv[0]) || m) ? ["{reply} is a fork and wins {piece}. {best} was better.", { reply, piece: lost.won.captured, best }] : ["This loses {piece} on {sq} after {reply}. {best} was better.", { piece: lost.won.captured, sq: lost.won.to, reply, best }] : ["This drops a pawn after {reply}. {best} was better.", { reply, best }];
+  if (had.net >= 1 && had.won) return had.net >= 2 ? forks(first(fen, line.pv[0]) || m) ? ["{best} was a fork, winning {piece}.", { best, piece: had.won.captured }] : ["{best} would have won {piece} on {sq}.", { best, piece: had.won.captured, sq: had.won.to }] : ["{best} would have won a pawn.", { best }];
   if (lost.net >= 2) return ["This loses material after {reply}. {best} was better.", { reply, best }];
   return wBefore > 60 && wAfter < 55 ? ["Most of your advantage is gone. {best} kept it.", { best }] : reply ? ["{reply} is a strong answer. {best} was better.", { reply, best }] : ["{best} was better.", { best }];
 }
@@ -104,6 +111,34 @@ export function phases(fens, list, evals) {
   list.forEach((m, i) => { const s = m.color === "w" ? 1 : -1, a = s > 0 ? evals[i].w : 100 - evals[i].w, b = s > 0 ? evals[i + 1].w : 100 - evals[i + 1].w; acc[m.color][part(i)].push(moveAccuracy(a, b)); });
   const g = (l) => { if (l.length < 3) return null; const a = l.reduce((x, y) => x + y, 0) / l.length; return a >= 95 ? "best" : a >= 88 ? "excellent" : a >= 80 ? "good" : a >= 68 ? "inaccuracy" : "mistake"; };
   return ["Opening", "Middlegame", "Endgame"].map((name, k) => ({ name, w: g(acc.w[k]), b: g(acc.b[k]) }));
+}
+/** Seconds spent on each move, when the game came with its clock times. */
+export function spent(g, list) {
+  if (!g.clk || !g.tc) return null; const left = { w: g.tc.base * 10, b: g.tc.base * 10 };
+  return list.map((m, i) => { if (g.clk[i] == null) return null; const s = (left[m.color] - g.clk[i]) / 10 + g.tc.inc; left[m.color] = g.clk[i]; return Math.max(0, Math.round(s * 10) / 10); });
+}
+/** The turning points, and what to work on, for the player's side of a reviewed game. */
+export function insights(g, fens, list, rv) {
+  const bad = new Set(["mistake", "miss", "blunder"]), swing = (i) => Math.abs(rv.evals[i + 1].w - rv.evals[i].w), mine = rv.moves.map((_, i) => i).filter((i) => list[i].color === g.color), errors = mine.filter((i) => bad.has(rv.moves[i].q)), key = (i) => rv.moves[i].t[0];
+  const moments = rv.moves.map((m, i) => ({ i, v: m.q === "brilliant" ? 60 : m.q === "great" ? 25 : bad.has(m.q) ? swing(i) * (list[i].color === g.color ? 1.3 : 0.8) : 0 })).filter((x) => x.v > 8).sort((a, b) => b.v - a.v).slice(0, 4).map((x) => x.i).sort((a, b) => a - b);
+  const tips = [], has = (re) => errors.filter((i) => re.test(key(i))).length, loose = has(/^This (loses|drops)|is a fork and/), mated = has(/^This allows checkmate/), missed = has(/^You had mate|would have won|was a fork/), time = spent(g, list);
+  if (loose) tips.push(["Loose pieces cost you here. Before each move, look at what can be captured next."]);
+  if (mated) tips.push(["You walked into checkmate. When pieces gather around your king, look for every check first."]);
+  if (missed) tips.push(["You had a winning shot and played something else. Look at checks and captures first, then make plans."]);
+  if (time && errors.length) {
+    const low = errors.filter((i) => g.clk[i] < Math.min(300, g.tc.base)).length, fast = errors.filter((i) => time[i] != null && time[i] < 4 && g.clk[i] > g.tc.base * 4).length;
+    if (low > 1) tips.push(["{n} of your mistakes came with almost no time left. Try to save some for the end.", { n: low }]); else if (fast > 1) tips.push(["You played {n} of your mistakes in under four seconds, with plenty of time left.", { n: fast }]);
+  }
+  const ph = phases(fens, list, rv.evals), rank = ["mistake", "inaccuracy", "good", "excellent", "best"], own = ph.map((p) => (p[g.color] ? rank.indexOf(p[g.color]) : 9)), low = Math.min(...own);
+  if (tips.length < 3 && low < 2 && own.filter((x) => x === low).length === 1) tips.push([["Your opening was the shakiest part. Get your pieces out and castle before anything else.", "The middlegame was the shakiest part. Puzzles are the quickest way to improve it.", "The endgame was the shakiest part. Bring your king forward and push passed pawns."][own.indexOf(low)]]);
+  if (!tips.length) tips.push([errors.length ? "Only small slips here. Practise them once and move on." : "No real mistakes on your side. Try a stronger opponent next."]);
+  return { moments, tips: tips.slice(0, 3), errors, time };
+}
+/** The game as PGN, with marks, scores and better moves written in. */
+export function annotated(g, head, fens, list, rv) {
+  const NAG = { brilliant: "$3", great: "$1", inaccuracy: "$6", mistake: "$2", miss: "$2", blunder: "$4" }, out = []; let first = true;
+  list.forEach((m, i) => { const r = rv.moves[i], e = rv.evals[i + 1], no = fens[i].split(" ")[5], sc = e.over ? "" : `[%eval ${e.mate != null ? "#" + e.mate : (e.cp / 100).toFixed(2)}]`, b = r.t[1]?.best; out.push(`${m.color === "w" ? no + ". " : first || out.at(-1)?.endsWith("}") ? no + "... " : ""}${m.san}${NAG[r.q] ? " " + NAG[r.q] : ""}${sc || b ? ` { ${[sc, b && NAG[r.q] ? `Better: ${b}` : ""].filter(Boolean).join(" ")} }` : ""}`); first = false; });
+  return head + "\n\n" + out.join(" ") + " " + g.result;
 }
 /** Resolves to the full review, or null when aborted. onProgress(done, total, whiteWin%) */
 export async function reviewGame(game, engine, { nodes = 120000, onProgress, signal, helper } = {}) {

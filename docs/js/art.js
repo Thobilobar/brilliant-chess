@@ -58,6 +58,8 @@ export const pic = (name, cls = "") => `<img class="pic ${cls}" src="${pics[name
 
 /* ---------- Icons ---------- 24x24, 2px round strokes, currentColor. */
 const I = {
+  refresh: '<path d="M19.500 12a7.500 7.500 0 1 1-2.200-5.300L20 9.400"/><path d="M20 4.500v5h-5"/>',
+  link: '<path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1"/><path d="M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/>',
   home: '<path d="M4 11.500 12 4l8 7.500V19a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 19Z"/><path d="M9.500 20v-6h5v6"/>',
   play: '<rect x="3.500" y="3.500" width="17" height="17" rx="3"/><path d="M12 3.500v17M3.500 12h17"/><path d="M4.500 4.500H12V12H4.500zM12 12h7.500v7.500H12z" fill="currentColor" stroke="none"/>',
   puzzle: '<path d="M10 5.500a2 2 0 1 1 4 0V7h4a1.500 1.500 0 0 1 1.500 1.500V12h-1.300a2 2 0 1 0 0 4h1.300v3a1.500 1.500 0 0 1-1.500 1.500H6A1.500 1.500 0 0 1 4.500 19V8.500A1.500 1.500 0 0 1 6 7h4Z"/>',

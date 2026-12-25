@@ -54,7 +54,7 @@ function attach() {
   if (since("7.0")) attempt(() => { app.SettingsButton.show(); app.SettingsButton.onClick(() => dispatchEvent(new Event("open-settings"))); });
   theme = app.themeParams || theme; themeSubs.forEach((f) => f());
   setBack(backHandler); guardClose(closing);
-  if (store.settings.fullscreen && ["android", "ios"].includes(app.platform)) fullscreen(true); // on Android this also hides the phone's navigation buttons
+  startFullscreen();
   sync();
 }
 export function paint(color, bottom) { // colour Telegram's own header and bars to match the app
@@ -65,8 +65,33 @@ export function paint(color, bottom) { // colour Telegram's own header and bars 
 }
 export function setBack(f) { backHandler = f; if (app) attempt(() => (f ? app.BackButton.show() : app.BackButton.hide())); }
 export function guardClose(on) { closing = on; if (app && since("6.2")) attempt(() => (on ? app.enableClosingConfirmation() : app.disableClosingConfirmation())); }
-export const canFullscreen = () => since("8.0");
-export function fullscreen(on) { if (since("8.0")) attempt(() => (on ? app.requestFullscreen() : app.exitFullscreen())); }
+/* ---------- full screen and the phone's own buttons ----------
+ * On Android, full screen also hides the back, home and recents buttons, but Telegram hides them only once: a swipe
+ * from the edge brings them back, and they stay. Telegram hides them again whenever a Mini App updates its main button,
+ * so the app sends "no main button" (which changes nothing else) shortly after the player's touches.
+ * Below Android 12 the system itself shows the buttons on every touch and swallows that touch, so there it is left alone. */
+let refused = false, hidTimer = 0, hidAt = 0;
+export const android = launch.platform === "android" || (!launch.inside && /Android/.test(navigator.userAgent));
+const SDK = +(navigator.userAgent.match(/Telegram-Android[^)]*SDK (\d+)/) || [])[1] || 0;
+export const slow = /Telegram-Android[^)]*; LOW\)/.test(navigator.userAgent);
+export const canFullscreen = () => since("8.0") && !refused && ["android", "ios"].includes(app.platform);
+export const isFull = () => !!app?.isFullscreen;
+export const canHideButtons = () => android && SDK >= 31 && canFullscreen();
+const typing = () => /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || "");
+export function hideButtons(wait = 350) {
+  if (!canHideButtons() || !isFull()) return; clearTimeout(hidTimer);
+  hidTimer = setTimeout(() => { if (typing() || document.hidden) return; hidAt = Date.now(); attempt(() => window.Telegram.WebView.postEvent("web_app_setup_main_button", false, { is_visible: false })); }, Math.max(wait, 1600 - (Date.now() - hidAt)));
+}
+const edge = () => { document.documentElement.dataset.edge = store.settings.edge && canHideButtons() && isFull() ? "on" : "off"; };
+export function fullscreen(on) { if (canFullscreen()) attempt(() => (on ? !isFull() && app.requestFullscreen() : app.exitFullscreen())); edge(); }
+function startFullscreen() {
+  attempt(() => app.onEvent("fullscreenFailed", (e) => { if (e?.error === "UNSUPPORTED") refused = true; }));
+  attempt(() => app.onEvent("fullscreenChanged", () => { edge(); if (isFull()) { attempt(() => app.lockOrientation()); hideButtons(600); } }));
+  const again = () => { if (store.settings.fullscreen && !isFull()) fullscreen(true); hideButtons(500); };
+  attempt(() => app.onEvent("activated", again)); document.addEventListener("visibilitychange", () => !document.hidden && again());
+  addEventListener("pointerup", () => hideButtons(), { passive: true, capture: true }); addEventListener("focusout", () => hideButtons(700));
+  if (store.settings.fullscreen) fullscreen(true); edge();
+}
 
 /** kinds: light medium heavy | success warning error | select */
 export function haptic(kind) {
@@ -105,7 +130,7 @@ let cloudState = "off"; // off | ok | error
 export const cloud = () => cloudState;
 const CLOUD_GAMES = 40;
 const cs = (m, ...a) => new Promise((ok, no) => { const wait = setTimeout(() => no(Error("timeout")), 8000); app.CloudStorage[m](...a, (e, v) => { clearTimeout(wait); e ? no(Error(String(e))) : ok(v); }); });
-const slim = ({ left, opts, ...g }) => g;
+const slim = ({ left, opts, clk, ...g }) => g;
 async function sync() {
   if (!since("6.9") || !app.CloudStorage) return;
   try {

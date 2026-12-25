@@ -24,7 +24,7 @@ export function sheet(html, map = {}, { cls = "", onClose, locked, still } = {})
   acts(v, { close: () => s.close(), ...map });
   return s;
 }
-export const confirmSheet = (title, text, yes, f) => sheet(`<h1>${title}</h1><p class="soft">${text}</p><button class="btn red" data-a="yes">${yes}</button><button class="btn plain" data-a="close">${t("Cancel")}</button>`, { yes: () => { closeSheet(); f(); } });
+export const confirmSheet = (title, text, yes, f, tone = "red") => sheet(`<h1>${title}</h1><p class="soft">${text}</p><button class="btn ${tone}" data-a="yes">${yes}</button><button class="btn plain" data-a="close">${t("Cancel")}</button>`, { yes: () => { closeSheet(); f(); } });
 export const botFace = (id, cls = "") => `<span class="face ${cls}" style="background-image:url(&quot;${portraitURL(id)}&quot;)"></span>`;
 export const myFace = (cls = "") => `<span class="face ${cls}">${tg.known() ? esc([...tg.firstName()][0].toUpperCase()) : icon("user")}${tg.photo() ? `<img src="${esc(tg.photo())}" alt="" referrerpolicy="no-referrer">` : ""}</span>`;
 export const pieceImg = (t, c, cls = "") => `<img class="${cls}" src="${pieceURL(t, c, settings.pieces)}" alt="">`;

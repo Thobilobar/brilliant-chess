@@ -13,7 +13,7 @@ function render() {
   app.replaceChildren(root); live = null; live = screens[name](root, params || {}) || {};
   const tab = stack.length === 1 && TABS.some((x) => x[0] === name);
   if (tab) { const n = document.createElement("nav"); n.className = "tabs"; n.innerHTML = TABS.map(([k, i, l]) => `<button data-k="${k}" ${k === name ? 'aria-current="page"' : ""}>${icon(i)}${t(l)}</button>`).join(""); n.onclick = (e) => { const b = e.target.closest("button"); if (b) { tg.haptic("select"); tab_(b.dataset.k); } }; app.append(n); }
-  tg.setBack(stack.length > 1 ? back : null);
+  tg.setBack(stack.length > 1 ? back : tg.android && name !== "home" ? () => (sheetOpen() ? closeSheet() : tab_("home")) : null); // Android's back goes to Home before it leaves the app
 }
 const tab_ = (k) => { stack = [{ name: k }]; render(); };
 export const toTab = tab_;
