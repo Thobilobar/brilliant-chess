@@ -1,7 +1,7 @@
 /* The optional online extras: the weekly rush board, daily puzzle numbers, and knowing whether picture sharing is on.
  * Chess never waits for any of this. Offline, or without the Worker, these parts simply do not appear.
  * SPDX-License-Identifier: GPL-3.0-or-later */
-import { CONFIG } from "./config.js"; import * as store from "./store.js"; import * as tg from "./tg.js"; import { t } from "./i18n.js"; import { sheet, seg, esc, $, toast, icon } from "./ui.js";
+import { CONFIG } from "./config.js"; import * as store from "./store.js"; import * as tg from "./tg.js"; import { t } from "./i18n.js"; import { sheet, seg, esc, $, toast, icon, pic } from "./ui.js";
 let caps = {}; const HOUR = 3600e3;
 export const can = (what) => !!CONFIG.apiBase && !!caps[what] && !!tg.initData() && navigator.onLine;
 async function ask(path, body, ms = 8000) {
@@ -22,7 +22,7 @@ export const leave = () => (CONFIG.apiBase && tg.initData() ? ask("/v1/leave", {
 /** Share of players who solved today's puzzle at the first try, once enough have played. */
 export async function daily(day, first) { if (!can("board")) return null; try { const d = await ask("/v1/daily", { day, first }), n = num(d.players), f = Math.min(n, num(d.first)); return n >= 10 ? Math.round((f / n) * 100) : null; } catch { return null; } }
 export function board(kind = "3") {
-  const s = sheet(`<h1>${t("This week's best")}</h1>${seg("k", [["3", t("{n} min", { n: 3 })], ["5", t("{n} min", { n: 5 })], ["s", t("No clock")]], kind)}<div class="ranks" id="rk"></div><p class="soft" style="font-size:14px">${t("A new board starts every Monday.")}</p>${store.settings.weekly === "on" ? `<button class="btn plain" data-a="off">${t("Take me off the board")}</button>` : ""}`, {
+  const s = sheet(`<div class="topper">${pic("trophy", "big")}<h1>${t("This week's best")}</h1></div>${seg("k", [["3", t("{n} min", { n: 3 })], ["5", t("{n} min", { n: 5 })], ["s", t("No clock")]], kind)}<div class="ranks" id="rk"></div><p class="soft" style="font-size:14px">${t("A new board starts every Monday.")}</p>${store.settings.weekly === "on" ? `<button class="btn plain" data-a="off">${t("Take me off the board")}</button>` : ""}`, {
     k: (v) => { s.el.querySelectorAll('[data-a="k"]').forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === v)); tg.haptic("select"); show(v); },
     off: async (_, b) => { b.disabled = true; if (await leave()) { store.settings.weekly = "off"; store.saveSettings(); toast(t("You are off the board.")); s.close(); } else { b.disabled = false; toast(t("The board did not answer. Try again later.")); } },
   });

@@ -18,6 +18,7 @@ export function applyTheme() {
     const on = contrast(btn, "#ffffff") >= 3 ? "#ffffff" : "#14202e", base = getComputedStyle(r).getPropertyValue("--bg").trim(); let a = btn; for (let i = 0; i < 8 && contrast(a, hex(base) || "#1b2333") < 3.6; i++) a = mix(a, dark ? "#ffffff" : "#000000", 0.14);
     set("--gold", btn); set("--gold2", mix(btn, "#000000", 0.25)); set("--on-gold", on); set("--accent", a);
   }
+  const near = (a, b) => ch(a).every((v, i) => Math.abs(v - ch(b)[i]) < 26), now = hex(getComputedStyle(r).getPropertyValue("--bg").trim()); r.dataset.wall = now && (dark ? near(now, "#1b2333") : near(now, "#eef1f7")) ? "on" : "off"; // the wallpaper only where it suits the colours
   const s = getComputedStyle(r); tg.paint(s.getPropertyValue("--bg").trim(), s.getPropertyValue("--bar").trim()); document.querySelector('meta[name="theme-color"]').content = s.getPropertyValue("--bg").trim();
   try { localStorage.setItem("brilliant:look", JSON.stringify({ mode: r.dataset.mode, lang, dir: r.dir, vars })); } catch {} // colours only, read by boot.js
 }

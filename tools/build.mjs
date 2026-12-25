@@ -6,13 +6,13 @@
  *   and refuse any file that was altered on the way.
  * SPDX-License-Identifier: GPL-3.0-or-later        node tools/build.mjs */
 import fs from "node:fs"; import path from "node:path"; import crypto from "node:crypto"; import { fileURLToPath } from "node:url";
-import "./build-lang.mjs"; import { CONFIG } from "../docs/js/config.js"; import { logoSVG } from "../docs/js/art.js";
+import "./build-lang.mjs"; import { CONFIG } from "../docs/js/config.js"; import { LOGO } from "../docs/js/brand.js";
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "../docs"), at = (f) => path.join(root, f);
 const walk = (d) => fs.readdirSync(at(d), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.posix.join(d, e.name)) : [path.posix.join(d, e.name)]));
 const isText = (f) => /\.(js|css|html|json|txt|svg|webmanifest)$/.test(f);
 const bytes = (f) => (isText(f) ? Buffer.from(fs.readFileSync(at(f), "utf8").replace(/\r\n/g, "\n")) : fs.readFileSync(at(f)));
 const sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
-const isPack = (f) => /^(nets|data)\//.test(f) || /^js\/(pieces|boards)\/(?!staunton|tournament)/.test(f) || /^vendor\/stockfish\/.*\.(js|wasm)$/.test(f), skip = (f) => ["sw.js", "offline.json", ".nojekyll", "assets/story.png", "assets/icon.svg", "assets/icon-192.png", "assets/icon-512.png"].includes(f) || /LICENSE|NOTICE|Copying|package\.json|privacy/.test(f);
+const isPack = (f) => /^(nets|data)\//.test(f) || /^js\/(pieces|boards)\/(?!classic|tournament)/.test(f) || /^vendor\/stockfish\/.*\.(js|wasm)$/.test(f), skip = (f) => ["sw.js", "offline.json", ".nojekyll", "assets/story.png", "assets/icon.svg", "assets/icon-192.png", "assets/icon-512.png"].includes(f) || /LICENSE|NOTICE|Copying|package\.json|privacy/.test(f);
 
 const ads = CONFIG.ads.enabled, tgImg = "https://t.me https://*.t.me https://*.telegram.org https://*.telesco.pe https://*.cdn-telegram.org";
 const csp = [
@@ -20,9 +20,9 @@ const csp = [
   `img-src 'self' data: blob: ${ads ? "https:" : tgImg}`, `connect-src 'self'${ads ? " https: wss:" : /^https:\/\/[\w.-]+$/.test(CONFIG.apiBase) ? " " + CONFIG.apiBase : ""}`, `media-src 'self'${ads ? " blob: data: https:" : ""}`, `frame-src ${ads ? "https:" : "'none'"}`, "worker-src 'self'", "manifest-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'none'",
 ].join("; ");
 let html = fs.readFileSync(at("index.html"), "utf8").replace(/\r\n/g, "\n");
-const mods = walk("js").filter((f) => f.endsWith(".js") && !/lang\/|pieces\/|boards\/|boot|worker|maia-net/.test(f)).concat("vendor/chess.js");
+const mods = walk("js").filter((f) => f.endsWith(".js") && !/lang\/|pieces\/(?!classic)|boards\/(?!tournament)|boot|worker|maia-net/.test(f)).concat("vendor/chess.js");
 html = html.replace(/<!--csp-->.*?<!--\/csp-->/s, `<!--csp--><meta http-equiv="Content-Security-Policy" content="${csp}"><!--/csp-->`).replace(/<!--preload-->.*?<!--\/preload-->/s, `<!--preload-->\n${mods.map((m) => `<link rel="modulepreload" href="${m}">`).join("\n")}\n<!--/preload-->`);
-html = html.replace(/<!--logo-->.*?<!--\/logo-->/s, () => `<!--logo--><img src="data:image/svg+xml,${encodeURIComponent(logoSVG(96))}" alt="${CONFIG.name}" width="96" height="96"><!--/logo-->`);
+html = html.replace(/<!--logo-->.*?<!--\/logo-->/s, () => `<!--logo--><img src="${LOGO}" alt="${CONFIG.name}" width="96" height="96"><!--/logo-->`);
 fs.writeFileSync(at("index.html"), html);
 
 const all = walk("").sort(), map = (l) => Object.fromEntries(l.map((f) => [f, sha(bytes(f))])), pack = map(all.filter(isPack));

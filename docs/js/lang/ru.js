@@ -661,5 +661,6 @@ export default {
  "Sending your score…": "Отправляем результат…",
  "Number {n} this week": "Место на этой неделе: {n}",
  "Put me on the weekly board": "Добавить меня в таблицу недели",
- "Everyone will see your first name and score.": "Все увидят ваше имя и результат."
+ "Everyone will see your first name and score.": "Все увидят ваше имя и результат.",
+ "Classic": "Классика"
 };

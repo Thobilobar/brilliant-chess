@@ -61,9 +61,14 @@ Vazirmatn typeface, Arabic-script subset
 Original to Brilliant Chess
 ------------------------------------------------------------------------------
 
-Chess pieces (the 3D sets are modelled and rendered by tools/pieces3d in this
-repository, after the traditional Staunton pattern), board textures, bot portraits, icons, badges, logo and all sounds. The bot
-characters are fictional; any resemblance to real people is coincidental.
+The "Classic" chess pieces, the bot portraits, the logo, the menu, reward and
+result pictures, the wallpapers and the materials of the Tournament, Wood and
+Stone boards were generated with ChatGPT from prompts written for this project,
+then retouched and prepared by tools/import_art.py. The Tournament, Boxwood,
+Marble and Metal pieces are modelled and rendered by tools/pieces3d, after the
+traditional Staunton pattern. The Flat and Ink pieces, small icons, badges and
+all sounds were made in code. The bot characters are fictional; any resemblance
+to real people is coincidental.
 
 ------------------------------------------------------------------------------
 Trademarks and independence

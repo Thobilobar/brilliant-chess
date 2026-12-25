@@ -11,7 +11,7 @@
 import { CONFIG } from "./config.js";
 import * as store from "./store.js";
 import * as tg from "./tg.js";
-import { sheet, closeSheet, toast, icon } from "./ui.js"; import { t } from "./i18n.js";
+import { sheet, closeSheet, toast, icon, pic } from "./ui.js"; import { t } from "./i18n.js";
 
 /* Practice mode for the developer: http://localhost:8080/?ads=demo shows every placement with a pretend ad. */
 const demo = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get("ads") === "demo";
@@ -50,7 +50,7 @@ export async function reward(p, button) { if (!on()) return true; if (left(p) < 
 /** Everything an ad can top up, in one place. */
 export function extras() {
   const list = Object.entries(A.placements).filter(([, c]) => c.title);
-  sheet(`<h1>${t("Free extras")}</h1><p class="soft">${t("You get a fresh set every day. Want more? One short ad tops one up, and switches off automatic ads for an hour.")}</p><div class="list">${list.map(([k, c]) => `<div class="item"><span class="chip">${icon({ review: "review", hint: "hint", rush: "bolt" }[k])}</span><span class="grow"><b>${t(c.title)}</b><small class="num">${t("{n} left", { n: left(k) })}</small></span><button class="pill gold" style="margin:0" data-a="top" data-v="${k}">${icon("ad")}<span dir="ltr">+${c.grant}</span></button></div>`).join("")}</div><p class="soft" style="font-size:14px">${t("Playing, rated puzzles and the daily puzzle are always unlimited.")}</p>`, {
+  sheet(`<div class="topper">${pic("gift", "big")}<h1>${t("Free extras")}</h1></div><p class="soft">${t("You get a fresh set every day. Want more? One short ad tops one up, and switches off automatic ads for an hour.")}</p><div class="list">${list.map(([k, c]) => `<div class="item">${k === "hint" ? `<span class="chip">${icon("hint")}</span>` : pic(k, "md")}<span class="grow"><b>${t(c.title)}</b><small class="num">${t("{n} left", { n: left(k) })}</small></span><button class="pill gold" style="margin:0" data-a="top" data-v="${k}">${icon("ad")}<span dir="ltr">+${c.grant}</span></button></div>`).join("")}</div><p class="soft" style="font-size:14px">${t("Playing, rated puzzles and the daily puzzle are always unlimited.")}</p>`, {
     top: async (k, b) => { if (await waiting(b, () => watch(k))) { tg.haptic("success"); extras(); } },
   });
 }

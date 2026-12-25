@@ -616,5 +616,6 @@ export default {
  "Sending your score…": "Enviando tu resultado…",
  "Number {n} this week": "Puesto {n} esta semana",
  "Put me on the weekly board": "Ponerme en la tabla semanal",
- "Everyone will see your first name and score.": "Todos verán tu nombre y tu resultado."
+ "Everyone will see your first name and score.": "Todos verán tu nombre y tu resultado.",
+ "Classic": "Clásico"
 };

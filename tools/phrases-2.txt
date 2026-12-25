@@ -328,3 +328,4 @@ Sending your score… | Отправляем результат… | در حال
 Number {n} this week | Место на этой неделе: {n} | رتبهٔ {n} این هفته | المركز {n} هذا الأسبوع | Puesto {n} esta semana
 Put me on the weekly board | Добавить меня в таблицу недели | مرا به جدول هفته اضافه کن | أضفني إلى لائحة الأسبوع | Ponerme en la tabla semanal
 Everyone will see your first name and score. | Все увидят ваше имя и результат. | همه نام کوچک و امتیاز شما را می‌بینند. | سيرى الجميع اسمك الأول ونتيجتك. | Todos verán tu nombre y tu resultado.
+Classic | Классика | کلاسیک | كلاسيكي | Clásico

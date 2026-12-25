@@ -632,5 +632,6 @@ export default {
  "Sending your score…": "در حال ارسال امتیاز…",
  "Number {n} this week": "رتبهٔ {n} این هفته",
  "Put me on the weekly board": "مرا به جدول هفته اضافه کن",
- "Everyone will see your first name and score.": "همه نام کوچک و امتیاز شما را می‌بینند."
+ "Everyone will see your first name and score.": "همه نام کوچک و امتیاز شما را می‌بینند.",
+ "Classic": "کلاسیک"
 };

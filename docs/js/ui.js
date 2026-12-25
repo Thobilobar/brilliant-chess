@@ -1,8 +1,8 @@
 /* Small DOM helpers and the shared pieces of interface. SPDX-License-Identifier: GPL-3.0-or-later */
-import { icon, portraitURL, pieceURL } from "./art.js";
+import { icon, pic, portraitURL, pieceURL } from "./art.js";
 import { settings, profile } from "./store.js";
 import * as tg from "./tg.js"; import { t, date } from "./i18n.js";
-export { icon };
+export { icon, pic };
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 export const $ = (s, r = document) => r.querySelector(s);
 /** One click listener per screen; buttons carry data-a="name" and optional data-v. */
@@ -32,7 +32,7 @@ export const bar = (title, right = "") => `<header class="bar"><button class="ib
 export const seg = (a, opts, cur) => `<div class="seg">${opts.map(([v, l]) => `<button data-a="${a}" data-v="${v}" aria-pressed="${String(v) === String(cur)}">${l}</button>`).join("")}</div>`;
 export const clock = (ms) => { ms = Math.max(0, ms); const s = Math.ceil(ms / 1000); return ms < 10000 ? (Math.floor(ms / 100) / 10).toFixed(1) : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 export function ago(ts) { const d = (Date.now() - ts) / 60000; if (d < 1) return t("Just now"); if (d < 60) return t("{n} min ago", { n: Math.floor(d) }); if (d < 1440) return t("{n} h ago", { n: Math.floor(d / 60) }); if (d < 10080) return t("{n} d ago", { n: Math.floor(d / 1440) }); return date(ts); }
-export const streakBadge = () => `<span class="streak ${profile.daily.streak ? "lit" : ""}" title="${t("Daily puzzle streak")}">${icon("flame")}${profile.daily.streak}</span>`;
+export const streakBadge = () => `<span class="streak ${profile.daily.streak ? "lit" : ""}" title="${t("Daily puzzle streak")}">${pic("streak_flame")}${profile.daily.streak}</span>`;
 export const reason = (r) => (r ? t(REASON[r]) : "");
 const REASON = { mate: "by checkmate", resign: "by resignation", time: "on time", stalemate: "by stalemate", repetition: "by repetition", material: "by insufficient material", fifty: "by the 50-move rule", agreed: "by agreement" };
 /** Horizontal move list. quality: optional per-move badge names. */

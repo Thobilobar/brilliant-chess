@@ -639,5 +639,6 @@ export default {
  "Sending your score…": "جارٍ إرسال نتيجتك…",
  "Number {n} this week": "المركز {n} هذا الأسبوع",
  "Put me on the weekly board": "أضفني إلى لائحة الأسبوع",
- "Everyone will see your first name and score.": "سيرى الجميع اسمك الأول ونتيجتك."
+ "Everyone will see your first name and score.": "سيرى الجميع اسمك الأول ونتيجتك.",
+ "Classic": "كلاسيكي"
 };

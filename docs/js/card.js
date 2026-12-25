@@ -1,6 +1,6 @@
 /* Draws the picture that travels with a shared result: 1080 x 1080 for chats, 1080 x 1920 for stories.
  * Everything is drawn on the phone from the app's own artwork. SPDX-License-Identifier: GPL-3.0-or-later */
-import { pieceURL, portraitURL, boardImages, logoSVG } from "./art.js"; import { BOARDS, parse } from "./board.js"; import { settings } from "./store.js"; import { CONFIG } from "./config.js"; import { rtl } from "./i18n.js";
+import { pieceURL, portraitURL, boardImages } from "./art.js"; import { LOGO } from "./brand.js"; import { BOARDS, parse } from "./board.js"; import { settings } from "./store.js"; import { CONFIG } from "./config.js"; import { rtl } from "./i18n.js";
 const FONT = "Figtree, system-ui, sans-serif", load = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
 const COLORS = { win: ["#1f5a37", "#123524"], loss: ["#4a3b52", "#271f30"], tie: ["#3a4963", "#1e2838"], puzzle: ["#1d4f63", "#112c3a"], gold: ["#6b4a0c", "#33230a"] };
 /** spec: {tone, title, sub, fen, flip, last, people: [{bot | letter, name, note, crown}], facts: [[label, value]], big: {value, label}} */
@@ -32,7 +32,7 @@ export async function drawCard(spec, story = false) {
     put(p.name, mid, y + 194, 32, 800, "#fff", "center", w); if (p.note) put(p.note, mid, y + 230, 27, 600, "rgba(255,255,255,.75)", "center", w); y += 256;
   }
   for (const [label, value] of spec.facts || []) { box(X, y, w, 100, 20); c.fillStyle = "rgba(255,255,255,.12)"; c.fill(); put(String(value), mid, y + 50, 42, 850, "#fff", "center", w - 20); put(label, mid, y + 82, 24, 600, "rgba(255,255,255,.75)", "center", w - 16); y += 114; }
-  const logo = await load(`data:image/svg+xml,${encodeURIComponent(logoSVG(128))}`), fy = y0 + 1000; if (logo) { c.save(); box(60, fy, 56, 56, 14); c.clip(); c.drawImage(logo, 60, fy, 56, 56); c.restore(); }
+  const logo = await load(LOGO), fy = y0 + 1000; if (logo) { c.save(); box(60, fy, 56, 56, 14); c.clip(); c.drawImage(logo, 60, fy, 56, 56); c.restore(); }
   c.direction = "ltr"; put(CONFIG.name, 134, fy + 39, 34, 800, "#fff"); if (CONFIG.botUsername) put("t.me/" + CONFIG.botUsername, 1020, fy + 39, 30, 700, "#ffc24a", "right", 560);
   return cv;
 }
