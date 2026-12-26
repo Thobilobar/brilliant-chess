@@ -6,10 +6,6 @@ Loading ad… | Загружаем рекламу…
 You have used today's free {a}. Watch a short ad to get {b} more, or come back tomorrow. | Бесплатный лимит на сегодня исчерпан: {a}. Посмотрите короткую рекламу и получите ещё {b} или возвращайтесь завтра.
 Watch ad | Смотреть рекламу
 Not now | Не сейчас
-Free extras | Бесплатные бонусы
-You get a fresh set every day. Want more? One short ad tops one up, and switches off automatic ads for an hour. | Набор обновляется каждый день. Нужно больше? Одна короткая реклама пополнит его и на час отключит автоматическую рекламу.
-{n} left | Осталось: {n}
-Playing, rated puzzles and the daily puzzle are always unlimited. | Игра, рейтинговые задачи и задача дня всегда без ограничений.
 Short break… | Короткая пауза…
 Open the app inside Telegram to watch ads. | Чтобы смотреть рекламу, откройте приложение в Telegram.
 Ads need a connection. Try again when you are online. | Для рекламы нужен интернет. Попробуйте, когда будете в сети.
@@ -227,7 +223,6 @@ Not this time. Try again? | Не в этот раз. Ещё попытка?
 You won | Вы победили
 {bot} won | Победа: {bot}
 Crowns | Короны
-Next step | Следующий шаг
 See what it taught you | Чему научила партия
 New opponent | Новый соперник
 Challenge a friend | Бросить вызов другу
@@ -307,7 +302,6 @@ Round {n} | Раунд {n}
 Best {n} | Рекорд {n}
 Three strikes, three minutes | Три ошибки, три минуты
 From Chess.com or Lichess, by username | С Chess.com или Lichess, по имени
-Top up reviews, hints and rush runs | Пополните разборы, подсказки и забеги
 Recent games | Недавние партии
 See all | Все
 Games you finish show up here, ready to review. | Здесь появятся сыгранные партии, готовые к разбору.
@@ -795,11 +789,7 @@ Plan | План
 Skills | Навыки
 Library | Библиотека
 Progress | Прогресс
-One game | Одна партия
 Ten puzzles | Десять задач
-One exercise | Одно упражнение
-Today | Сегодня
-Day complete | День выполнен
 Time to repeat | Пора повторить
 Stage {n}: {x} | Этап {n}: {x}
 See all stages | Показать все этапы
@@ -1081,6 +1071,133 @@ Lead me through training | Вести меня по тренировке
 Each step opens the next one by itself. Touch the screen to stay. | Каждый шаг сам открывает следующий. Коснитесь экрана, чтобы остаться.
 Pause | Пауза
 
+Two players | Два игрока
+One phone, two players | Один телефон, два игрока
+No connection needed. The game is kept, and you can review it afterwards. | Интернет не нужен. Партия сохранится, и её можно будет разобрать.
+Turn the board after each move | Поворачивать доску после каждого хода
+So both of you see your own side below | Чтобы каждый видел свою сторону внизу
+White won | Белые победили
+Black won | Чёрные победили
+New game | Новая игра
+Black gets the win. | Победа достанется чёрным.
+White gets the win. | Победа достанется белым.
+Agree on a draw | Согласиться на ничью
+Analysis board | Доска анализа
+Position | Позиция
+Copy | Копировать
+Thinking… | Думаю…
+The engine needs one online visit to download. | Движок скачается, когда вы один раз зайдёте с интернетом.
+Set a position | Задать позицию
+Paste a FEN or the moves of a game. | Вставьте FEN или ходы партии.
+Show it | Показать
+That could not be read. Check it and try again. | Не удалось прочитать. Проверьте и попробуйте ещё раз.
+Position copied | Позиция скопирована
+The Climb | Восхождение
+Floor {n} | Этаж {n}
+Floor {n} cleared | Этаж {n} пройден
+The climb ends here | Восхождение окончено
+Not enough yet | Этого мало
+You reached floor {n}. | Вы дошли до этажа {n}.
+The same floor waits for you. | Этот же этаж ждёт вас.
+Next floor | Следующий этаж
+One more heart | Ещё одно сердце
+Your coach's report | Отчёт тренера
+What your games say when they are read together. | Что говорят ваши партии, если читать их вместе.
+Read | Читать
+Best floor | Лучший этаж
+How high can you get? | Как высоко вы заберётесь?
+On this phone | На этом телефоне
+Try any move and see what the engine thinks | Сделайте любой ход и узнайте мнение движка
+The habits behind your results | Привычки за вашими результатами
+Shop | Магазин
+Today's quests | Задания на сегодня
+Another quest | Другое задание
+Your big weekly chest is ready | Большой сундук недели готов
+Chest opened. New quests tomorrow. | Сундук открыт. Новые задания завтра.
+Your chest is ready | Ваш сундук готов
+All three open the chest | Все три откроют сундук
+Open | Открыть
+Coins buy boards, pieces and effects in the shop. | За монеты в магазине дают доски, фигуры и эффекты.
+Double it | Удвоить
+Collect | Забрать
+All quests done. Your chest is waiting. | Все задания выполнены. Сундук ждёт.
+Quest done: +{n} coins | Задание выполнено: +{n} монет
+In use | Выбрано
+Use | Выбрать
+Quests, chests and The Climb pay coins. They buy looks, never strength. | Монеты дают за задания, сундуки и Восхождение. На них покупают вид, а не силу.
+{n} coins for one ad | Монеты за одну рекламу: {n}
+Left today: {n} | Осталось сегодня: {n}
+More tomorrow | Завтра будет ещё
+Preview | Посмотреть
+Buy | Купить
+Coins still needed: {n} | Не хватает монет: {n}
+Yours. It is in use now. | Теперь это ваше и уже включено.
+The boss of this part of the tower. A draw is not enough. | Босс этой части башни. Ничьей недостаточно.
+You start in the middle of an opening. | Вы начинаете с середины дебюта.
+You have a winning ending. Win it. | У вас выигранный эндшпиль. Выиграйте его.
+A plain game. Win to go up. | Обычная партия. Победите, чтобы подняться.
+Your best | Ваш рекорд
+Play floor {n} | Играть этаж {n}
+Start a new climb | Начать новое восхождение
+Win the game on each floor to go up. A loss costs one of three hearts. The higher you get, the stronger your opponents. Your rating is not touched. | Победите на каждом этаже, чтобы подняться. Поражение отнимает одно из трёх сердец. Чем выше, тем сильнее соперники. Рейтинг не меняется.
+Leave whenever you like. The tower waits. | Уходите когда угодно. Башня подождёт.
+Review at least three games and I will tell you what I see. | Разберите хотя бы три партии, и я скажу, что вижу.
+Reading your games… | Читаю ваши партии…
+Games read: {n} | Прочитано партий: {n}
+Review a game | Разобрать партию
+No clear pattern yet. Your play is even in all parts of the game. | Явных привычек пока нет. Вы играете ровно во всех частях партии.
+this week | на этой неделе
+Look at a game you skipped | Посмотреть пропущенную партию
+Your loss to {bot} still has something to teach you. | Поражение от {bot} ещё может вас чему-то научить.
+Next game instead | Лучше следующая партия
+More in the shop | Больше в магазине
+Finish games | Доиграйте партии
+Win a game | Выиграйте партию
+Clear a floor of The Climb | Пройдите этаж Восхождения
+Right on the first try | Решите с первой попытки
+Play a puzzle rush | Сыграйте спринт задач
+Finish an exercise | Закончите упражнение
+Your opponent plays without a knight. | Соперник играет без коня.
+Your opponent plays without a rook. | Соперник играет без ладьи.
+Your opponent plays without the queen. | Соперник играет без ферзя.
+Boss | Босс
+Head start | Фора
+Ending | Эндшпиль
+Duel | Дуэль
+Most of your mistakes come in the opening. | Больше всего ошибок у вас в дебюте.
+Most of your mistakes come in the middlegame. | Больше всего ошибок у вас в миттельшпиле.
+Most of your mistakes come in the ending. | Больше всего ошибок у вас в эндшпиле.
+You were winning in {m} games and let {n} of them slip. | Выигранных партий: {m}. Упущено из них: {n}.
+You leave something hanging {n} times per game. | Незащищённых потерь за партию: {n}.
+Your first big mistake usually comes around move {n}. Slow down there. | Первая крупная ошибка обычно случается около хода {n}. Там не спешите.
+You usually play well until about move {n}. | Обычно вы хорошо играете примерно до хода {n}.
+You score {a}% with White but only {b}% with Black. | Белыми вы набираете {a}%, а чёрными только {b}%.
+You score {b}% with Black but only {a}% with White. | Чёрными вы набираете {b}%, а белыми только {a}%.
+{x} gives you trouble: {n}% so far. | {x} даётся вам трудно: пока {n}%.
+Right after a loss you score {n}%, otherwise {m}%. Take a short break first. | Сразу после поражения вы набираете {n}%, в остальное время {m}%. Сначала сделайте паузу.
+Your accuracy fell by {n} points lately. | В последнее время точность упала на {n}.
+You finish what you start: {n}% of winning games won. | Вы доводите дело до конца: выиграно {n}% выигранных позиций.
+You never give up: {n} lost games saved. | Вы не сдаётесь: спасено проигранных партий: {n}.
+{x} suits you: {n}% so far. | {x} вам подходит: пока {n}%.
+Your accuracy rose by {n} points lately. | В последнее время точность выросла на {n}.
+Ocean | Океан
+Forest | Лес
+Blossom | Цветение
+Ember | Угли
+Frost | Иней
+Royal | Королевская
+Midnight | Полночь
+Golden hall | Золотой зал
+Jade | Нефрит
+Ice and fire | Лёд и пламя
+Neon | Неон
+Crown jewels | Драгоценности короны
+Stars | Звёзды
+Petals | Лепестки
+Sparks | Искры
+Coin rain | Дождь монет
+Boards | Доски
+Victory effects | Эффекты победы
 [characters]
 tobi | Тоби | Выучил правила на прошлой неделе. Обожает ходить ферзём. / Я только что узнал, как ходит конь!
 lena | Лена | Играет быстро и забывает оглянуться. / Быстрая партия? Я долго не думаю.

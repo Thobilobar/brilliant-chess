@@ -17,7 +17,7 @@ export const createWorker = (authenticate = verifyTelegram, call = (...a) => fet
     if (!env.BOT_ID && tokenOk(env)) env = { ...env, BOT_ID: env.BOT_TOKEN.split(":")[0] };
     const url = new URL(req.url), apply = async (uid, action, input) => env.REWARDS.getByName(uid).apply(action, input);
     if (req.url.length > 2048) return json({ error: "Request too long" }, 414);
-    if (url.pathname === "/health") return json({ ok: true, service: "brilliant-chess", version: "1.2.0", providers: config(env).providers, share: tokenOk(env) && !!env.CARDS, board: !!env.BOT_ID && !!env.DB }, 200, { "Access-Control-Allow-Origin": env.ALLOWED_ORIGIN || "null" });
+    if (url.pathname === "/health") return json({ ok: true, service: "brilliant-chess", version: "1.3.1", providers: config(env).providers, share: tokenOk(env) && !!env.CARDS, board: !!env.BOT_ID && !!env.DB }, 200, { "Access-Control-Allow-Origin": env.ALLOWED_ORIGIN || "null" });
     if (url.pathname === "/setup" && req.method === "GET") return new Response(await setup(url.origin, env, call), { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
     if (url.pathname === "/bot") {
       if (req.method !== "POST" || !tokenOk(env) || !same(req.headers.get("X-Telegram-Bot-Api-Secret-Token"), await hookSecret(env))) return json({ error: "Not found" }, 404);

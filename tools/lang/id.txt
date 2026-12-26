@@ -6,10 +6,6 @@ Loading ad… | Memuat iklan…
 You have used today's free {a}. Watch a short ad to get {b} more, or come back tomorrow. | Jatah gratis hari ini ({a}) sudah habis. Tonton iklan singkat untuk dapat {b} lagi, atau kembali besok.
 Watch ad | Tonton iklan
 Not now | Nanti saja
-Free extras | Bonus gratis
-You get a fresh set every day. Want more? One short ad tops one up, and switches off automatic ads for an hour. | Kamu dapat jatah baru setiap hari. Mau lebih? Satu iklan singkat menambah satu jatah dan mematikan iklan otomatis selama satu jam.
-{n} left | Sisa {n}
-Playing, rated puzzles and the daily puzzle are always unlimited. | Bermain, puzzle berating, dan puzzle harian selalu tanpa batas.
 Short break… | Jeda sebentar…
 Open the app inside Telegram to watch ads. | Buka aplikasi di dalam Telegram untuk menonton iklan.
 Ads need a connection. Try again when you are online. | Iklan butuh koneksi. Coba lagi saat kamu online.
@@ -227,7 +223,6 @@ Not this time. Try again? | Belum kali ini. Coba lagi?
 You won | Kamu menang
 {bot} won | {bot} menang
 Crowns | Mahkota
-Next step | Langkah berikutnya
 See what it taught you | Lihat pelajarannya
 New opponent | Lawan baru
 Challenge a friend | Tantang teman
@@ -307,7 +302,6 @@ Round {n} | Ronde {n}
 Best {n} | Terbaik {n}
 Three strikes, three minutes | Tiga kesalahan, tiga menit
 From Chess.com or Lichess, by username | Dari Chess.com atau Lichess, dengan nama pengguna
-Top up reviews, hints and rush runs | Tambah ulasan, petunjuk, dan rush
 Recent games | Permainan terakhir
 See all | Lihat semua
 Games you finish show up here, ready to review. | Permainan yang selesai muncul di sini, siap diulas.
@@ -795,11 +789,7 @@ Plan | Rencana
 Skills | Kemampuan
 Library | Pustaka
 Progress | Kemajuan
-One game | Satu permainan
 Ten puzzles | Sepuluh puzzle
-One exercise | Satu latihan
-Today | Hari ini
-Day complete | Hari ini selesai
 Time to repeat | Waktunya mengulang
 Stage {n}: {x} | Tahap {n}: {x}
 See all stages | Lihat semua tahap
@@ -1081,6 +1071,133 @@ Lead me through training | Pandu latihanku
 Each step opens the next one by itself. Touch the screen to stay. | Setiap langkah membuka langkah berikutnya. Sentuh layar untuk tetap di sini.
 Pause | Jeda
 
+Two players | Dua pemain
+One phone, two players | Satu ponsel, dua pemain
+No connection needed. The game is kept, and you can review it afterwards. | Tanpa koneksi. Permainan disimpan dan bisa kamu tinjau nanti.
+Turn the board after each move | Putar papan setelah tiap langkah
+So both of you see your own side below | Agar kalian berdua melihat sisi sendiri di bawah
+White won | Putih menang
+Black won | Hitam menang
+New game | Permainan baru
+Black gets the win. | Hitam mendapat kemenangan.
+White gets the win. | Putih mendapat kemenangan.
+Agree on a draw | Sepakat remis
+Analysis board | Papan analisis
+Position | Posisi
+Copy | Salin
+Thinking… | Berpikir…
+The engine needs one online visit to download. | Mesin perlu diunduh sekali saat online.
+Set a position | Atur posisi
+Paste a FEN or the moves of a game. | Tempel FEN atau langkah sebuah permainan.
+Show it | Tampilkan
+That could not be read. Check it and try again. | Tidak bisa dibaca. Periksa lalu coba lagi.
+Position copied | Posisi disalin
+The Climb | Pendakian
+Floor {n} | Lantai {n}
+Floor {n} cleared | Lantai {n} selesai
+The climb ends here | Pendakian berakhir di sini
+Not enough yet | Belum cukup
+You reached floor {n}. | Kamu mencapai lantai {n}.
+The same floor waits for you. | Lantai yang sama menunggumu.
+Next floor | Lantai berikutnya
+One more heart | Satu nyawa lagi
+Your coach's report | Laporan pelatihmu
+What your games say when they are read together. | Apa kata permainanmu bila dibaca bersama.
+Read | Baca
+Best floor | Lantai terbaik
+How high can you get? | Seberapa tinggi kamu bisa naik?
+On this phone | Di ponsel ini
+Try any move and see what the engine thinks | Coba langkah apa pun dan lihat pendapat mesin
+The habits behind your results | Kebiasaan di balik hasilmu
+Shop | Toko
+Today's quests | Misi hari ini
+Another quest | Misi lain
+Your big weekly chest is ready | Peti besar mingguanmu siap
+Chest opened. New quests tomorrow. | Peti dibuka. Misi baru besok.
+Your chest is ready | Petimu siap
+All three open the chest | Ketiganya membuka peti
+Open | Buka
+Coins buy boards, pieces and effects in the shop. | Koin membeli papan, buah, dan efek di toko.
+Double it | Gandakan
+Collect | Ambil
+All quests done. Your chest is waiting. | Semua misi selesai. Petimu menunggu.
+Quest done: +{n} coins | Misi selesai: +{n} koin
+In use | Dipakai
+Use | Pakai
+Quests, chests and The Climb pay coins. They buy looks, never strength. | Misi, peti, dan Pendakian memberi koin. Koin membeli tampilan, bukan kekuatan.
+{n} coins for one ad | {n} koin untuk satu iklan
+Left today: {n} | Sisa hari ini: {n}
+More tomorrow | Lagi besok
+Preview | Pratinjau
+Buy | Beli
+Coins still needed: {n} | Koin yang kurang: {n}
+Yours. It is in use now. | Jadi milikmu dan sudah dipakai.
+The boss of this part of the tower. A draw is not enough. | Bos bagian menara ini. Remis tidak cukup.
+You start in the middle of an opening. | Kamu mulai di tengah sebuah pembukaan.
+You have a winning ending. Win it. | Kamu punya permainan akhir yang menang. Menangkan.
+A plain game. Win to go up. | Permainan biasa. Menang untuk naik.
+Your best | Terbaikmu
+Play floor {n} | Main lantai {n}
+Start a new climb | Mulai pendakian baru
+Win the game on each floor to go up. A loss costs one of three hearts. The higher you get, the stronger your opponents. Your rating is not touched. | Menangkan permainan di tiap lantai untuk naik. Kalah mengurangi satu dari tiga nyawa. Makin tinggi, makin kuat lawanmu. Ratingmu tidak berubah.
+Leave whenever you like. The tower waits. | Pergilah kapan saja. Menara menunggu.
+Review at least three games and I will tell you what I see. | Tinjau minimal tiga permainan dan akan kukatakan apa yang kulihat.
+Reading your games… | Membaca permainanmu…
+Games read: {n} | Permainan dibaca: {n}
+Review a game | Tinjau permainan
+No clear pattern yet. Your play is even in all parts of the game. | Belum ada pola jelas. Permainanmu merata di semua fase.
+this week | minggu ini
+Look at a game you skipped | Lihat permainan yang kamu lewati
+Your loss to {bot} still has something to teach you. | Kekalahanmu dari {bot} masih punya pelajaran.
+Next game instead | Permainan berikutnya saja
+More in the shop | Lainnya di toko
+Finish games | Selesaikan permainan
+Win a game | Menangkan permainan
+Clear a floor of The Climb | Lewati satu lantai Pendakian
+Right on the first try | Benar pada percobaan pertama
+Play a puzzle rush | Mainkan puzzle rush
+Finish an exercise | Selesaikan latihan
+Your opponent plays without a knight. | Lawanmu bermain tanpa seekor kuda.
+Your opponent plays without a rook. | Lawanmu bermain tanpa satu benteng.
+Your opponent plays without the queen. | Lawanmu bermain tanpa menteri.
+Boss | Bos
+Head start | Keunggulan awal
+Ending | Akhir
+Duel | Duel
+Most of your mistakes come in the opening. | Kebanyakan kesalahanmu terjadi di pembukaan.
+Most of your mistakes come in the middlegame. | Kebanyakan kesalahanmu terjadi di permainan tengah.
+Most of your mistakes come in the ending. | Kebanyakan kesalahanmu terjadi di permainan akhir.
+You were winning in {m} games and let {n} of them slip. | Kamu unggul di {m} permainan dan melepas {n} di antaranya.
+You leave something hanging {n} times per game. | Kamu membiarkan buah tanpa penjagaan {n} kali per permainan.
+Your first big mistake usually comes around move {n}. Slow down there. | Kesalahan besar pertamamu biasanya di sekitar langkah {n}. Pelan-pelan di sana.
+You usually play well until about move {n}. | Biasanya kamu bermain baik sampai sekitar langkah {n}.
+You score {a}% with White but only {b}% with Black. | Skormu {a}% dengan Putih tetapi hanya {b}% dengan Hitam.
+You score {b}% with Black but only {a}% with White. | Skormu {b}% dengan Hitam tetapi hanya {a}% dengan Putih.
+{x} gives you trouble: {n}% so far. | {x} menyulitkanmu: {n}% sejauh ini.
+Right after a loss you score {n}%, otherwise {m}%. Take a short break first. | Tepat setelah kalah skormu {n}%, selain itu {m}%. Istirahat sebentar dulu.
+Your accuracy fell by {n} points lately. | Akurasimu turun {n} poin belakangan ini.
+You finish what you start: {n}% of winning games won. | Kamu menuntaskan: {n}% permainan unggul dimenangkan.
+You never give up: {n} lost games saved. | Kamu pantang menyerah: {n} permainan kalah diselamatkan.
+{x} suits you: {n}% so far. | {x} cocok untukmu: {n}% sejauh ini.
+Your accuracy rose by {n} points lately. | Akurasimu naik {n} poin belakangan ini.
+Ocean | Samudra
+Forest | Hutan
+Blossom | Bunga
+Ember | Bara
+Frost | Embun beku
+Royal | Kerajaan
+Midnight | Tengah malam
+Golden hall | Aula emas
+Jade | Giok
+Ice and fire | Es dan api
+Neon | Neon
+Crown jewels | Permata mahkota
+Stars | Bintang
+Petals | Kelopak
+Sparks | Percikan
+Coin rain | Hujan koin
+Boards | Papan
+Victory effects | Efek kemenangan
 [characters]
 tobi | Tobi | Baru belajar aturan minggu lalu. Suka menggerakkan menteri. / Aku baru tahu cara kuda melangkah!
 lena | Lena | Main cepat dan lupa melihat ke belakang. / Main cepat? Aku tak pernah berpikir lama.

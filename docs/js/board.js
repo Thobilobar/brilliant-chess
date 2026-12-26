@@ -7,6 +7,8 @@ export const BOARDS = {
   tournament: { name: "Tournament", light: "#ecebd6", dark: "#6a925e" }, wood: { name: "Wood", light: "#ecca9a", dark: "#a8744a" }, stone: { name: "Stone", light: "#e8e8e4", dark: "#6b7f8d" },
   harbour: { name: "Harbour", light: "#e6ebe6", dark: "#5f8fa3" }, green: { name: "Club green", light: "#ecefd8", dark: "#6b955c" },
   walnut: { name: "Walnut", light: "#eed9b5", dark: "#b0835a" }, slate: { name: "Slate", light: "#d5dae3", dark: "#7583a0" },
+  ocean: { name: "Ocean", light: "#d9eef2", dark: "#2f7f98", glow: "#0b4a6b" }, forest: { name: "Forest", light: "#e3ead0", dark: "#4d7a4a", glow: "#1f4526" }, blossom: { name: "Blossom", light: "#fdeef0", dark: "#d98ca0", glow: "#a34a6c" }, ember: { name: "Ember", light: "#f6dcc0", dark: "#a8462c", glow: "#4c120a" },
+  frost: { name: "Frost", light: "#f4faff", dark: "#8db4d6", glow: "#3f6f9f" }, royal: { name: "Royal", light: "#e9def5", dark: "#6b4aa0", glow: "#2c1660" }, night: { name: "Midnight", light: "#a9b6d6", dark: "#4a5a86", glow: "#141d3d" }, gold: { name: "Golden hall", light: "#fbeec4", dark: "#bd8a2e", glow: "#6b3f05" },
   plum: { name: "Plum", light: "#ece3ef", dark: "#8d73a3" }, clay: { name: "Clay", light: "#f3e0d2", dark: "#c07a5b" },
 };
 const F = "abcdefgh", sq = (x, y) => F[x] + (y + 1), xy = (s) => [s.charCodeAt(0) - 97, +s[1] - 1];
@@ -16,8 +18,10 @@ export function parse(fen) {
   return m;
 }
 export function boardCSS(name, coords, flip) {
-  const { light, dark } = BOARDS[name] || BOARDS.harbour; let s = ""; const img = boardImages[name];
+  const { light, dark, glow } = BOARDS[name] || BOARDS.harbour; let s = ""; const img = boardImages[name];
   if (!img) for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) if ((x + y) % 2) s += `<rect x="${x * 100}" y="${y * 100}" width="100" height="100" fill="${dark}"/>`;
+  /* the boards from the shop: polished squares, lit from the top left */
+  if (glow) s += `<defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="${glow}" stop-opacity=".42"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="${glow}" stop-opacity=".2"/></linearGradient><pattern id="c" width="100" height="100" patternUnits="userSpaceOnUse"><rect width="100" height="100" fill="url(#b)"/><path d="M0 99.500H100M99.500 0V100" stroke="${glow}" stroke-opacity=".22"/></pattern></defs><rect width="800" height="800" fill="url(#c)"/><rect width="800" height="800" fill="url(#a)"/>`;
   if (coords) for (let i = 0; i < 8; i++) {
     const r = flip ? i + 1 : 8 - i, f = flip ? F[7 - i] : F[i], st = 'font-family="Figtree,Arial,sans-serif" font-weight="700" font-size="22"';
     s += `<text x="5" y="${i * 100 + 23}" ${st} fill="${i % 2 ? light : dark}">${r}</text><text x="${i * 100 + 95}" y="793" text-anchor="end" ${st} fill="${i % 2 ? dark : light}">${f}</text>`;
@@ -48,10 +52,10 @@ export class Board {
   skin() { this.el.style.backgroundImage = boardCSS(settings.board, settings.coords, this.flip); for (const p of this.pieces.values()) p.el.style.backgroundImage = `url("${pieceURL(p.code[1], p.code[0], settings.pieces)}")`; }
   pos(s) { const [x, y] = xy(s); return this.flip ? [7 - x, y] : [x, 7 - y]; }
   place(el, s) { const [x, y] = this.pos(s); el.style.transform = `translate(${x * 100}%,${y * 100}%)`; }
-  setFlip(f) { if (f === this.flip) return; this.flip = f; this.skin(); this.pcs.classList.add("still"); for (const [s, p] of this.pieces) this.place(p.el, s); this.paint(); this.drawArrows(); this.drawBadges(); void this.pcs.offsetWidth; this.pcs.classList.remove("still"); }
+  setFlip(f) { if (f === this.flip) return; this.cancel(); if (this.unask) { this.unask(); for (const [s, p] of this.pieces) this.place(p.el, s); } this.flip = f; this.skin(); this.pcs.classList.add("still"); for (const [s, p] of this.pieces) this.place(p.el, s); this.paint(); this.drawArrows(); this.drawBadges(); void this.pcs.offsetWidth; this.pcs.classList.remove("still"); }
 
   set(fen, { last = [], check = null, animate = true, dropped = null } = {}) {
-    this.cancel(); this.sel = null;
+    this.cancel(); this.unask?.(); this.sel = null;
     const next = parse(fen); this.turn = fen.split(" ")[1]; this.last = last; this.check = check;
     this.pcs.classList.toggle("still", !animate);
     const keep = new Map(), spare = [], need = [];
@@ -76,7 +80,7 @@ export class Board {
 
   at(e) { const r = this.el.getBoundingClientRect(), x = Math.floor(((e.clientX - r.left) / r.width) * 8), y = Math.floor(((e.clientY - r.top) / r.height) * 8); return x < 0 || y < 0 || x > 7 || y > 7 ? null : this.flip ? sq(7 - x, y) : sq(x, 7 - y); }
   down(e) {
-    if (this.promo || e.button > 0) return;
+    if (this.promo || e.button > 0 || (this.drag && this.drag.id !== e.pointerId)) return; // one finger at a time
     const s = this.at(e); if (!s) return;
     this.opts.onTouch?.();
     const p = this.pieces.get(s);
@@ -117,7 +121,7 @@ export class Board {
     this.sel = null;
     if (ms[0].promotion && !settings.autoQueen) {
       if (dropped) this.place(p.el, to);
-      this.askPromotion(to, p.code[0]).then((t) => { if (t) this.opts.onMove({ from, to, promotion: t, dropped }); else { this.place(p.el, from); this.paint(); } });
+      this.askPromotion(to, p.code[0]).then((t) => { if (t === undefined) return; if (t) this.opts.onMove({ from, to, promotion: t, dropped }); else { this.place(p.el, from); this.paint(); } });
     } else this.opts.onMove({ from, to, promotion: ms[0].promotion ? "q" : undefined, dropped });
     return true;
   }
@@ -140,7 +144,8 @@ export class Board {
       box.className = "promo"; box.innerHTML = `<div class="promo-col ${y ? "up" : ""}" style="left:${x * 12.5}%">${["q", "n", "r", "b"].map((t) => `<button data-t="${t}" aria-label="${{ q: "Queen", n: "Knight", r: "Rook", b: "Bishop" }[t]}" style="background-image:url(&quot;${pieceURL(t, color, settings.pieces)}&quot;)"></button>`).join("")}</div>`;
       let armed = false; // the tap that opened this menu also ends with a click; ignore that one
       box.addEventListener("pointerdown", (e) => { e.stopPropagation(); armed = true; });
-      box.addEventListener("click", (e) => { if (!armed && e.detail) return; box.remove(); this.promo = false; ok(e.target.dataset.t || null); });
+      box.addEventListener("click", (e) => { if (!armed && e.detail) return; box.remove(); this.promo = false; this.unask = null; ok(e.target.dataset.t || null); });
+      this.unask = () => { this.unask = null; box.remove(); this.promo = false; ok(undefined); }; // the position changed under the question
       this.el.append(box);
     });
   }

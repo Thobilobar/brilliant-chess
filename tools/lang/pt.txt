@@ -6,10 +6,6 @@ Loading ad… | Carregando anúncio…
 You have used today's free {a}. Watch a short ad to get {b} more, or come back tomorrow. | Você já usou {a} de graça hoje. Veja um anúncio curto para ganhar mais {b}, ou volte amanhã.
 Watch ad | Ver anúncio
 Not now | Agora não
-Free extras | Extras grátis
-You get a fresh set every day. Want more? One short ad tops one up, and switches off automatic ads for an hour. | Você recebe um novo lote todo dia. Quer mais? Um anúncio curto completa um deles e desliga os anúncios automáticos por uma hora.
-{n} left | Restam {n}
-Playing, rated puzzles and the daily puzzle are always unlimited. | Partidas, problemas valendo rating e o problema do dia são sempre ilimitados.
 Short break… | Pausa curta…
 Open the app inside Telegram to watch ads. | Abra o app dentro do Telegram para ver anúncios.
 Ads need a connection. Try again when you are online. | Anúncios precisam de conexão. Tente de novo quando estiver online.
@@ -227,7 +223,6 @@ Not this time. Try again? | Não foi desta vez. Tentar de novo?
 You won | Você ganhou
 {bot} won | {bot} ganhou
 Crowns | Coroas
-Next step | Próximo passo
 See what it taught you | Ver o que a partida ensinou
 New opponent | Novo adversário
 Challenge a friend | Desafiar um amigo
@@ -307,7 +302,6 @@ Round {n} | Rodada {n}
 Best {n} | Recorde {n}
 Three strikes, three minutes | Três erros, três minutos
 From Chess.com or Lichess, by username | Do Chess.com ou Lichess, por nome de usuário
-Top up reviews, hints and rush runs | Mais análises, dicas e corridas
 Recent games | Partidas recentes
 See all | Ver todas
 Games you finish show up here, ready to review. | As partidas que você termina aparecem aqui, prontas para análise.
@@ -795,11 +789,7 @@ Plan | Plano
 Skills | Habilidades
 Library | Biblioteca
 Progress | Progresso
-One game | Uma partida
 Ten puzzles | Dez problemas
-One exercise | Um exercício
-Today | Hoje
-Day complete | Dia completo
 Time to repeat | Hora de repetir
 Stage {n}: {x} | Etapa {n}: {x}
 See all stages | Ver todas as etapas
@@ -1081,6 +1071,133 @@ Lead me through training | Guiar meu treino
 Each step opens the next one by itself. Touch the screen to stay. | Cada etapa abre a próxima sozinha. Toque na tela para ficar.
 Pause | Pausar
 
+Two players | Dois jogadores
+One phone, two players | Um celular, dois jogadores
+No connection needed. The game is kept, and you can review it afterwards. | Não precisa de internet. A partida fica salva e pode ser analisada depois.
+Turn the board after each move | Virar o tabuleiro após cada lance
+So both of you see your own side below | Assim cada um vê o seu lado embaixo
+White won | As brancas venceram
+Black won | As pretas venceram
+New game | Nova partida
+Black gets the win. | A vitória vai para as pretas.
+White gets the win. | A vitória vai para as brancas.
+Agree on a draw | Combinar empate
+Analysis board | Tabuleiro de análise
+Position | Posição
+Copy | Copiar
+Thinking… | Pensando…
+The engine needs one online visit to download. | O motor precisa ser baixado uma vez com internet.
+Set a position | Definir posição
+Paste a FEN or the moves of a game. | Cole um FEN ou os lances de uma partida.
+Show it | Mostrar
+That could not be read. Check it and try again. | Não foi possível ler. Confira e tente de novo.
+Position copied | Posição copiada
+The Climb | A Escalada
+Floor {n} | Andar {n}
+Floor {n} cleared | Andar {n} vencido
+The climb ends here | A escalada termina aqui
+Not enough yet | Ainda não basta
+You reached floor {n}. | Você chegou ao andar {n}.
+The same floor waits for you. | O mesmo andar espera por você.
+Next floor | Próximo andar
+One more heart | Mais um coração
+Your coach's report | Relatório do treinador
+What your games say when they are read together. | O que suas partidas dizem quando lidas em conjunto.
+Read | Ler
+Best floor | Melhor andar
+How high can you get? | Até onde você consegue subir?
+On this phone | Neste celular
+Try any move and see what the engine thinks | Teste qualquer lance e veja o que o motor acha
+The habits behind your results | Os hábitos por trás dos seus resultados
+Shop | Loja
+Today's quests | Missões de hoje
+Another quest | Outra missão
+Your big weekly chest is ready | Seu grande baú da semana está pronto
+Chest opened. New quests tomorrow. | Baú aberto. Novas missões amanhã.
+Your chest is ready | Seu baú está pronto
+All three open the chest | As três abrem o baú
+Open | Abrir
+Coins buy boards, pieces and effects in the shop. | Moedas compram tabuleiros, peças e efeitos na loja.
+Double it | Dobrar
+Collect | Pegar
+All quests done. Your chest is waiting. | Todas as missões concluídas. Seu baú espera.
+Quest done: +{n} coins | Missão concluída: +{n} moedas
+In use | Em uso
+Use | Usar
+Quests, chests and The Climb pay coins. They buy looks, never strength. | Missões, baús e A Escalada dão moedas. Elas compram visual, nunca força.
+{n} coins for one ad | {n} moedas por um anúncio
+Left today: {n} | Restam hoje: {n}
+More tomorrow | Mais amanhã
+Preview | Prévia
+Buy | Comprar
+Coins still needed: {n} | Moedas que faltam: {n}
+Yours. It is in use now. | É seu e já está em uso.
+The boss of this part of the tower. A draw is not enough. | O chefe desta parte da torre. Empate não basta.
+You start in the middle of an opening. | Você começa no meio de uma abertura.
+You have a winning ending. Win it. | Você tem um final ganho. Vença.
+A plain game. Win to go up. | Uma partida normal. Vença para subir.
+Your best | Seu recorde
+Play floor {n} | Jogar andar {n}
+Start a new climb | Começar nova escalada
+Win the game on each floor to go up. A loss costs one of three hearts. The higher you get, the stronger your opponents. Your rating is not touched. | Vença a partida de cada andar para subir. Uma derrota custa um dos três corações. Quanto mais alto, mais fortes os adversários. Seu rating não muda.
+Leave whenever you like. The tower waits. | Saia quando quiser. A torre espera.
+Review at least three games and I will tell you what I see. | Analise pelo menos três partidas e eu digo o que vejo.
+Reading your games… | Lendo suas partidas…
+Games read: {n} | Partidas lidas: {n}
+Review a game | Analisar uma partida
+No clear pattern yet. Your play is even in all parts of the game. | Nenhum padrão claro ainda. Você joga de forma equilibrada em todas as fases.
+this week | esta semana
+Look at a game you skipped | Ver uma partida que você pulou
+Your loss to {bot} still has something to teach you. | Sua derrota para {bot} ainda tem algo a ensinar.
+Next game instead | Prefiro a próxima partida
+More in the shop | Mais na loja
+Finish games | Termine partidas
+Win a game | Vença uma partida
+Clear a floor of The Climb | Vença um andar da Escalada
+Right on the first try | Acerte de primeira
+Play a puzzle rush | Jogue uma corrida de problemas
+Finish an exercise | Termine um exercício
+Your opponent plays without a knight. | Seu adversário joga sem um cavalo.
+Your opponent plays without a rook. | Seu adversário joga sem uma torre.
+Your opponent plays without the queen. | Seu adversário joga sem a dama.
+Boss | Chefe
+Head start | Vantagem
+Ending | Final
+Duel | Duelo
+Most of your mistakes come in the opening. | A maioria dos seus erros acontece na abertura.
+Most of your mistakes come in the middlegame. | A maioria dos seus erros acontece no meio-jogo.
+Most of your mistakes come in the ending. | A maioria dos seus erros acontece no final.
+You were winning in {m} games and let {n} of them slip. | Você estava ganhando {m} partidas e deixou escapar {n}.
+You leave something hanging {n} times per game. | Você deixa algo pendurado {n} vezes por partida.
+Your first big mistake usually comes around move {n}. Slow down there. | Seu primeiro erro grave costuma vir perto do lance {n}. Vá com calma ali.
+You usually play well until about move {n}. | Você costuma jogar bem até perto do lance {n}.
+You score {a}% with White but only {b}% with Black. | Você marca {a}% de brancas, mas só {b}% de pretas.
+You score {b}% with Black but only {a}% with White. | Você marca {b}% de pretas, mas só {a}% de brancas.
+{x} gives you trouble: {n}% so far. | {x} dá trabalho para você: {n}% até agora.
+Right after a loss you score {n}%, otherwise {m}%. Take a short break first. | Logo após uma derrota você marca {n}%, no resto {m}%. Faça uma pausa curta antes.
+Your accuracy fell by {n} points lately. | Sua precisão caiu {n} pontos ultimamente.
+You finish what you start: {n}% of winning games won. | Você termina o que começa: {n}% das partidas ganhas foram vencidas.
+You never give up: {n} lost games saved. | Você nunca desiste: {n} partidas perdidas salvas.
+{x} suits you: {n}% so far. | {x} combina com você: {n}% até agora.
+Your accuracy rose by {n} points lately. | Sua precisão subiu {n} pontos ultimamente.
+Ocean | Oceano
+Forest | Floresta
+Blossom | Florada
+Ember | Brasa
+Frost | Geada
+Royal | Real
+Midnight | Meia-noite
+Golden hall | Salão dourado
+Jade | Jade
+Ice and fire | Gelo e fogo
+Neon | Neon
+Crown jewels | Joias da coroa
+Stars | Estrelas
+Petals | Pétalas
+Sparks | Faíscas
+Coin rain | Chuva de moedas
+Boards | Tabuleiros
+Victory effects | Efeitos de vitória
 [characters]
 tobi | Tobi | Aprendeu as regras semana passada. Adora mover a dama. / Acabei de aprender como o cavalo anda!
 lena | Lena | Joga rápido e esquece de olhar para trás. / Partida rápida? Eu nunca penso muito.

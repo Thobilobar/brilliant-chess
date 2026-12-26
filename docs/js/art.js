@@ -5,6 +5,10 @@
 export const PIECE_SETS = {
   classic: { name: "Classic", raster: true }, staunton: { name: "Tournament", raster: true }, wood: { name: "Boxwood", raster: true }, stone: { name: "Marble", raster: true }, metal: { name: "Metal", raster: true },
   club:   { name: "Flat",   w: ["#fbf7ec", "#ddd5c1", "#42404d"], b: ["#4b5068", "#343849", "#12141d"] },
+  jade:   { name: "Jade", w: [["#f2fbf4", "#c3e6cf"], "#a5d3b5", "#2c5a43"], b: [["#3f9a72", "#1c5b41"], "#134631", "#0a2219"] },
+  frostfire: { name: "Ice and fire", w: [["#ffffff", "#a9dcff"], "#86c3ee", "#1f4f7c"], b: [["#ff8a3c", "#b81f12"], "#861208", "#330603"] },
+  neon:   { name: "Neon", w: ["#f4ffff", "#c9fbff", "#0797ad"], b: ["#1a1430", "#120d24", "#ff3fae"] },
+  crown:  { name: "Crown jewels", w: [["#fffbe0", "#f3bd3e"], "#d99a1c", "#6b3f05"], b: [["#8b5be0", "#3b1a80"], "#2a1160", "#f0c24b"] },
   ink:    { name: "Ink",    w: ["#ffffff", "#ffffff", "#15171f"], b: ["#23262f", "#23262f", "#000000"] },
 };
 const BODY = {
@@ -22,9 +26,10 @@ const BODY = {
        shade: "M59 33c12-6 26 0 26 13 0 9-8 13-12 18-2 4-1 8 3 12 2 2 3 4 3 6v4H58c4-8 3-15 1-23 9-6 10-20 0-30Z", line: "M27 64c15-4 31-4 46 0M24 76h52M50 61c-1-11-4-21-9-28M50 61c1-11 4-21 9-28" },
 };
 export function pieceSVG(type, color, set = "club") {
-  const [fill, shade, ink] = (PIECE_SETS[set]?.w ? PIECE_SETS[set] : PIECE_SETS.club)[color], p = BODY[type];
+  let [fill, shade, ink] = (PIECE_SETS[set]?.w ? PIECE_SETS[set] : PIECE_SETS.club)[color], p = BODY[type];
+  let defs = ""; if (Array.isArray(fill)) { defs = `<linearGradient id="g" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="${fill[0]}"/><stop offset="1" stop-color="${fill[1]}"/></linearGradient>`; fill = "url(#g)"; }
   const inner = color === "b" ? "#fff" : ink, op = color === "b" ? 0.5 : 0.75;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 3 92 92"><path d="${p.out}" fill="${fill}"/><path d="${p.shade}" fill="${shade}"/><path d="${p.line}" fill="none" stroke="${inner}" stroke-opacity="${op}" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>${(p.dot || []).map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${inner}" fill-opacity="${color === "b" ? 0.85 : 0.9}"/>`).join("")}<path d="${p.out}" fill="none" stroke="${ink}" stroke-width="3.600" stroke-linejoin="round"/></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 3 92 92">${defs}<path d="${p.out}" fill="${fill}"/><path d="${p.shade}" fill="${shade}"/><path d="${p.line}" fill="none" stroke="${inner}" stroke-opacity="${op}" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>${(p.dot || []).map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${inner}" fill-opacity="${color === "b" ? 0.85 : 0.9}"/>`).join("")}<path d="${p.out}" fill="none" stroke="${ink}" stroke-width="3.600" stroke-linejoin="round"/></svg>`;
 }
 const uri = (svg) => `data:image/svg+xml,${encodeURIComponent(svg)}`;
 const cache = new Map();
@@ -68,6 +73,7 @@ const I = {
   gear: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.200 2.200M16.200 16.200l2.200 2.200M18.400 5.600l-2.200 2.200M7.800 16.200l-2.200 2.200"/>',
   left: '<path d="m14.500 5-7 7 7 7"/>', right: '<path d="m9.500 5 7 7-7 7"/>', down: '<path d="m5 9.500 7 7 7-7"/>',
   go: '<path d="M7.500 4.500v15l12-7.500Z" fill="currentColor"/>',
+  heart: '<path d="M12 20.500S3.500 15.500 3.500 9.300A4.700 4.700 0 0 1 12 6.700a4.700 4.700 0 0 1 8.500 2.600c0 6.200-8.500 11.200-8.500 11.200Z" fill="currentColor"/>',
   pause: '<path d="M8 5v14M16 5v14" stroke-width="3.400"/>',
   last: '<path d="m6 5 8 7-8 7M18 5v14"/>',
   first: '<path d="m17 5-7 7 7 7M6.500 5v14"/>', last: '<path d="m7 5 7 7-7 7M17.500 5v14"/>',

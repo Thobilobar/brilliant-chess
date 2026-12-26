@@ -6,14 +6,17 @@ export class Engine {
   start() {
     return (this.ready ||= new Promise((ok, no) => {
       const t = setTimeout(() => fail(Error("The engine did not start.")), 60000);
-      const fail = (e) => { clearTimeout(t); this.ready = null; try { this.w?.terminate(); } catch {} no(e); };
+      const fail = (e) => { clearTimeout(t); clearInterval(this.watch); this.ready = null; this.up = false; const j = this.job; this.job = null; j?.no(e); try { this.w?.terminate(); } catch {} no(e); };
       try { this.w = this.make(); } catch (e) { return fail(e); }
-      this.w.onerror = (e) => { e.preventDefault?.(); this.job?.no(Error("Engine error")); fail(Error("The engine could not load. Connect once to download it.")); };
-      this.w.onmessage = (e) => { const l = String(e.data?.data ?? e.data); if (l === "uciok") this.send("setoption name Hash value 32"), this.send("isready"); else if (l === "readyok" && !this.up) { this.up = true; clearTimeout(t); ok(); } else this.line(l); };
+      this.fail = fail; this.w.onerror = (e) => { e.preventDefault?.(); fail(Error("The engine could not load. Connect once to download it.")); };
+      this.w.onmessage = (e) => { const l = String(e.data?.data ?? e.data); this.quiet = 0; if (l === "uciok") this.send("setoption name Hash value 32"), this.send("isready"); else if (l === "readyok" && !this.up) { this.up = true; clearTimeout(t); ok(); } else this.line(l); };
       this.send("uci");
     }));
   }
   send(s) { this.w.postMessage(s); }
+  /* A phone can stop a worker without a word, for example after a long time in the background. Silence for 30 seconds of
+   * visible waiting means it is gone: the job fails, and the next one starts a new engine. */
+  guard() { clearInterval(this.watch); this.quiet = 0; this.watch = setInterval(() => { if (!this.job) return void clearInterval(this.watch); if (globalThis.document?.hidden) return; if (++this.quiet > 5) this.fail?.(Error("The engine stopped answering.")); }, 5000); this.watch.unref?.(); }
   line(l) {
     const j = this.job; if (!j) return;
     if (l.startsWith("info") && l.includes(" pv ") && !/bound/.test(l)) {
@@ -28,8 +31,8 @@ export class Engine {
       if (o.signal?.aborted) return null;
       await this.start();
       return new Promise((ok, no) => {
-        this.job = { ok, no, lines: [], info: o.info };
-        o.signal?.addEventListener("abort", () => this.job && this.send("stop"), { once: true });
+        const job = (this.job = { ok, no, lines: [], info: o.info }); this.guard();
+        o.signal?.addEventListener("abort", () => this.job === job && this.send("stop"), { once: true });
         if (o.fresh) this.send("ucinewgame");
         this.send(`setoption name MultiPV value ${o.multipv || 1}`);
         this.send("position fen " + o.fen);

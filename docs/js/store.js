@@ -8,9 +8,9 @@ export const write = (k, v) => { v = structuredClone(v); mem.set(k, v); vault.pu
 export const drop = (k) => { mem.delete(k); vault.put(k, undefined); };
 export const settled = vault.idle, trouble = vault.troubled;
 
-const SETTINGS = { at: 0, lang: "auto", theme: "auto", accent: "gold", look: 0, board: "tournament", pieces: "classic", sound: true, haptics: true, coords: true, legal: true, autoQueen: false, premove: true, depth: "standard", fullscreen: true, speech: true, shareName: true, weekly: "ask", chesscom: "", lichess: "", edge: false, guide: true, pace: "normal" };
-const PROFILE = { v: 1, at: 0, since: 0, level: "", bot: 800, botGames: 0, puzzle: 800, puzzleDone: 0, puzzleRight: 0, puzzleBest: 800, run: 0, runBest: 0, rush: {}, daily: { last: "", streak: 0, best: 0 }, w: 0, l: 0, d: 0, rd: 0, pg: 0, placed: false, rounds: 0, skills: {}, beaten: {}, crowns: {}, days: {} };
-const ONE_OF = { pace: ["slow", "normal", "fast"], weekly: ["ask", "on", "off"], theme: ["auto", "dark", "light"], accent: ["gold", "telegram"], lang: ["auto", "en", "ru", "uk", "pt", "es", "id", "hi", "fil", "tr", "ar", "fa", "ur", "vi"], board: ["tournament", "wood", "stone", "harbour", "green", "walnut", "slate", "plum", "clay"], pieces: ["classic", "staunton", "wood", "stone", "metal", "club", "ink"], depth: ["quick", "standard", "deep"], level: ["", "new", "casual", "club", "strong", "master"] };
+const SETTINGS = { at: 0, lang: "auto", theme: "auto", accent: "gold", look: 0, board: "tournament", pieces: "classic", sound: true, haptics: true, coords: true, legal: true, autoQueen: false, premove: true, depth: "standard", fullscreen: true, speech: true, shareName: true, weekly: "ask", chesscom: "", lichess: "", edge: false, guide: true, pace: "normal", effect: "confetti" };
+const PROFILE = { v: 1, at: 0, since: 0, level: "", bot: 800, botGames: 0, puzzle: 800, puzzleDone: 0, puzzleRight: 0, puzzleBest: 800, run: 0, runBest: 0, rush: {}, daily: { last: "", streak: 0, best: 0 }, w: 0, l: 0, d: 0, rd: 0, pg: 0, placed: false, rounds: 0, coins: 0, climb: 0, owned: {}, skills: {}, beaten: {}, crowns: {}, days: {} };
+const ONE_OF = { pace: ["slow", "normal", "fast"], weekly: ["ask", "on", "off"], theme: ["auto", "dark", "light"], accent: ["gold", "telegram"], lang: ["auto", "en", "ru", "uk", "pt", "es", "id", "hi", "fil", "tr", "ar", "fa", "ur", "vi"], board: ["tournament", "wood", "stone", "harbour", "green", "walnut", "slate", "plum", "clay", "ocean", "forest", "blossom", "ember", "frost", "royal", "night", "gold"], pieces: ["classic", "staunton", "wood", "stone", "metal", "club", "ink", "jade", "frostfire", "neon", "crown"], effect: ["confetti", "stars", "petals", "sparks", "coins"], depth: ["quick", "standard", "deep"], level: ["", "new", "casual", "club", "strong", "master"] };
 const LIKE = { chesscom: /^$|^[\w-]{3,25}$/, lichess: /^$|^[\w-]{2,30}$/ };
 const int = (v, lo, hi) => (Number.isFinite(v) && v >= lo && v <= hi ? Math.round(v) : null);
 function shape(def, v) {
@@ -35,6 +35,7 @@ function cleanProfile(v) {
   o.crowns = {}; for (const [k, n] of Object.entries(v.crowns || {}).slice(0, 40)) if (/^[a-z]{2,12}$/.test(k) && int(n, 1, 3)) o.crowns[k] = n;
   for (const k of Object.keys(o.beaten)) o.crowns[k] = 3; // wins from before crowns existed were all rated
   o.skills = {}; for (const [k, s] of Object.entries(v.skills || {}).slice(0, 40)) if (/^[A-Za-z0-9]{2,20}$/.test(k) && Array.isArray(s) && s.length === 4 && s.every((n) => int(n, 0, 9999) !== null)) o.skills[k] = s.map(Math.round);
+  o.owned = {}; for (const k of Object.keys(v.owned || {}).slice(0, 80)) if (/^[a-z]:[a-z]{2,12}$/.test(k)) o.owned[k] = 1; o.coins = Math.min(999999, o.coins); o.climb = Math.min(9999, o.climb);
   if (o.rd > 500) o.rd = 0; o.days = {}; for (const [k, n] of Object.entries(v.days || {}).slice(-80)) if (/^\d{4}-\d\d-\d\d$/.test(k) && int(n, 100, 4000)) o.days[k] = n; // puzzle rating at the end of each day
   return o;
 }
@@ -44,7 +45,7 @@ const text = (s, n) => (typeof s === "string" ? s.replace(/[\u0000-\u001f\u202a-
 export function cleanGame(g) {
   if (!g || typeof g !== "object" || typeof g.id !== "string" || !/^[\w-]{1,24}$/.test(g.id) || typeof g.moves !== "string" || g.moves.length > 6000 || !/^([a-h][1-8][a-h][1-8][qrbn]? ?)*$/.test(g.moves) || int(g.ts, 1, 9e15) === null || !RESULTS.includes(g.result)) return null;
   const who = (p) => ({ name: text(p?.name, 40) || "?", rating: int(p?.rating, 0, 4000) ?? 0 }), num = (n) => (Number.isFinite(n) && n >= 0 && n <= 100 ? n : null);
-  const o = { id: g.id, ts: g.ts, mode: g.mode === "bot" ? "bot" : "import", color: g.color === "b" ? "b" : "w", moves: g.moves.trim(), result: g.result, reason: REASONS.includes(g.reason) ? g.reason : "", assist: g.assist === true, coach: g.coach === true, ...(g.train === true ? { train: true } : {}), white: who(g.white), black: who(g.black) };
+  const o = { id: g.id, ts: g.ts, mode: g.mode === "bot" ? "bot" : "import", color: g.color === "b" ? "b" : "w", moves: g.moves.trim(), result: g.result, reason: REASONS.includes(g.reason) ? g.reason : "", assist: g.assist === true, coach: g.coach === true, ...(g.train === true ? { train: true } : {}), ...(g.two === true ? { two: true } : {}), ...(int(g.climb, 1, 9999) ? { climb: g.climb } : {}), white: who(g.white), black: who(g.black) };
   if (typeof g.bot === "string" && /^[a-z]{2,12}$/.test(g.bot)) o.bot = g.bot; else if (o.mode === "bot") return null;
   if (g.tc && int(g.tc.base, 1, 1e5) !== null) o.tc = { base: int(g.tc.base, 1, 1e5), inc: int(g.tc.inc, 0, 600) ?? 0 }; else o.tc = null;
   if (g.vs && RESULT1.includes(g.vs.result) && int(g.vs.moves, 0, 1295) !== null) o.vs = { name: text(g.vs.name, 24), moves: int(g.vs.moves, 0, 1295), result: g.vs.result };
@@ -61,12 +62,20 @@ const subs = new Set();
 export const onSave = (f) => subs.add(f);
 const ping = (what) => subs.forEach((f) => f(what));
 
+/* What each small record has to look like. One that does not is dropped, and that part of the app simply starts fresh. */
+const isO = (v) => !!v && typeof v === "object" && !Array.isArray(v), fin = Number.isFinite, strs = (v) => Array.isArray(v) && v.every((x) => typeof x === "string"), TC = /^$|^\d{1,5}\+\d{1,3}$/;
+const SHAPES = {
+  quests: (v) => isO(v) && typeof v.day === "string" && Array.isArray(v.list) && v.list.every((x) => isO(x) && fin(x.n) && fin(x.have) && x.n > 0), climb: (v) => isO(v) && typeof v.seed === "string" && Number.isInteger(v.floor) && v.floor > 0 && v.floor < 1e5 && fin(v.base) && Number.isInteger(v.hearts) && v.hearts >= 0 && v.hearts < 9,
+  duo: (v) => isO(v) && typeof v.moves === "string" && typeof v.id === "string" && fin(v.ts) && (!v.tc || (fin(v.tc.base) && fin(v.tc.inc) && isO(v.left) && fin(v.left.w) && fin(v.left.b))), duoset: (v) => isO(v) && TC.test(v.tc ?? ""), setup: (v) => isO(v) && TC.test(v.tc ?? "") && ["w", "b", "r", undefined].includes(v.color) && ["0", "1", "2", undefined].includes(v.assist), free: (v) => isO(v) && FEN.test(v.fen) && typeof v.moves === "string",
+  train: (v) => isO(v) && typeof v.step === "string" && ["foes", "misses", "fixed"].every((k) => v[k] === undefined || strs(v[k])) && ["work", "extra", "did", "last"].every((k) => v[k] == null || isO(v[k])), daily: (v) => isO(v) && isO(v.p) && typeof v.p.fen === "string" && strs(v.p.moves) && Array.isArray(v.p.themes),
+  placing: (v) => isO(v) && ["dir", "n", "w", "l"].every((k) => fin(v[k])), lost: isO, book: isO, log: isO, homecard: isO, online: isO, met: isO, feeds: isO, ads: isO, practised: isO, lessons: Array.isArray, drills: Array.isArray, again: Array.isArray, checks: (v) => Array.isArray(v) && v.every((x) => isO(x) && fin(x.n) && fin(x.at)), learned: strs, gone: strs, seen: Array.isArray, games: Array.isArray, lastBot: (v) => /^[a-z]{2,12}$/.test(v), traintc: (v) => typeof v === "string" && TC.test(v), reportseen: fin, strip: fin, version: (v) => typeof v === "string",
+};
 export async function load(owner) {
-  mem = await vault.open(owner ? "u" + owner : "guest");
+  mem = await vault.open(owner ? "u" + owner : "guest"); for (const [k, ok] of Object.entries(SHAPES)) if (mem.get(k) != null) { let good = false; try { good = ok(mem.get(k)); } catch {} if (!good) drop(k); }
   settings = freshLook(shape(SETTINGS, mem.get("settings"))); profile = cleanProfile(mem.get("profile"));
   const list = mem.get("games"); games = Array.isArray(list) ? list.map(cleanGame).filter(Boolean).slice(0, MAX_GAMES) : [];
   const ids = mem.get("seen"); seen = new Set(Array.isArray(ids) ? ids.filter((x) => typeof x === "string" && x.length < 9) : []);
-  if (!profile.since) { profile.since = Date.now(); write("profile", profile); }
+  if (!profile.since) { profile.since = Date.now(); write("profile", profile); } born = profile.since;
   navigator.storage?.persist?.().catch(() => {});
 }
 export const saveSettings = () => { settings.at = Date.now(); write("settings", settings); ping("settings"); };
@@ -93,24 +102,31 @@ export function keep(name, v) { write(name, tidy(name, v)); ping(name); }
 /** Joins a copy from another device: the higher number wins, day by day and line by line. */
 export function mergeTravel(name, v) { const a = tidy(name, read(name, {})), b = tidy(name, v); let changed = false; for (const [k, x] of Object.entries(b)) { const y = a[k]; if (!y || x.some((n, i) => n > y[i])) { a[k] = y ? x.map((n, i) => Math.max(n, y[i])) : x; changed = true; } } if (changed) write(name, tidy(name, a)); return changed; }
 
+/* A profile that was started on this device after the backup was last written has never seen that backup: a new phone, or an
+ * erased one. Then the backup wins, however recently the player tapped something here. */
+const unborn = (at) => at > 0 && born > at && profile.botGames + profile.puzzleDone < 40;
+let born = 0;
 export function mergeProfile(p) { // newest save wins; records and streak bests never go down
   const o = cleanProfile(p);
-  if (o.at <= profile.at || o.at > Date.now() + 864e5) return false;
+  if ((o.at <= profile.at && !unborn(o.at)) || o.at > Date.now() + 864e5) return false;
   const old = profile; profile = o;
   profile.since = Math.min(old.since || Infinity, o.since || Infinity);
   profile.runBest = Math.max(old.runBest, o.runBest); profile.puzzleBest = Math.max(old.puzzleBest, o.puzzleBest); profile.daily.best = Math.max(old.daily.best, o.daily.best);
+  profile.climb = Math.max(old.climb, o.climb); profile.owned = { ...old.owned, ...o.owned };
   for (const [k, v] of Object.entries(old.rush)) profile.rush[k] = Math.max(v, profile.rush[k] || 0);
-  write("profile", profile); return true;
+  profile.at = Math.max(o.at, old.at); write("profile", profile); return true;
 }
-export function mergeSettings(s) { const o = freshLook(shape(SETTINGS, s)); if (o.at <= settings.at || o.at > Date.now() + 864e5) return false; o.fullscreen = settings.fullscreen; o.edge = false; settings = o; write("settings", settings); return true; }
+export function mergeSettings(s) { const o = freshLook(shape(SETTINGS, s)); if ((o.at <= settings.at && !(o.at > 0 && born > o.at)) || o.at > Date.now() + 864e5) return false; o.fullscreen = settings.fullscreen; o.edge = false; settings = o; write("settings", settings); return true; }
 export const wipe = () => { mem = new Map(); return vault.destroy(); };
 
 export const dayKey = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+/** The calendar day n days ago. Counted in days, not in hours: some days have 23 or 25. */
+export const dayBack = (n, from = Date.now()) => { const d = new Date(from); return dayKey(new Date(d.getFullYear(), d.getMonth(), d.getDate() - n, 12).getTime()); };
 /* A missed day ends the daily streak, but one missed day can be repaired, at most once a week. */
 export function checkStreak() {
-  const d = profile.daily, day = dayKey(), ago = (n) => dayKey(Date.now() - n * 864e5); if (!d.streak || d.last >= ago(1)) return;
+  const d = profile.daily, day = dayKey(), ago = dayBack; if (!d.streak || d.last >= ago(1)) return;
   if (d.streak >= 3 && d.last === ago(2)) write("lost", { day, streak: d.streak, used: read("lost", {}).used || 0 }); d.streak = 0; saveProfile();
 }
 export const lostStreak = () => { const l = read("lost", {}); return l.day === dayKey() && l.streak > 0 && Date.now() - (l.used || 0) > 7 * 864e5 ? l.streak : 0; };
-export function repairStreak() { const n = lostStreak(), d = profile.daily; if (!n) return; if (d.last === dayKey()) d.streak += n; else { d.streak = n; d.last = dayKey(Date.now() - 864e5); } d.best = Math.max(d.best, d.streak); write("lost", { used: Date.now() }); saveProfile(); }
+export function repairStreak() { const n = lostStreak(), d = profile.daily; if (!n) return; if (d.last === dayKey()) d.streak += n; else { d.streak = n; d.last = dayBack(1); } d.best = Math.max(d.best, d.streak); write("lost", { used: Date.now() }); saveProfile(); }
 export const elo = (me, them, score, k) => Math.round(k * (score - 1 / (1 + 10 ** ((them - me) / 400))));

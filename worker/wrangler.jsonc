@@ -16,7 +16,7 @@
     "RICHADS_ENABLED": "true",
     "CLIENT_ONLY_DAILY": "4", // RichAds rewards a player can get in a day: that network has no server callback
     "DAILY_LIMIT": "12",
-    "COOLDOWN_SECONDS": "45",
+    "COOLDOWN_SECONDS": "10",
     "MAX_AUTH_AGE_SECONDS": "86400"
   },
   "d1_databases": [{ "binding": "DB", "database_name": "brilliant-chess", "database_id": "610ae37c-5bc9-491e-afb0-389e4c6ba6ed" }],

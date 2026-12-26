@@ -6,10 +6,6 @@ Loading ad… | در حال بارگذاری تبلیغ…
 You have used today's free {a}. Watch a short ad to get {b} more, or come back tomorrow. | سهم رایگان امروز ({a}) تمام شد. با دیدن یک تبلیغ کوتاه {b} مورد دیگر بگیرید یا فردا برگردید.
 Watch ad | دیدن تبلیغ
 Not now | الان نه
-Free extras | امتیازهای رایگان
-You get a fresh set every day. Want more? One short ad tops one up, and switches off automatic ads for an hour. | هر روز سهم تازه‌ای می‌گیرید. بیشتر می‌خواهید؟ یک تبلیغ کوتاه یکی را پر می‌کند و تبلیغ خودکار را یک ساعت خاموش می‌کند.
-{n} left | {n} باقی مانده
-Playing, rated puzzles and the daily puzzle are always unlimited. | بازی، معماهای رتبه‌ای و معمای روز همیشه نامحدودند.
 Short break… | یک وقفهٔ کوتاه…
 Open the app inside Telegram to watch ads. | برای دیدن تبلیغ، برنامه را داخل تلگرام باز کنید.
 Ads need a connection. Try again when you are online. | تبلیغ به اینترنت نیاز دارد. وقتی آنلاین شدید دوباره امتحان کنید.
@@ -227,7 +223,6 @@ Not this time. Try again? | این بار نشد. دوباره؟
 You won | شما بردید
 {bot} won | {bot} برد
 Crowns | تاج‌ها
-Next step | گام بعدی
 See what it taught you | ببینید چه آموختید
 New opponent | حریف جدید
 Challenge a friend | به چالش کشیدن دوست
@@ -307,7 +302,6 @@ Round {n} | دور {n}
 Best {n} | بهترین {n}
 Three strikes, three minutes | سه خطا، سه دقیقه
 From Chess.com or Lichess, by username | از Chess.com یا Lichess، با نام کاربری
-Top up reviews, hints and rush runs | مرور، راهنمایی و دورهای سرعتی بیشتر بگیرید
 Recent games | بازی‌های اخیر
 See all | همه
 Games you finish show up here, ready to review. | بازی‌های تمام‌شده اینجا می‌آیند، آمادهٔ مرور.
@@ -795,11 +789,7 @@ Plan | برنامه
 Skills | مهارت‌ها
 Library | کتابخانه
 Progress | پیشرفت
-One game | یک بازی
 Ten puzzles | ده معما
-One exercise | یک تمرین
-Today | امروز
-Day complete | امروز کامل شد
 Time to repeat | وقت تکرار
 Stage {n}: {x} | مرحلهٔ {n}: {x}
 See all stages | دیدن همهٔ مرحله‌ها
@@ -1081,6 +1071,133 @@ Lead me through training | راهنمایی من در تمرین
 Each step opens the next one by itself. Touch the screen to stay. | هر مرحله خودش مرحلهٔ بعد را باز می‌کند. برای ماندن صفحه را لمس کنید.
 Pause | مکث
 
+Two players | دو بازیکن
+One phone, two players | یک گوشی، دو بازیکن
+No connection needed. The game is kept, and you can review it afterwards. | به اینترنت نیازی نیست. بازی ذخیره می‌شود و بعد می‌توانید مرورش کنید.
+Turn the board after each move | چرخاندن صفحه پس از هر حرکت
+So both of you see your own side below | تا هر دو سمت خود را پایین ببینید
+White won | سفید برد
+Black won | سیاه برد
+New game | بازی جدید
+Black gets the win. | برد به سیاه می‌رسد.
+White gets the win. | برد به سفید می‌رسد.
+Agree on a draw | توافق بر تساوی
+Analysis board | صفحهٔ تحلیل
+Position | وضعیت
+Copy | کپی
+Thinking… | در حال فکر…
+The engine needs one online visit to download. | موتور باید یک بار با اینترنت دانلود شود.
+Set a position | چیدن وضعیت
+Paste a FEN or the moves of a game. | یک FEN یا حرکت‌های یک بازی را جای‌گذاری کنید.
+Show it | نشان بده
+That could not be read. Check it and try again. | خوانده نشد. بررسی کنید و دوباره امتحان کنید.
+Position copied | وضعیت کپی شد
+The Climb | صعود
+Floor {n} | طبقهٔ {n}
+Floor {n} cleared | طبقهٔ {n} فتح شد
+The climb ends here | صعود اینجا تمام می‌شود
+Not enough yet | هنوز کافی نیست
+You reached floor {n}. | به طبقهٔ {n} رسیدید.
+The same floor waits for you. | همان طبقه منتظر شماست.
+Next floor | طبقهٔ بعدی
+One more heart | یک قلب دیگر
+Your coach's report | گزارش مربی شما
+What your games say when they are read together. | بازی‌های شما وقتی با هم خوانده شوند چه می‌گویند.
+Read | بخوانید
+Best floor | بهترین طبقه
+How high can you get? | تا کجا بالا می‌روید؟
+On this phone | روی همین گوشی
+Try any move and see what the engine thinks | هر حرکتی را امتحان کنید و نظر موتور را ببینید
+The habits behind your results | عادت‌های پشت نتیجه‌های شما
+Shop | فروشگاه
+Today's quests | مأموریت‌های امروز
+Another quest | مأموریت دیگر
+Your big weekly chest is ready | صندوق بزرگ هفتگی شما آماده است
+Chest opened. New quests tomorrow. | صندوق باز شد. مأموریت‌های تازه فردا.
+Your chest is ready | صندوق شما آماده است
+All three open the chest | هر سه، صندوق را باز می‌کنند
+Open | باز کن
+Coins buy boards, pieces and effects in the shop. | با سکه از فروشگاه صفحه، مهره و جلوه بخرید.
+Double it | دو برابر کن
+Collect | بردار
+All quests done. Your chest is waiting. | همهٔ مأموریت‌ها انجام شد. صندوق منتظر است.
+Quest done: +{n} coins | مأموریت انجام شد: +{n} سکه
+In use | در حال استفاده
+Use | استفاده
+Quests, chests and The Climb pay coins. They buy looks, never strength. | مأموریت‌ها، صندوق‌ها و صعود سکه می‌دهند. با آن ظاهر می‌خرید، نه قدرت.
+{n} coins for one ad | {n} سکه برای یک تبلیغ
+Left today: {n} | مانده برای امروز: {n}
+More tomorrow | فردا باز هم هست
+Preview | پیش‌نمایش
+Buy | خرید
+Coins still needed: {n} | سکهٔ لازم: {n}
+Yours. It is in use now. | مال شما شد و اکنون فعال است.
+The boss of this part of the tower. A draw is not enough. | غول این بخش برج. تساوی کافی نیست.
+You start in the middle of an opening. | از میانهٔ یک شروع آغاز می‌کنید.
+You have a winning ending. Win it. | پایانی برنده دارید. آن را ببرید.
+A plain game. Win to go up. | یک بازی ساده. ببرید تا بالا بروید.
+Your best | بهترین شما
+Play floor {n} | بازی طبقهٔ {n}
+Start a new climb | شروع صعود تازه
+Win the game on each floor to go up. A loss costs one of three hearts. The higher you get, the stronger your opponents. Your rating is not touched. | بازی هر طبقه را ببرید تا بالا بروید. هر باخت یکی از سه قلب را می‌گیرد. هرچه بالاتر، حریف‌ها قوی‌تر. امتیاز شما تغییر نمی‌کند.
+Leave whenever you like. The tower waits. | هر وقت خواستید بروید. برج منتظر می‌ماند.
+Review at least three games and I will tell you what I see. | دست‌کم سه بازی را مرور کنید تا بگویم چه می‌بینم.
+Reading your games… | در حال خواندن بازی‌های شما…
+Games read: {n} | بازی‌های خوانده‌شده: {n}
+Review a game | مرور یک بازی
+No clear pattern yet. Your play is even in all parts of the game. | هنوز الگوی روشنی نیست. در همهٔ بخش‌های بازی یکدست هستید.
+this week | این هفته
+Look at a game you skipped | دیدن بازی‌ای که رد کردید
+Your loss to {bot} still has something to teach you. | باخت شما به {bot} هنوز چیزی برای یاد دادن دارد.
+Next game instead | به‌جایش بازی بعدی
+More in the shop | بیشتر در فروشگاه
+Finish games | بازی‌ها را تمام کنید
+Win a game | یک بازی ببرید
+Clear a floor of The Climb | یک طبقه از صعود را فتح کنید
+Right on the first try | درست در اولین تلاش
+Play a puzzle rush | یک معمای سرعتی بازی کنید
+Finish an exercise | یک تمرین را تمام کنید
+Your opponent plays without a knight. | حریف شما بدون یک اسب بازی می‌کند.
+Your opponent plays without a rook. | حریف شما بدون یک رخ بازی می‌کند.
+Your opponent plays without the queen. | حریف شما بدون وزیر بازی می‌کند.
+Boss | غول
+Head start | برتری اولیه
+Ending | پایان
+Duel | دوئل
+Most of your mistakes come in the opening. | بیشتر اشتباه‌های شما در شروع بازی است.
+Most of your mistakes come in the middlegame. | بیشتر اشتباه‌های شما در وسط بازی است.
+Most of your mistakes come in the ending. | بیشتر اشتباه‌های شما در آخر بازی است.
+You were winning in {m} games and let {n} of them slip. | در {m} بازی برنده بودید و {n} تا از دست رفت.
+You leave something hanging {n} times per game. | در هر بازی {n} بار چیزی را بی‌دفاع می‌گذارید.
+Your first big mistake usually comes around move {n}. Slow down there. | اولین اشتباه بزرگ شما معمولاً حدود حرکت {n} است. آنجا آهسته‌تر بازی کنید.
+You usually play well until about move {n}. | معمولاً تا حدود حرکت {n} خوب بازی می‌کنید.
+You score {a}% with White but only {b}% with Black. | با سفید {a}٪ می‌گیرید ولی با سیاه فقط {b}٪.
+You score {b}% with Black but only {a}% with White. | با سیاه {b}٪ می‌گیرید ولی با سفید فقط {a}٪.
+{x} gives you trouble: {n}% so far. | {x} برای شما سخت است: تا اینجا {n}٪.
+Right after a loss you score {n}%, otherwise {m}%. Take a short break first. | درست پس از باخت {n}٪ می‌گیرید و در بقیهٔ وقت‌ها {m}٪. اول کمی استراحت کنید.
+Your accuracy fell by {n} points lately. | دقت شما اخیراً {n} امتیاز کم شده است.
+You finish what you start: {n}% of winning games won. | کار را تمام می‌کنید: {n}٪ از بازی‌های برنده را بردید.
+You never give up: {n} lost games saved. | هرگز تسلیم نمی‌شوید: بازی‌های باختهٔ نجات‌یافته: {n}.
+{x} suits you: {n}% so far. | {x} به شما می‌آید: تا اینجا {n}٪.
+Your accuracy rose by {n} points lately. | دقت شما اخیراً {n} امتیاز بیشتر شده است.
+Ocean | اقیانوس
+Forest | جنگل
+Blossom | شکوفه
+Ember | اخگر
+Frost | یخبندان
+Royal | سلطنتی
+Midnight | نیمه‌شب
+Golden hall | تالار طلایی
+Jade | یشم
+Ice and fire | یخ و آتش
+Neon | نئون
+Crown jewels | جواهرات تاج
+Stars | ستاره‌ها
+Petals | گلبرگ‌ها
+Sparks | جرقه‌ها
+Coin rain | باران سکه
+Boards | صفحه‌ها
+Victory effects | جلوه‌های پیروزی
 [characters]
 tobi | توبی | هفتهٔ پیش قوانین را یاد گرفت. عاشق حرکت دادن وزیر است. / تازه یاد گرفتم اسب چطور حرکت می‌کند!
 lena | لنا | سریع بازی می‌کند و یادش می‌رود پشت سرش را ببیند. / بازی سریع؟ من زیاد فکر نمی‌کنم.

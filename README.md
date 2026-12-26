@@ -15,7 +15,7 @@ Double-click **`Start preview.cmd`** (needs [Node.js](https://nodejs.org) 22 or 
    ```powershell
    git init -b main
    git add -A
-   git commit -m "Brilliant Chess 1.11.1"
+   git commit -m "Brilliant Chess 2.2.0"
    git remote add origin https://github.com/thobilobar/brilliant-chess.git
    git push -u origin main
    ```
@@ -57,6 +57,9 @@ If you push by hand, run `node tools/build.mjs` first. Phones check every file a
 | `docs/js/train.js`, `rating.js`, `skills.js`, `tactics.js`, `scan.js`, `lessons.js` | The training loop: placement and rating, skill tracking, naming tactics, learning from online games, lesson texts |
 | `docs/js/course.js`, `log.js`, `classics.js`, `screens/exercise.js` | Stages and milestones, the daily log and repetition dates, famous games, the short exercises |
 | `docs/js/notice.js`, `boot.js`, `docs/404.html` | Everything that explains a problem: faults, no connection, new version, full phone, old browser, wrong address |
+| `docs/js/quests.js`, `wallet.js`, `climb.js`, `insights.js`, `screens/more.js` | Daily quests and chests, coins and the shop, The Climb, the coach's report |
+| `docs/js/screens/duo.js` | Two players on one phone, and the analysis board |
+| `docs/js/pacing.js`, `mediation.js`, `networks.js`, `ads.js` | When an automatic ad may appear, which network shows it, and the rewards |
 | `docs/js/imports.js` | Fetches public games from Chess.com and Lichess by username, directly from the phone |
 | `docs/js/drills.js`, `docs/js/screens/drill.js` | The practice deck made from the player's own mistakes |
 | `tools/art/`, `tools/add-items.py` | Drawn pictures added to the menu pictures (run after `import_art.py`) |

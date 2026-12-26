@@ -1,7 +1,7 @@
 /* Everything you may want to change without touching code. No secrets belong here:
  * this file is public. SPDX-License-Identifier: GPL-3.0-or-later */
 export const CONFIG = {
-  version: "1.11.1",
+  version: "2.2.0",
   name: "Brilliant Chess",
   /* Fill these in after creating the bot in @BotFather. They only affect share links. */
   botUsername: "BrilliantChessGameBot", // e.g. "BrilliantChessBot" (no @)
@@ -22,18 +22,22 @@ export const CONFIG = {
     adsgram: { blockId: "67992", breakBlockId: "int-67993", loadingBlockId: "int-67994" },
     monetag: { zoneId: "12569317" },
     richads: { pubId: "980952", appId: "9894" },
-    /* Starting order. After that the app learns: `turn` views from one network, then the next (js/mediation.js). */
-    order: ["adsgram", "monetag", "richads"], autoOrder: ["adsgram", "richads", "monetag"], turn: 3,
+    /* Starting order. After that: `turn` views from one network, then the next (js/mediation.js). Once all three have had their turn
+     * with a player, automatic ads stop for the day; the ones a player asks for go on. */
+    order: ["adsgram", "monetag", "richads"], autoOrder: ["adsgram", "richads", "monetag"], turn: 2,
     /* Free allowance per day once ads are on. A rewarded ad adds `grant` more. */
     placements: {
-      review: { free: 3, grant: 2, title: "Game review" },
       hint: { free: 5, grant: 5, title: "Hints" },
-      rush: { free: 3, grant: 2, title: "Puzzle rush" },
+      rush: { free: 5, grant: 3, title: "Puzzle rush" },
       revive: { free: 0, grant: 1 }, // take back the last strike, once per rush run
       streak: { free: 0, grant: 1 }, // repair one missed day, at most once a week
+      chest: { free: 0, grant: 1 }, // double the daily chest
+      heart: { free: 0, grant: 1 }, // one more heart in The Climb, once per run
+      swap: { free: 0, grant: 1, perDay: 2 }, // another quest instead of this one
+      coins: { free: 0, grant: 1, perDay: 4, pay: 40 }, // coins for the shop
     },
     /* The automatic ad between games. All conditions must hold. enabled: false leaves rewarded ads only. */
-    breaks: { enabled: true, everyGames: 2, minMinutes: 6, perDay: 5, newcomerHours: 24, quietHoursAfterReward: 1 },
+    breaks: { enabled: true, everyGames: 2, minMinutes: 7, perDay: 6, newcomerHours: 24, firstGames: 4, calmMinutes: 4, quietHoursAfterReward: 1 },
     /* While a finished game is being analysed. The analysis goes on underneath. Every line of `breaks` holds here too, perDay included. */
     loading: { enabled: true, everyReviews: 3, perDay: 2 },
   },

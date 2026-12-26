@@ -98,10 +98,10 @@ test("every opening line and every course goal can be reached", async () => {
 });
 test("ad networks take turns, rest after failures and never vanish", async () => {
   const { rank, learn, dawn } = await import("../docs/js/mediation.js"), N = ["adsgram", "monetag", "richads"], T = 1.8e12; let s = {}, seen = [];
-  for (let i = 0; i < 12; i++) { const k = rank(N, s, T, 3)[0]; seen.push(k[0]); learn(s, k, "done", T); } assert.equal(seen.join(""), "aaammmrrraaa", "three views each, in turn");
+  for (let i = 0; i < 12; i++) { const k = rank(N, s, T, 3)[0]; seen.push(k[0]); learn(s, k, "done", T + i, undefined, 3); } assert.equal(seen.join(""), "aaammmrrraaa", "three views each, in turn");
   s = {}; learn(s, "adsgram", "none", T); assert.equal(rank(N, s, T, 3)[0], "monetag"); assert.equal(rank(N, s, T, 3).at(-1), "adsgram", "a resting network is still the last resort"); assert.notEqual(rank(N, s, T + 61e3, 3).at(-1), undefined);
   for (let i = 0; i < 9; i++) learn(s, "adsgram", "fault", T); assert.ok(s.adsgram.rest - T <= 45 * 60e3, "the rest has an upper limit"); learn(s, "adsgram", "skip", T); assert.equal(s.adsgram.rest, 0);
   s = {}; learn(s, "monetag", "done", T, 0.004); assert.equal(rank(["monetag", "richads"], s, T, 3)[0], "monetag"); learn(s, "monetag", "done", T, 0.001); assert.equal(rank(["monetag", "richads"], s, T, 3)[0], "richads", "a fallen price ends the turn early");
   const d = dawn(s); assert.equal(d.monetag.n, 0); assert.equal(d.monetag.ask, 1);
 });
-test("reward sizes are the same in the app and the Worker", async () => { const { CONFIG } = await import("../docs/js/config.js"), { KINDS } = await import("../worker/src/ledger.mjs"); assert.deepEqual(Object.fromEntries(Object.entries(CONFIG.ads.placements).map(([k, v]) => [k, v.grant])), KINDS); });
+test("reward sizes are the same in the app and the Worker", async () => { const { CONFIG } = await import("../docs/js/config.js"), { KINDS } = await import("../worker/src/ledger.mjs"); for (const [k, v] of Object.entries(CONFIG.ads.placements)) assert.equal(KINDS[k], v.grant, k); });

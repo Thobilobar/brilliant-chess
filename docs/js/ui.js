@@ -18,13 +18,15 @@ export function lead(b, secs, run) {
   addEventListener("pointerdown", touch, true); addEventListener("keydown", touch, true); leading = stop; return stop;
 }
 /** A short burst of coloured bits around an element, for things worth celebrating. */
-export function burst(el, n = 22) {
-  const r = el.getBoundingClientRect(), d = document.createElement("div"); d.className = "burst"; d.style.left = r.left + r.width / 2 + "px"; d.style.top = r.top + r.height / 2 + "px";
-  d.innerHTML = Array.from({ length: n }, (_, i) => { const a = (i / n) * 6.283 + Math.random() * 0.3, k = 70 + Math.random() * 90; return `<i style="--x:${(Math.cos(a) * k).toFixed(0)}px;--y:${(Math.sin(a) * k - 24).toFixed(0)}px;--r:${(Math.random() * 540 - 270).toFixed(0)}deg;background:${["#ffb938", "#4fae62", "#4a86e0", "#e4502c", "#fff3d0"][i % 5]}"></i>`; }).join(""); document.body.append(d); setTimeout(() => d.remove(), 1300);
+const LOOK = { confetti: ["#ffb938", "#4fae62", "#4a86e0", "#e4502c", "#fff3d0"], stars: ["#ffd45a", "#fff3b8", "#ffb938"], petals: ["#ffb3c7", "#ff8fae", "#ffe1e9"], sparks: ["#fff6c8", "#ffb938", "#ff7a2c"], coins: ["#ffd45a", "#f0a51e"] };
+export function burst(el, n = 24, kind = LOOK[settings.effect] ? settings.effect : "confetti") {
+  const r = el.getBoundingClientRect(), d = document.createElement("div"), c = LOOK[kind], far = kind === "sparks" ? 1.5 : 1, rain = kind === "coins"; d.className = "burst " + kind; d.style.left = (rain ? innerWidth / 2 : r.left + r.width / 2) + "px"; d.style.top = (rain ? -20 : r.top + r.height / 2) + "px"; if (rain) n = Math.round(n * 1.4);
+  d.innerHTML = Array.from({ length: n }, (_, i) => { const a = (i / n) * 6.283 + Math.random() * 0.3, k = (70 + Math.random() * 100) * far, x = rain ? (Math.random() - 0.5) * innerWidth : Math.cos(a) * k, y = rain ? innerHeight * (0.55 + Math.random() * 0.5) : Math.sin(a) * k - 24; return `<i style="--x:${x.toFixed(0)}px;--y:${y.toFixed(0)}px;--r:${(kind === "sparks" ? (a * 180) / Math.PI + 90 : Math.random() * 540 - 270).toFixed(0)}deg;animation-delay:${rain ? (Math.random() * 0.5).toFixed(2) : 0}s;background:${c[i % c.length]}"></i>`; }).join(""); document.body.append(d); setTimeout(() => d.remove(), 2100);
 }
 addEventListener("toast", (e) => toast(e.detail));
 let openSheet = null;
 export const sheetOpen = () => !!openSheet;
+export const sheetLocked = () => !!openSheet?.locked;
 export const closeSheet = () => openSheet?.close();
 /** Bottom sheet. Returns {el, close}. Back button and tapping outside close it unless locked. */
 export function sheet(html, map = {}, { cls = "", onClose, locked, still } = {}) { // still: a stray tap neither closes it nor presses its buttons

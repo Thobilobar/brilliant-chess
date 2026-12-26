@@ -147,7 +147,7 @@ const slim = ({ left, opts, clk, ...g }) => g;
 async function sync() {
   if (!since("6.9") || !app.CloudStorage) return;
   try {
-    const keys = await cs("getKeys");
+    let keys = await cs("getKeys"); if (erased()) { if (keys.length) await cs("removeItems", keys); erased(false); keys = []; } // erased while Telegram was out of reach
     const got = keys.length ? await cs("getItems", keys.filter((k) => k === "profile" || k === "settings" || store.travels.includes(k) || k.startsWith("g_"))) : {};
     const parse = (s) => { try { return JSON.parse(s); } catch { return null; } };
     let changed = store.mergeProfile(parse(got.profile)); if (store.mergeSettings(parse(got.settings))) dispatchEvent(new Event("settings-merged"));
@@ -164,10 +164,13 @@ async function sync() {
 }
 const timers = {};
 function push(what) {
+  if (what.startsWith("ungame:")) store.write("gone", [...store.read("gone", []), what.slice(7)].slice(-200)); // remembered even without a connection, so it does not come back
   if (cloudState !== "ok") return;
   if (what === "profile" || what === "settings" || store.travels.includes(what)) { clearTimeout(timers[what]); timers[what] = setTimeout(() => { const s = JSON.stringify(store.travels.includes(what) ? store.read(what, {}) : store[what]); if (s.length < 4096) cs("setItem", what, s).catch(() => {}); }, 1200); }
   else if (what.startsWith("game:")) { const g = store.games.find((x) => x.id === what.slice(5)); const s = g && JSON.stringify(slim(g)); if (s && s.length < 4096) cs("setItem", "g_" + g.id, s).catch(() => {}); }
-  else if (what.startsWith("ungame:")) { store.write("gone", [...store.read("gone", []), what.slice(7)].slice(-200)); cs("removeItem", "g_" + what.slice(7)).catch(() => {}); }
+  else if (what.startsWith("ungame:")) { cs("removeItem", "g_" + what.slice(7)).catch(() => {}); }
 }
 store.onSave(push);
-export async function wipeCloud() { if (cloudState === "ok") { Object.values(timers).forEach(clearTimeout); cloudState = "off"; try { const k = await cs("getKeys"); if (k.length) await cs("removeItems", k); } catch {} } }
+/* Erasing everything also has to reach the backup. If Telegram does not answer now, it is done on the next start. */
+const ERASED = "brilliant-erased:" + (user?.id || "guest"), erased = (v) => { try { if (v === undefined) return !!localStorage.getItem(ERASED); v ? localStorage.setItem(ERASED, "1") : localStorage.removeItem(ERASED); } catch {} return false; };
+export async function wipeCloud() { if (inside) erased(true); if (cloudState === "ok") { Object.values(timers).forEach(clearTimeout); cloudState = "off"; try { const k = await cs("getKeys"); if (k.length) await cs("removeItems", k); erased(false); } catch {} } }

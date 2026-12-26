@@ -23,7 +23,7 @@ test("a missing confirmation does not block the next ad, and a confirmation pays
 });
 test("late Monetag confirmation still pays", () => { const s = fresh(), a = begin(s, T), m = go(s, "fallback", { ...a, reason: "NO_FILL" }).data; go(s, "complete", m); go(s, "callback", { provider: "monetag", deliveryId: m.deliveryId }, T + 20 * 3600e3); assert.equal(s.totals.review, 2); });
 test("cooldown, daily limit, cancel and expiry", () => {
-  const s = fresh(); let t = T; for (let i = 0; i < 12; i++, t += 61000) { const a = begin(s, t); go(s, "callback", { provider: "adsgram" }, t); go(s, "complete", a, t); if (!i) assert.equal(begin(s, t + 10000).code, "COOLDOWN"); }
+  const s = fresh(); let t = T; for (let i = 0; i < 12; i++, t += 61000) { const a = begin(s, t); go(s, "callback", { provider: "adsgram" }, t); go(s, "complete", a, t); if (!i) assert.equal(begin(s, t + 9000).code, "COOLDOWN"); }
   assert.equal(begin(s, t).code, "DAILY_LIMIT"); const n = fresh(), a = begin(n, T); go(n, "cancel", a); go(n, "callback", { provider: "adsgram" }); assert.deepEqual(n.totals, {}); const e = begin(n, T + 20000); assert.equal(go(n, "complete", e, T + 700000).data.status, "expired");
 });
 test("HTTP edge", async () => {
@@ -53,4 +53,7 @@ test("weekly board rules and the bot's replies", async () => {
   const at = (language_code, text) => answer({ message: { text, chat: { id: 1, type: "private" }, from: { first_name: "A", language_code } } }, e).text; assert.match(at("de", "/start"), /^Hi A!/); assert.match(at("pt-br", "/start"), /^Oi, A!/); assert.match(at("fil"), /^Hi A! Handa/); assert.match(at("in", "/help"), /^Ketuk/); assert.match(at("de", "hello"), /^Tap Play/);
   const calls = [], tg = (hook, name) => async (u) => { const m = u.split("/").pop(); calls.push(m); return Response.json({ ok: true, result: m === "getMe" ? { username: name } : m === "getWebhookInfo" ? { url: hook } : true }); };
   assert.match(await setup("https://w", e, tg("https://other", "MyChessBot")), /somewhere else/); assert.match(await setup("https://w", e, tg("", "Wrong")), /belongs to @Wrong/); assert.ok(!calls.includes("setWebhook")); assert.match(await setup("https://w", e, tg("", "MyChessBot")), /^Ready/); assert.ok(calls.includes("setWebhook"));
+});
+test("closing the app during an ad does not block the next one for long", () => {
+  const s = fresh(), a = begin(s, T); assert.equal(begin(s, T + 30000).code, "ACTIVE"); const b = begin(s, T + 95000); assert.ok(b.attemptId && b.attemptId !== a.attemptId, JSON.stringify(b)); assert.equal(s.attempts[0].status, "cancelled");
 });

@@ -38,7 +38,9 @@ A score needs a signed Telegram identity, a run announced at its start, and a be
 
 Three networks share the work: **AdsGram, Monetag and RichAds**. `docs/js/mediation.js` picks the next one, `docs/js/networks.js` talks to them, `docs/js/ads.js` decides when an ad may appear.
 
-- **Turns:** three views from one network, then the next, counted per player and day. If Monetag reports a price well below the day's best, its turn ends early.
+- **Turns:** two views from one network, then the next, counted per player. The order carries over to the next day, so a player who sees one or two ads a day still meets all three.
+- **A full round ends automatic ads:** once every network has had its turn with a player (six views at most), no automatic ad appears until the next day. Ads the player asks for go on, always from the network seen least that day.
+- **Price:** if Monetag reports a price well below the day's best, its turn ends early.
 - **Backup:** nothing to show, no answer or a script that fails to load moves on to the next network. The failing one rests for 1, 4, 15, then 45 minutes. An ad the player closes is never followed by another.
 - **RichAds runs apart:** its script answers every tap on its page with more ads, so it only ever runs in `docs/adframe.html`, a layer that exists while one ad is up and is deleted afterwards.
 - **No ad anywhere:** the player gets the reward anyway, up to 5 times a day.
@@ -51,16 +53,18 @@ Try every placement with pretend ads: run `Start preview.cmd`, then open <http:/
 
 | Placement | Kind | When |
 | --- | --- | --- |
-| Game review | Rewarded | 3 free a day, then one ad gives 2 more |
 | Hints | Rewarded | 5 free a day, then one ad gives 5 more |
-| Puzzle rush | Rewarded | 3 free a day, then one ad gives 2 more |
+| Puzzle rush | Rewarded | 5 free a day, then one ad gives 3 more |
 | Keep a rush run alive | Rewarded | After the third strike, once per run |
 | Restore a daily streak | Rewarded | After one missed day, at most once a week |
-| Free extras (Home) | Rewarded | Top up any of the above early |
+| Double the daily chest | Rewarded | Once a day, after all three quests |
+| One more heart in The Climb | Rewarded | Once per climb |
+| Another quest | Rewarded | Twice a day |
+| 40 coins in the shop | Rewarded | Four times a day |
 | Break between games | Automatic | After 2 finished games (20 puzzles count as 2) |
-| Review loading | Automatic | Every third review, at most 2 a day. The analysis goes on underneath |
+| Review loading | Automatic | Every third review, at most 2 a day. The analysis goes on underneath. Reviews themselves are free and unlimited |
 
-Every automatic ad also needs: 6 minutes since the last one, fewer than 5 automatic ads today, no rewarded ad in the last hour, at least 3 games played, and 24 hours since the player first opened the app. None appears on launch or during play.
+Every automatic ad also needs: 7 minutes since the last one, fewer than 6 automatic ads today, a round of the three networks that is not complete yet, no rewarded ad in the last hour, 4 minutes since the app was opened, at least 4 games played, 24 hours since the player first came, and no two losses in a row. A player who leaves within a minute of an automatic ad and stays away gets fewer of them and further apart (`docs/js/pacing.js`); so does one who already chooses to watch ads. None appears on launch or during play.
 
 All of this is set in `docs/js/config.js`. `ads.enabled: false` switches everything off, `breaks.enabled: false` and `loading.enabled: false` the automatic ones. If you change a `grant`, change `KINDS` in `src/ledger.mjs` too.
 

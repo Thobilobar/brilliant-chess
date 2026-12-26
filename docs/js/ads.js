@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
  * Rewarded, always the player's choice:
- *   gate("review")    may the player do this now? A daily allowance first, then an offer to watch an ad.
+ *   gate("hint")      may the player do this now? A daily allowance first, then an offer to watch an ad.
  *   reward("revive")  one ad for one thing, straight after the player pressed a button that says so.
  * Automatic, deliberately rare:
  *   pause("game")     a natural break after a finished game or run. Usually does nothing; see BREAKS below.
@@ -11,14 +11,14 @@
 import { CONFIG } from "./config.js";
 import * as store from "./store.js";
 import * as tg from "./tg.js";
-import { sheet, closeSheet, toast, icon, pic } from "./ui.js"; import { t } from "./i18n.js"; import * as net from "./networks.js"; import { rank, learn, dawn } from "./mediation.js";
+import { sheet, closeSheet, toast, icon, pic } from "./ui.js"; import { t } from "./i18n.js"; import * as net from "./networks.js"; import { rank, learn, dawn, toured } from "./mediation.js"; import * as pacing from "./pacing.js";
 
 /* Practice mode for the developer: http://localhost:8080/?ads=demo shows every placement with a pretend ad. */
 const demo = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).get("ads") === "demo";
 const A = CONFIG.ads, B = A.breaks, local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname), live = A.enabled && !!CONFIG.apiBase && !local, L = A.loading, on = () => demo || live, HOUR = 3600e3;
 const fail = (code, msg = "No ad is available right now.") => Object.assign(Error(t(msg)), { code });
 /* used, breaks, loads, grace, loans: today only. net: how each network is doing. owed: rewards given before their confirmation. totals, spent: for good. lastAd, lastBreak, weight: carried over midnight. */
-const state = () => { const s = store.read("ads", {}), day = store.dayKey(), keep = { totals: s.totals || {}, spent: s.spent || {}, lastAd: s.lastAd || 0, lastBreak: s.lastBreak || 0, server: s.server || {}, synced: !!s.synced, weight: s.weight || 0, reviews: s.reviews || 0, owed: s.owed || [] }; return s.day === day ? { used: {}, breaks: 0, loads: 0, grace: 0, loans: 0, net: {}, ...s, ...keep } : { day, used: {}, breaks: 0, loads: 0, grace: 0, loans: 0, net: dawn(s.net), ...keep }; };
+const state = () => { const s = store.read("ads", {}), day = store.dayKey(), keep = { totals: s.totals || {}, spent: s.spent || {}, lastAd: s.lastAd || 0, lastBreak: s.lastBreak || 0, server: s.server || {}, synced: !!s.synced, weight: s.weight || 0, reviews: s.reviews || 0, owed: s.owed || [], strikes: s.strikes || 0, away: s.away || 0 }; return s.day === day ? { used: {}, breaks: 0, loads: 0, grace: 0, loans: 0, chosen: 0, seen: {}, net: {}, ...s, ...keep } : { day, used: {}, breaks: 0, loads: 0, grace: 0, loans: 0, chosen: 0, seen: {}, net: dawn(s.net), ...keep }; };
 const change = (f) => { const s = state(); f(s); store.write("ads", s); };
 export const enabled = on;
 const bought = (s, p) => Math.max(0, (s.totals[p] || 0) - (s.spent[p] || 0));
@@ -29,7 +29,7 @@ function take(p) { change((s) => { if ((s.used[p] || 0) < (A.placements[p]?.free
 async function watch(p) {
   const gift = () => { if (state().grace >= 5) return false; change((s) => { s.grace++; s.totals[p] = (s.totals[p] || 0) + (A.placements[p]?.grant || 1); }); toast(t("No ad right now, so this one is on us.")); return true; };
   if (!navigator.onLine && gift()) return "";
-  try { await earn(p); change((s) => { s.lastAd = Date.now(); }); return ""; }
+  try { await earn(p); change((s) => { s.lastAd = Date.now(); s.chosen++; s.seen[p] = (s.seen[p] || 0) + 1; }); return ""; }
   catch (e) { if (["OFFLINE", "NO_AD", "NO_PROVIDER", "UNAVAILABLE", "SDK"].includes(e.code) && gift()) return ""; return e.code ? e.message : t("The ad could not be shown. Try again later."); }
 }
 const waiting = async (b, f) => { const h = b.innerHTML; b.disabled = true; b.textContent = t("Loading ad…"); const m = await f(); b.disabled = false; b.innerHTML = h; if (m) toast(m); return !m; };
@@ -47,34 +47,37 @@ export async function gate(p) {
 }
 export async function reward(p, button) { if (!on()) return true; if (left(p) < 1 && !(await waiting(button, () => watch(p)))) return false; take(p); return true; }
 
-/** Everything an ad can top up, in one place. */
-export function extras() {
-  const list = Object.entries(A.placements).filter(([, c]) => c.title);
-  sheet(`<div class="topper">${pic("gift", "big")}<h1>${t("Free extras")}</h1></div><p class="soft">${t("You get a fresh set every day. Want more? One short ad tops one up, and switches off automatic ads for an hour.")}</p><div class="list">${list.map(([k, c]) => `<div class="item">${k === "hint" ? `<span class="chip">${icon("hint")}</span>` : pic(k, "md")}<span class="grow"><b>${t(c.title)}</b><small class="num">${t("{n} left", { n: left(k) })}</small></span><button class="pill gold" style="margin:0" data-a="top" data-v="${k}">${icon("ad")}<span dir="ltr">+${c.grant}</span></button></div>`).join("")}</div><p class="soft" style="font-size:14px">${t("Playing, rated puzzles and the daily puzzle are always unlimited.")}</p>`, {
-    top: async (k, b) => { if (await waiting(b, () => watch(k))) { tg.haptic("success"); extras(); } },
-  });
-}
+/** How many more ads may be watched for this today. */
+export const chances = (p) => (on() ? Math.max(0, (A.placements[p]?.perDay || 99) - (state().seen[p] || 0)) : 0);
 
 /* BREAKS. An automatic ad only when every line below agrees; otherwise the player goes straight on.
  * Never on launch, during play, before a result or a review, for newcomers, or soon after or soon after another ad. */
 const WEIGHT = { game: 1, rush: 1, puzzle: 0.1 };
-/* One ad from the best network that has one. Automatic ads try two at most, so nobody waits for an ad they did not ask for. */
+/* One ad from the best network that has one. Automatic ads ask the third only if the first two answered quickly, so nobody waits for an ad they did not ask for. */
 const options = (list, place) => rank(list.filter((k) => demo || net.has(k, place)), state().net, Date.now(), A.turn);
 const broken = demo ? (new URLSearchParams(location.search).get("fail") || "").split(",") : [];
-async function play(name, place, o) { const r = demo ? await pretend(name, place) : await net.play(name, place, o); change((s) => { learn(s.net, name, r.result, Date.now(), r.price); }); return r; }
-async function auto(place, still = () => true) { for (const k of options(A.autoOrder, place).slice(0, 2)) { if (!still()) return false; const r = await play(k, place); if (r.result === "done" || r.result === "skip") return true; } return false; }
-/* What every automatic ad needs, wherever it appears. */
-const allowed = (s, now) => on() && navigator.onLine && s.breaks + s.loads < B.perDay && now - s.lastBreak >= B.minMinutes * 60e3 && now - s.lastAd >= B.quietHoursAfterReward * HOUR && (demo || (tg.inside && now - store.profile.since >= B.newcomerHours * HOUR && store.games.filter((g) => g.bot).length >= 3));
+async function play(name, place, o) { const r = demo ? await pretend(name, place) : await net.play(name, place, o); change((s) => { learn(s.net, name, r.result, Date.now(), r.price, A.turn); }); return r; }
+async function auto(place, still = () => true) { const from = Date.now(), l = options(A.autoOrder, place); for (const k of l) { if (!still() || (l.indexOf(k) > 1 && Date.now() - from > 5000)) return false; const r = await play(k, place); if (r.result === "done" || r.result === "skip") return true; } return false; }
+/* What every automatic ad needs, wherever it appears: see pacing.js. */
+const started = Date.now(), losses = () => { let n = 0; for (const g of store.games) { if (!g.bot || Date.now() - g.ts > 4 * HOUR) break; if ((g.result === "1-0") === (g.color === "w") || g.result === "1/2-1/2") break; n++; } return n; };
+/* Every network has had its turn with this player today: no more automatic ads until tomorrow. The ones they ask for go on. */
+const complete = (s) => toured(A.autoOrder.filter((k) => demo || net.has(k, "break")), s.net, A.turn);
+export const today = () => { const s = state(); return { views: Object.fromEntries(A.order.map((k) => [k, s.net[k]?.n || 0])), auto: s.breaks + s.loads, chosen: s.chosen, next: options(A.order, "reward")[0], complete: complete(s) }; };
+const allowed = (s, now) => on() && navigator.onLine && !complete(s) && (demo ? now - s.lastBreak > 2e4 : tg.inside && pacing.may(s, B, { now, since: store.profile.since, games: store.games.filter((g) => g.bot).length, started, losses: losses() }));
+/* Did the player leave because of an ad? Gone within a minute of one and away for ten: ads become rarer. */
+document.addEventListener("visibilitychange", () => { if (!on()) return; const s = state(), now = Date.now(); if (document.hidden) { if (s.lastBreak && now - s.lastBreak < 6e4) change((x) => { x.away = now; }); } else back(); });
+const back = () => { const s = state(); if (!s.away) return; const far = Date.now() - s.away > 6e5; change((x) => { x.away = 0; if (far) x.strikes = pacing.left(x).strikes; }); };
+export const greet = () => { if (on()) back(); };
 export async function pause(kind) {
   if (!on() || !B?.enabled) return; change((s) => { s.weight += WEIGHT[kind] || 0; });
   const s = state(), now = Date.now(); if (s.weight < B.everyGames - 0.001 || !allowed(s, now)) return;
   const v = document.createElement("div"); v.className = "veil v-over"; v.innerHTML = `<p class="wait">${t("Short break…")}</p>`; document.body.append(v);
-  try { if (await auto("break")) change((x) => { x.breaks++; x.weight = 0; x.lastBreak = Date.now(); }); else change((x) => { x.lastBreak = now - (B.minMinutes - 2) * 60e3; }); } catch {} finally { v.remove(); }
+  try { if (await auto("break")) change((x) => { x.breaks++; x.weight = 0; x.lastBreak = Date.now(); x.strikes = pacing.stayed(x).strikes; }); else change((x) => { x.lastBreak = now - (B.minMinutes - 2) * 60e3; }); } catch {} finally { v.remove(); }
 }
 /** Now and then, an ad while a review is being prepared. still() is false once the review is ready: then no new ad starts. */
 export async function during(still) {
   if (!on() || !L?.enabled) return; change((s) => { s.reviews++; }); const s = state(); if ((!demo && s.reviews < L.everyReviews) || s.loads >= L.perDay || !allowed(s, Date.now())) return;
-  await new Promise((x) => setTimeout(x, 900)); if (!still()) return; try { if (await auto("loading", still)) change((x) => { x.loads++; x.reviews = 0; x.lastBreak = Date.now(); }); } catch {}
+  await new Promise((x) => setTimeout(x, 900)); if (!still()) return; try { if (await auto("loading", still)) change((x) => { x.loads++; x.reviews = 0; x.lastBreak = Date.now(); x.strikes = pacing.stayed(x).strikes; }); } catch {}
 }
 /* Fetch the ad script while the result card is up, so a break never keeps anyone waiting. */
 export function warm() { const s = state(); if (!live || !B?.enabled || !allowed({ ...s, lastBreak: 0 }, Date.now())) return; const k = options(A.autoOrder, "break")[0]; if (k && k !== "richads") net.ready(k).catch(() => {}); }

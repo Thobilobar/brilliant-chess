@@ -21,7 +21,7 @@ export const damagedCount = () => damaged;
 
 function openDB() {
   return new Promise((ok, no) => {
-    const t = setTimeout(() => no(Error("slow")), 3000), r = indexedDB.open(DB, 1);
+    const t = setTimeout(() => no(Error("slow")), 9000), r = indexedDB.open(DB, 1);
     r.onupgradeneeded = () => { r.result.createObjectStore("kv"); r.result.createObjectStore("keys"); };
     r.onsuccess = () => { clearTimeout(t); r.result.onversionchange = () => r.result.close(); ok(r.result); }; r.onerror = () => { clearTimeout(t); no(r.error); };
   });
@@ -48,6 +48,10 @@ export async function open(owner) {
     const s = store("readonly"), [names, rows] = await Promise.all([req(s.getAllKeys(range(ns + "/k/"))), req(s.getAll(range(ns + "/k/")))]);
     await Promise.all(names.map(async (n, i) => { const name = n.slice(ns.length + 1), v = await unseal(name, rows[i]); if (v === undefined) store("readwrite").delete(n); else out.set(name.slice(2), v); }));
   } catch { db = key = null; for (const k of keysOf(plain)) { try { out.set(k.slice((plain + ns + ":").length), JSON.parse(localStorage.getItem(k))); } catch {} } }
+  if (key) for (const k of keysOf(plain)) { // a visit when the storage would not open was kept aside: bring it home
+    try { const name = k.slice((plain + ns + ":").length), v = JSON.parse(localStorage.getItem(k)), old = out.get(name); if (!name.startsWith("review:")) { const n = name === "games" && Array.isArray(old) && Array.isArray(v) ? [...v.filter((g) => !old.some((o) => o?.id === g?.id)), ...old] : (name === "profile" || name === "settings") && old ? (v?.at > old.at && (v.botGames ?? 9) + (v.puzzleDone ?? 9) >= (old.botGames ?? 0) + (old.puzzleDone ?? 0) ? v : old) : old ?? v; if (n !== old) { out.set(name, n); put(name, n); } } } catch {}
+    try { localStorage.removeItem(k); } catch {}
+  }
   for (const k of keysOf(legacy)) { // saves from the first test version, which were not encrypted
     const name = k.slice((legacy + ns + ":").length); if (name && !out.has(name) && !name.startsWith("review:")) { try { const v = JSON.parse(localStorage.getItem(k)); out.set(name, v); put(name, v); } catch {} }
     try { localStorage.removeItem(k); } catch {}
@@ -57,13 +61,13 @@ export async function open(owner) {
 const keysOf = (p) => { try { return Object.keys(localStorage).filter((k) => k.startsWith(p + ns + ":")); } catch { return []; } };
 
 /* Writes are merged: only the newest value of each record is sealed, in order, off the caller's path. */
-let queue = new Map(), running = null;
+let queue = new Map(), flying = new Map(), running = null;
 const path = (name) => (name.startsWith("review:") ? "r/" + name.slice(7) : "k/" + name);
 export function put(name, value) { queue.set(name, value); return (running ||= Promise.resolve().then(flush).finally(() => { running = null; if (queue.size) return idle(); })); }
 export const idle = () => (queue.size ? (running ||= Promise.resolve().then(flush).finally(() => { running = null; if (queue.size) return idle(); })) : running || Promise.resolve());
 async function flush() {
   while (queue.size) {
-    const batch = queue; queue = new Map();
+    const batch = (flying = queue); queue = new Map();
     if (!key) { for (const [n, v] of batch) try { v === undefined ? localStorage.removeItem(`${plain}${ns}:${n}`) : localStorage.setItem(`${plain}${ns}:${n}`, JSON.stringify(v)); } catch { trouble("no room"); } continue; }
     const rows = await Promise.all([...batch].map(async ([n, v]) => [path(n), v === undefined ? null : await seal(path(n), v)]));
     const write = async () => { const t = db.transaction("kv", "readwrite", { durability: "relaxed" }), s = t.objectStore("kv"); for (const [n, r] of rows) r ? s.put(r, ns + "/" + n) : s.delete(ns + "/" + n); await done(t); };
@@ -71,12 +75,12 @@ async function flush() {
   }
 }
 export async function get(name) {
-  if (queue.has(name)) return queue.get(name) ?? null;
+  for (const m of [queue, flying]) if (m.has(name)) return m.get(name) === undefined ? null : structuredClone(m.get(name)); // still on its way to the disk
   if (!key) { try { return JSON.parse(localStorage.getItem(`${plain}${ns}:${name}`)); } catch { return null; } }
   const r = await req(store("readonly").get(ns + "/" + path(name))).catch(() => null); return r ? (await unseal(path(name), r)) ?? null : null;
 }
 /** Deletes every record and then the key itself, so nothing left on the disk can be read again. */
 export async function destroy() {
-  queue = new Map(); await running; for (const p of [plain, legacy]) for (const k of keysOf(p)) localStorage.removeItem(k);
+  queue = new Map(); await running; flying = new Map(); for (const p of [plain, legacy]) for (const k of keysOf(p)) localStorage.removeItem(k);
   if (db) { const t = db.transaction(["kv", "keys"], "readwrite"); t.objectStore("kv").delete(range(ns + "/")); t.objectStore("keys").delete(ns); await done(t); key = null; db.close(); db = null; }
 }

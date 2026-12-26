@@ -30,9 +30,9 @@ export function evidence(g, fens, list, rv) {
     if (m.color !== g.color) return; const r = rv.moves[i], bad = WRONG.has(r.q); if (!bad && !RIGHT.has(r.q)) return;
     const seen = motifs(fens[i], r.pv).filter((k) => KEYS.has(k)); if (!bad) { seen.forEach((k) => out.push([k, 1, i])); return; }
     const had = new Set(seen), reply = rv.moves[i + 1]; if (reply && /^This (loses|drops|allows)|is a fork and/.test(r.t[0])) { had.add("defensiveMove"); motifs(m.after, reply.pv).filter((k) => KEYS.has(k)).forEach((k) => had.add(k)); }
-    const end = ending(fens[i]); if (KEYS.has(end)) had.add(end); if (i < 20) had.add("opening"); had.forEach((k) => out.push([k, 0, i]));
+    const end = ending(fens[i]); if (KEYS.has(end)) had.add(end); if (i < 20 && !g.startFen) had.add("opening"); had.forEach((k) => out.push([k, 0, i]));
   });
-  if (list.length > 24 && !out.some(([k, s]) => k === "opening" && !s)) out.push(["opening", 1, 0]); return out;
+  if (list.length > 24 && !g.startFen && !out.some(([k, s]) => k === "opening" && !s)) out.push(["opening", 1, 0]); return out;
 }
 export const learned = (id) => store.read("learned", []).includes(id);
 /** Takes a reviewed game into account, once. Returns the skills it missed, worst first. */

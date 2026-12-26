@@ -3,12 +3,12 @@
  *
  * begin → (fallback)* → complete + provider callback → granted. A reward is granted once per attempt.
  * `totals` only ever grows; the app subtracts what it has spent, so a lost reply is recovered on the next sync. */
-export const KINDS = { review: 2, hint: 5, rush: 2, revive: 1, streak: 1 }; // must match `grant` in docs/js/config.js;
+export const KINDS = { review: 2, hint: 5, rush: 3, revive: 1, streak: 1, chest: 1, heart: 1, swap: 1, coins: 1 }; // must match `grant` in docs/js/config.js
 export const config = (env) => {
   const n = (v, d, lo, hi) => Math.min(hi, Math.max(lo, Number(v) || d)), secret = (s) => /^[a-f0-9]{64}$/.test(s || "");
   return {
     providers: [["adsgram", env.ADSGRAM_ENABLED === "true" && secret(env.ADSGRAM_CALLBACK_SECRET)], ["monetag", env.MONETAG_ENABLED === "true" && secret(env.MONETAG_CALLBACK_SECRET)], ["richads", env.RICHADS_ENABLED === "true"]].filter((p) => p[1]).map((p) => p[0]),
-    dailyLimit: n(env.DAILY_LIMIT, 12, 1, 60), cooldownMs: n(env.COOLDOWN_SECONDS, 45, 20, 3600) * 1000, windowMs: 600000, lateMs: 48 * 3600000,
+    dailyLimit: n(env.DAILY_LIMIT, 12, 1, 60), cooldownMs: n(env.COOLDOWN_SECONDS, 10, 5, 3600) * 1000, windowMs: 600000, lateMs: 48 * 3600000,
     dailyShares: n(env.DAILY_SHARES, 40, 1, 200),
     clientOnlyDaily: n(env.CLIENT_ONLY_DAILY, 4, 1, 20), // RichAds has no server callback, so its rewards have a cap of their own
   };
@@ -47,7 +47,8 @@ export function transition(s, action, input, now, cfg) {
   if (action === "begin") {
     if (!Object.hasOwn(KINDS, input.kind)) return no("Unknown reward.", "INVALID", 400);
     const same = s.attempts.find((a) => a.requestId === input.requestId); if (same) return same.kind === input.kind ? out(view(same)) : no("Reward mismatch.", "MISMATCH");
-    if (active) return no("Another ad is still being confirmed.", "ACTIVE");
+    if (active && now - (active.showUntil - cfg.windowMs) < 90000) return no("Another ad is still being confirmed.", "ACTIVE");
+    if (active) active.status = "cancelled"; // the app was closed in the middle of an ad; no ad runs this long
     if (s.grants >= cfg.dailyLimit) return no("You have reached today's ad limit.", "DAILY_LIMIT", 429);
     if (now < s.nextAllowed || now - s.lastBegin < 8000) return no("Wait a moment before the next ad.", "COOLDOWN", 429, { retryAfter: Math.ceil((Math.max(s.nextAllowed, s.lastBegin + 8000) - now) / 1000) });
     const order = ordered(input.order), p = order.find(usable); if (!p) return no("No ad network is available.", "NO_PROVIDER", 503);

@@ -56,10 +56,10 @@ const uci = (m) => m.from + m.to + (m.promotion || "");
 const pick = (list) => { let r = Math.random() * list.reduce((s, x) => s + x.w, 0); for (const x of list) if ((r -= x.w) <= 0) return x.move; return list[0].move; };
 
 /** moves: verbose legal moves; fens: whole game. deps lets tests run it in Node. */
-export async function chooseMove(bot, fens, moves, { policy = maia, engine, winPct }) {
+export async function chooseMove(bot, fens, moves, { policy = maia, engine, winPct, left }) {
   const fen = fens[fens.length - 1], legal = moves.map(uci);
   if (legal.length === 1) return legal[0];
-  if (bot.engine) return (await engine.go({ fen, movetime: 900 })).best;
+  if (bot.engine) return (await engine.go({ fen, movetime: left ? Math.max(60, Math.min(900, left / 30)) : 900 })).best;
   const p = await policy(bot.net, fens, legal);
   const info = new Map(moves.map((m) => [uci(m), m])), st = bot.style || {}, ply = fens.length - 1;
   const fav = ply < 6 ? bot.open?.[ply % 2 ? "b" : "w"] || [] : [];

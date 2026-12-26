@@ -1,6 +1,6 @@
 /* The practice deck: positions from the player's own games where a better move was missed. Each one comes back
  * after a day, then three, seven and twenty-one, until it has been solved four times. SPDX-License-Identifier: GPL-3.0-or-later */
-import * as store from "./store.js"; import { winPct } from "./engine.js"; import { Chess } from "../vendor/chess.js";
+import * as store from "./store.js"; import { hit } from "./quests.js"; import { winPct } from "./engine.js"; import { Chess } from "../vendor/chess.js";
 const DAY = 864e5, STEPS = [1, 3, 7, 21], MAX = 240, WRONG = new Set(["mistake", "miss", "blunder"]);
 const FEN = /^[rnbqkpRNBQKP1-8/]{15,90} [wb] (-|[KQkq]{1,4}) (-|[a-h][36]) \d{1,3} \d{1,4}$/, UCI = /^[a-h][1-8][a-h][1-8][qrbn]?$/;
 const ok = (d) => d && typeof d.id === "string" && typeof d.g === "string" && FEN.test(d.f) && UCI.test(d.b) && Array.isArray(d.pv) && d.pv.every((u) => UCI.test(u)) && typeof d.m === "string" && d.m.length < 12 && WRONG.has(d.q) && Number.isFinite(d.due) && Number.isFinite(d.w);
@@ -16,6 +16,7 @@ export function fromReview(g, fens, list, rv) {
 export function add(items) { const old = deck(), have = new Set(old.map((d) => d.id)), fresh = items.filter((d) => d.w > 12 && !have.has(d.id)); if (fresh.length) store.write("drills", [...fresh, ...old].slice(0, MAX)); return fresh.length; }
 export const due = () => deck().filter((d) => d.due <= Date.now()).sort((a, b) => a.due - b.due);
 export function mark(id, right) {
+  if (right) hit("fix");
   const l = deck(), d = l.find((x) => x.id === id); if (!d) return; if (right) d.n++; else d.n = 0;
   store.write("drills", d.n >= STEPS.length ? l.filter((x) => x !== d) : l.map((x) => (x === d ? { ...d, due: Date.now() + (right ? STEPS[d.n] : 1) * DAY - 36e5 } : x)));
 }

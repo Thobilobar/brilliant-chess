@@ -6,10 +6,6 @@ Loading ad… | Đang tải quảng cáo…
 You have used today's free {a}. Watch a short ad to get {b} more, or come back tomorrow. | Bạn đã dùng hết lượt miễn phí hôm nay ({a}). Xem một quảng cáo ngắn để có thêm {b}, hoặc quay lại vào ngày mai.
 Watch ad | Xem quảng cáo
 Not now | Để sau
-Free extras | Quà miễn phí
-You get a fresh set every day. Want more? One short ad tops one up, and switches off automatic ads for an hour. | Mỗi ngày bạn có một phần mới. Muốn thêm? Một quảng cáo ngắn sẽ nạp thêm một phần và tắt quảng cáo tự động trong một giờ.
-{n} left | Còn {n}
-Playing, rated puzzles and the daily puzzle are always unlimited. | Chơi cờ, câu đố tính điểm và câu đố hằng ngày luôn không giới hạn.
 Short break… | Nghỉ một chút…
 Open the app inside Telegram to watch ads. | Mở ứng dụng trong Telegram để xem quảng cáo.
 Ads need a connection. Try again when you are online. | Quảng cáo cần có mạng. Hãy thử lại khi bạn trực tuyến.
@@ -227,7 +223,6 @@ Not this time. Try again? | Lần này chưa được. Thử lại nhé?
 You won | Bạn thắng
 {bot} won | {bot} thắng
 Crowns | Vương miện
-Next step | Bước tiếp theo
 See what it taught you | Xem ván cờ dạy bạn điều gì
 New opponent | Đối thủ mới
 Challenge a friend | Thách bạn bè
@@ -307,7 +302,6 @@ Round {n} | Vòng {n}
 Best {n} | Tốt nhất {n}
 Three strikes, three minutes | Ba lần sai, ba phút
 From Chess.com or Lichess, by username | Từ Chess.com hoặc Lichess, theo tên người dùng
-Top up reviews, hints and rush runs | Nạp thêm phân tích, gợi ý và lượt đua
 Recent games | Ván gần đây
 See all | Xem tất cả
 Games you finish show up here, ready to review. | Các ván đã kết thúc hiện ở đây, sẵn sàng phân tích.
@@ -795,11 +789,7 @@ Plan | Kế hoạch
 Skills | Kỹ năng
 Library | Thư viện
 Progress | Tiến bộ
-One game | Một ván
 Ten puzzles | Mười câu đố
-One exercise | Một bài tập
-Today | Hôm nay
-Day complete | Xong hôm nay
 Time to repeat | Đến lúc ôn lại
 Stage {n}: {x} | Chặng {n}: {x}
 See all stages | Xem mọi chặng
@@ -1081,6 +1071,133 @@ Lead me through training | Dẫn tôi qua buổi luyện tập
 Each step opens the next one by itself. Touch the screen to stay. | Mỗi bước tự mở bước tiếp theo. Chạm màn hình để ở lại.
 Pause | Tạm dừng
 
+Two players | Hai người chơi
+One phone, two players | Một điện thoại, hai người chơi
+No connection needed. The game is kept, and you can review it afterwards. | Không cần mạng. Ván cờ được lưu và bạn có thể xem lại sau.
+Turn the board after each move | Xoay bàn cờ sau mỗi nước
+So both of you see your own side below | Để cả hai đều thấy phía mình ở dưới
+White won | Trắng thắng
+Black won | Đen thắng
+New game | Ván mới
+Black gets the win. | Đen được tính thắng.
+White gets the win. | Trắng được tính thắng.
+Agree on a draw | Đồng ý hòa
+Analysis board | Bàn cờ phân tích
+Position | Thế cờ
+Copy | Sao chép
+Thinking… | Đang nghĩ…
+The engine needs one online visit to download. | Cần vào mạng một lần để tải máy phân tích.
+Set a position | Đặt thế cờ
+Paste a FEN or the moves of a game. | Dán FEN hoặc các nước của một ván.
+Show it | Hiện
+That could not be read. Check it and try again. | Không đọc được. Kiểm tra rồi thử lại.
+Position copied | Đã chép thế cờ
+The Climb | Leo tháp
+Floor {n} | Tầng {n}
+Floor {n} cleared | Đã qua tầng {n}
+The climb ends here | Chuyến leo dừng ở đây
+Not enough yet | Chưa đủ
+You reached floor {n}. | Bạn đã lên tới tầng {n}.
+The same floor waits for you. | Tầng này vẫn chờ bạn.
+Next floor | Tầng tiếp theo
+One more heart | Thêm một tim
+Your coach's report | Báo cáo của huấn luyện viên
+What your games say when they are read together. | Các ván của bạn nói gì khi đọc cùng nhau.
+Read | Đọc
+Best floor | Tầng cao nhất
+How high can you get? | Bạn lên được bao cao?
+On this phone | Trên điện thoại này
+Try any move and see what the engine thinks | Thử bất kỳ nước nào và xem máy nghĩ gì
+The habits behind your results | Thói quen đằng sau kết quả của bạn
+Shop | Cửa hàng
+Today's quests | Nhiệm vụ hôm nay
+Another quest | Nhiệm vụ khác
+Your big weekly chest is ready | Rương lớn hằng tuần đã sẵn sàng
+Chest opened. New quests tomorrow. | Đã mở rương. Mai có nhiệm vụ mới.
+Your chest is ready | Rương của bạn đã sẵn sàng
+All three open the chest | Xong cả ba sẽ mở rương
+Open | Mở
+Coins buy boards, pieces and effects in the shop. | Xu mua bàn cờ, quân cờ và hiệu ứng trong cửa hàng.
+Double it | Nhân đôi
+Collect | Nhận
+All quests done. Your chest is waiting. | Xong mọi nhiệm vụ. Rương đang chờ bạn.
+Quest done: +{n} coins | Xong nhiệm vụ: +{n} xu
+In use | Đang dùng
+Use | Dùng
+Quests, chests and The Climb pay coins. They buy looks, never strength. | Nhiệm vụ, rương và Leo tháp cho xu. Xu mua vẻ ngoài, không mua sức mạnh.
+{n} coins for one ad | {n} xu cho một quảng cáo
+Left today: {n} | Còn hôm nay: {n}
+More tomorrow | Mai có thêm
+Preview | Xem thử
+Buy | Mua
+Coins still needed: {n} | Còn thiếu số xu: {n}
+Yours. It is in use now. | Đã là của bạn và đang được dùng.
+The boss of this part of the tower. A draw is not enough. | Trùm của phần tháp này. Hòa là chưa đủ.
+You start in the middle of an opening. | Bạn bắt đầu giữa một khai cuộc.
+You have a winning ending. Win it. | Bạn có tàn cuộc thắng. Hãy thắng nó.
+A plain game. Win to go up. | Ván thường. Thắng để đi lên.
+Your best | Kỷ lục của bạn
+Play floor {n} | Chơi tầng {n}
+Start a new climb | Bắt đầu chuyến leo mới
+Win the game on each floor to go up. A loss costs one of three hearts. The higher you get, the stronger your opponents. Your rating is not touched. | Thắng ván ở mỗi tầng để đi lên. Thua mất một trong ba tim. Càng cao, đối thủ càng mạnh. Điểm xếp hạng của bạn không đổi.
+Leave whenever you like. The tower waits. | Rời đi lúc nào cũng được. Tháp vẫn chờ.
+Review at least three games and I will tell you what I see. | Hãy xem lại ít nhất ba ván, tôi sẽ nói điều tôi thấy.
+Reading your games… | Đang đọc các ván của bạn…
+Games read: {n} | Số ván đã đọc: {n}
+Review a game | Xem lại một ván
+No clear pattern yet. Your play is even in all parts of the game. | Chưa có thói quen rõ ràng. Bạn chơi đều ở mọi giai đoạn.
+this week | tuần này
+Look at a game you skipped | Xem một ván bạn đã bỏ qua
+Your loss to {bot} still has something to teach you. | Trận thua {bot} vẫn còn điều để học.
+Next game instead | Chơi ván tiếp theo
+More in the shop | Thêm trong cửa hàng
+Finish games | Chơi xong các ván
+Win a game | Thắng một ván
+Clear a floor of The Climb | Vượt một tầng Leo tháp
+Right on the first try | Đúng ngay lần đầu
+Play a puzzle rush | Chơi đua câu đố
+Finish an exercise | Hoàn thành một bài tập
+Your opponent plays without a knight. | Đối thủ chơi thiếu một mã.
+Your opponent plays without a rook. | Đối thủ chơi thiếu một xe.
+Your opponent plays without the queen. | Đối thủ chơi không có hậu.
+Boss | Trùm
+Head start | Lợi thế
+Ending | Tàn cuộc
+Duel | Đấu tay đôi
+Most of your mistakes come in the opening. | Phần lớn lỗi của bạn ở khai cuộc.
+Most of your mistakes come in the middlegame. | Phần lớn lỗi của bạn ở trung cuộc.
+Most of your mistakes come in the ending. | Phần lớn lỗi của bạn ở tàn cuộc.
+You were winning in {m} games and let {n} of them slip. | Bạn thắng thế ở {m} ván và để tuột {n} ván.
+You leave something hanging {n} times per game. | Bạn để quân không được bảo vệ {n} lần mỗi ván.
+Your first big mistake usually comes around move {n}. Slow down there. | Lỗi lớn đầu tiên thường đến quanh nước {n}. Hãy chậm lại ở đó.
+You usually play well until about move {n}. | Bạn thường chơi tốt đến khoảng nước {n}.
+You score {a}% with White but only {b}% with Black. | Bạn đạt {a}% khi cầm Trắng nhưng chỉ {b}% khi cầm Đen.
+You score {b}% with Black but only {a}% with White. | Bạn đạt {b}% khi cầm Đen nhưng chỉ {a}% khi cầm Trắng.
+{x} gives you trouble: {n}% so far. | {x} gây khó cho bạn: {n}% đến nay.
+Right after a loss you score {n}%, otherwise {m}%. Take a short break first. | Ngay sau khi thua bạn đạt {n}%, còn lại {m}%. Hãy nghỉ một chút trước.
+Your accuracy fell by {n} points lately. | Độ chính xác gần đây giảm {n} điểm.
+You finish what you start: {n}% of winning games won. | Bạn làm đến cùng: thắng {n}% số ván có lợi thế.
+You never give up: {n} lost games saved. | Bạn không bỏ cuộc: đã cứu {n} ván thua.
+{x} suits you: {n}% so far. | {x} hợp với bạn: {n}% đến nay.
+Your accuracy rose by {n} points lately. | Độ chính xác gần đây tăng {n} điểm.
+Ocean | Đại dương
+Forest | Rừng
+Blossom | Hoa nở
+Ember | Than hồng
+Frost | Sương giá
+Royal | Hoàng gia
+Midnight | Nửa đêm
+Golden hall | Đại sảnh vàng
+Jade | Ngọc bích
+Ice and fire | Băng và lửa
+Neon | Neon
+Crown jewels | Châu báu vương miện
+Stars | Ngôi sao
+Petals | Cánh hoa
+Sparks | Tia lửa
+Coin rain | Mưa xu
+Boards | Bàn cờ
+Victory effects | Hiệu ứng chiến thắng
 [characters]
 tobi | Tobi | Mới học luật tuần trước. Thích đi hậu. / Tôi vừa biết con mã đi thế nào!
 lena | Lena | Đánh nhanh và quên nhìn lại. / Ván nhanh à? Tôi chẳng bao giờ nghĩ lâu.

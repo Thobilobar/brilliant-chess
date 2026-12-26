@@ -6,10 +6,6 @@ Loading ad… | Завантаження реклами…
 You have used today's free {a}. Watch a short ad to get {b} more, or come back tomorrow. | Сьогоднішні безкоштовні спроби ({a}) вичерпано. Перегляньте коротку рекламу, щоб отримати ще {b}, або повертайтеся завтра.
 Watch ad | Дивитися рекламу
 Not now | Не зараз
-Free extras | Безкоштовні бонуси
-You get a fresh set every day. Want more? One short ad tops one up, and switches off automatic ads for an hour. | Щодня ви отримуєте новий набір. Хочете більше? Одна коротка реклама поповнює його й вимикає автоматичну рекламу на годину.
-{n} left | Залишилося: {n}
-Playing, rated puzzles and the daily puzzle are always unlimited. | Гра, рейтингові задачі та задача дня завжди без обмежень.
 Short break… | Коротка перерва…
 Open the app inside Telegram to watch ads. | Відкрийте застосунок у Telegram, щоб дивитися рекламу.
 Ads need a connection. Try again when you are online. | Для реклами потрібен інтернет. Спробуйте, коли будете онлайн.
@@ -227,7 +223,6 @@ Not this time. Try again? | Цього разу ні. Ще спроба?
 You won | Ви виграли
 {bot} won | {bot} виграє
 Crowns | Корони
-Next step | Наступний крок
 See what it taught you | Подивитися, чого навчила партія
 New opponent | Новий суперник
 Challenge a friend | Кинути виклик другові
@@ -307,7 +302,6 @@ Round {n} | Раунд {n}
 Best {n} | Рекорд {n}
 Three strikes, three minutes | Три помилки, три хвилини
 From Chess.com or Lichess, by username | З Chess.com або Lichess, за іменем
-Top up reviews, hints and rush runs | Поповнити розбори, підказки й спринти
 Recent games | Останні партії
 See all | Показати всі
 Games you finish show up here, ready to review. | Завершені партії з'являться тут, готові до розбору.
@@ -795,11 +789,7 @@ Plan | План
 Skills | Навички
 Library | Бібліотека
 Progress | Поступ
-One game | Одна партія
 Ten puzzles | Десять задач
-One exercise | Одна вправа
-Today | Сьогодні
-Day complete | День виконано
 Time to repeat | Час повторити
 Stage {n}: {x} | Етап {n}: {x}
 See all stages | Показати всі етапи
@@ -1081,6 +1071,133 @@ Lead me through training | Вести мене тренуванням
 Each step opens the next one by itself. Touch the screen to stay. | Кожен крок сам відкриває наступний. Торкніться екрана, щоб залишитися.
 Pause | Пауза
 
+Two players | Два гравці
+One phone, two players | Один телефон, два гравці
+No connection needed. The game is kept, and you can review it afterwards. | Інтернет не потрібен. Партія збережеться, і її можна буде розібрати.
+Turn the board after each move | Повертати дошку після кожного ходу
+So both of you see your own side below | Щоб кожен бачив свій бік унизу
+White won | Білі перемогли
+Black won | Чорні перемогли
+New game | Нова гра
+Black gets the win. | Перемога дістанеться чорним.
+White gets the win. | Перемога дістанеться білим.
+Agree on a draw | Погодитися на нічию
+Analysis board | Дошка аналізу
+Position | Позиція
+Copy | Копіювати
+Thinking… | Думаю…
+The engine needs one online visit to download. | Рушій завантажиться, коли ви один раз зайдете з інтернетом.
+Set a position | Задати позицію
+Paste a FEN or the moves of a game. | Вставте FEN або ходи партії.
+Show it | Показати
+That could not be read. Check it and try again. | Не вдалося прочитати. Перевірте й спробуйте ще раз.
+Position copied | Позицію скопійовано
+The Climb | Сходження
+Floor {n} | Поверх {n}
+Floor {n} cleared | Поверх {n} пройдено
+The climb ends here | Сходження завершено
+Not enough yet | Цього замало
+You reached floor {n}. | Ви дійшли до поверху {n}.
+The same floor waits for you. | Цей самий поверх чекає на вас.
+Next floor | Наступний поверх
+One more heart | Ще одне серце
+Your coach's report | Звіт тренера
+What your games say when they are read together. | Що кажуть ваші партії, якщо читати їх разом.
+Read | Читати
+Best floor | Найкращий поверх
+How high can you get? | Як високо ви дістанетеся?
+On this phone | На цьому телефоні
+Try any move and see what the engine thinks | Зробіть будь-який хід і дізнайтеся думку рушія
+The habits behind your results | Звички за вашими результатами
+Shop | Крамниця
+Today's quests | Завдання на сьогодні
+Another quest | Інше завдання
+Your big weekly chest is ready | Велика скриня тижня готова
+Chest opened. New quests tomorrow. | Скриню відкрито. Нові завдання завтра.
+Your chest is ready | Ваша скриня готова
+All three open the chest | Усі три відкриють скриню
+Open | Відкрити
+Coins buy boards, pieces and effects in the shop. | За монети в крамниці дають дошки, фігури й ефекти.
+Double it | Подвоїти
+Collect | Забрати
+All quests done. Your chest is waiting. | Усі завдання виконано. Скриня чекає.
+Quest done: +{n} coins | Завдання виконано: +{n} монет
+In use | Вибрано
+Use | Вибрати
+Quests, chests and The Climb pay coins. They buy looks, never strength. | Монети дають за завдання, скрині та Сходження. На них купують вигляд, а не силу.
+{n} coins for one ad | Монети за одну рекламу: {n}
+Left today: {n} | Залишилося сьогодні: {n}
+More tomorrow | Завтра буде ще
+Preview | Переглянути
+Buy | Купити
+Coins still needed: {n} | Бракує монет: {n}
+Yours. It is in use now. | Тепер це ваше й уже ввімкнено.
+The boss of this part of the tower. A draw is not enough. | Бос цієї частини вежі. Нічиєї замало.
+You start in the middle of an opening. | Ви починаєте з середини дебюту.
+You have a winning ending. Win it. | У вас виграний ендшпіль. Виграйте його.
+A plain game. Win to go up. | Звичайна партія. Переможіть, щоб піднятися.
+Your best | Ваш рекорд
+Play floor {n} | Грати поверх {n}
+Start a new climb | Почати нове сходження
+Win the game on each floor to go up. A loss costs one of three hearts. The higher you get, the stronger your opponents. Your rating is not touched. | Перемагайте на кожному поверсі, щоб підійматися. Поразка забирає одне з трьох сердець. Що вище, то сильніші суперники. Рейтинг не змінюється.
+Leave whenever you like. The tower waits. | Виходьте коли завгодно. Вежа зачекає.
+Review at least three games and I will tell you what I see. | Розберіть хоча б три партії, і я скажу, що бачу.
+Reading your games… | Читаю ваші партії…
+Games read: {n} | Прочитано партій: {n}
+Review a game | Розібрати партію
+No clear pattern yet. Your play is even in all parts of the game. | Явних звичок поки немає. Ви граєте рівно в усіх частинах партії.
+this week | цього тижня
+Look at a game you skipped | Переглянути пропущену партію
+Your loss to {bot} still has something to teach you. | Поразка від {bot} ще може вас чогось навчити.
+Next game instead | Краще наступна партія
+More in the shop | Більше в крамниці
+Finish games | Дограйте партії
+Win a game | Виграйте партію
+Clear a floor of The Climb | Пройдіть поверх Сходження
+Right on the first try | Розв'яжіть з першої спроби
+Play a puzzle rush | Зіграйте спринт задач
+Finish an exercise | Завершіть вправу
+Your opponent plays without a knight. | Суперник грає без коня.
+Your opponent plays without a rook. | Суперник грає без тури.
+Your opponent plays without the queen. | Суперник грає без ферзя.
+Boss | Бос
+Head start | Фора
+Ending | Ендшпіль
+Duel | Дуель
+Most of your mistakes come in the opening. | Найбільше помилок у вас у дебюті.
+Most of your mistakes come in the middlegame. | Найбільше помилок у вас у мітельшпілі.
+Most of your mistakes come in the ending. | Найбільше помилок у вас в ендшпілі.
+You were winning in {m} games and let {n} of them slip. | Виграних партій: {m}. Упущено з них: {n}.
+You leave something hanging {n} times per game. | Незахищених втрат за партію: {n}.
+Your first big mistake usually comes around move {n}. Slow down there. | Перша велика помилка зазвичай стається близько ходу {n}. Там не поспішайте.
+You usually play well until about move {n}. | Зазвичай ви добре граєте приблизно до ходу {n}.
+You score {a}% with White but only {b}% with Black. | Білими ви набираєте {a}%, а чорними лише {b}%.
+You score {b}% with Black but only {a}% with White. | Чорними ви набираєте {b}%, а білими лише {a}%.
+{x} gives you trouble: {n}% so far. | {x} дається вам важко: поки {n}%.
+Right after a loss you score {n}%, otherwise {m}%. Take a short break first. | Одразу після поразки ви набираєте {n}%, решту часу {m}%. Спершу зробіть паузу.
+Your accuracy fell by {n} points lately. | Останнім часом точність впала на {n}.
+You finish what you start: {n}% of winning games won. | Ви доводите справу до кінця: виграно {n}% виграних позицій.
+You never give up: {n} lost games saved. | Ви не здаєтеся: врятовано програних партій: {n}.
+{x} suits you: {n}% so far. | {x} вам підходить: поки {n}%.
+Your accuracy rose by {n} points lately. | Останнім часом точність зросла на {n}.
+Ocean | Океан
+Forest | Ліс
+Blossom | Цвітіння
+Ember | Жар
+Frost | Іній
+Royal | Королівська
+Midnight | Опівніч
+Golden hall | Золота зала
+Jade | Нефрит
+Ice and fire | Лід і полум'я
+Neon | Неон
+Crown jewels | Коштовності корони
+Stars | Зірки
+Petals | Пелюстки
+Sparks | Іскри
+Coin rain | Дощ монет
+Boards | Дошки
+Victory effects | Ефекти перемоги
 [characters]
 tobi | Тобі | Вивчив правила минулого тижня. Любить ходити ферзем. / Я щойно дізнався, як ходить кінь!
 lena | Лена | Грає швидко й забуває озиратися. / Швидка партія? Я ніколи довго не думаю.
