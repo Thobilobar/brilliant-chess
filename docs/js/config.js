@@ -1,7 +1,7 @@
 /* Everything you may want to change without touching code. No secrets belong here:
  * this file is public. SPDX-License-Identifier: GPL-3.0-or-later */
 export const CONFIG = {
-  version: "2.2.0",
+  version: "3.0.0",
   name: "Brilliant Chess",
   /* Fill these in after creating the bot in @BotFather. They only affect share links. */
   botUsername: "BrilliantChessGameBot", // e.g. "BrilliantChessBot" (no @)
@@ -37,7 +37,7 @@ export const CONFIG = {
       coins: { free: 0, grant: 1, perDay: 4, pay: 40 }, // coins for the shop
     },
     /* The automatic ad between games. All conditions must hold. enabled: false leaves rewarded ads only. */
-    breaks: { enabled: true, everyGames: 2, minMinutes: 7, perDay: 6, newcomerHours: 24, firstGames: 4, calmMinutes: 4, quietHoursAfterReward: 1 },
+    breaks: { enabled: true, everyGames: 2, minMinutes: 7, perDay: 6, newcomerHours: 24, firstGames: 3, calmMinutes: 4, quietHoursAfterReward: 1 },
     /* While a finished game is being analysed. The analysis goes on underneath. Every line of `breaks` holds here too, perDay included. */
     loading: { enabled: true, everyReviews: 3, perDay: 2 },
   },

@@ -297,8 +297,6 @@ Keep your streak of {d} | अपना {d} का सिलसिला बन�
 Restore | वापस पाएँ
 Same puzzle for everyone today. | आज सबके लिए वही पहेली।
 Training | प्रशिक्षण
-Finding your level | आपका स्तर पता चल रहा है
-Round {n} | दौर {n}
 Best {n} | सर्वश्रेष्ठ {n}
 Three strikes, three minutes | तीन चूक, तीन मिनट
 From Chess.com or Lichess, by username | Chess.com या Lichess से, यूज़रनेम द्वारा
@@ -432,11 +430,6 @@ Find the better move in your own positions. | अपनी ही स्थि�
 Practise: {x} | अभ्यास: {x}
 Learn an opening | एक शुरुआत सीखें
 Play out an ending | एक अंतिम खेल खेलें
-Round {n} done | दौर {n} पूरा
-Mistakes fixed | सुधरी ग़लतियाँ
-Still finding your level: game {a} of about {b}. | स्तर अभी पता चल रहा है: लगभग {b} में से बाज़ी {a}।
-Play, look, fix, practise. Every round makes the next game easier. | खेलें, देखें, सुधारें, अभ्यास करें। हर दौर अगली बाज़ी आसान बनाता है।
-Next game | अगली बाज़ी
 Done for now | अभी के लिए बस
 Your level here | यहाँ आपका स्तर
 Found in games | बाज़ियों में मिला
@@ -444,8 +437,6 @@ Missed lately | हाल में छूटा
 Got it | समझ गए
 Practise this | इसका अभ्यास करें
 How it works | यह कैसे चलता है
-Your rating | आपकी रेटिंग
-Rounds | दौर
 Placement games | स्तर वाली बाज़ियाँ
 Win and the next bot is stronger, lose and it is weaker, until the match is even. A question mark means we are not sure yet. | जीतें तो अगला बॉट मज़बूत, हारें तो कमज़ोर, जब तक मुक़ाबला बराबर न हो। सवालिया निशान का मतलब है कि हम अभी पक्के नहीं हैं।
 Clock in training games | प्रशिक्षण बाज़ियों में घड़ी
@@ -456,7 +447,6 @@ Win it against the engine | इंजन के ख़िलाफ़ जीत�
 Hold the draw against the engine | इंजन के ख़िलाफ़ ड्रॉ बचाएँ
 Learning from your online games | आपकी ऑनलाइन बाज़ियों से सीखा जा रहा है
 How training works | प्रशिक्षण कैसे चलता है
-Then again, with everything adjusted to how you did. Your games decide which puzzles you get. | फिर दोबारा, आपके प्रदर्शन के हिसाब से। आपकी बाज़ियाँ तय करती हैं कि आपको कौन-सी पहेलियाँ मिलें।
 Let's go | चलिए
 Now from memory | अब याद से
 You play White | आप सफ़ेद से खेलते हैं
@@ -555,7 +545,6 @@ No player with that name was found there. Check the spelling. | वहाँ इ
 That site is busy. Wait a minute and try again. | वह साइट व्यस्त है। एक मिनट रुककर फिर कोशिश करें।
 You are offline. Connect to fetch your games. | आप ऑफ़लाइन हैं। बाज़ियाँ लाने के लिए इंटरनेट से जुड़ें।
 The site did not answer. Try again in a moment. | साइट ने जवाब नहीं दिया। थोड़ी देर में फिर कोशिश करें।
-Fix | सुधारें
 Practise | अभ्यास
 A hanging piece has no defender, so it can be taken for free. After every move by your opponent, look at each piece and ask what protects it. | लटकते मोहरे का कोई रक्षक नहीं होता, इसलिए वह मुफ़्त में मारा जा सकता है। विरोधी की हर चाल के बाद हर मोहरा देखें और पूछें कि उसे कौन बचा रहा है।
 A fork attacks two things with one piece, and only one can be saved. Look for checks and jumps that also hit a loose piece. Knights are best at it. | दोहरा वार एक मोहरे से दो चीज़ों पर हमला करता है, और सिर्फ़ एक बच सकती है। ऐसी शह और छलाँगें ढूँढें जो किसी असुरक्षित मोहरे पर भी पड़ें। घोड़े इसमें सबसे अच्छे हैं।
@@ -779,11 +768,8 @@ Connect once to download the puzzles. | पहेलियाँ डाउनल
 Famous games | मशहूर बाज़ियाँ
 Ten moves. Which ones can be played, which ones lose something? | दस चालें। कौन-सी खेली जा सकती हैं और कौन-सी कुछ गँवाती हैं?
 Twelve puzzles from all areas, to see what has improved. | सभी हिस्सों से बारह पहेलियाँ, यह देखने के लिए कि क्या सुधरा।
-Training rounds: {n} | प्रशिक्षण के दौर: {n}
-{x}: reach {n} | {x}: {n} तक पहुँचें
 Opening lines known: {n} | याद शुरुआती राहें: {n}
 Endings mastered: {n} | सीखे अंतिम खेल: {n}
-Safe or not: {n} of 10 | सुरक्षित है या नहीं: 10 में से {n}
 Win a rated game against {n} or more | {n} या उससे ऊपर वाले से रेटिंग वाली बाज़ी जीतें
 Plan | योजना
 Skills | कौशल
@@ -791,8 +777,6 @@ Library | पुस्तकालय
 Progress | प्रगति
 Ten puzzles | दस पहेलियाँ
 Time to repeat | दोहराने का समय
-Stage {n}: {x} | चरण {n}: {x}
-See all stages | सभी चरण देखें
 Each skill has its own rating, from your puzzles and your games. Tap one to learn and practise it. | हर कौशल की अपनी रेटिंग है, आपकी पहेलियों और बाज़ियों से। सीखने और अभ्यास के लिए किसी को दबाएँ।
 Lines known: {a} of {b} | याद राहें: {b} में से {a}
 Chess guide | शतरंज गाइड
@@ -821,9 +805,6 @@ Level {a} of {b} | स्तर {a}, कुल {b}
 Check-ups | जाँच परीक्षाएँ
 Known, level {a} of {b} | याद है, स्तर {a}, कुल {b}
 Not learned yet | अभी नहीं सीखा
-Your road | आपकी राह
-Nothing is locked. The stages show what is worth doing next. | कुछ भी बंद नहीं है। चरण बताते हैं कि आगे क्या करना अच्छा रहेगा।
-From about {n} | लगभग {n} से
 Chess words | शतरंज के शब्द
 It comes back for repetition, so it stays with you. | यह दोहराने के लिए लौटेगी, ताकि याद रहे।
 Update Telegram to keep your progress in its storage | प्रगति Telegram स्टोरेज में रखने के लिए Telegram अपडेट करें
@@ -899,13 +880,7 @@ Bishop endgames | ऊँटों का अंत
 Knight endgames | घोड़ों का अंत
 Queen endgames | वज़ीरों का अंत
 Queen and rook endgames | वज़ीर और हाथी का अंत
-First steps | पहले क़दम
-Safe pieces | सुरक्षित मोहरे
-Simple tactics | आसान दाँव
-Making plans | योजना बनाना
 Club player | क्लब खिलाड़ी
-Deep calculation | गहरी गणना
-Master class | मास्टर कक्षा
 King and rook move together, once per game. Neither may have moved, nothing may stand between them, and the king may not be in check, pass through check or land in it. | राजा और हाथी साथ चलते हैं, बाज़ी में एक बार। दोनों पहले न चले हों, बीच में कुछ न हो, और राजा शह में न हो, शह से न गुज़रे और शह में न पहुँचे।
 When a pawn jumps two squares and lands beside yours, you may take it as if it had moved only one. You can do this only on the very next move. | जब कोई प्यादा दो ख़ाने कूदकर आपके प्यादे के बग़ल में आए, तो उसे ऐसे मार सकते हैं जैसे वह एक ही चला हो। यह सिर्फ़ ठीक अगली चाल पर हो सकता है।
 A pawn that reaches the last row becomes a queen, rook, bishop or knight, whichever you choose. You can have more than one queen. | आख़िरी पंक्ति पर पहुँचा प्यादा आपकी पसंद से वज़ीर, हाथी, ऊँट या घोड़ा बनता है। एक से ज़्यादा वज़ीर हो सकते हैं।
@@ -1010,7 +985,6 @@ Needs work | अभ्यास चाहिए
 Solid | ठोस
 Games played | खेली गई बाज़ियाँ
 Puzzles solved | हल की गई पहेलियाँ
-Training rounds | प्रशिक्षण के दौर
 Opening lines | शुरुआती राहें
 Endings | अंतिम खेल
 Puzzles in a row | लगातार पहेलियाँ
@@ -1032,10 +1006,6 @@ puzzles solved | पहेलियाँ हल
 vs {bot} | बनाम {bot}
 you play White | आप सफ़ेद से खेलते हैं
 you play Black | आप काले से खेलते हैं
-Play one game against a bot near your level. | अपने स्तर के पास वाले बॉट से एक बाज़ी खेलें।
-See the moments that decided it. | वे पल देखें जिन्होंने फ़ैसला किया।
-Go back to your own mistakes and find the better move. | अपनी ग़लतियों पर लौटें और बेहतर चाल ढूँढें।
-Practise the one skill you need most. | जिस कौशल की सबसे ज़्यादा ज़रूरत है, उसका अभ्यास करें।
 Open the game with one tap, like any other app. | किसी भी ऐप की तरह, एक टैप में गेम खोलें।
 Add | जोड़ें
 Review your last game | अपनी पिछली बाज़ी देखें
@@ -1049,24 +1019,14 @@ Yes, it is there | हाँ, दिख रहा है
 Skip this step | यह चरण छोड़ें
 Continue the review | समीक्षा जारी रखें
 Go through the game | पूरी बाज़ी देखें
-Skip to your mistakes | सीधे अपनी गलतियों पर जाएँ
-Skip to the puzzles | सीधे पहेलियों पर जाएँ
 Look at the game again | बाज़ी फिर से देखें
 Better was {m} | {m} बेहतर था
-Remember this one. You will be asked for it. | इसे याद रखें। यह चाल आपसे पूछी जाएगी।
-Now find them yourself | अब खुद ढूँढें
-Nothing big to fix | सुधारने लायक कुछ बड़ा नहीं
-The same positions again. This time you make the better move. | वही स्थितियाँ फिर से। इस बार बेहतर चाल आप चलेंगे।
 Stay on this game | इसी बाज़ी पर रहें
 That was the game | बाज़ी यहीं तक थी
-Moves to put right while they are fresh: {n} | अभी सुधारने लायक चालें: {n}
 Speed when it plays by itself | अपने आप चलने की गति
 Slow | धीमी
 Normal | सामान्य
 Fast | तेज़
-Puzzles on what this round needs most: {n} | इस दौर की सबसे बड़ी ज़रूरत पर पहेलियाँ: {n}
-One more thing | एक और चीज़
-Skip it | छोड़ें
 Lead me through training | अभ्यास में मुझे राह दिखाएँ
 Each step opens the next one by itself. Touch the screen to stay. | हर चरण अगला चरण खुद खोलता है। रुकने के लिए स्क्रीन छुएँ।
 Pause | रोकें
@@ -1149,7 +1109,6 @@ No clear pattern yet. Your play is even in all parts of the game. | अभी �
 this week | इस हफ़्ते
 Look at a game you skipped | छोड़ी हुई बाज़ी देखें
 Your loss to {bot} still has something to teach you. | {bot} से मिली हार अब भी कुछ सिखा सकती है।
-Next game instead | इसकी जगह अगली बाज़ी
 More in the shop | दुकान में और
 Finish games | बाज़ियाँ पूरी करें
 Win a game | एक बाज़ी जीतें
@@ -1198,6 +1157,82 @@ Sparks | चिंगारियाँ
 Coin rain | सिक्कों की बारिश
 Boards | बोर्ड
 Victory effects | जीत के इफ़ेक्ट
+I earned the title {x} on {app}. Can you catch up? | मैंने {app} पर {x} ख़िताब पाया। क्या आप बराबरी करेंगे?
+New title | नया ख़िताब
+Training steps | अभ्यास के क़दम
+Finish step | क़दम पूरा करें
+Who is better? | कौन बेहतर है?
+Looking for a position… | स्थिति खोजी जा रही है…
+Count the pieces, look at the kings, then decide. | मोहरे गिनें, राजाओं को देखें, फिर तय करें।
+White is better. | सफ़ेद बेहतर है।
+Black is better. | काला बेहतर है।
+The position is level. | स्थिति बराबर है।
+A norm! Five games played like {r}. | नॉर्म! पाँच बाज़ियाँ {r} के स्तर की।
+Next step | अगला क़दम
+You are ahead here. Finish the job. | आप यहाँ आगे हैं। काम पूरा करें।
+Chapter {n} | अध्याय {n}
+Next title: {x} | अगला ख़िताब: {x}
+Remember this one. It comes back later. | इसे याद रखें। यह बाद में फिर आएगा।
+Training steps: {n} | अभ्यास के क़दम: {n}
+Skills at {r} or more: {n} | {r} या ऊपर के कौशल: {n}
+Norms: {n} | नॉर्म: {n}
+Play a few more rated games to make it certain. | पक्का करने के लिए कुछ और रेटेड बाज़ियाँ खेलें।
+Your last {n} rated games were played like {r} | आपकी पिछली {n} रेटेड बाज़ियाँ {r} के स्तर की थीं
+See all titles | सभी ख़िताब देखें
+Titles | ख़िताब
+Your title | आपका ख़िताब
+How titles work | ख़िताब कैसे काम करते हैं
+Your rating comes from rated games against the bots. A title also asks for what you learned on the training path, so it stands for real skill. | आपकी रेटिंग बॉट के साथ रेटेड बाज़ियों से बनती है। ख़िताब के लिए अभ्यास के रास्ते पर सीखा हुआ भी चाहिए, इसलिए वह असली कौशल दिखाता है।
+From Candidate Master on you also need norms. A norm is five rated games in a row, played at the strength of the title. | कैंडिडेट मास्टर से आगे नॉर्म भी चाहिए। नॉर्म यानी लगातार पाँच रेटेड बाज़ियाँ, जो उस ख़िताब के स्तर पर खेली गई हों।
+A title is yours for life, even if your rating drops later. | ख़िताब हमेशा आपका रहता है, चाहे बाद में रेटिंग गिर जाए।
+These are titles of this app. They are not official FIDE titles. | ये इसी ऐप के ख़िताब हैं, FIDE के आधिकारिक ख़िताब नहीं।
+This one is yours. | यह आपका है।
+Titles come one after another. | ख़िताब एक के बाद एक मिलते हैं।
+Carry on | आगे बढ़ें
+Puzzles on what you need most: {n} | जिनकी सबसे ज़्यादा ज़रूरत है, वे पहेलियाँ: {n}
+From your own games | आपकी अपनी बाज़ियों से
+Chapter test | अध्याय की परीक्षा
+Win a won position | जीती हुई स्थिति जीतें
+You are ahead. Finish the job against {bot}. | आप आगे हैं। {bot} के ख़िलाफ़ काम पूरा करें।
+Look at a position and judge it, before any move is made. | कोई चाल चलने से पहले स्थिति देखें और परखें।
+Perfect | शानदार
+Step done | क़दम पूरा
+Chapter {n} done | अध्याय {n} पूरा
+Next title | अगला ख़िताब
+Comes back tomorrow for repetition: {n} | दोहराने के लिए कल लौटेंगे: {n}
+Next chapter | अगला अध्याय
+Next step instead | इसकी जगह अगला क़दम
+Any order is fine. Repeat a step to collect all its stars. | क्रम कोई भी हो। सारे सितारे पाने के लिए क़दम दोहराएँ।
+Play it again | फिर से खेलें
+The path never ends. It follows how you play. | रास्ता कभी ख़त्म नहीं होता। वह आपके खेल के साथ चलता है।
+Newcomer | नया खिलाड़ी
+Learner | शिक्षार्थी
+Improver | प्रगतिशील
+Strong club player | मज़बूत क्लब खिलाड़ी
+Tournament player | टूर्नामेंट खिलाड़ी
+Challenger | चुनौतीकर्ता
+Expert | विशेषज्ञ
+Elite player | उच्च कोटि का खिलाड़ी
+Candidate Master | कैंडिडेट मास्टर
+International Master | इंटरनेशनल मास्टर
+Grandmaster | ग्रैंडमास्टर
+Super Grandmaster | सुपर ग्रैंडमास्टर
+Legend {n} | लीजेंड {n}
+Level | बराबर
+Finish training steps | अभ्यास के क़दम पूरे करें
+Famous game | मशहूर बाज़ी
+Follow the path: games, puzzles, openings, endings. Every chapter is made for you. | रास्ते पर चलें: बाज़ियाँ, पहेलियाँ, ओपनिंग, अंत। हर अध्याय आपके लिए बना है।
+After a game you may look at it. Then you simply go on. | बाज़ी के बाद चाहें तो उसे देखें। फिर बस आगे बढ़ें।
+Your mistakes come back later as a step of their own. | आपकी गलतियाँ बाद में अलग क़दम बनकर लौटती हैं।
+Up to three stars for every step, and a test at the end. | हर क़दम पर तीन सितारे तक, और अंत में परीक्षा।
+Rating and training together earn titles, up to Super Grandmaster. | रेटिंग और अभ्यास मिलकर ख़िताब दिलाते हैं, सुपर ग्रैंडमास्टर तक।
+How titles are earned | ख़िताब कैसे मिलते हैं
+Rated games give you the rating, the training path the knowledge. Each title lists what is missing. Once earned it stays yours, even if your rating drops. | रेटेड बाज़ियाँ रेटिंग देती हैं, अभ्यास का रास्ता ज्ञान। हर ख़िताब बताता है कि क्या बाकी है। मिल जाने पर वह आपका ही रहता है, चाहे रेटिंग गिरे।
+What a norm is | नॉर्म क्या है
+Five rated games in a row played at the strength of a title. The strength is your opponents' average rating, plus or minus what your score says. You need norms from Candidate Master on. | किसी ख़िताब के स्तर पर लगातार पाँच रेटेड बाज़ियाँ। स्तर यानी विरोधियों की औसत रेटिंग, आपके स्कोर के हिसाब से कुछ ऊपर या नीचे। नॉर्म कैंडिडेट मास्टर से चाहिए।
+Are these real titles? | क्या ये असली ख़िताब हैं?
+They are titles of this app, named after the ones strong players carry. Official titles are given only by FIDE, for games between people. | ये ऐप के ख़िताब हैं, जिनके नाम मज़बूत खिलाड़ियों वाले हैं। आधिकारिक ख़िताब केवल FIDE देता है, इंसानों के बीच की बाज़ियों पर।
+Chapters | अध्याय
 [characters]
 tobi | टोबी | पिछले हफ़्ते नियम सीखे। वज़ीर चलाना पसंद है। / मैंने अभी सीखा कि घोड़ा कैसे चलता है!
 lena | लेना | तेज़ खेलती है और पीछे देखना भूल जाती है। / तेज़ बाज़ी? मैं ज़्यादा नहीं सोचती।

@@ -297,8 +297,6 @@ Keep your streak of {d} | Pertahankan rentetan {d}
 Restore | Pulihkan
 Same puzzle for everyone today. | Puzzle yang sama untuk semua hari ini.
 Training | Latihan
-Finding your level | Mencari tingkatmu
-Round {n} | Ronde {n}
 Best {n} | Terbaik {n}
 Three strikes, three minutes | Tiga kesalahan, tiga menit
 From Chess.com or Lichess, by username | Dari Chess.com atau Lichess, dengan nama pengguna
@@ -432,11 +430,6 @@ Find the better move in your own positions. | Temukan langkah yang lebih baik di
 Practise: {x} | Latih: {x}
 Learn an opening | Pelajari pembukaan
 Play out an ending | Mainkan babak akhir
-Round {n} done | Ronde {n} selesai
-Mistakes fixed | Kesalahan diperbaiki
-Still finding your level: game {a} of about {b}. | Masih mencari tingkatmu: permainan {a} dari sekitar {b}.
-Play, look, fix, practise. Every round makes the next game easier. | Main, lihat, perbaiki, latih. Setiap ronde membuat permainan berikutnya lebih mudah.
-Next game | Permainan berikutnya
 Done for now | Cukup dulu
 Your level here | Tingkatmu di sini
 Found in games | Muncul di permainan
@@ -444,8 +437,6 @@ Missed lately | Terlewat belakangan ini
 Got it | Mengerti
 Practise this | Latih ini
 How it works | Cara kerjanya
-Your rating | Ratingmu
-Rounds | Ronde
 Placement games | Permainan penentuan
 Win and the next bot is stronger, lose and it is weaker, until the match is even. A question mark means we are not sure yet. | Kalau menang, bot berikutnya lebih kuat; kalau kalah, lebih lemah, sampai seimbang. Tanda tanya berarti kami belum yakin.
 Clock in training games | Jam di permainan latihan
@@ -456,7 +447,6 @@ Win it against the engine | Menangkan melawan mesin
 Hold the draw against the engine | Pertahankan seri melawan mesin
 Learning from your online games | Belajar dari permainan onlinemu
 How training works | Cara kerja latihan
-Then again, with everything adjusted to how you did. Your games decide which puzzles you get. | Lalu mulai lagi, disesuaikan dengan hasilmu. Permainanmu menentukan puzzle yang kamu dapat.
 Let's go | Ayo mulai
 Now from memory | Sekarang dari ingatan
 You play White | Kamu bermain Putih
@@ -555,7 +545,6 @@ No player with that name was found there. Check the spelling. | Tidak ada pemain
 That site is busy. Wait a minute and try again. | Situs itu sedang sibuk. Tunggu semenit lalu coba lagi.
 You are offline. Connect to fetch your games. | Kamu offline. Sambungkan untuk mengambil permainanmu.
 The site did not answer. Try again in a moment. | Situs tidak merespons. Coba lagi sebentar.
-Fix | Perbaiki
 Practise | Latih
 A hanging piece has no defender, so it can be taken for free. After every move by your opponent, look at each piece and ask what protects it. | Buah gantung tidak punya pelindung, jadi bisa dimakan gratis. Setelah tiap langkah lawan, lihat setiap buah dan tanyakan apa yang melindunginya.
 A fork attacks two things with one piece, and only one can be saved. Look for checks and jumps that also hit a loose piece. Knights are best at it. | Garpu menyerang dua sasaran dengan satu buah, dan hanya satu yang bisa diselamatkan. Cari skak dan lompatan yang juga mengenai buah tanpa pelindung. Kuda paling jago.
@@ -779,11 +768,8 @@ Connect once to download the puzzles. | Sambungkan sekali untuk mengunduh puzzle
 Famous games | Permainan terkenal
 Ten moves. Which ones can be played, which ones lose something? | Sepuluh langkah. Mana yang bisa dimainkan, mana yang kehilangan sesuatu?
 Twelve puzzles from all areas, to see what has improved. | Dua belas puzzle dari semua bidang, untuk melihat apa yang membaik.
-Training rounds: {n} | Ronde latihan: {n}
-{x}: reach {n} | {x}: capai {n}
 Opening lines known: {n} | Variasi pembukaan dikuasai: {n}
 Endings mastered: {n} | Babak akhir dikuasai: {n}
-Safe or not: {n} of 10 | Aman atau tidak: {n} dari 10
 Win a rated game against {n} or more | Menangkan permainan berating melawan {n} atau lebih
 Plan | Rencana
 Skills | Kemampuan
@@ -791,8 +777,6 @@ Library | Pustaka
 Progress | Kemajuan
 Ten puzzles | Sepuluh puzzle
 Time to repeat | Waktunya mengulang
-Stage {n}: {x} | Tahap {n}: {x}
-See all stages | Lihat semua tahap
 Each skill has its own rating, from your puzzles and your games. Tap one to learn and practise it. | Setiap kemampuan punya rating sendiri, dari puzzle dan permainanmu. Ketuk satu untuk mempelajari dan melatihnya.
 Lines known: {a} of {b} | Variasi dikuasai: {a} dari {b}
 Chess guide | Panduan catur
@@ -821,9 +805,6 @@ Level {a} of {b} | Tingkat {a} dari {b}
 Check-ups | Tes kemampuan
 Known, level {a} of {b} | Dikuasai, tingkat {a} dari {b}
 Not learned yet | Belum dipelajari
-Your road | Jalanmu
-Nothing is locked. The stages show what is worth doing next. | Tidak ada yang dikunci. Tahap menunjukkan apa yang sebaiknya dilakukan berikutnya.
-From about {n} | Dari sekitar {n}
 Chess words | Istilah catur
 It comes back for repetition, so it stays with you. | Variasi ini akan muncul lagi untuk diulang, supaya melekat.
 Update Telegram to keep your progress in its storage | Perbarui Telegram untuk menyimpan kemajuanmu di sana
@@ -899,13 +880,7 @@ Bishop endgames | Akhir gajah
 Knight endgames | Akhir kuda
 Queen endgames | Akhir menteri
 Queen and rook endgames | Akhir menteri dan benteng
-First steps | Langkah pertama
-Safe pieces | Buah yang aman
-Simple tactics | Taktik sederhana
-Making plans | Menyusun rencana
 Club player | Pemain klub
-Deep calculation | Kalkulasi mendalam
-Master class | Kelas master
 King and rook move together, once per game. Neither may have moved, nothing may stand between them, and the king may not be in check, pass through check or land in it. | Raja dan benteng bergerak bersama, sekali per permainan. Keduanya belum pernah bergerak, tidak ada apa pun di antaranya, dan raja tidak boleh sedang diskak, melewati skak, atau berakhir di skak.
 When a pawn jumps two squares and lands beside yours, you may take it as if it had moved only one. You can do this only on the very next move. | Saat pion maju dua petak dan berhenti di samping pionmu, kamu boleh memakannya seolah ia maju satu petak. Hanya boleh tepat di langkah berikutnya.
 A pawn that reaches the last row becomes a queen, rook, bishop or knight, whichever you choose. You can have more than one queen. | Pion yang mencapai baris terakhir menjadi menteri, benteng, gajah, atau kuda, terserah kamu. Menteri boleh lebih dari satu.
@@ -1010,7 +985,6 @@ Needs work | Perlu dilatih
 Solid | Mantap
 Games played | Permainan dimainkan
 Puzzles solved | Puzzle terpecahkan
-Training rounds | Ronde latihan
 Opening lines | Variasi pembukaan
 Endings | Babak akhir
 Puzzles in a row | Puzzle berturut-turut
@@ -1032,10 +1006,6 @@ puzzles solved | puzzle terpecahkan
 vs {bot} | lawan {bot}
 you play White | kamu bermain Putih
 you play Black | kamu bermain Hitam
-Play one game against a bot near your level. | Mainkan satu permainan melawan bot yang setingkat denganmu.
-See the moments that decided it. | Lihat momen yang menentukannya.
-Go back to your own mistakes and find the better move. | Kembali ke kesalahanmu dan temukan langkah yang lebih baik.
-Practise the one skill you need most. | Latih satu kemampuan yang paling kamu butuhkan.
 Open the game with one tap, like any other app. | Buka game dengan satu ketukan, seperti aplikasi lain.
 Add | Tambah
 Review your last game | Tinjau partai terakhirmu
@@ -1049,24 +1019,14 @@ Yes, it is there | Ya, sudah muncul
 Skip this step | Lewati langkah ini
 Continue the review | Lanjutkan tinjauan
 Go through the game | Telusuri partainya
-Skip to your mistakes | Langsung ke kesalahanmu
-Skip to the puzzles | Langsung ke puzzle
 Look at the game again | Lihat partainya lagi
 Better was {m} | Lebih baik {m}
-Remember this one. You will be asked for it. | Ingat langkah ini. Nanti kamu harus menemukannya.
-Now find them yourself | Sekarang temukan sendiri
-Nothing big to fix | Tidak ada kesalahan besar
-The same positions again. This time you make the better move. | Posisi yang sama sekali lagi. Kali ini kamu yang membuat langkah lebih baik.
 Stay on this game | Tetap di partai ini
 That was the game | Itulah partainya
-Moves to put right while they are fresh: {n} | Langkah untuk diperbaiki selagi masih segar: {n}
 Speed when it plays by itself | Kecepatan saat berjalan sendiri
 Slow | Lambat
 Normal | Normal
 Fast | Cepat
-Puzzles on what this round needs most: {n} | Puzzle untuk hal yang paling dibutuhkan ronde ini: {n}
-One more thing | Satu lagi
-Skip it | Lewati
 Lead me through training | Pandu latihanku
 Each step opens the next one by itself. Touch the screen to stay. | Setiap langkah membuka langkah berikutnya. Sentuh layar untuk tetap di sini.
 Pause | Jeda
@@ -1149,7 +1109,6 @@ No clear pattern yet. Your play is even in all parts of the game. | Belum ada po
 this week | minggu ini
 Look at a game you skipped | Lihat permainan yang kamu lewati
 Your loss to {bot} still has something to teach you. | Kekalahanmu dari {bot} masih punya pelajaran.
-Next game instead | Permainan berikutnya saja
 More in the shop | Lainnya di toko
 Finish games | Selesaikan permainan
 Win a game | Menangkan permainan
@@ -1198,6 +1157,82 @@ Sparks | Percikan
 Coin rain | Hujan koin
 Boards | Papan
 Victory effects | Efek kemenangan
+I earned the title {x} on {app}. Can you catch up? | Aku meraih gelar {x} di {app}. Bisa menyusul?
+New title | Gelar baru
+Training steps | Langkah latihan
+Finish step | Selesaikan langkah
+Who is better? | Siapa lebih baik?
+Looking for a position… | Mencari posisi…
+Count the pieces, look at the kings, then decide. | Hitung buahnya, lihat rajanya, lalu putuskan.
+White is better. | Putih lebih baik.
+Black is better. | Hitam lebih baik.
+The position is level. | Posisinya seimbang.
+A norm! Five games played like {r}. | Norma! Lima permainan setara {r}.
+Next step | Langkah berikutnya
+You are ahead here. Finish the job. | Kamu unggul di sini. Tuntaskan.
+Chapter {n} | Bab {n}
+Next title: {x} | Gelar berikutnya: {x}
+Remember this one. It comes back later. | Ingat langkah ini. Nanti ia kembali.
+Training steps: {n} | Langkah latihan: {n}
+Skills at {r} or more: {n} | Keterampilan di {r} atau lebih: {n}
+Norms: {n} | Norma: {n}
+Play a few more rated games to make it certain. | Mainkan beberapa permainan berperingkat lagi agar pasti.
+Your last {n} rated games were played like {r} | {n} permainan berperingkat terakhirmu setara {r}
+See all titles | Lihat semua gelar
+Titles | Gelar
+Your title | Gelarmu
+How titles work | Cara kerja gelar
+Your rating comes from rated games against the bots. A title also asks for what you learned on the training path, so it stands for real skill. | Ratingmu berasal dari permainan berperingkat melawan bot. Gelar juga menuntut yang kamu pelajari di jalur latihan, jadi gelar menunjukkan kemampuan nyata.
+From Candidate Master on you also need norms. A norm is five rated games in a row, played at the strength of the title. | Mulai Kandidat Master kamu juga butuh norma. Norma adalah lima permainan berperingkat berturut-turut yang setara dengan gelarnya.
+A title is yours for life, even if your rating drops later. | Gelar menjadi milikmu selamanya, walau ratingmu turun nanti.
+These are titles of this app. They are not official FIDE titles. | Ini gelar dari aplikasi ini. Bukan gelar resmi FIDE.
+This one is yours. | Yang ini milikmu.
+Titles come one after another. | Gelar datang satu per satu.
+Carry on | Lanjutkan
+Puzzles on what you need most: {n} | Puzzle yang paling kamu butuhkan: {n}
+From your own games | Dari permainanmu sendiri
+Chapter test | Ujian bab
+Win a won position | Menangkan posisi menang
+You are ahead. Finish the job against {bot}. | Kamu unggul. Tuntaskan melawan {bot}.
+Look at a position and judge it, before any move is made. | Lihat posisinya dan nilai sebelum ada langkah.
+Perfect | Sempurna
+Step done | Langkah selesai
+Chapter {n} done | Bab {n} selesai
+Next title | Gelar berikutnya
+Comes back tomorrow for repetition: {n} | Kembali besok untuk diulang: {n}
+Next chapter | Bab berikutnya
+Next step instead | Langkah berikutnya saja
+Any order is fine. Repeat a step to collect all its stars. | Urutannya bebas. Ulangi langkah untuk mengumpulkan semua bintangnya.
+Play it again | Main lagi
+The path never ends. It follows how you play. | Jalurnya tak pernah habis. Ia mengikuti caramu bermain.
+Newcomer | Pendatang baru
+Learner | Pelajar
+Improver | Makin mahir
+Strong club player | Pemain klub kuat
+Tournament player | Pemain turnamen
+Challenger | Penantang
+Expert | Ahli
+Elite player | Pemain elite
+Candidate Master | Kandidat Master
+International Master | Master Internasional
+Grandmaster | Grandmaster
+Super Grandmaster | Super Grandmaster
+Legend {n} | Legenda {n}
+Level | Seimbang
+Finish training steps | Selesaikan langkah latihan
+Famous game | Permainan terkenal
+Follow the path: games, puzzles, openings, endings. Every chapter is made for you. | Ikuti jalurnya: permainan, puzzle, pembukaan, permainan akhir. Tiap bab dibuat untukmu.
+After a game you may look at it. Then you simply go on. | Setelah bermain kamu boleh meninjaunya. Lalu lanjut saja.
+Your mistakes come back later as a step of their own. | Kesalahanmu kembali nanti sebagai langkah tersendiri.
+Up to three stars for every step, and a test at the end. | Sampai tiga bintang tiap langkah, dan ujian di akhir.
+Rating and training together earn titles, up to Super Grandmaster. | Rating dan latihan bersama memberi gelar, sampai Super Grandmaster.
+How titles are earned | Cara meraih gelar
+Rated games give you the rating, the training path the knowledge. Each title lists what is missing. Once earned it stays yours, even if your rating drops. | Permainan berperingkat memberi rating, jalur latihan memberi pengetahuan. Tiap gelar menunjukkan apa yang kurang. Setelah diraih tetap milikmu, walau rating turun.
+What a norm is | Apa itu norma
+Five rated games in a row played at the strength of a title. The strength is your opponents' average rating, plus or minus what your score says. You need norms from Candidate Master on. | Lima permainan berperingkat berturut-turut yang setara dengan sebuah gelar. Nilainya adalah rata-rata rating lawan, ditambah atau dikurangi menurut hasilmu. Norma dibutuhkan mulai Kandidat Master.
+Are these real titles? | Apakah ini gelar sungguhan?
+They are titles of this app, named after the ones strong players carry. Official titles are given only by FIDE, for games between people. | Ini gelar aplikasi, dinamai seperti gelar pemain kuat. Gelar resmi hanya diberikan FIDE, untuk permainan antarmanusia.
+Chapters | Bab
 [characters]
 tobi | Tobi | Baru belajar aturan minggu lalu. Suka menggerakkan menteri. / Aku baru tahu cara kuda melangkah!
 lena | Lena | Main cepat dan lupa melihat ke belakang. / Main cepat? Aku tak pernah berpikir lama.

@@ -4,7 +4,7 @@ import * as W from "../wallet.js"; import * as Q from "../quests.js"; import * a
 
 export const coinPill = () => `<button class="coins num" data-a="shop" aria-label="${tr("Shop")}">${pic("coin")}<b>${W.coins()}</b></button>`;
 /* ---------- quests ---------- */
-const NAME = { game: "Finish games", win: "Win a game", climb: "Clear a floor of The Climb", puzzle: "Solve puzzles", right: "Right on the first try", rush: "Play a puzzle rush", exercise: "Finish an exercise", fix: "Fix your mistakes", review: "Review a game" }, SIGN = { game: "play", win: "crown", climb: "flag", puzzle: "puzzle", right: "target", rush: "bolt", exercise: "board", fix: "undo", review: "review" };
+const NAME = { game: "Finish games", win: "Win a game", climb: "Clear a floor of The Climb", puzzle: "Solve puzzles", right: "Right on the first try", rush: "Play a puzzle rush", exercise: "Finish an exercise", step: "Finish training steps", fix: "Fix your mistakes", review: "Review a game" }, SIGN = { game: "play", win: "crown", climb: "flag", puzzle: "puzzle", right: "target", rush: "bolt", exercise: "board", step: "go", fix: "undo", review: "review" };
 export function questPanel() {
   const q = Q.today(), all = Q.full(q), big = q.full >= Q.WEEK && !q.big, canSwap = !ads.enabled() || ads.chances("swap") > 0;
   return `<div class="panelbox quests"><div class="row"><h2 class="grow">${tr("Today's quests")}</h2>${coinPill()}</div>
@@ -14,7 +14,7 @@ export function questPanel() {
 /** Buttons of the quest panel, for any page that shows it. redraw is called when something changed. */
 export function questActs(root, redraw) {
   const won = (n, more) => { play("win"); tg.haptic("success"); const s = sheet(`<div class="chestopen">${pic("chest", "big")}<h1 class="num">+${n}</h1><p class="soft">${tr("Coins buy boards, pieces and effects in the shop.")}</p></div>${more && ads.enabled() ? `<button class="btn gold big" data-a="x2">${icon("ad")}${tr("Double it")}</button>` : ""}<button class="btn ${more && ads.enabled() ? "plain" : "gold big"}" data-a="close">${tr("Collect")}</button>`, { x2: async (_, b) => { if (await ads.reward("chest", b)) { const k = Q.double(); closeSheet(); redraw(); if (k) won(k); } } }, { cls: "over", still: true, onClose: redraw }); setTimeout(() => { const e = $(".pic", s.el); if (e) burst(e, 26, "coins"); }, 150); };
-  const TO = { game: () => toTab("bots"), win: () => toTab("bots"), climb: () => go("climb"), puzzle: () => go("puzzle", { mode: "rated" }), right: () => go("puzzle", { mode: "rated" }), rush: () => toTab("puzzles"), exercise: () => go("train", { open: "library" }), fix: () => go("drill"), review: () => toTab("games") };
+  const TO = { game: () => toTab("bots"), win: () => toTab("bots"), climb: () => go("climb"), puzzle: () => go("puzzle", { mode: "rated" }), right: () => go("puzzle", { mode: "rated" }), rush: () => toTab("puzzles"), exercise: () => go("train", { open: "library" }), step: () => go("train", { open: "plan" }), fix: () => go("drill"), review: () => toTab("games") };
   acts(root, { shop: () => go("shop"), quest: (m) => TO[m]?.(), qopen: () => { const n = Q.open(); if (n) { redraw(); won(n, true); } }, qbig: () => { const n = Q.openBig(); if (n) { redraw(); won(n); } }, qswap: async (i, b) => { if (await ads.reward("swap", b)) { Q.swap(+i); tg.haptic("select"); } redraw(); } });
 }
 export const questNews = () => addEventListener("quest", (e) => setTimeout(() => toast(e.detail.all ? tr("All quests done. Your chest is waiting.") : tr("Quest done: +{n} coins", { n: Q.PAY.quest })), 1300));

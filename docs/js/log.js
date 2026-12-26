@@ -27,4 +27,6 @@ export function score(k, n) { const b = book(), best = b["x:" + k]?.[0] || 0; if
 export const best = (k) => book()["x:" + k]?.[0] || 0;
 export const lines = () => OPENINGS.flatMap((o) => o.lines.map((l, i) => ({ o, i, k: `${o.id}:${i}`, name: l[0] })));
 export const due = () => { const b = book(), t = today(), hit = (k) => b[k] && b[k][1] <= t; return { lines: lines().filter((x) => hit(x.k)), endings: ENDINGS.filter((e) => hit(e.id)) }; };
+/** How many lines and endings are due within the next n days. */
+export const soon = (n) => { const b = book(), t = today() + n; return [...lines().map((x) => x.k), ...ENDINGS.map((e) => e.id)].filter((k) => b[k] && b[k][1] <= t).length; };
 export const counts = () => { const b = book(); return { lines: lines().filter((x) => b[x.k]).length, endings: ENDINGS.filter((e) => b[e.id]).length }; };

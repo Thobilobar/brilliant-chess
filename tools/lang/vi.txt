@@ -297,8 +297,6 @@ Keep your streak of {d} | Giữ chuỗi {d} của bạn
 Restore | Khôi phục
 Same puzzle for everyone today. | Hôm nay ai cũng cùng một câu đố.
 Training | Luyện tập
-Finding your level | Đang tìm trình độ của bạn
-Round {n} | Vòng {n}
 Best {n} | Tốt nhất {n}
 Three strikes, three minutes | Ba lần sai, ba phút
 From Chess.com or Lichess, by username | Từ Chess.com hoặc Lichess, theo tên người dùng
@@ -432,11 +430,6 @@ Find the better move in your own positions. | Tìm nước tốt hơn trong chí
 Practise: {x} | Luyện: {x}
 Learn an opening | Học một khai cuộc
 Play out an ending | Chơi một tàn cuộc
-Round {n} done | Xong vòng {n}
-Mistakes fixed | Lỗi đã sửa
-Still finding your level: game {a} of about {b}. | Vẫn đang tìm trình độ: ván {a} trong khoảng {b}.
-Play, look, fix, practise. Every round makes the next game easier. | Chơi, xem, sửa, luyện. Mỗi vòng làm ván sau dễ hơn.
-Next game | Ván tiếp theo
 Done for now | Tạm đủ rồi
 Your level here | Trình độ của bạn ở mục này
 Found in games | Gặp trong các ván
@@ -444,8 +437,6 @@ Missed lately | Gần đây làm sai
 Got it | Đã hiểu
 Practise this | Luyện mục này
 How it works | Cách hoạt động
-Your rating | Điểm của bạn
-Rounds | Vòng
 Placement games | Ván xếp trình độ
 Win and the next bot is stronger, lose and it is weaker, until the match is even. A question mark means we are not sure yet. | Thắng thì bot sau mạnh hơn, thua thì yếu hơn, đến khi ngang sức. Dấu hỏi nghĩa là chúng tôi chưa chắc chắn.
 Clock in training games | Đồng hồ trong ván luyện tập
@@ -456,7 +447,6 @@ Win it against the engine | Thắng bộ máy
 Hold the draw against the engine | Giữ hòa trước bộ máy
 Learning from your online games | Đang học từ các ván trực tuyến của bạn
 How training works | Luyện tập hoạt động thế nào
-Then again, with everything adjusted to how you did. Your games decide which puzzles you get. | Rồi lặp lại, mọi thứ điều chỉnh theo cách bạn chơi. Các ván của bạn quyết định câu đố bạn nhận.
 Let's go | Bắt đầu thôi
 Now from memory | Giờ hãy đi theo trí nhớ
 You play White | Bạn cầm Trắng
@@ -555,7 +545,6 @@ No player with that name was found there. Check the spelling. | Không tìm th�
 That site is busy. Wait a minute and try again. | Trang đó đang bận. Chờ một phút rồi thử lại.
 You are offline. Connect to fetch your games. | Bạn đang ngoại tuyến. Hãy kết nối để lấy ván cờ.
 The site did not answer. Try again in a moment. | Trang web không trả lời. Lát nữa hãy thử lại.
-Fix | Sửa
 Practise | Luyện
 A hanging piece has no defender, so it can be taken for free. After every move by your opponent, look at each piece and ask what protects it. | Quân treo là quân không được bảo vệ, có thể bị ăn miễn phí. Sau mỗi nước của đối thủ, hãy nhìn từng quân và hỏi cái gì đang bảo vệ nó.
 A fork attacks two things with one piece, and only one can be saved. Look for checks and jumps that also hit a loose piece. Knights are best at it. | Chĩa đôi là một quân tấn công hai mục tiêu, chỉ cứu được một. Hãy tìm nước chiếu và bước nhảy đánh cả vào quân không được bảo vệ. Mã giỏi việc này nhất.
@@ -779,11 +768,8 @@ Connect once to download the puzzles. | Kết nối một lần để tải câu
 Famous games | Những ván nổi tiếng
 Ten moves. Which ones can be played, which ones lose something? | Mười nước. Nước nào đi được, nước nào làm mất gì đó?
 Twelve puzzles from all areas, to see what has improved. | Mười hai câu đố từ mọi mảng, để xem bạn đã tiến bộ ở đâu.
-Training rounds: {n} | Vòng luyện tập: {n}
-{x}: reach {n} | {x}: đạt {n}
 Opening lines known: {n} | Phương án khai cuộc đã thuộc: {n}
 Endings mastered: {n} | Tàn cuộc đã nắm vững: {n}
-Safe or not: {n} of 10 | An toàn hay không: {n} trên 10
 Win a rated game against {n} or more | Thắng một ván tính điểm trước đối thủ từ {n} trở lên
 Plan | Kế hoạch
 Skills | Kỹ năng
@@ -791,8 +777,6 @@ Library | Thư viện
 Progress | Tiến bộ
 Ten puzzles | Mười câu đố
 Time to repeat | Đến lúc ôn lại
-Stage {n}: {x} | Chặng {n}: {x}
-See all stages | Xem mọi chặng
 Each skill has its own rating, from your puzzles and your games. Tap one to learn and practise it. | Mỗi kỹ năng có điểm riêng, tính từ câu đố và các ván của bạn. Chạm vào một kỹ năng để học và luyện.
 Lines known: {a} of {b} | Phương án đã thuộc: {a} trên {b}
 Chess guide | Cẩm nang cờ vua
@@ -821,9 +805,6 @@ Level {a} of {b} | Cấp {a} trên {b}
 Check-ups | Các lần kiểm tra
 Known, level {a} of {b} | Đã thuộc, cấp {a} trên {b}
 Not learned yet | Chưa học
-Your road | Con đường của bạn
-Nothing is locked. The stages show what is worth doing next. | Không có gì bị khóa. Các chặng cho thấy nên làm gì tiếp theo.
-From about {n} | Từ khoảng {n}
 Chess words | Từ vựng cờ vua
 It comes back for repetition, so it stays with you. | Phương án này sẽ quay lại để ôn, giúp bạn nhớ lâu.
 Update Telegram to keep your progress in its storage | Cập nhật Telegram để lưu tiến độ trong kho của nó
@@ -899,13 +880,7 @@ Bishop endgames | Tàn cuộc tượng
 Knight endgames | Tàn cuộc mã
 Queen endgames | Tàn cuộc hậu
 Queen and rook endgames | Tàn cuộc hậu và xe
-First steps | Những bước đầu
-Safe pieces | Quân cờ an toàn
-Simple tactics | Chiến thuật đơn giản
-Making plans | Lập kế hoạch
 Club player | Kỳ thủ câu lạc bộ
-Deep calculation | Tính toán sâu
-Master class | Lớp kiện tướng
 King and rook move together, once per game. Neither may have moved, nothing may stand between them, and the king may not be in check, pass through check or land in it. | Vua và xe cùng đi, mỗi ván một lần. Cả hai chưa từng di chuyển, giữa chúng không có quân nào, và vua không được đang bị chiếu, đi qua ô bị chiếu hay dừng ở ô bị chiếu.
 When a pawn jumps two squares and lands beside yours, you may take it as if it had moved only one. You can do this only on the very next move. | Khi một tốt nhảy hai ô và dừng cạnh tốt của bạn, bạn có thể ăn nó như thể nó chỉ đi một ô. Chỉ được làm vậy ngay ở nước kế tiếp.
 A pawn that reaches the last row becomes a queen, rook, bishop or knight, whichever you choose. You can have more than one queen. | Tốt đến hàng cuối sẽ thành hậu, xe, tượng hoặc mã, tùy bạn chọn. Bạn có thể có nhiều hơn một hậu.
@@ -1010,7 +985,6 @@ Needs work | Cần luyện
 Solid | Vững
 Games played | Ván đã chơi
 Puzzles solved | Câu đố đã giải
-Training rounds | Vòng luyện tập
 Opening lines | Phương án khai cuộc
 Endings | Tàn cuộc
 Puzzles in a row | Câu đúng liên tiếp
@@ -1032,10 +1006,6 @@ puzzles solved | câu đố đã giải
 vs {bot} | đấu với {bot}
 you play White | bạn cầm Trắng
 you play Black | bạn cầm Đen
-Play one game against a bot near your level. | Chơi một ván với bot gần trình độ của bạn.
-See the moments that decided it. | Xem những khoảnh khắc quyết định ván cờ.
-Go back to your own mistakes and find the better move. | Quay lại lỗi của chính bạn và tìm nước tốt hơn.
-Practise the one skill you need most. | Luyện kỹ năng bạn cần nhất.
 Open the game with one tap, like any other app. | Mở trò chơi chỉ với một chạm, như mọi ứng dụng khác.
 Add | Thêm
 Review your last game | Xem lại ván gần nhất
@@ -1049,24 +1019,14 @@ Yes, it is there | Có, đã thấy
 Skip this step | Bỏ qua bước này
 Continue the review | Tiếp tục xem lại
 Go through the game | Đi qua ván cờ
-Skip to your mistakes | Đến ngay các lỗi của bạn
-Skip to the puzzles | Đến ngay câu đố
 Look at the game again | Xem lại ván cờ lần nữa
 Better was {m} | {m} tốt hơn
-Remember this one. You will be asked for it. | Hãy nhớ nước này. Bạn sẽ phải tìm lại nó.
-Now find them yourself | Giờ hãy tự tìm
-Nothing big to fix | Không có lỗi lớn cần sửa
-The same positions again. This time you make the better move. | Vẫn những thế cờ đó. Lần này bạn đi nước tốt hơn.
 Stay on this game | Ở lại ván này
 That was the game | Ván cờ là như vậy
-Moves to put right while they are fresh: {n} | Số nước cần sửa khi còn nhớ rõ: {n}
 Speed when it plays by itself | Tốc độ khi tự chạy
 Slow | Chậm
 Normal | Bình thường
 Fast | Nhanh
-Puzzles on what this round needs most: {n} | Câu đố về điều vòng này cần nhất: {n}
-One more thing | Còn một điều nữa
-Skip it | Bỏ qua
 Lead me through training | Dẫn tôi qua buổi luyện tập
 Each step opens the next one by itself. Touch the screen to stay. | Mỗi bước tự mở bước tiếp theo. Chạm màn hình để ở lại.
 Pause | Tạm dừng
@@ -1149,7 +1109,6 @@ No clear pattern yet. Your play is even in all parts of the game. | Chưa có th
 this week | tuần này
 Look at a game you skipped | Xem một ván bạn đã bỏ qua
 Your loss to {bot} still has something to teach you. | Trận thua {bot} vẫn còn điều để học.
-Next game instead | Chơi ván tiếp theo
 More in the shop | Thêm trong cửa hàng
 Finish games | Chơi xong các ván
 Win a game | Thắng một ván
@@ -1198,6 +1157,82 @@ Sparks | Tia lửa
 Coin rain | Mưa xu
 Boards | Bàn cờ
 Victory effects | Hiệu ứng chiến thắng
+I earned the title {x} on {app}. Can you catch up? | Tôi đã đạt danh hiệu {x} trên {app}. Bạn đuổi kịp không?
+New title | Danh hiệu mới
+Training steps | Bước luyện tập
+Finish step | Xong bước này
+Who is better? | Bên nào hơn?
+Looking for a position… | Đang tìm thế cờ…
+Count the pieces, look at the kings, then decide. | Đếm quân, nhìn hai vua, rồi quyết định.
+White is better. | Trắng hơn.
+Black is better. | Đen hơn.
+The position is level. | Thế cờ cân bằng.
+A norm! Five games played like {r}. | Một chuẩn! Năm ván đạt sức {r}.
+Next step | Bước tiếp theo
+You are ahead here. Finish the job. | Bạn đang hơn. Hãy kết thúc ván cờ.
+Chapter {n} | Chương {n}
+Next title: {x} | Danh hiệu tiếp theo: {x}
+Remember this one. It comes back later. | Hãy nhớ nước này. Nó sẽ trở lại.
+Training steps: {n} | Bước luyện tập: {n}
+Skills at {r} or more: {n} | Kỹ năng từ {r} trở lên: {n}
+Norms: {n} | Chuẩn: {n}
+Play a few more rated games to make it certain. | Chơi thêm vài ván tính điểm để chắc chắn.
+Your last {n} rated games were played like {r} | {n} ván tính điểm gần nhất của bạn đạt sức {r}
+See all titles | Xem mọi danh hiệu
+Titles | Danh hiệu
+Your title | Danh hiệu của bạn
+How titles work | Danh hiệu hoạt động thế nào
+Your rating comes from rated games against the bots. A title also asks for what you learned on the training path, so it stands for real skill. | Điểm của bạn đến từ các ván tính điểm với bot. Danh hiệu còn đòi hỏi những gì bạn học trên lộ trình luyện tập, nên nó thể hiện trình độ thật.
+From Candidate Master on you also need norms. A norm is five rated games in a row, played at the strength of the title. | Từ Kiện tướng dự bị trở lên bạn cần thêm chuẩn. Một chuẩn là năm ván tính điểm liên tiếp đạt sức của danh hiệu đó.
+A title is yours for life, even if your rating drops later. | Danh hiệu là của bạn mãi mãi, dù sau này điểm có giảm.
+These are titles of this app. They are not official FIDE titles. | Đây là danh hiệu của ứng dụng, không phải danh hiệu chính thức của FIDE.
+This one is yours. | Danh hiệu này là của bạn.
+Titles come one after another. | Các danh hiệu đến lần lượt.
+Carry on | Tiếp tục
+Puzzles on what you need most: {n} | Câu đố bạn cần nhất: {n}
+From your own games | Từ chính ván của bạn
+Chapter test | Bài kiểm tra chương
+Win a won position | Thắng thế cờ thắng
+You are ahead. Finish the job against {bot}. | Bạn đang hơn. Hãy kết thúc trước {bot}.
+Look at a position and judge it, before any move is made. | Nhìn thế cờ và đánh giá trước khi đi nước nào.
+Perfect | Hoàn hảo
+Step done | Xong bước
+Chapter {n} done | Xong chương {n}
+Next title | Danh hiệu tiếp theo
+Comes back tomorrow for repetition: {n} | Mai trở lại để ôn: {n}
+Next chapter | Chương tiếp theo
+Next step instead | Sang bước tiếp theo
+Any order is fine. Repeat a step to collect all its stars. | Thứ tự nào cũng được. Làm lại một bước để gom đủ sao.
+Play it again | Chơi lại
+The path never ends. It follows how you play. | Lộ trình không bao giờ hết. Nó đi theo cách bạn chơi.
+Newcomer | Người mới
+Learner | Học viên
+Improver | Đang tiến bộ
+Strong club player | Kỳ thủ câu lạc bộ mạnh
+Tournament player | Kỳ thủ giải đấu
+Challenger | Người thách đấu
+Expert | Chuyên gia
+Elite player | Kỳ thủ tinh hoa
+Candidate Master | Kiện tướng dự bị
+International Master | Kiện tướng quốc tế
+Grandmaster | Đại kiện tướng
+Super Grandmaster | Siêu đại kiện tướng
+Legend {n} | Huyền thoại {n}
+Level | Cân bằng
+Finish training steps | Hoàn thành các bước luyện tập
+Famous game | Ván cờ nổi tiếng
+Follow the path: games, puzzles, openings, endings. Every chapter is made for you. | Đi theo lộ trình: ván cờ, câu đố, khai cuộc, tàn cuộc. Mỗi chương được soạn riêng cho bạn.
+After a game you may look at it. Then you simply go on. | Sau ván cờ bạn có thể xem lại. Rồi cứ thế đi tiếp.
+Your mistakes come back later as a step of their own. | Lỗi của bạn sẽ trở lại sau thành một bước riêng.
+Up to three stars for every step, and a test at the end. | Tối đa ba sao mỗi bước, và một bài kiểm tra ở cuối.
+Rating and training together earn titles, up to Super Grandmaster. | Điểm và luyện tập cùng mang lại danh hiệu, tới Siêu đại kiện tướng.
+How titles are earned | Cách đạt danh hiệu
+Rated games give you the rating, the training path the knowledge. Each title lists what is missing. Once earned it stays yours, even if your rating drops. | Ván tính điểm cho bạn điểm, lộ trình luyện tập cho bạn kiến thức. Mỗi danh hiệu cho biết còn thiếu gì. Đã đạt thì là của bạn, dù điểm có giảm.
+What a norm is | Chuẩn là gì
+Five rated games in a row played at the strength of a title. The strength is your opponents' average rating, plus or minus what your score says. You need norms from Candidate Master on. | Năm ván tính điểm liên tiếp đạt sức của một danh hiệu. Sức là điểm trung bình của đối thủ, cộng hoặc trừ theo kết quả của bạn. Cần chuẩn từ Kiện tướng dự bị trở lên.
+Are these real titles? | Đây có phải danh hiệu thật?
+They are titles of this app, named after the ones strong players carry. Official titles are given only by FIDE, for games between people. | Đây là danh hiệu của ứng dụng, mang tên những danh hiệu của kỳ thủ mạnh. Danh hiệu chính thức chỉ do FIDE trao, cho các ván giữa người với người.
+Chapters | Các chương
 [characters]
 tobi | Tobi | Mới học luật tuần trước. Thích đi hậu. / Tôi vừa biết con mã đi thế nào!
 lena | Lena | Đánh nhanh và quên nhìn lại. / Ván nhanh à? Tôi chẳng bao giờ nghĩ lâu.

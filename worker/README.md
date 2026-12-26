@@ -64,7 +64,7 @@ Try every placement with pretend ads: run `Start preview.cmd`, then open <http:/
 | Break between games | Automatic | After 2 finished games (20 puzzles count as 2) |
 | Review loading | Automatic | Every third review, at most 2 a day. The analysis goes on underneath. Reviews themselves are free and unlimited |
 
-Every automatic ad also needs: 7 minutes since the last one, fewer than 6 automatic ads today, a round of the three networks that is not complete yet, no rewarded ad in the last hour, 4 minutes since the app was opened, at least 4 games played, 24 hours since the player first came, and no two losses in a row. A player who leaves within a minute of an automatic ad and stays away gets fewer of them and further apart (`docs/js/pacing.js`); so does one who already chooses to watch ads. None appears on launch or during play.
+Every automatic ad also needs: 7 minutes since the last one, fewer than 6 automatic ads today, a round of the three networks that is not complete yet, no rewarded ad in the last hour, 4 minutes since the app was opened, at least 3 games played, 24 hours since the player first came, and no two losses in a row. A player who leaves within a minute of an automatic ad and stays away gets fewer of them and further apart (`docs/js/pacing.js`); so does one who already chooses to watch ads. None appears on launch or during play.
 
 All of this is set in `docs/js/config.js`. `ads.enabled: false` switches everything off, `breaks.enabled: false` and `loading.enabled: false` the automatic ones. If you change a `grant`, change `KINDS` in `src/ledger.mjs` too.
 

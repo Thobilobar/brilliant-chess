@@ -297,8 +297,6 @@ Keep your streak of {d} | Serini koru: {d}
 Restore | Geri getir
 Same puzzle for everyone today. | Bugün herkese aynı bulmaca.
 Training | Antrenman
-Finding your level | Seviyen bulunuyor
-Round {n} | {n}. tur
 Best {n} | En iyi {n}
 Three strikes, three minutes | Üç hata, üç dakika
 From Chess.com or Lichess, by username | Chess.com veya Lichess'ten, kullanıcı adıyla
@@ -432,11 +430,6 @@ Find the better move in your own positions. | Kendi konumlarında daha iyi hamle
 Practise: {x} | Çalış: {x}
 Learn an opening | Bir açılış öğren
 Play out an ending | Bir oyun sonu oyna
-Round {n} done | {n}. tur bitti
-Mistakes fixed | Düzeltilen hatalar
-Still finding your level: game {a} of about {b}. | Seviyen hâlâ aranıyor: yaklaşık {b} oyundan {a}.
-Play, look, fix, practise. Every round makes the next game easier. | Oyna, bak, düzelt, çalış. Her tur sonraki oyunu kolaylaştırır.
-Next game | Sonraki oyun
 Done for now | Şimdilik yeter
 Your level here | Buradaki seviyen
 Found in games | Oyunlarda görüldü
@@ -444,8 +437,6 @@ Missed lately | Son zamanlarda kaçırıldı
 Got it | Anladım
 Practise this | Bunu çalış
 How it works | Nasıl çalışır
-Your rating | Puanın
-Rounds | Turlar
 Placement games | Seviye oyunları
 Win and the next bot is stronger, lose and it is weaker, until the match is even. A question mark means we are not sure yet. | Kazanırsan sonraki bot daha güçlü, kaybedersen daha zayıf olur, denk gelene kadar. Soru işareti henüz emin olmadığımızı gösterir.
 Clock in training games | Antrenman oyunlarında saat
@@ -456,7 +447,6 @@ Win it against the engine | Motora karşı kazan
 Hold the draw against the engine | Motora karşı beraberliği tut
 Learning from your online games | Çevrimiçi oyunlarından öğreniliyor
 How training works | Antrenman nasıl çalışır
-Then again, with everything adjusted to how you did. Your games decide which puzzles you get. | Sonra her şey performansına göre ayarlanıp yeniden başlar. Hangi bulmacaları alacağını oyunların belirler.
 Let's go | Hadi başlayalım
 Now from memory | Şimdi ezberden
 You play White | Beyazla oynuyorsun
@@ -555,7 +545,6 @@ No player with that name was found there. Check the spelling. | Orada bu adda bi
 That site is busy. Wait a minute and try again. | O site meşgul. Bir dakika bekleyip tekrar dene.
 You are offline. Connect to fetch your games. | Çevrimdışısın. Oyunlarını getirmek için bağlan.
 The site did not answer. Try again in a moment. | Site yanıt vermedi. Birazdan tekrar dene.
-Fix | Düzelt
 Practise | Çalış
 A hanging piece has no defender, so it can be taken for free. After every move by your opponent, look at each piece and ask what protects it. | Korumasız taşın savunucusu yoktur, bedavaya alınabilir. Rakibin her hamlesinden sonra her taşa bak ve onu neyin koruduğunu sor.
 A fork attacks two things with one piece, and only one can be saved. Look for checks and jumps that also hit a loose piece. Knights are best at it. | Çatal tek taşla iki şeye saldırır ve yalnızca biri kurtulabilir. Korumasız bir taşa da vuran şahları ve sıçrayışları ara. Bunda en iyisi atlardır.
@@ -779,11 +768,8 @@ Connect once to download the puzzles. | Bulmacaları indirmek için bir kez bağ
 Famous games | Ünlü oyunlar
 Ten moves. Which ones can be played, which ones lose something? | On hamle. Hangileri oynanabilir, hangileri bir şey kaybettirir?
 Twelve puzzles from all areas, to see what has improved. | Neyin geliştiğini görmek için her alandan on iki bulmaca.
-Training rounds: {n} | Antrenman turu: {n}
-{x}: reach {n} | {x}: {n} puana ulaş
 Opening lines known: {n} | Bilinen açılış devamları: {n}
 Endings mastered: {n} | Ustalaşılan oyun sonları: {n}
-Safe or not: {n} of 10 | Güvenli mi, değil mi: 10 üzerinden {n}
 Win a rated game against {n} or more | {n} veya üstü bir rakibe karşı puanlı oyun kazan
 Plan | Plan
 Skills | Beceriler
@@ -791,8 +777,6 @@ Library | Kitaplık
 Progress | İlerleme
 Ten puzzles | On bulmaca
 Time to repeat | Tekrar zamanı
-Stage {n}: {x} | {n}. aşama: {x}
-See all stages | Tüm aşamaları gör
 Each skill has its own rating, from your puzzles and your games. Tap one to learn and practise it. | Her becerinin bulmacalarından ve oyunlarından gelen kendi puanı var. Öğrenmek ve çalışmak için birine dokun.
 Lines known: {a} of {b} | Bilinen devamlar: {a} / {b}
 Chess guide | Satranç rehberi
@@ -821,9 +805,6 @@ Level {a} of {b} | Seviye {a} / {b}
 Check-ups | Genel sınavlar
 Known, level {a} of {b} | Biliniyor, seviye {a} / {b}
 Not learned yet | Henüz öğrenilmedi
-Your road | Yolun
-Nothing is locked. The stages show what is worth doing next. | Hiçbir şey kilitli değil. Aşamalar sırada neyin değerli olduğunu gösterir.
-From about {n} | Yaklaşık {n} puandan itibaren
 Chess words | Satranç sözlüğü
 It comes back for repetition, so it stays with you. | Aklında kalsın diye tekrar için geri gelir.
 Update Telegram to keep your progress in its storage | İlerlemeni Telegram'da saklamak için Telegram'ı güncelle
@@ -899,13 +880,7 @@ Bishop endgames | Fil oyun sonları
 Knight endgames | At oyun sonları
 Queen endgames | Vezir oyun sonları
 Queen and rook endgames | Vezir ve kale oyun sonları
-First steps | İlk adımlar
-Safe pieces | Güvenli taşlar
-Simple tactics | Basit taktikler
-Making plans | Plan yapmak
 Club player | Kulüp oyuncusu
-Deep calculation | Derin hesap
-Master class | Ustalık sınıfı
 King and rook move together, once per game. Neither may have moved, nothing may stand between them, and the king may not be in check, pass through check or land in it. | Şah ve kale birlikte, oyunda bir kez oynar. İkisi de daha önce oynamamış olmalı, aralarında taş bulunmamalı; şah çekilmiş durumda olamaz, şahtan geçemez ve şaha giremez.
 When a pawn jumps two squares and lands beside yours, you may take it as if it had moved only one. You can do this only on the very next move. | Bir piyon iki kare atlayıp seninkinin yanına gelirse onu tek kare gitmiş gibi alabilirsin. Bu yalnızca hemen sonraki hamlede olur.
 A pawn that reaches the last row becomes a queen, rook, bishop or knight, whichever you choose. You can have more than one queen. | Son yataya ulaşan piyon istediğine göre vezir, kale, fil veya at olur. Birden fazla vezirin olabilir.
@@ -1010,7 +985,6 @@ Needs work | Çalışma gerek
 Solid | Sağlam
 Games played | Oynanan oyunlar
 Puzzles solved | Çözülen bulmacalar
-Training rounds | Antrenman turları
 Opening lines | Açılış devamları
 Endings | Oyun sonları
 Puzzles in a row | Arka arkaya bulmaca
@@ -1032,10 +1006,6 @@ puzzles solved | bulmaca çözüldü
 vs {bot} | {bot} karşısında
 you play White | beyazla oynuyorsun
 you play Black | siyahla oynuyorsun
-Play one game against a bot near your level. | Seviyene yakın bir bota karşı bir oyun oyna.
-See the moments that decided it. | Oyunu belirleyen anları gör.
-Go back to your own mistakes and find the better move. | Kendi hatalarına dön ve daha iyi hamleyi bul.
-Practise the one skill you need most. | En çok ihtiyacın olan beceriyi çalış.
 Open the game with one tap, like any other app. | Oyunu diğer uygulamalar gibi tek dokunuşla aç.
 Add | Ekle
 Review your last game | Son oyununu incele
@@ -1049,24 +1019,14 @@ Yes, it is there | Evet, orada
 Skip this step | Bu adımı atla
 Continue the review | İncelemeye devam et
 Go through the game | Oyunun üzerinden geç
-Skip to your mistakes | Hatalarına geç
-Skip to the puzzles | Bulmacalara geç
 Look at the game again | Oyuna tekrar bak
 Better was {m} | {m} daha iyiydi
-Remember this one. You will be asked for it. | Bunu aklında tut. Birazdan senden istenecek.
-Now find them yourself | Şimdi kendin bul
-Nothing big to fix | Düzeltilecek büyük bir şey yok
-The same positions again. This time you make the better move. | Aynı konumlar yeniden. Bu kez daha iyi hamleyi sen yapıyorsun.
 Stay on this game | Bu oyunda kal
 That was the game | Oyun buraya kadardı
-Moves to put right while they are fresh: {n} | Tazeyken düzeltilecek hamleler: {n}
 Speed when it plays by itself | Kendi kendine oynatma hızı
 Slow | Yavaş
 Normal | Normal
 Fast | Hızlı
-Puzzles on what this round needs most: {n} | Bu turda en çok gereken konuda bulmacalar: {n}
-One more thing | Bir şey daha
-Skip it | Atla
 Lead me through training | Antrenmanda bana yol göster
 Each step opens the next one by itself. Touch the screen to stay. | Her adım sıradakini kendisi açar. Kalmak için ekrana dokun.
 Pause | Duraklat
@@ -1149,7 +1109,6 @@ No clear pattern yet. Your play is even in all parts of the game. | Henüz belir
 this week | bu hafta
 Look at a game you skipped | Atladığın bir oyuna bak
 Your loss to {bot} still has something to teach you. | {bot} karşısındaki kaybının hâlâ öğretecekleri var.
-Next game instead | Onun yerine sıradaki oyun
 More in the shop | Mağazada daha fazlası
 Finish games | Oyun bitir
 Win a game | Bir oyun kazan
@@ -1198,6 +1157,82 @@ Sparks | Kıvılcımlar
 Coin rain | Altın yağmuru
 Boards | Tahtalar
 Victory effects | Zafer efektleri
+I earned the title {x} on {app}. Can you catch up? | {app} uygulamasında {x} unvanını kazandım. Yetişebilir misin?
+New title | Yeni unvan
+Training steps | Antrenman adımları
+Finish step | Adımı bitir
+Who is better? | Kim daha iyi?
+Looking for a position… | Konum aranıyor…
+Count the pieces, look at the kings, then decide. | Taşları say, şahlara bak, sonra karar ver.
+White is better. | Beyaz daha iyi.
+Black is better. | Siyah daha iyi.
+The position is level. | Konum dengede.
+A norm! Five games played like {r}. | Bir norm! {r} gücünde beş oyun.
+Next step | Sonraki adım
+You are ahead here. Finish the job. | Burada öndesin. İşi bitir.
+Chapter {n} | Bölüm {n}
+Next title: {x} | Sonraki unvan: {x}
+Remember this one. It comes back later. | Bunu aklında tut. Sonra geri gelecek.
+Training steps: {n} | Antrenman adımı: {n}
+Skills at {r} or more: {n} | {r} ve üstü beceri: {n}
+Norms: {n} | Norm: {n}
+Play a few more rated games to make it certain. | Kesinleşmesi için birkaç puanlı oyun daha oyna.
+Your last {n} rated games were played like {r} | Son {n} puanlı oyunun {r} gücündeydi
+See all titles | Bütün unvanları gör
+Titles | Unvanlar
+Your title | Unvanın
+How titles work | Unvanlar nasıl işler
+Your rating comes from rated games against the bots. A title also asks for what you learned on the training path, so it stands for real skill. | Puanın botlara karşı puanlı oyunlardan gelir. Unvan, antrenman yolunda öğrendiklerini de ister, bu yüzden gerçek beceriyi gösterir.
+From Candidate Master on you also need norms. A norm is five rated games in a row, played at the strength of the title. | Usta Adayı'ndan itibaren norm da gerekir. Norm, unvanın gücünde oynanan art arda beş puanlı oyundur.
+A title is yours for life, even if your rating drops later. | Unvan ömür boyu senindir, puanın sonra düşse bile.
+These are titles of this app. They are not official FIDE titles. | Bunlar bu uygulamanın unvanlarıdır, resmî FIDE unvanı değildir.
+This one is yours. | Bu senin.
+Titles come one after another. | Unvanlar sırayla gelir.
+Carry on | Devam et
+Puzzles on what you need most: {n} | En çok ihtiyacın olan bulmacalar: {n}
+From your own games | Kendi oyunlarından
+Chapter test | Bölüm sınavı
+Win a won position | Kazanan konumu kazan
+You are ahead. Finish the job against {bot}. | Öndesin. {bot} karşısında işi bitir.
+Look at a position and judge it, before any move is made. | Hamle yapılmadan konuma bak ve değerlendir.
+Perfect | Kusursuz
+Step done | Adım tamam
+Chapter {n} done | Bölüm {n} tamam
+Next title | Sonraki unvan
+Comes back tomorrow for repetition: {n} | Tekrar için yarın dönecek: {n}
+Next chapter | Sonraki bölüm
+Next step instead | Onun yerine sonraki adım
+Any order is fine. Repeat a step to collect all its stars. | Sıra serbest. Bütün yıldızları toplamak için adımı tekrarla.
+Play it again | Yeniden oyna
+The path never ends. It follows how you play. | Yol hiç bitmez. Senin oyununu izler.
+Newcomer | Yeni gelen
+Learner | Öğrenci
+Improver | Gelişen oyuncu
+Strong club player | Güçlü kulüp oyuncusu
+Tournament player | Turnuva oyuncusu
+Challenger | Meydan okuyan
+Expert | Uzman
+Elite player | Seçkin oyuncu
+Candidate Master | Usta Adayı
+International Master | Uluslararası Usta
+Grandmaster | Büyükusta
+Super Grandmaster | Süper Büyükusta
+Legend {n} | Efsane {n}
+Level | Denge
+Finish training steps | Antrenman adımlarını bitir
+Famous game | Ünlü oyun
+Follow the path: games, puzzles, openings, endings. Every chapter is made for you. | Yolu izle: oyunlar, bulmacalar, açılışlar, oyun sonları. Her bölüm sana göre hazırlanır.
+After a game you may look at it. Then you simply go on. | Oyundan sonra istersen ona bakarsın. Sonra yoluna devam edersin.
+Your mistakes come back later as a step of their own. | Hataların sonra ayrı bir adım olarak geri gelir.
+Up to three stars for every step, and a test at the end. | Her adımda üç yıldıza kadar, sonda da bir sınav.
+Rating and training together earn titles, up to Super Grandmaster. | Puan ve antrenman birlikte unvan kazandırır, Süper Büyükusta'ya kadar.
+How titles are earned | Unvan nasıl kazanılır
+Rated games give you the rating, the training path the knowledge. Each title lists what is missing. Once earned it stays yours, even if your rating drops. | Puanlı oyunlar puanı, antrenman yolu bilgiyi verir. Her unvan neyin eksik olduğunu gösterir. Kazanınca senindir, puanın düşse bile.
+What a norm is | Norm nedir
+Five rated games in a row played at the strength of a title. The strength is your opponents' average rating, plus or minus what your score says. You need norms from Candidate Master on. | Bir unvanın gücünde oynanan art arda beş puanlı oyun. Güç, rakiplerinin ortalama puanıdır, sonucuna göre biraz artar ya da azalır. Normlar Usta Adayı'ndan itibaren gerekir.
+Are these real titles? | Bunlar gerçek unvan mı?
+They are titles of this app, named after the ones strong players carry. Official titles are given only by FIDE, for games between people. | Bunlar uygulamanın unvanlarıdır, adları güçlü oyuncularınkiyle aynıdır. Resmî unvanı yalnızca FIDE verir, insanlar arasındaki oyunlar için.
+Chapters | Bölümler
 [characters]
 tobi | Tobi | Kuralları geçen hafta öğrendi. Veziri oynamaya bayılır. / Atın nasıl gittiğini yeni öğrendim!
 lena | Lena | Hızlı oynar ve arkasına bakmayı unutur. / Hızlı oyun mu? Ben hiç uzun düşünmem.

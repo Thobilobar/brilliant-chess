@@ -297,8 +297,6 @@ Keep your streak of {d} | Mantenha sua sequência de {d}
 Restore | Restaurar
 Same puzzle for everyone today. | Hoje, o mesmo problema para todos.
 Training | Treino
-Finding your level | Encontrando seu nível
-Round {n} | Rodada {n}
 Best {n} | Recorde {n}
 Three strikes, three minutes | Três erros, três minutos
 From Chess.com or Lichess, by username | Do Chess.com ou Lichess, por nome de usuário
@@ -432,11 +430,6 @@ Find the better move in your own positions. | Ache o melhor lance nas suas próp
 Practise: {x} | Praticar: {x}
 Learn an opening | Aprender uma abertura
 Play out an ending | Jogar um final
-Round {n} done | Rodada {n} concluída
-Mistakes fixed | Erros corrigidos
-Still finding your level: game {a} of about {b}. | Ainda achando seu nível: partida {a} de cerca de {b}.
-Play, look, fix, practise. Every round makes the next game easier. | Jogue, olhe, corrija, pratique. Cada rodada facilita a próxima partida.
-Next game | Próxima partida
 Done for now | Chega por agora
 Your level here | Seu nível aqui
 Found in games | Vistos em partidas
@@ -444,8 +437,6 @@ Missed lately | Errados recentemente
 Got it | Entendi
 Practise this | Praticar isto
 How it works | Como funciona
-Your rating | Seu rating
-Rounds | Rodadas
 Placement games | Partidas de nivelamento
 Win and the next bot is stronger, lose and it is weaker, until the match is even. A question mark means we are not sure yet. | Se ganhar, o próximo bot é mais forte; se perder, mais fraco, até equilibrar. Um ponto de interrogação significa que ainda não temos certeza.
 Clock in training games | Relógio nas partidas de treino
@@ -456,7 +447,6 @@ Win it against the engine | Ganhe contra o motor
 Hold the draw against the engine | Segure o empate contra o motor
 Learning from your online games | Aprendendo com suas partidas online
 How training works | Como o treino funciona
-Then again, with everything adjusted to how you did. Your games decide which puzzles you get. | Depois tudo recomeça, ajustado ao seu desempenho. Suas partidas decidem quais problemas você recebe.
 Let's go | Vamos lá
 Now from memory | Agora de memória
 You play White | Você joga de brancas
@@ -555,7 +545,6 @@ No player with that name was found there. Check the spelling. | Nenhum jogador c
 That site is busy. Wait a minute and try again. | Esse site está ocupado. Espere um minuto e tente de novo.
 You are offline. Connect to fetch your games. | Você está offline. Conecte para buscar suas partidas.
 The site did not answer. Try again in a moment. | O site não respondeu. Tente de novo em instantes.
-Fix | Corrigir
 Practise | Praticar
 A hanging piece has no defender, so it can be taken for free. After every move by your opponent, look at each piece and ask what protects it. | Uma peça pendurada não tem defensor e pode ser tomada de graça. Depois de cada lance do adversário, olhe cada peça e pergunte o que a protege.
 A fork attacks two things with one piece, and only one can be saved. Look for checks and jumps that also hit a loose piece. Knights are best at it. | Um garfo ataca duas coisas com uma peça, e só uma pode ser salva. Procure xeques e saltos que também atinjam uma peça solta. Os cavalos são os melhores nisso.
@@ -779,11 +768,8 @@ Connect once to download the puzzles. | Conecte uma vez para baixar os problemas
 Famous games | Partidas famosas
 Ten moves. Which ones can be played, which ones lose something? | Dez lances. Quais podem ser jogados e quais perdem algo?
 Twelve puzzles from all areas, to see what has improved. | Doze problemas de todas as áreas, para ver o que melhorou.
-Training rounds: {n} | Rodadas de treino: {n}
-{x}: reach {n} | {x}: chegar a {n}
 Opening lines known: {n} | Linhas de abertura conhecidas: {n}
 Endings mastered: {n} | Finais dominados: {n}
-Safe or not: {n} of 10 | Seguro ou não: {n} de 10
 Win a rated game against {n} or more | Ganhar uma partida valendo rating contra {n} ou mais
 Plan | Plano
 Skills | Habilidades
@@ -791,8 +777,6 @@ Library | Biblioteca
 Progress | Progresso
 Ten puzzles | Dez problemas
 Time to repeat | Hora de repetir
-Stage {n}: {x} | Etapa {n}: {x}
-See all stages | Ver todas as etapas
 Each skill has its own rating, from your puzzles and your games. Tap one to learn and practise it. | Cada habilidade tem seu próprio rating, com base nos seus problemas e partidas. Toque em uma para aprender e praticar.
 Lines known: {a} of {b} | Linhas conhecidas: {a} de {b}
 Chess guide | Guia de xadrez
@@ -821,9 +805,6 @@ Level {a} of {b} | Nível {a} de {b}
 Check-ups | Avaliações gerais
 Known, level {a} of {b} | Conhecida, nível {a} de {b}
 Not learned yet | Ainda não aprendida
-Your road | Seu caminho
-Nothing is locked. The stages show what is worth doing next. | Nada está bloqueado. As etapas mostram o que vale a pena fazer depois.
-From about {n} | A partir de cerca de {n}
 Chess words | Palavras do xadrez
 It comes back for repetition, so it stays with you. | Ela volta para repetição, para ficar na memória.
 Update Telegram to keep your progress in its storage | Atualize o Telegram para guardar seu progresso nele
@@ -899,13 +880,7 @@ Bishop endgames | Finais de bispos
 Knight endgames | Finais de cavalos
 Queen endgames | Finais de damas
 Queen and rook endgames | Finais de dama e torre
-First steps | Primeiros passos
-Safe pieces | Peças seguras
-Simple tactics | Táticas simples
-Making plans | Fazendo planos
 Club player | Jogador de clube
-Deep calculation | Cálculo profundo
-Master class | Classe de mestre
 King and rook move together, once per game. Neither may have moved, nothing may stand between them, and the king may not be in check, pass through check or land in it. | Rei e torre se movem juntos, uma vez por partida. Nenhum pode ter se movido, não pode haver nada entre eles, e o rei não pode estar em xeque, passar por xeque nem terminar em xeque.
 When a pawn jumps two squares and lands beside yours, you may take it as if it had moved only one. You can do this only on the very next move. | Quando um peão avança duas casas e para ao lado do seu, você pode tomá-lo como se tivesse andado só uma. Só vale no lance seguinte.
 A pawn that reaches the last row becomes a queen, rook, bishop or knight, whichever you choose. You can have more than one queen. | Um peão que chega à última fila vira dama, torre, bispo ou cavalo, à sua escolha. Você pode ter mais de uma dama.
@@ -1010,7 +985,6 @@ Needs work | Precisa de treino
 Solid | Sólida
 Games played | Partidas jogadas
 Puzzles solved | Problemas resolvidos
-Training rounds | Rodadas de treino
 Opening lines | Linhas de abertura
 Endings | Finais
 Puzzles in a row | Problemas seguidos
@@ -1032,10 +1006,6 @@ puzzles solved | problemas resolvidos
 vs {bot} | contra {bot}
 you play White | você joga de brancas
 you play Black | você joga de pretas
-Play one game against a bot near your level. | Jogue uma partida contra um bot perto do seu nível.
-See the moments that decided it. | Veja os momentos que a decidiram.
-Go back to your own mistakes and find the better move. | Volte aos seus próprios erros e ache o lance melhor.
-Practise the one skill you need most. | Pratique a habilidade de que você mais precisa.
 Open the game with one tap, like any other app. | Abra o jogo com um toque, como qualquer outro app.
 Add | Adicionar
 Review your last game | Analise sua última partida
@@ -1049,24 +1019,14 @@ Yes, it is there | Sim, apareceu
 Skip this step | Pular esta etapa
 Continue the review | Continuar a análise
 Go through the game | Percorrer a partida
-Skip to your mistakes | Ir para seus erros
-Skip to the puzzles | Ir para os problemas
 Look at the game again | Ver a partida de novo
 Better was {m} | Melhor era {m}
-Remember this one. You will be asked for it. | Guarde este lance. Você vai precisar encontrá-lo.
-Now find them yourself | Agora encontre você
-Nothing big to fix | Nada grave para corrigir
-The same positions again. This time you make the better move. | As mesmas posições de novo. Desta vez, você faz o lance melhor.
 Stay on this game | Ficar nesta partida
 That was the game | Essa foi a partida
-Moves to put right while they are fresh: {n} | Lances para corrigir enquanto estão frescos: {n}
 Speed when it plays by itself | Velocidade da reprodução automática
 Slow | Lenta
 Normal | Normal
 Fast | Rápida
-Puzzles on what this round needs most: {n} | Problemas sobre o que esta rodada mais pede: {n}
-One more thing | Só mais uma coisa
-Skip it | Pular
 Lead me through training | Guiar meu treino
 Each step opens the next one by itself. Touch the screen to stay. | Cada etapa abre a próxima sozinha. Toque na tela para ficar.
 Pause | Pausar
@@ -1149,7 +1109,6 @@ No clear pattern yet. Your play is even in all parts of the game. | Nenhum padr�
 this week | esta semana
 Look at a game you skipped | Ver uma partida que você pulou
 Your loss to {bot} still has something to teach you. | Sua derrota para {bot} ainda tem algo a ensinar.
-Next game instead | Prefiro a próxima partida
 More in the shop | Mais na loja
 Finish games | Termine partidas
 Win a game | Vença uma partida
@@ -1198,6 +1157,82 @@ Sparks | Faíscas
 Coin rain | Chuva de moedas
 Boards | Tabuleiros
 Victory effects | Efeitos de vitória
+I earned the title {x} on {app}. Can you catch up? | Conquistei o título {x} no {app}. Você me alcança?
+New title | Novo título
+Training steps | Passos de treino
+Finish step | Concluir passo
+Who is better? | Quem está melhor?
+Looking for a position… | Procurando uma posição…
+Count the pieces, look at the kings, then decide. | Conte as peças, olhe para os reis e decida.
+White is better. | As brancas estão melhor.
+Black is better. | As pretas estão melhor.
+The position is level. | A posição está igual.
+A norm! Five games played like {r}. | Uma norma! Cinco partidas no nível de {r}.
+Next step | Próximo passo
+You are ahead here. Finish the job. | Você está na frente. Termine o serviço.
+Chapter {n} | Capítulo {n}
+Next title: {x} | Próximo título: {x}
+Remember this one. It comes back later. | Lembre-se deste lance. Ele volta mais tarde.
+Training steps: {n} | Passos de treino: {n}
+Skills at {r} or more: {n} | Habilidades com {r} ou mais: {n}
+Norms: {n} | Normas: {n}
+Play a few more rated games to make it certain. | Jogue mais algumas partidas valendo rating para confirmar.
+Your last {n} rated games were played like {r} | Suas últimas {n} partidas valendo rating foram no nível de {r}
+See all titles | Ver todos os títulos
+Titles | Títulos
+Your title | Seu título
+How titles work | Como funcionam os títulos
+Your rating comes from rated games against the bots. A title also asks for what you learned on the training path, so it stands for real skill. | Seu rating vem das partidas valendo rating contra os bots. Um título também pede o que você aprendeu no caminho de treino, por isso mostra habilidade de verdade.
+From Candidate Master on you also need norms. A norm is five rated games in a row, played at the strength of the title. | A partir de Candidato a Mestre você também precisa de normas. Uma norma são cinco partidas seguidas valendo rating, jogadas no nível do título.
+A title is yours for life, even if your rating drops later. | Um título é seu para sempre, mesmo que o rating caia depois.
+These are titles of this app. They are not official FIDE titles. | Estes são títulos deste app. Não são títulos oficiais da FIDE.
+This one is yours. | Este já é seu.
+Titles come one after another. | Os títulos vêm um depois do outro.
+Carry on | Continuar
+Puzzles on what you need most: {n} | Problemas do que você mais precisa: {n}
+From your own games | Das suas partidas
+Chapter test | Teste do capítulo
+Win a won position | Vencer uma posição ganha
+You are ahead. Finish the job against {bot}. | Você está na frente. Termine contra {bot}.
+Look at a position and judge it, before any move is made. | Olhe a posição e avalie antes de qualquer lance.
+Perfect | Perfeito
+Step done | Passo concluído
+Chapter {n} done | Capítulo {n} concluído
+Next title | Próximo título
+Comes back tomorrow for repetition: {n} | Volta amanhã para revisão: {n}
+Next chapter | Próximo capítulo
+Next step instead | Prefiro o próximo passo
+Any order is fine. Repeat a step to collect all its stars. | Qualquer ordem vale. Repita um passo para juntar todas as estrelas.
+Play it again | Jogar de novo
+The path never ends. It follows how you play. | O caminho nunca acaba. Ele segue o seu jogo.
+Newcomer | Recém-chegado
+Learner | Aprendiz
+Improver | Em evolução
+Strong club player | Jogador de clube forte
+Tournament player | Jogador de torneio
+Challenger | Desafiante
+Expert | Especialista
+Elite player | Jogador de elite
+Candidate Master | Candidato a Mestre
+International Master | Mestre Internacional
+Grandmaster | Grande Mestre
+Super Grandmaster | Super Grande Mestre
+Legend {n} | Lenda {n}
+Level | Igual
+Finish training steps | Conclua passos de treino
+Famous game | Partida famosa
+Follow the path: games, puzzles, openings, endings. Every chapter is made for you. | Siga o caminho: partidas, problemas, aberturas, finais. Cada capítulo é feito para você.
+After a game you may look at it. Then you simply go on. | Depois de uma partida você pode analisá-la. Então é só seguir em frente.
+Your mistakes come back later as a step of their own. | Seus erros voltam depois, como um passo próprio.
+Up to three stars for every step, and a test at the end. | Até três estrelas por passo e um teste no final.
+Rating and training together earn titles, up to Super Grandmaster. | Rating e treino juntos rendem títulos, até Super Grande Mestre.
+How titles are earned | Como se conquista um título
+Rated games give you the rating, the training path the knowledge. Each title lists what is missing. Once earned it stays yours, even if your rating drops. | As partidas dão o rating, o caminho de treino dá o conhecimento. Cada título mostra o que falta. Depois de conquistado é seu, mesmo que o rating caia.
+What a norm is | O que é uma norma
+Five rated games in a row played at the strength of a title. The strength is your opponents' average rating, plus or minus what your score says. You need norms from Candidate Master on. | Cinco partidas seguidas valendo rating, jogadas no nível de um título. O nível é o rating médio dos adversários, mais ou menos o que seu resultado indica. As normas valem a partir de Candidato a Mestre.
+Are these real titles? | São títulos de verdade?
+They are titles of this app, named after the ones strong players carry. Official titles are given only by FIDE, for games between people. | São títulos deste app, com os nomes que os jogadores fortes usam. Títulos oficiais só a FIDE concede, por partidas entre pessoas.
+Chapters | Capítulos
 [characters]
 tobi | Tobi | Aprendeu as regras semana passada. Adora mover a dama. / Acabei de aprender como o cavalo anda!
 lena | Lena | Joga rápido e esquece de olhar para trás. / Partida rápida? Eu nunca penso muito.

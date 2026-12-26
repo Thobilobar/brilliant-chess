@@ -15,7 +15,7 @@ Double-click **`Start preview.cmd`** (needs [Node.js](https://nodejs.org) 22 or 
    ```powershell
    git init -b main
    git add -A
-   git commit -m "Brilliant Chess 2.2.0"
+   git commit -m "Brilliant Chess 3.0.0"
    git remote add origin https://github.com/thobilobar/brilliant-chess.git
    git push -u origin main
    ```
@@ -54,7 +54,8 @@ If you push by hand, run `node tools/build.mjs` first. Phones check every file a
 | `docs/js/i18n.js`, `tools/lang/*.txt` | Languages, one file each. Edit the .txt files, then build. `node tools/check-lang.mjs --all` lists anything missing |
 | `docs/js/board.js` | The board |
 | `docs/js/art.js` | Loads the pictures; draws the flat pieces, icons and badges in code |
-| `docs/js/train.js`, `rating.js`, `skills.js`, `tactics.js`, `scan.js`, `lessons.js` | The training loop: placement and rating, skill tracking, naming tactics, learning from online games, lesson texts |
+| `docs/js/train.js`, `rating.js`, `skills.js`, `tactics.js`, `scan.js`, `lessons.js` | The endless training path (chapters of seven steps, chosen from what the player needs), placement and rating, skill tracking, naming tactics, learning from online games, lesson texts |
+| `docs/js/titles.js`, `docs/js/screens/titles.js` | The title ladder: what each title asks for, norms, badges, the ladder screen |
 | `docs/js/course.js`, `log.js`, `classics.js`, `screens/exercise.js` | Stages and milestones, the daily log and repetition dates, famous games, the short exercises |
 | `docs/js/notice.js`, `boot.js`, `docs/404.html` | Everything that explains a problem: faults, no connection, new version, full phone, old browser, wrong address |
 | `docs/js/quests.js`, `wallet.js`, `climb.js`, `insights.js`, `screens/more.js` | Daily quests and chests, coins and the shop, The Climb, the coach's report |

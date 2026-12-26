@@ -3,7 +3,7 @@
 import * as store from "./store.js"; import { earn } from "./wallet.js"; import { due } from "./drills.js";
 export const PAY = { quest: 10, chest: 30, big: 120 }, WEEK = 5;
 /* what is counted: [group, target] */
-export const GOALS = { game: ["play", 2], win: ["play", 1], climb: ["play", 1], puzzle: ["solve", 10], right: ["solve", 6], rush: ["solve", 1], exercise: ["learn", 1], fix: ["learn", 2], review: ["learn", 1] };
+export const GOALS = { game: ["play", 2], win: ["play", 1], climb: ["play", 1], puzzle: ["solve", 10], right: ["solve", 6], rush: ["solve", 1], exercise: ["learn", 1], step: ["learn", 3], fix: ["learn", 2], review: ["learn", 1] };
 const GROUPS = ["play", "solve", "learn"];
 export function rng(seed) { let h = 2166136261; for (const c of String(seed)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => { h = Math.imul(h ^ (h >>> 15), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }
 const monday = () => { const d = new Date(); return store.dayKey(d.getTime() - ((d.getDay() + 6) % 7) * 864e5); };

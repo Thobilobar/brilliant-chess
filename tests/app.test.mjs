@@ -93,8 +93,10 @@ test("the daily log and the repetition list survive joining two devices", async 
   assert.deepEqual(s.read("book"), { "caro:1": [1, 60], "italian:0": [3, 100], ladder: [1, 50] }); assert.equal(s.mergeTravel("book", { ladder: [1, 50] }), false); assert.equal(s.mergeTravel("log", null), false);
   const full = Object.fromEntries(Array.from({ length: 90 }, (_, i) => [`2026-${String(1 + ((i / 28) | 0)).padStart(2, "0")}-${String(1 + (i % 28)).padStart(2, "0")}`, [12, 120, 100, 14, 2400]])); assert.ok(JSON.stringify(full).length < 4096, "fits Telegram's storage: " + JSON.stringify(full).length);
 });
-test("every opening line and every course goal can be reached", async () => {
-  const { lines } = await import("../docs/js/log.js"), { STAGES } = await import("../docs/js/lessons.js"), n = lines().length; for (const x of STAGES) { assert.ok(x.lines <= n && x.ends <= ENDINGS.length && x.safe <= 10, x.name); assert.ok(BOTS.some((b) => b.rating >= x.beat), x.name); for (const k of x.skills) assert.ok(LESSONS[k], k); }
+test("every opening line and every title can be reached", async () => {
+  const { lines } = await import("../docs/js/log.js"), Y = await import("../docs/js/titles.js"), { SKILLS } = await import("../docs/js/skills.js"), n = lines().length; let was = Y.title(0);
+  for (const x of Y.all().slice(1)) { assert.ok(x.lines <= n && x.ends <= ENDINGS.length && (!x.skills || x.skills[0] <= SKILLS.length), x.name); assert.ok(!x.beat || BOTS.some((b) => b.rating >= x.beat && b.rating <= x.r + 200), x.name); assert.ok(x.r > was.r && x.steps > was.steps && x.beat >= was.beat && x.lines >= was.lines && x.ends >= was.ends, x.name + " is harder than " + was.name); was = x; }
+  assert.equal(Y.title(Y.LAST + 7).n, 7); assert.ok(Y.title(Y.LAST + 7).steps > Y.title(Y.LAST + 6).steps, "Legend goes on for ever");
 });
 test("ad networks take turns, rest after failures and never vanish", async () => {
   const { rank, learn, dawn } = await import("../docs/js/mediation.js"), N = ["adsgram", "monetag", "richads"], T = 1.8e12; let s = {}, seen = [];

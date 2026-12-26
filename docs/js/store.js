@@ -9,7 +9,7 @@ export const drop = (k) => { mem.delete(k); vault.put(k, undefined); };
 export const settled = vault.idle, trouble = vault.troubled;
 
 const SETTINGS = { at: 0, lang: "auto", theme: "auto", accent: "gold", look: 0, board: "tournament", pieces: "classic", sound: true, haptics: true, coords: true, legal: true, autoQueen: false, premove: true, depth: "standard", fullscreen: true, speech: true, shareName: true, weekly: "ask", chesscom: "", lichess: "", edge: false, guide: true, pace: "normal", effect: "confetti" };
-const PROFILE = { v: 1, at: 0, since: 0, level: "", bot: 800, botGames: 0, puzzle: 800, puzzleDone: 0, puzzleRight: 0, puzzleBest: 800, run: 0, runBest: 0, rush: {}, daily: { last: "", streak: 0, best: 0 }, w: 0, l: 0, d: 0, rd: 0, pg: 0, placed: false, rounds: 0, coins: 0, climb: 0, owned: {}, skills: {}, beaten: {}, crowns: {}, days: {} };
+const PROFILE = { v: 1, at: 0, since: 0, level: "", bot: 800, botGames: 0, puzzle: 800, puzzleDone: 0, puzzleRight: 0, puzzleBest: 800, run: 0, runBest: 0, rush: {}, daily: { last: "", streak: 0, best: 0 }, w: 0, l: 0, d: 0, rd: 0, pg: 0, placed: false, rounds: 0, title: 0, steps: 0, stars: 0, chapter: 0, norms: 0, coins: 0, climb: 0, owned: {}, skills: {}, beaten: {}, crowns: {}, days: {} };
 const ONE_OF = { pace: ["slow", "normal", "fast"], weekly: ["ask", "on", "off"], theme: ["auto", "dark", "light"], accent: ["gold", "telegram"], lang: ["auto", "en", "ru", "uk", "pt", "es", "id", "hi", "fil", "tr", "ar", "fa", "ur", "vi"], board: ["tournament", "wood", "stone", "harbour", "green", "walnut", "slate", "plum", "clay", "ocean", "forest", "blossom", "ember", "frost", "royal", "night", "gold"], pieces: ["classic", "staunton", "wood", "stone", "metal", "club", "ink", "jade", "frostfire", "neon", "crown"], effect: ["confetti", "stars", "petals", "sparks", "coins"], depth: ["quick", "standard", "deep"], level: ["", "new", "casual", "club", "strong", "master"] };
 const LIKE = { chesscom: /^$|^[\w-]{3,25}$/, lichess: /^$|^[\w-]{2,30}$/ };
 const int = (v, lo, hi) => (Number.isFinite(v) && v >= lo && v <= hi ? Math.round(v) : null);
@@ -36,7 +36,8 @@ function cleanProfile(v) {
   for (const k of Object.keys(o.beaten)) o.crowns[k] = 3; // wins from before crowns existed were all rated
   o.skills = {}; for (const [k, s] of Object.entries(v.skills || {}).slice(0, 40)) if (/^[A-Za-z0-9]{2,20}$/.test(k) && Array.isArray(s) && s.length === 4 && s.every((n) => int(n, 0, 9999) !== null)) o.skills[k] = s.map(Math.round);
   o.owned = {}; for (const k of Object.keys(v.owned || {}).slice(0, 80)) if (/^[a-z]:[a-z]{2,12}$/.test(k)) o.owned[k] = 1; o.coins = Math.min(999999, o.coins); o.climb = Math.min(9999, o.climb);
-  if (o.rd > 500) o.rd = 0; o.days = {}; for (const [k, n] of Object.entries(v.days || {}).slice(-80)) if (/^\d{4}-\d\d-\d\d$/.test(k) && int(n, 100, 4000)) o.days[k] = n; // puzzle rating at the end of each day
+  if (v.steps === undefined && o.rounds) o.steps = Math.min(400, o.rounds * 3); // from before the path: a round was a game, its review and an exercise
+  o.title = Math.min(9999, o.title); o.norms = Math.min(9, o.norms); if (o.rd > 500) o.rd = 0; o.days = {}; for (const [k, n] of Object.entries(v.days || {}).slice(-80)) if (/^\d{4}-\d\d-\d\d$/.test(k) && int(n, 100, 4000)) o.days[k] = n; // puzzle rating at the end of each day
   return o;
 }
 const RESULT1 = ["w", "d", "l"], RESULTS = ["1-0", "0-1", "1/2-1/2", "*"], REASONS = ["", "mate", "resign", "time", "stalemate", "repetition", "material", "fifty", "agreed"], FEN = /^([rnbqkpRNBQKP1-8]{1,8}\/){7}[rnbqkpRNBQKP1-8]{1,8} [wb] (-|[KQkq]{1,4}) (-|[a-h][36]) \d{1,3} \d{1,4}$/;
@@ -45,7 +46,7 @@ const text = (s, n) => (typeof s === "string" ? s.replace(/[\u0000-\u001f\u202a-
 export function cleanGame(g) {
   if (!g || typeof g !== "object" || typeof g.id !== "string" || !/^[\w-]{1,24}$/.test(g.id) || typeof g.moves !== "string" || g.moves.length > 6000 || !/^([a-h][1-8][a-h][1-8][qrbn]? ?)*$/.test(g.moves) || int(g.ts, 1, 9e15) === null || !RESULTS.includes(g.result)) return null;
   const who = (p) => ({ name: text(p?.name, 40) || "?", rating: int(p?.rating, 0, 4000) ?? 0 }), num = (n) => (Number.isFinite(n) && n >= 0 && n <= 100 ? n : null);
-  const o = { id: g.id, ts: g.ts, mode: g.mode === "bot" ? "bot" : "import", color: g.color === "b" ? "b" : "w", moves: g.moves.trim(), result: g.result, reason: REASONS.includes(g.reason) ? g.reason : "", assist: g.assist === true, coach: g.coach === true, ...(g.train === true ? { train: true } : {}), ...(g.two === true ? { two: true } : {}), ...(int(g.climb, 1, 9999) ? { climb: g.climb } : {}), white: who(g.white), black: who(g.black) };
+  const o = { id: g.id, ts: g.ts, mode: g.mode === "bot" ? "bot" : "import", color: g.color === "b" ? "b" : "w", moves: g.moves.trim(), result: g.result, reason: REASONS.includes(g.reason) ? g.reason : "", assist: g.assist === true, coach: g.coach === true, ...(g.train === true ? { train: true } : {}), ...(g.two === true ? { two: true } : {}), ...(g.task === "convert" ? { task: "convert" } : {}), ...(int(g.climb, 1, 9999) ? { climb: g.climb } : {}), white: who(g.white), black: who(g.black) };
   if (typeof g.bot === "string" && /^[a-z]{2,12}$/.test(g.bot)) o.bot = g.bot; else if (o.mode === "bot") return null;
   if (g.tc && int(g.tc.base, 1, 1e5) !== null) o.tc = { base: int(g.tc.base, 1, 1e5), inc: int(g.tc.inc, 0, 600) ?? 0 }; else o.tc = null;
   if (g.vs && RESULT1.includes(g.vs.result) && int(g.vs.moves, 0, 1295) !== null) o.vs = { name: text(g.vs.name, 24), moves: int(g.vs.moves, 0, 1295), result: g.vs.result };
@@ -67,7 +68,7 @@ const isO = (v) => !!v && typeof v === "object" && !Array.isArray(v), fin = Numb
 const SHAPES = {
   quests: (v) => isO(v) && typeof v.day === "string" && Array.isArray(v.list) && v.list.every((x) => isO(x) && fin(x.n) && fin(x.have) && x.n > 0), climb: (v) => isO(v) && typeof v.seed === "string" && Number.isInteger(v.floor) && v.floor > 0 && v.floor < 1e5 && fin(v.base) && Number.isInteger(v.hearts) && v.hearts >= 0 && v.hearts < 9,
   duo: (v) => isO(v) && typeof v.moves === "string" && typeof v.id === "string" && fin(v.ts) && (!v.tc || (fin(v.tc.base) && fin(v.tc.inc) && isO(v.left) && fin(v.left.w) && fin(v.left.b))), duoset: (v) => isO(v) && TC.test(v.tc ?? ""), setup: (v) => isO(v) && TC.test(v.tc ?? "") && ["w", "b", "r", undefined].includes(v.color) && ["0", "1", "2", undefined].includes(v.assist), free: (v) => isO(v) && FEN.test(v.fen) && typeof v.moves === "string",
-  train: (v) => isO(v) && typeof v.step === "string" && ["foes", "misses", "fixed"].every((k) => v[k] === undefined || strs(v[k])) && ["work", "extra", "did", "last"].every((k) => v[k] == null || isO(v[k])), daily: (v) => isO(v) && isO(v.p) && typeof v.p.fen === "string" && strs(v.p.moves) && Array.isArray(v.p.themes),
+  path: (v) => isO(v) && Number.isInteger(v.i) && strs(v.foes) && Array.isArray(v.steps) && v.steps.every((x) => isO(x) && typeof x.k === "string" && (x.mix === undefined || strs(x.mix)) && (x.past === undefined || Array.isArray(x.past))) && (v.rev == null || (isO(v.rev) && typeof v.rev.gid === "string")), form: Array.isArray, daily: (v) => isO(v) && isO(v.p) && typeof v.p.fen === "string" && strs(v.p.moves) && Array.isArray(v.p.themes),
   placing: (v) => isO(v) && ["dir", "n", "w", "l"].every((k) => fin(v[k])), lost: isO, book: isO, log: isO, homecard: isO, online: isO, met: isO, feeds: isO, ads: isO, practised: isO, lessons: Array.isArray, drills: Array.isArray, again: Array.isArray, checks: (v) => Array.isArray(v) && v.every((x) => isO(x) && fin(x.n) && fin(x.at)), learned: strs, gone: strs, seen: Array.isArray, games: Array.isArray, lastBot: (v) => /^[a-z]{2,12}$/.test(v), traintc: (v) => typeof v === "string" && TC.test(v), reportseen: fin, strip: fin, version: (v) => typeof v === "string",
 };
 export async function load(owner) {
@@ -112,7 +113,7 @@ export function mergeProfile(p) { // newest save wins; records and streak bests 
   const old = profile; profile = o;
   profile.since = Math.min(old.since || Infinity, o.since || Infinity);
   profile.runBest = Math.max(old.runBest, o.runBest); profile.puzzleBest = Math.max(old.puzzleBest, o.puzzleBest); profile.daily.best = Math.max(old.daily.best, o.daily.best);
-  profile.climb = Math.max(old.climb, o.climb); profile.owned = { ...old.owned, ...o.owned };
+  for (const k of ["climb", "title", "steps", "stars", "chapter"]) profile[k] = Math.max(old[k], o[k]); profile.owned = { ...old.owned, ...o.owned };
   for (const [k, v] of Object.entries(old.rush)) profile.rush[k] = Math.max(v, profile.rush[k] || 0);
   profile.at = Math.max(o.at, old.at); write("profile", profile); return true;
 }

@@ -297,8 +297,6 @@ Keep your streak of {d} | Panatilihin ang streak mong {d}
 Restore | Ibalik
 Same puzzle for everyone today. | Pare-pareho ang puzzle ng lahat ngayon.
 Training | Pagsasanay
-Finding your level | Hinahanap ang antas mo
-Round {n} | Round {n}
 Best {n} | Best {n}
 Three strikes, three minutes | Tatlong mali, tatlong minuto
 From Chess.com or Lichess, by username | Mula sa Chess.com o Lichess, gamit ang username
@@ -432,11 +430,6 @@ Find the better move in your own positions. | Hanapin ang mas magandang tira sa 
 Practise: {x} | Sanayin: {x}
 Learn an opening | Mag-aral ng opening
 Play out an ending | Laruin ang isang endgame
-Round {n} done | Tapos na ang round {n}
-Mistakes fixed | Mga naayos na mali
-Still finding your level: game {a} of about {b}. | Hinahanap pa ang antas mo: laro {a} sa mga {b}.
-Play, look, fix, practise. Every round makes the next game easier. | Maglaro, tumingin, ayusin, magsanay. Pinapadali ng bawat round ang susunod na laro.
-Next game | Susunod na laro
 Done for now | Tama na muna
 Your level here | Ang antas mo rito
 Found in games | Nakita sa mga laro
@@ -444,8 +437,6 @@ Missed lately | Namali kamakailan
 Got it | Nakuha ko
 Practise this | Sanayin ito
 How it works | Paano ito gumagana
-Your rating | Ang rating mo
-Rounds | Mga round
 Placement games | Mga placement game
 Win and the next bot is stronger, lose and it is weaker, until the match is even. A question mark means we are not sure yet. | Kapag nanalo ka, mas malakas ang susunod na bot; kapag natalo, mas mahina, hanggang pantay na. Ang tandang pananong ay nangangahulugang hindi pa kami sigurado.
 Clock in training games | Orasan sa mga larong pagsasanay
@@ -456,7 +447,6 @@ Win it against the engine | Ipanalo laban sa engine
 Hold the draw against the engine | Itabla laban sa engine
 Learning from your online games | Natututo mula sa mga online na laro mo
 How training works | Paano gumagana ang pagsasanay
-Then again, with everything adjusted to how you did. Your games decide which puzzles you get. | Tapos ulit, naka-ayon na sa nagawa mo. Ang mga laro mo ang nagpapasya kung anong puzzle ang makukuha mo.
 Let's go | Tara na
 Now from memory | Ngayon, mula sa memorya
 You play White | White ang gamit mo
@@ -555,7 +545,6 @@ No player with that name was found there. Check the spelling. | Walang nakitang 
 That site is busy. Wait a minute and try again. | Abala ang site na iyan. Maghintay ng isang minuto at subukan ulit.
 You are offline. Connect to fetch your games. | Offline ka. Kumonekta para makuha ang mga laro mo.
 The site did not answer. Try again in a moment. | Hindi sumagot ang site. Subukan ulit maya-maya.
-Fix | Ayusin
 Practise | Magsanay
 A hanging piece has no defender, so it can be taken for free. After every move by your opponent, look at each piece and ask what protects it. | Walang bantay ang hanging piece, kaya libre itong makakain. Pagkatapos ng bawat tira ng kalaban, tingnan ang bawat piyesa at itanong kung ano ang nagbabantay rito.
 A fork attacks two things with one piece, and only one can be saved. Look for checks and jumps that also hit a loose piece. Knights are best at it. | Dalawa ang inaatake ng fork gamit ang isang piyesa, at isa lang ang maisasalba. Humanap ng mga check at talon na tumatama rin sa piyesang walang bantay. Mga knight ang pinakamagaling dito.
@@ -779,11 +768,8 @@ Connect once to download the puzzles. | Kumonekta nang isang beses para ma-downl
 Famous games | Mga sikat na laro
 Ten moves. Which ones can be played, which ones lose something? | Sampung tira. Alin ang puwede, alin ang may nawawala?
 Twelve puzzles from all areas, to see what has improved. | Labindalawang puzzle mula sa lahat ng bahagi, para makita kung ano ang humusay.
-Training rounds: {n} | Mga round ng pagsasanay: {n}
-{x}: reach {n} | {x}: abutin ang {n}
 Opening lines known: {n} | Mga alam na linya ng opening: {n}
 Endings mastered: {n} | Mga nakabisadong endgame: {n}
-Safe or not: {n} of 10 | Ligtas o hindi: {n} sa 10
 Win a rated game against {n} or more | Manalo ng rated na laro laban sa {n} o higit pa
 Plan | Plano
 Skills | Mga kasanayan
@@ -791,8 +777,6 @@ Library | Aklatan
 Progress | Progreso
 Ten puzzles | Sampung puzzle
 Time to repeat | Oras nang ulitin
-Stage {n}: {x} | Yugto {n}: {x}
-See all stages | Tingnan ang lahat ng yugto
 Each skill has its own rating, from your puzzles and your games. Tap one to learn and practise it. | May sariling rating ang bawat kasanayan, mula sa mga puzzle at laro mo. Mag-tap ng isa para matutunan at sanayin.
 Lines known: {a} of {b} | Mga alam na linya: {a} sa {b}
 Chess guide | Gabay sa chess
@@ -821,9 +805,6 @@ Level {a} of {b} | Antas {a} sa {b}
 Check-ups | Mga pagsusulit
 Known, level {a} of {b} | Alam na, antas {a} sa {b}
 Not learned yet | Hindi pa natutunan
-Your road | Ang daan mo
-Nothing is locked. The stages show what is worth doing next. | Walang naka-lock. Ipinapakita ng mga yugto kung ano ang magandang gawin sa susunod.
-From about {n} | Mula sa mga {n}
 Chess words | Mga salita sa chess
 It comes back for repetition, so it stays with you. | Babalik ito para ulitin, para manatili sa isip mo.
 Update Telegram to keep your progress in its storage | I-update ang Telegram para mapanatili ang progreso mo sa storage nito
@@ -899,13 +880,7 @@ Bishop endgames | Mga bishop endgame
 Knight endgames | Mga knight endgame
 Queen endgames | Mga queen endgame
 Queen and rook endgames | Mga queen at rook endgame
-First steps | Mga unang hakbang
-Safe pieces | Ligtas na mga piyesa
-Simple tactics | Mga simpleng taktika
-Making plans | Paggawa ng plano
 Club player | Manlalaro ng club
-Deep calculation | Malalim na pagkalkula
-Master class | Klase ng master
 King and rook move together, once per game. Neither may have moved, nothing may stand between them, and the king may not be in check, pass through check or land in it. | Sabay gumagalaw ang king at rook, isang beses sa bawat laro. Hindi pa dapat nakagalaw ang alinman, walang nakaharang sa pagitan, at hindi puwedeng naka-check ang king, dumaan sa check o mapunta sa check.
 When a pawn jumps two squares and lands beside yours, you may take it as if it had moved only one. You can do this only on the very next move. | Kapag tumalon ng dalawang square ang pawn at tumabi sa iyo, puwede mo itong kainin na parang isa lang ang nilakad. Sa mismong susunod na tira lang ito puwede.
 A pawn that reaches the last row becomes a queen, rook, bishop or knight, whichever you choose. You can have more than one queen. | Ang pawn na nakaabot sa huling hanay ay nagiging queen, rook, bishop o knight, ikaw ang pipili. Puwedeng higit sa isa ang queen mo.
@@ -1010,7 +985,6 @@ Needs work | Kailangang sanayin
 Solid | Matatag
 Games played | Mga larong nalaro
 Puzzles solved | Mga puzzle na nalutas
-Training rounds | Mga round ng pagsasanay
 Opening lines | Mga linya ng opening
 Endings | Mga endgame
 Puzzles in a row | Sunod-sunod na puzzle
@@ -1032,10 +1006,6 @@ puzzles solved | puzzle na nalutas
 vs {bot} | laban kay {bot}
 you play White | White ang gamit mo
 you play Black | Black ang gamit mo
-Play one game against a bot near your level. | Maglaro ng isa laban sa bot na malapit sa antas mo.
-See the moments that decided it. | Tingnan ang mga sandaling nagpasya rito.
-Go back to your own mistakes and find the better move. | Balikan ang sarili mong mga mali at hanapin ang mas magandang tira.
-Practise the one skill you need most. | Sanayin ang kasanayang pinakakailangan mo.
 Open the game with one tap, like any other app. | Buksan ang laro sa isang tap, gaya ng ibang app.
 Add | Idagdag
 Review your last game | Suriin ang huli mong laro
@@ -1049,24 +1019,14 @@ Yes, it is there | Oo, nandoon na
 Skip this step | Laktawan ang hakbang na ito
 Continue the review | Ituloy ang pagsusuri
 Go through the game | Daanan ang laro
-Skip to your mistakes | Dumiretso sa mga mali mo
-Skip to the puzzles | Dumiretso sa mga puzzle
 Look at the game again | Tingnan ulit ang laro
 Better was {m} | Mas mabuti ang {m}
-Remember this one. You will be asked for it. | Tandaan ito. Hahanapin mo ito mamaya.
-Now find them yourself | Ngayon, ikaw ang humanap
-Nothing big to fix | Walang malaking aayusin
-The same positions again. This time you make the better move. | Parehong posisyon ulit. Ngayon, ikaw ang gagawa ng mas mabuting tira.
 Stay on this game | Manatili sa larong ito
 That was the game | Iyon ang laro
-Moves to put right while they are fresh: {n} | Mga tirang itatama habang sariwa pa: {n}
 Speed when it plays by itself | Bilis kapag kusang tumatakbo
 Slow | Mabagal
 Normal | Normal
 Fast | Mabilis
-Puzzles on what this round needs most: {n} | Mga puzzle sa pinakakailangan ng round na ito: {n}
-One more thing | Isa pa
-Skip it | Laktawan
 Lead me through training | Gabayan ako sa pagsasanay
 Each step opens the next one by itself. Touch the screen to stay. | Kusang binubuksan ng bawat hakbang ang susunod. Pindutin ang screen para manatili.
 Pause | I-pause
@@ -1149,7 +1109,6 @@ No clear pattern yet. Your play is even in all parts of the game. | Wala pang ma
 this week | ngayong linggo
 Look at a game you skipped | Tingnan ang larong nilaktawan mo
 Your loss to {bot} still has something to teach you. | May maituturo pa ang talo mo kay {bot}.
-Next game instead | Susunod na laro na lang
 More in the shop | Marami pa sa tindahan
 Finish games | Tapusin ang mga laro
 Win a game | Manalo ng isang laro
@@ -1198,6 +1157,82 @@ Sparks | Mga kislap
 Coin rain | Ulan ng barya
 Boards | Mga board
 Victory effects | Mga effect ng panalo
+I earned the title {x} on {app}. Can you catch up? | Nakuha ko ang titulong {x} sa {app}. Kaya mo bang humabol?
+New title | Bagong titulo
+Training steps | Mga hakbang ng pagsasanay
+Finish step | Tapusin ang hakbang
+Who is better? | Sino ang mas lamang?
+Looking for a position… | Naghahanap ng posisyon…
+Count the pieces, look at the kings, then decide. | Bilangin ang mga piyesa, tingnan ang mga hari, saka magpasya.
+White is better. | Mas lamang ang Puti.
+Black is better. | Mas lamang ang Itim.
+The position is level. | Pantay ang posisyon.
+A norm! Five games played like {r}. | Norm! Limang larong kasing-lakas ng {r}.
+Next step | Susunod na hakbang
+You are ahead here. Finish the job. | Lamang ka rito. Tapusin mo.
+Chapter {n} | Kabanata {n}
+Next title: {x} | Susunod na titulo: {x}
+Remember this one. It comes back later. | Tandaan ito. Babalik ito mamaya.
+Training steps: {n} | Mga hakbang ng pagsasanay: {n}
+Skills at {r} or more: {n} | Mga kasanayang {r} pataas: {n}
+Norms: {n} | Mga norm: {n}
+Play a few more rated games to make it certain. | Maglaro pa ng ilang rated na laro para makasiguro.
+Your last {n} rated games were played like {r} | Kasing-lakas ng {r} ang huling {n} rated na laro mo
+See all titles | Tingnan lahat ng titulo
+Titles | Mga titulo
+Your title | Titulo mo
+How titles work | Paano gumagana ang mga titulo
+Your rating comes from rated games against the bots. A title also asks for what you learned on the training path, so it stands for real skill. | Galing ang rating mo sa mga rated na laro laban sa mga bot. Hinihingi rin ng titulo ang natutunan mo sa landas ng pagsasanay, kaya tunay na husay ang ipinapakita nito.
+From Candidate Master on you also need norms. A norm is five rated games in a row, played at the strength of the title. | Mula Candidate Master, kailangan mo rin ng norm. Ang norm ay limang sunod-sunod na rated na laro na kasing-lakas ng titulo.
+A title is yours for life, even if your rating drops later. | Sa iyo ang titulo habambuhay, kahit bumaba ang rating mo.
+These are titles of this app. They are not official FIDE titles. | Mga titulo ito ng app na ito. Hindi ito opisyal na titulo ng FIDE.
+This one is yours. | Sa iyo na ito.
+Titles come one after another. | Sunod-sunod ang mga titulo.
+Carry on | Magpatuloy
+Puzzles on what you need most: {n} | Mga puzzle na pinakakailangan mo: {n}
+From your own games | Mula sa sarili mong mga laro
+Chapter test | Pagsusulit ng kabanata
+Win a won position | Ipanalo ang panalong posisyon
+You are ahead. Finish the job against {bot}. | Lamang ka. Tapusin laban kay {bot}.
+Look at a position and judge it, before any move is made. | Tingnan ang posisyon at husgahan bago ang anumang tira.
+Perfect | Perpekto
+Step done | Tapos ang hakbang
+Chapter {n} done | Tapos ang kabanata {n}
+Next title | Susunod na titulo
+Comes back tomorrow for repetition: {n} | Babalik bukas para ulitin: {n}
+Next chapter | Susunod na kabanata
+Next step instead | Susunod na hakbang na lang
+Any order is fine. Repeat a step to collect all its stars. | Kahit anong ayos. Ulitin ang hakbang para makuha lahat ng bituin.
+Play it again | Laruin ulit
+The path never ends. It follows how you play. | Walang katapusan ang landas. Sinusundan nito ang laro mo.
+Newcomer | Bagong dating
+Learner | Nag-aaral
+Improver | Umuunlad
+Strong club player | Malakas na manlalaro ng club
+Tournament player | Manlalaro ng torneo
+Challenger | Humahamon
+Expert | Eksperto
+Elite player | Piling manlalaro
+Candidate Master | Candidate Master
+International Master | International Master
+Grandmaster | Grandmaster
+Super Grandmaster | Super Grandmaster
+Legend {n} | Alamat {n}
+Level | Pantay
+Finish training steps | Tapusin ang mga hakbang ng pagsasanay
+Famous game | Sikat na laro
+Follow the path: games, puzzles, openings, endings. Every chapter is made for you. | Sundan ang landas: laro, puzzle, opening, ending. Ginawa para sa iyo ang bawat kabanata.
+After a game you may look at it. Then you simply go on. | Pagkatapos ng laro, puwede mo itong tingnan. Saka ka lang magpatuloy.
+Your mistakes come back later as a step of their own. | Babalik ang mga pagkakamali mo bilang sariling hakbang.
+Up to three stars for every step, and a test at the end. | Hanggang tatlong bituin bawat hakbang, at pagsusulit sa dulo.
+Rating and training together earn titles, up to Super Grandmaster. | Rating at pagsasanay ang nagbibigay ng titulo, hanggang Super Grandmaster.
+How titles are earned | Paano makuha ang mga titulo
+Rated games give you the rating, the training path the knowledge. Each title lists what is missing. Once earned it stays yours, even if your rating drops. | Rating ang bigay ng mga rated na laro, kaalaman ang bigay ng landas. Ipinapakita ng bawat titulo ang kulang. Kapag nakuha, sa iyo na iyon kahit bumaba ang rating mo.
+What a norm is | Ano ang norm
+Five rated games in a row played at the strength of a title. The strength is your opponents' average rating, plus or minus what your score says. You need norms from Candidate Master on. | Limang sunod-sunod na rated na laro na kasing-lakas ng titulo. Ang lakas ay ang karaniwang rating ng mga kalaban, dagdag o bawas ayon sa puntos mo. Kailangan ang norm mula Candidate Master.
+Are these real titles? | Tunay ba ang mga titulong ito?
+They are titles of this app, named after the ones strong players carry. Official titles are given only by FIDE, for games between people. | Mga titulo ito ng app, ipinangalan sa mga titulo ng malalakas na manlalaro. FIDE lang ang nagbibigay ng opisyal na titulo, para sa laro ng mga tao.
+Chapters | Mga kabanata
 [characters]
 tobi | Tobi | Natuto ng mga tuntunin noong nakaraang linggo. Mahilig igalaw ang queen. / Kakaalam ko lang kung paano gumalaw ang knight!
 lena | Lena | Mabilis maglaro at nakakalimot tumingin sa likod. / Mabilis na laro? Hindi ako nag-iisip nang matagal.

@@ -72,16 +72,6 @@ export const ENDINGS = [
 /* Checkmate patterns and rarer ideas, each with its own puzzles. */
 export const PATTERNS = [["smotheredMate", "Smothered mate"], ["operaMate", "Opera mate"], ["pillsburysMate", "Pillsbury's mate"], ["epauletteMate", "Epaulette mate"], ["anastasiaMate", "Anastasia's mate"], ["arabianMate", "Arabian mate"], ["hookMate", "Hook mate"], ["swallowstailMate", "Swallow's tail mate"], ["dovetailMate", "Dovetail mate"], ["morphysMate", "Morphy's mate"], ["cornerMate", "Corner mate"], ["triangleMate", "Triangle mate"], ["killBoxMate", "Kill box mate"], ["doubleBishopMate", "Double bishop mate"], ["blindSwineMate", "Blind swine mate"], ["vukovicMate", "Vukovic mate"], ["bodenMate", "Boden's mate"]];
 export const IDEAS = [["discoveredCheck", "Discovered checks"], ["doubleCheck", "Double checks"], ["attraction", "Attraction"], ["clearance", "Clearance"], ["intermezzo", "In-between moves"], ["capturingDefender", "Remove the defender"], ["interference", "Interference"], ["xRayAttack", "X-ray attacks"], ["exposedKing", "Exposed king"], ["attackingF2F7", "Attack on f2 or f7"], ["queensideAttack", "Queenside attacks"], ["zugzwang", "Zugzwang"], ["enPassant", "En passant"], ["castling", "Castling"], ["bishopEndgame", "Bishop endgames"], ["knightEndgame", "Knight endgames"], ["queenEndgame", "Queen endgames"], ["queenRookEndgame", "Queen and rook endgames"]];
-/* The course: seven stages. A stage asks for skills at a level, openings, endings, exercises and a win over a bot. */
-export const STAGES = [
-  { name: "First steps", from: 0, skills: ["hangingPiece", "mateIn1", "fork"], at: 700, lines: 1, ends: 2, safe: 5, beat: 600, games: 3 },
-  { name: "Safe pieces", from: 600, skills: ["hangingPiece", "mateIn2", "pin", "opening"], at: 950, lines: 3, ends: 4, safe: 7, beat: 800, games: 10 },
-  { name: "Simple tactics", from: 900, skills: ["fork", "pin", "skewer", "backRankMate"], at: 1200, lines: 6, ends: 6, safe: 8, beat: 1100, games: 20 },
-  { name: "Making plans", from: 1200, skills: ["discoveredAttack", "defensiveMove", "pawnEndgame", "kingsideAttack"], at: 1450, lines: 10, ends: 9, safe: 9, beat: 1400, games: 35 },
-  { name: "Club player", from: 1500, skills: ["deflection", "sacrifice", "rookEndgame", "trappedPiece"], at: 1700, lines: 16, ends: 12, safe: 9, beat: 1600, games: 55 },
-  { name: "Deep calculation", from: 1750, skills: ["mateIn3", "quietMove", "sacrifice", "defensiveMove"], at: 1950, lines: 24, ends: 16, safe: 10, beat: 1900, games: 80 },
-  { name: "Master class", from: 2000, skills: ["quietMove", "rookEndgame", "deflection", "mateIn3"], at: 2200, lines: 34, ends: 19, safe: 10, beat: 2200, games: 120 },
-];
 /* Short answers to what people wonder about: [group, question, answer]. */
 export const GUIDE = [
   ["rules", "Castling", "King and rook move together, once per game. Neither may have moved, nothing may stand between them, and the king may not be in check, pass through check or land in it."],
@@ -98,6 +88,9 @@ export const GUIDE = [
   ["training", "Why my rating has a question mark", "We are still finding your level. After a few games against different bots the question mark disappears and your rating moves in smaller steps."],
   ["training", "How puzzles are chosen", "Your games and answers show which ideas you miss. Those come up more often, at a level you can just about solve, and missed puzzles return after one, four and twelve days."],
   ["training", "Rated, With help and Coached", "Rated games change your rating. With help gives you hints and take-backs, and Coached explains every move. Neither of those touches your rating."],
+  ["training", "How titles are earned", "Rated games give you the rating, the training path the knowledge. Each title lists what is missing. Once earned it stays yours, even if your rating drops."],
+  ["training", "What a norm is", "Five rated games in a row played at the strength of a title. The strength is your opponents' average rating, plus or minus what your score says. You need norms from Candidate Master on."],
+  ["training", "Are these real titles?", "They are titles of this app, named after the ones strong players carry. Official titles are given only by FIDE, for games between people."],
   ["app", "Playing without internet", "After the first visit, bots, puzzles, training and reviews all work offline. Sharing, the weekly board and online accounts need a connection."],
   ["app", "Where my progress is kept", "On this phone, encrypted, with a copy in your Telegram storage. Open the app with the same Telegram account on another phone and your progress follows."],
   ["app", "Online accounts", "Only your public username is needed. The app reads finished public games. It cannot play for you, see messages or change anything there."],
