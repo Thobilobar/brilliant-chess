@@ -17,13 +17,14 @@ const isLang = (f) => /^js\/lang\/|^assets\/jakarta-.*woff2$/.test(f), isPack = 
 const ads = CONFIG.ads.enabled /* networks load their ads from addresses that change */, tgImg = "https://t.me https://*.t.me https://*.telegram.org https://*.telesco.pe https://*.cdn-telegram.org";
 const csp = [
   "default-src 'none'", `script-src 'self' 'wasm-unsafe-eval' https://telegram.org${ads ? " https:" : ""}`, "script-src-attr 'none'", `style-src 'self' 'unsafe-inline'${ads ? " https:" : ""}`, `font-src 'self'${ads ? " data: https:" : ""}`,
-  `img-src 'self' data: blob: ${ads ? "https:" : tgImg}`, `connect-src 'self'${ads ? " https: wss:" : (/^https:\/\/[\w.-]+$/.test(CONFIG.apiBase) ? " " + CONFIG.apiBase : "") + " https://api.chess.com https://lichess.org"}`, `media-src 'self'${ads ? " blob: data: https:" : ""}`, `frame-src ${ads ? "https:" : "'none'"}`, "worker-src 'self'", "manifest-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'none'",
+  `img-src 'self' data: blob: ${ads ? "https:" : tgImg}`, `connect-src 'self'${ads ? " https: wss:" : (/^https:\/\/[\w.-]+$/.test(CONFIG.apiBase) ? " " + CONFIG.apiBase : "") + " https://api.chess.com https://lichess.org"}`, `media-src 'self'${ads ? " blob: data: https:" : ""}`, `frame-src ${ads ? "'self' https:" : "'none'"}`, "worker-src 'self'", "manifest-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'none'",
 ].join("; ");
 let html = fs.readFileSync(at("index.html"), "utf8").replace(/\r\n/g, "\n");
 const mods = walk("js").filter((f) => f.endsWith(".js") && !/lang\/|pieces\/(?!classic)|boards\/(?!tournament)|boot|worker|maia-net/.test(f)).concat("vendor/chess.js");
 html = html.replace(/<!--csp-->.*?<!--\/csp-->/s, `<!--csp--><meta http-equiv="Content-Security-Policy" content="${csp}"><!--/csp-->`).replace(/<!--preload-->.*?<!--\/preload-->/s, `<!--preload-->\n${mods.map((m) => `<link rel="modulepreload" href="${m}">`).join("\n")}\n<!--/preload-->`);
 html = html.replace(/<!--logo-->.*?<!--\/logo-->/s, () => `<!--logo--><img src="${LOGO}" alt="${CONFIG.name}" width="96" height="96"><!--/logo-->`);
 fs.writeFileSync(at("index.html"), html);
+fs.writeFileSync(at("adframe.html"), fs.readFileSync(at("adframe.html"), "utf8").replace(/\r\n/g, "\n").replace(/<!--csp-->.*?<!--\/csp-->/s, `<!--csp--><meta http-equiv="Content-Security-Policy" content="${csp}"><!--/csp-->`));
 
 const all = walk("").sort(), map = (l) => Object.fromEntries(l.map((f) => [f, sha(bytes(f))])), pack = map(all.filter(isPack)), spoken = map(all.filter(isLang)); // languages: each phone keeps only its own
 fs.writeFileSync(at("offline.json"), JSON.stringify({ pack, lang: spoken }));

@@ -10,22 +10,36 @@ function load(src, ready, attrs = {}) {
   return scripts.get(src);
 }
 /* Networks do not all say when an ad appears, so the middle of the screen is watched: once something that is not ours covers it, an ad is up. */
-const covered = () => { const e = document.elementFromPoint(innerWidth / 2, innerHeight / 2); return !!e && e !== document.body && e !== root && !e.closest("#app,.veil,.toast,.note,.burst"); };
+const onTop = () => { const e = document.elementFromPoint(innerWidth / 2, innerHeight / 2); return !!e && e !== document.body && e !== root && !e.closest("#app,.veil,.toast,.note,.burst"); };
 export const adUp = () => root.dataset.ad === "on";
 /** Follows one ad to its end. Resolves to { ok, value, seen } or { ok: false, error, seen }; seen false means nothing appeared. */
-function follow(promise, wait = 9000) {
+function follow(promise, wait = 9000, covered = onTop, shown) {
   return new Promise((end) => {
     let seen = false, gone = 0; const from = Date.now();
     const stop = (r) => { clearInterval(timer); if (seen) setTimeout(() => { if (!covered()) delete root.dataset.ad; }, 250); end({ ...r, seen }); };
     const timer = setInterval(() => {
-      if (covered()) { seen = true; gone = 0; root.dataset.ad = "on"; } else if (seen) { gone ||= Date.now(); delete root.dataset.ad; if (Date.now() - gone > 4000) stop({ ok: true }); }
+      if (covered()) { if (!seen) shown?.(); seen = true; gone = 0; root.dataset.ad = "on"; } else if (seen) { gone ||= Date.now(); delete root.dataset.ad; if (Date.now() - gone > 4000) stop({ ok: true }); }
       if (!seen && Date.now() - from > wait) stop({ ok: false, error: Error("late") }); if (Date.now() - from > 240e3) { delete root.dataset.ad; stop({ ok: seen }); }
     }, 250);
     Promise.resolve(promise).then((value) => stop({ ok: true, value }), (error) => stop({ ok: false, error }));
   });
 }
 const block = (place) => (place === "break" ? A.adsgram.breakBlockId : place === "loading" ? A.adsgram.loadingBlockId : A.adsgram.blockId);
-let rich = null;
+/* RichAds listens to every tap on the page it runs in, for as long as that page lives, and answers with more ads. So it never runs in
+ * the game's page: it gets a page of its own on top, see-through and untouchable until an ad is up, and thrown away right after,
+ * together with every listener and timer it made. An ad that arrives too late has nowhere to appear. */
+const RICH = "https://richinfo.co/richpartners/telegram/js/tg-ob.js", pause = (ms) => new Promise((x) => setTimeout(x, ms));
+async function layer() {
+  const f = document.createElement("iframe"); f.title = "Ad"; f.className = "adlayer"; f.tabIndex = -1; f.allow = "autoplay; fullscreen"; f.src = "adframe.html";
+  try {
+    await new Promise((ok, no) => { const t = setTimeout(() => no(Error("layer")), 5000); f.onload = () => { clearTimeout(t); ok(); }; f.onerror = no; document.body.append(f); });
+    const w = f.contentWindow, d = w.document; if (!d.querySelector('link[href="css/adframe.css"]')) throw Error("layer"); w.Telegram = window.Telegram;
+    w.addEventListener("securitypolicyviolation", refuse);
+    await new Promise((ok, no) => { const e = d.createElement("script"), t = setTimeout(() => no(Error("script")), 6000); e.src = RICH; e.onload = () => { clearTimeout(t); ok(); }; e.onerror = () => { clearTimeout(t); no(Error("script")); }; d.head.append(e); });
+    if (typeof w.TelegramAdsController !== "function") throw Error("script");
+    return { f, w, up: () => { if (!f.isConnected) return false; const e = d.elementFromPoint(w.innerWidth / 2, w.innerHeight / 2); return !!e && e !== d.body && e !== d.documentElement; } };
+  } catch (e) { f.remove(); throw e; }
+}
 const NETS = {
   adsgram: {
     has: (place) => !!block(place), load: () => load("https://sad.adsgram.ai/js/sad.min.js", () => !!window.Adsgram?.init),
@@ -44,14 +58,16 @@ const NETS = {
       return { result: r.seen ? "skip" : "none", why: r.error?.message || String(r.error || "") };
     },
   },
-  /* RichAds rejects in the same way for "nothing to show" and "closed early", so what was on the screen decides. Its script listens
-   * to every tap once started, which is why it starts only when its turn has come. */
+  /* RichAds rejects in the same way for "nothing to show" and "closed early", so what was on the screen decides. */
   richads: {
-    has: () => !!(A.richads.pubId && A.richads.appId), load: () => load("https://richinfo.co/richpartners/telegram/js/tg-ob.js", () => typeof window.TelegramAdsController === "function" || !!rich),
-    async start(debug) { if (!rich) { const c = new window.TelegramAdsController(); await c.initialize({ pubId: A.richads.pubId, appId: A.richads.appId, ...(debug ? { debug: true } : {}) }); rich = window.TelegramAdsController = c; } return rich; },
+    has: () => !!(A.richads.pubId && A.richads.appId), load: async () => {},
     async play(place, o) {
-      const c = await this.start(o.debug); let r;
-      for (const k of ["triggerInterstitialVideo", "triggerInterstitialBanner"]) { if (typeof c[k] !== "function") continue; r = await follow(c[k](), 7000); if (r.ok || r.seen || r.error?.message === "late") break; }
+      const l = await layer(); let r;
+      try {
+        const c = new l.w.TelegramAdsController(); l.w.TelegramAdsController = c; await Promise.race([c.initialize({ pubId: A.richads.pubId, appId: A.richads.appId, ...(o.debug ? { debug: true } : {}) }), pause(6000).then(() => { throw Error("start"); })]);
+        for (const k of ["triggerInterstitialVideo", "triggerInterstitialBanner"]) { if (typeof c[k] !== "function") continue; r = await follow(c[k](), 7000, l.up, () => l.f.classList.add("up")); if (r.ok || r.seen || r.error?.message === "late") break; }
+        for (let i = 0; r?.seen && l.up() && i < 240; i++) { root.dataset.ad = "on"; await pause(250); } // still on screen after its answer: let it finish
+      } finally { l.f.remove(); delete root.dataset.ad; }
       if (r?.ok) return { result: "done" }; return { result: r?.seen ? "skip" : r?.error?.message === "late" ? "fault" : "none", why: String(r?.error?.message || r?.error || "") };
     },
   },
@@ -59,8 +75,9 @@ const NETS = {
 export const has = (name, place) => !!NETS[name]?.has(place);
 export const ready = (name) => NETS[name].load();
 export async function play(name, place, o = {}) { try { await NETS[name].load(); return await NETS[name].play(place, o); } catch (e) { return { result: "fault", why: String(e?.message || e) }; } }
-/** RichAds checks its connection by opening the page in an ordinary browser. Players never go this way. */
-export const showTag = () => NETS.richads.load().then(() => NETS.richads.start()).catch(() => {});
+/** RichAds checks its connection by opening the page in an ordinary browser. The tag is present there, but never started. */
+export const showTag = () => load(RICH, () => !!window.TelegramAdsController).catch(() => {});
 /* Addresses the security rules refused, for the ad check and for problem reports. */
 export const refused = new Set();
-addEventListener("securitypolicyviolation", (e) => { try { refused.add(`${e.effectiveDirective} ${/^https?:/.test(e.blockedURI) ? new URL(e.blockedURI).host : e.blockedURI}`); } catch {} });
+function refuse(e) { try { refused.add(`${e.effectiveDirective} ${/^https?:/.test(e.blockedURI) ? new URL(e.blockedURI).host : e.blockedURI}`); } catch {} }
+addEventListener("securitypolicyviolation", refuse);

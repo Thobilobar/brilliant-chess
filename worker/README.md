@@ -40,6 +40,7 @@ Three networks share the work: **AdsGram, Monetag and RichAds**. `docs/js/mediat
 
 - **Turns:** three views from one network, then the next, counted per player and day. If Monetag reports a price well below the day's best, its turn ends early.
 - **Backup:** nothing to show, no answer or a script that fails to load moves on to the next network. The failing one rests for 1, 4, 15, then 45 minutes. An ad the player closes is never followed by another.
+- **RichAds runs apart:** its script answers every tap on its page with more ads, so it only ever runs in `docs/adframe.html`, a layer that exists while one ad is up and is deleted afterwards.
 - **No ad anywhere:** the player gets the reward anyway, up to 5 times a day.
 
 Try every placement with pretend ads: run `Start preview.cmd`, then open <http://localhost:8080/?ads=demo>. Add `&fail=adsgram` to see the backup take over. Real ads never load on localhost.
