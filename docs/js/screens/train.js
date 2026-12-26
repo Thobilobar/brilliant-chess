@@ -129,7 +129,7 @@ export function train(root, { open: want } = {}) {
   /* A finished chapter is celebrated first, then a new title, one after the other. */
   function greet() { if (dead) return; const r = T.summary(); if (!r) return void ceremony(() => !dead && draw()); chapterDone(r, () => ceremony(() => !dead && draw())); if (tab === "plan") draw(); }
   if (!store.read("trainhelp")) { store.write("trainhelp", 2); help(); } else setTimeout(greet, T.state().sum ? 0 : 350);
-  return { destroy() { dead = true; un(); scan.stop(); } };
+  return { state: () => ({ open: tab }), destroy() { dead = true; un(); scan.stop(); } };
 }
 /** One opening: the idea, a picture of the main position, and its lines. */
 function bookSheet(id) {

@@ -140,26 +140,32 @@ export function annotated(g, head, fens, list, rv) {
   list.forEach((m, i) => { const r = rv.moves[i], e = rv.evals[i + 1], no = fens[i].split(" ")[5], sc = e.over ? "" : `[%eval ${e.mate != null ? "#" + e.mate : (e.cp / 100).toFixed(2)}]`, b = r.t[1]?.best; out.push(`${m.color === "w" ? no + ". " : first || out.at(-1)?.endsWith("}") ? no + "... " : ""}${m.san}${NAG[r.q] ? " " + NAG[r.q] : ""}${sc || b ? ` { ${[sc, b && NAG[r.q] ? `Better: ${b}` : ""].filter(Boolean).join(" ")} }` : ""}`); first = false; });
   return head + "\n\n" + out.join(" ") + " " + g.result;
 }
-/** Resolves to the full review, or null when aborted. onProgress(done, total, whiteWin%) */
-export async function reviewGame(game, engine, { nodes = 120000, onProgress, signal, helper } = {}) {
-  const { chess, fens, list } = replay(game.moves, game.startFen), n = list.length, raw = [];
+/** Resolves to the full review, or null when aborted. onProgress(done, total, whiteWin%)
+ * raw: answers from an earlier, unfinished run; they are kept and only the rest is searched. low: see engine.js. helper: a
+ * second engine, or a function that gives one for as long as it may be used. */
+export async function reviewGame(game, engine, { nodes = 120000, onProgress, signal, helper, low, raw = [], most } = {}) {
+  const { chess, fens, list } = replay(game.moves, game.startFen), n = list.length, spare = typeof helper === "function" ? helper : () => helper;
   const value = (r) => (r.lost ? 0 : r.over ? 50 : winPct(r.lines[0])); // for the side to move
   /* Each worker goes from the last move to the first: its memory then already holds what comes next, which steadies the scores. */
-  let count = 0;
-  const run = async (eng, from, to) => {
+  let count = raw.filter(Boolean).length;
+  const run = async (eng, from, to, may = () => true) => {
+    let first = true;
     for (let i = from; i >= to; i--) {
-      if (signal?.aborted) return;
+      if (raw[i]) continue; if (signal?.aborted || !may()) return;
       const c = new Chess(fens[i]);
       if (c.isGameOver() || !c.moves().length) raw[i] = { over: true, lines: [{ cp: 0, mate: c.isCheckmate() ? 0 : null, pv: [] }], lost: c.isCheckmate() };
-      else raw[i] = await look(eng, i, 1, i === from);
-      if (!raw[i] || signal?.aborted) return;
+      else { const r = await look(eng, i, 1, first); first = false; if (!r?.lines.length || signal?.aborted) return; raw[i] = r; }
       const w = value(raw[i]); onProgress?.(count++, n, fens[i].split(" ")[1] === "w" ? w : 100 - w, eng === engine ? fens[i] : null, list[i - 1]);
     }
   };
-  const look = (eng, i, k = 1, fresh = false) => eng.go({ fen: fens[i], nodes: nodes * k, multipv: 2, fresh, signal });
-  const mid = helper && n > 24 ? Math.floor(n * 0.45) : 0; // endings search faster, so the first half is a little smaller
-  await Promise.all(mid ? [run(engine, n, mid + 1), run(helper, mid, 0).catch(() => {})] : [run(engine, n, 0)]);
+  const look = (eng, i, k = 1, fresh = false) => eng.go({ fen: fens[i], nodes: nodes * k, multipv: 2, fresh, signal, low, ...(most && !low?.() ? { movetime: Math.round(most * k) } : {}) }); // most: milliseconds a position may take while somebody is waiting
+  const mid = spare() && n > 24 ? Math.floor(n * 0.45) : 0, two = spare(); // endings search faster, so the first half is a little smaller
+  await Promise.all(mid ? [run(engine, n, mid + 1), run(two, mid, 0, () => spare() === two).catch(() => {})] : [run(engine, n, 0)]);
   if (signal?.aborted) return null;
+  if (mid) await run(engine, mid, 0); // the helper could not start, or had to stop: carry on alone
+  if (signal?.aborted) return null; for (let i = 0; i <= n; i++) if (!raw[i]) throw Error("engine");
+  /* The best move was played, yet the score jumped: one of the two searches missed something. Look longer at both. */
+  for (let i = n - 1; i >= 0; i--) if (!raw[i + 1].over && raw[i].best === list[i].lan && Math.abs(value(raw[i]) - (100 - value(raw[i + 1]))) > 10) { raw[i + 1] = (await look(engine, i + 1, 4)) || raw[i + 1]; raw[i] = (await look(engine, i, 3)) || raw[i]; if (signal?.aborted) return null; }
   for (let i = mid; i >= 0; i--) if (!raw[i]) await run(engine, i, i); // the helper could not start: carry on alone
   /* The best move was played, yet the score jumped: one of the two searches missed something. Look longer at both. */
   for (let i = n - 1; i >= 0; i--) if (!raw[i + 1].over && raw[i].best === list[i].lan && Math.abs(value(raw[i]) - (100 - value(raw[i + 1]))) > 10) { raw[i + 1] = (await look(engine, i + 1, 4)) || raw[i + 1]; raw[i] = (await look(engine, i, 3)) || raw[i]; if (signal?.aborted) return null; }

@@ -1,7 +1,7 @@
 /* Everything you may want to change without touching code. No secrets belong here:
  * this file is public. SPDX-License-Identifier: GPL-3.0-or-later */
 export const CONFIG = {
-  version: "3.0.0",
+  version: "3.1.0",
   name: "Brilliant Chess",
   /* Fill these in after creating the bot in @BotFather. They only affect share links. */
   botUsername: "BrilliantChessGameBot", // e.g. "BrilliantChessBot" (no @)

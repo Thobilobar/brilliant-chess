@@ -3,7 +3,7 @@ import { Chess } from "../../vendor/chess.js";
 import { esc, acts, $, icon, pic, botFace, myFace, sheet, closeSheet, confirmSheet, toast, seg, clock, bar, pieceImg, reason, stripHTML, centerStrip, moveTable, captured, lead, burst } from "../ui.js";
 import * as store from "../store.js"; import * as tg from "../tg.js"; import { t as tr, botName, botBio, botHi, worded } from "../i18n.js"; import * as ads from "../ads.js"; import { go, back, toTab, into } from "../nav.js";
 import { Board } from "../board.js"; import { CONFIG } from "../config.js"; import { play, moveSound } from "../sound.js"; import { BOTS, TIERS, botById, chooseMove, thinkTime, say, maia } from "../bots.js";
-import { engine, winPct, evalText, flipLine } from "../engine.js"; import { loadOpenings, openingOf, inBook } from "../openings.js"; import { split, assess } from "../review.js"; import { badgeSVG, QUALITY } from "../art.js"; import { nextBot, pgn } from "./home.js"; import { look } from "./you.js"; import { rate, placed } from "../rating.js"; import * as T from "../train.js"; import * as log from "../log.js"; import { run as onward, ratingText, stars } from "./train.js"; import { record } from "../titles.js"; import { shareGame, shareBot } from "../share.js"; import * as climb from "../climb.js"; import { hit } from "../quests.js"; import { playFloor, twist, hearts as heartsOf } from "./more.js";
+import { engine, winPct, evalText, flipLine } from "../engine.js"; import { loadOpenings, openingOf, inBook } from "../openings.js"; import { split, assess } from "../review.js"; import { badgeSVG, QUALITY } from "../art.js"; import { nextBot, pgn } from "./home.js"; import { look } from "./you.js"; import * as Q from "../queue.js"; import { rate, placed } from "../rating.js"; import * as T from "../train.js"; import * as log from "../log.js"; import { run as onward, ratingText, stars } from "./train.js"; import { record } from "../titles.js"; import { shareGame, shareBot } from "../share.js"; import * as climb from "../climb.js"; import { hit } from "../quests.js"; import { playFloor, twist, hearts as heartsOf } from "./more.js";
 
 /* ---------- opponent picker ---------- */
 /* Three crowns for a rated win, two with help, one with the coach. */
@@ -39,7 +39,7 @@ export function newGame(b, o) {
 
 /* ---------- the game ---------- */
 export function game(root, { game: fresh, resume }) {
-  const g = fresh || (resume && store.current()); if (!g?.bot) { setTimeout(() => toTab("home")); return; }
+  const g = fresh || (resume && store.current()); if (!g?.bot || (g.result && g.result !== "*")) { setTimeout(() => toTab("home")); return; } // a finished game is never played on
   const bot = botById(g.bot), foe = g.color === "w" ? "b" : "w", chess = new Chess(g.startFen || undefined), fens = [chess.fen()], list = [];
   try {
   for (const u of g.moves.split(" ").filter(Boolean)) { list.push(chess.move(split(u))); fens.push(chess.fen()); }
@@ -83,10 +83,11 @@ export function game(root, { game: fresh, resume }) {
     const op = openingOf(fens.slice(0, list.length + 1)); if (op) { g.opening = op.name.split(":")[0]; $(".bar h2", root).textContent = op.name; $(".bar h2", root).dir = "ltr"; } else { $(".bar h2", root).textContent = g.climb ? tr("Floor {n}", { n: g.climb }) : tr("vs {bot}", { bot: botName(bot) }); $(".bar h2", root).removeAttribute("dir"); }
     if (note && n === list.length && list.length === note.at) board.setBadges([{ sq: note.to, q: note.q }]); else board.setBadges([]); dress();
   }
+  let tempo = 0, turn = performance.now(), busy = 0; /* tempo: how long the player has been taking lately; busy: when the bot began to work out its move */
   const persist = () => { if (!over) store.write("current", g); };
   function push(m, dropped) {
     list.push(m); fens.push(chess.fen()); g.moves = list.map((x) => x.lan).join(" ");
-    if (g.tc && list.length > 1) g.left[m.color] += g.tc.inc * 1000;
+    if (g.tc) g.left[m.color] += g.tc.inc * 1000; if (m.color === g.color) { const s = performance.now() - turn; if (s < 9e4) tempo = tempo ? tempo * 0.7 + s * 0.3 : s; } else turn = performance.now();
     tick = performance.now(); moveSound(m, m.color === g.color); show(list.length, { dropped }); persist(); clocks(); evaluate();
     const end = ending(); if (end) finish(...end); return !!end;
   }
@@ -100,10 +101,11 @@ export function game(root, { game: fresh, resume }) {
     const done = push(m, mv.dropped); if (g.coach) judge(m, pre, prev); if (!done) { if (m.captured && "nbrq".includes(m.captured) && Math.random() < 0.35) talk(say("lostPiece")); else if (/\+/.test(m.san) && Math.random() < 0.3) talk(say("checked")); reply(); }
   }
   async function reply() {
-    stuck = false; const my = ++token, moves = chess.moves({ verbose: true }), t0 = performance.now(); let u;
-    try { u = await chooseMove(bot, fens, moves, { policy: maia, engine, winPct, left: g.tc && g.left[foe] }); }
-    catch { try { u = (await engine.go({ fen: chess.fen(), nodes: 2000 })).best; } catch { if (my === token && !dead) stuck = true; if (stuck) sheet(`<h1>${tr("{bot} is not downloaded yet", { bot: esc(botName(bot)) })}</h1><p class="soft">${tr("Connect to the internet once and this opponent stays on your phone for good. Your game is saved.")}</p><button class="btn gold" data-a="again">${tr("Try again")}</button>`, { again: () => { closeSheet(); if (stuck) { stuck = false; reply(); } } }); return; } }
-    const wait = thinkTime(bot, list.length, moves, list[list.length - 1], g.tc && g.left[foe]) - (performance.now() - t0);
+    stuck = false; const my = ++token, moves = chess.moves({ verbose: true }), t0 = (busy = performance.now()), last = list[list.length - 1]; let u, mind;
+    try { u = await chooseMove(bot, fens, moves, { policy: maia, engine, winPct, left: g.tc && g.left[foe], note: (x) => { mind = x; } }); }
+    catch { try { u = (await engine.go({ fen: chess.fen(), nodes: 2000 })).best; } catch { busy = 0; if (my === token && !dead) stuck = true; if (stuck) sheet(`<h1>${tr("{bot} is not downloaded yet", { bot: esc(botName(bot)) })}</h1><p class="soft">${tr("Connect to the internet once and this opponent stays on your phone for good. Your game is saved.")}</p><button class="btn gold" data-a="again">${tr("Try again")}</button>`, { again: () => { closeSheet(); if (stuck) { stuck = false; reply(); } } }); return; } }
+    if (my !== token || dead || over) return; busy = 0;
+    const wait = thinkTime(bot, { ply: g.startFen ? 20 + list.length : list.length, moves, last, mind, tempo, clock: g.tc && { left: g.left[foe] + performance.now() - t0, theirs: g.left[g.color], inc: g.tc.inc * 1000 }, men: (chess.fen().split(" ")[0].match(/[a-z]/gi) || []).length, shock: !!last && "nbrq".includes(last.captured || "-") && !moves.some((m) => m.to === last.to) }) - (performance.now() - t0);
     if (wait > 0) await new Promise((r) => setTimeout(r, wait));
     if (my !== token || dead || over) return;
     const m = chess.move(split(u)); tg.haptic("light"); if (push(m)) return;
@@ -128,7 +130,7 @@ export function game(root, { game: fresh, resume }) {
     const e = $(".evb", root); if (e) { e.firstChild.style.transform = `scaleX(${result === "1-0" ? 1 : result === "0-1" ? 0 : 0.5})`; e.lastChild.textContent = result.replace("1/2-1/2", "½–½"); e.classList.toggle("neg", result === "0-1"); }
     const k = s === 1 ? "win" : s ? "draw" : "lose"; setTimeout(() => { play(k); tg.haptic(k === "win" ? "success" : k === "lose" ? "error" : "warning"); }, 250);
     talk(say(k === "win" ? "lose" : k === "lose" ? "win" : "draw"), 0);
-    outcome = [s, d, o]; ads.warm(); setTimeout(() => !dead && ended(s, d, o), 1000);
+    outcome = [s, d, o]; ads.warm(); if (g.tc) Q.hush(false); if (list.length > 9) Q.warm(g.id); setTimeout(() => !dead && ended(s, d, o), 1000);
   }
   let led = false, floor = null, step = null, norm = 0; const toReview = () => { closeSheet(); if (g.train) { T.look(g.id); return into("train", "review", { id: g.id, train: true }); } go("review", { id: g.id, start: true }, true); };
   const nextGame = async () => { closeSheet(); if (T.goOn() || T.state().sum) return into("train", null); await ads.pause("game"); if (!dead) onward(); };
@@ -172,18 +174,25 @@ export function game(root, { game: fresh, resume }) {
   acts(root, { tower: () => go("climb", null, true), result: () => outcome && ended(...outcome), review: toReview, again: rematch, back: () => back(), flip: () => { board.setFlip(!board.flip); seats(); }, ply: (v) => show(+v), prev: () => view && show(view - 1), next: () => { if (view < list.length) { show(view + 1); moveSound(list[view - 1]); } }, hint: getHint, undo, resign, draw: offer,
     menu: () => sheet(`<h1>${tr("Options")}</h1><div class="list">${over ? "" : `<button class="item" data-a="draw">${icon("handshake")}<b>${tr("Offer a draw")}</b></button><button class="item" data-a="resign">${icon("flag")}<b>${tr("Resign")}</b></button>`}${over ? "" : `<button class="item" data-a="look">${icon("board")}<b>${tr("Board and pieces")}</b></button>`}<button class="item" data-a="pgn">${icon("copy")}<b>${tr("Copy PGN")}</b></button><button class="item" data-a="snd">${icon("bolt")}<b>${tr(store.settings.sound ? "Sound off" : "Sound on")}</b></button><button class="item" data-a="leave">${icon("home")}<span><b>${tr("Save and leave")}</b><small>${tr("Carry on from Home whenever you like")}</small></span></button></div>`, { look: () => look(), draw: () => { closeSheet(); offer(); }, resign: () => { closeSheet(); resign(); }, pgn: () => { closeSheet(); tg.copy(pgn(g)).then((ok) => toast(ok ? tr("PGN copied") : tr("Copying is blocked here"))); }, snd: () => { store.settings.sound = !store.settings.sound; store.saveSettings(); closeSheet(); }, leave: () => { closeSheet(); back(true); } }) });
   const timer = setInterval(() => {
-    const now = performance.now(), dt = now - tick; tick = now; if (!g.tc || over || list.length < 1 || document.hidden || document.documentElement.dataset.ad === "on") return; const c = chess.turn(), was = g.left[c]; g.left[c] -= dt; clocks();
+    const now = performance.now(), dt = now - tick; tick = now; if (!g.tc || over || stuck || document.hidden || document.documentElement.dataset.ad === "on") return; const c = chess.turn(), was = g.left[c];
+    if (c === foe && busy && (now - busy > 7000 || was - dt < 300)) return; // a slow phone or a first download is not the opponent's fault
+    g.left[c] -= dt; clocks();
     if (c === g.color && was > 20000 && g.left[c] <= 20000) { play("low"); tg.haptic("warning"); }
-    if (g.left[c] <= 0) { g.left[c] = 0; const bare = !/[^kK\d/]/.test(chess.fen().split(" ")[0].replace(c === "w" ? /[A-Z]/g : /[a-z]/g, "")); finish(bare ? "1/2-1/2" : c === "w" ? "0-1" : "1-0", bare ? "material" : "time"); }
+    if (g.left[c] <= 0) { g.left[c] = 0; if (c === g.color && !list.some((m) => m.color === c)) return noShow(); const bare = !/[^kK\d/]/.test(chess.fen().split(" ")[0].replace(c === "w" ? /[A-Z]/g : /[a-z]/g, "")); finish(bare ? "1/2-1/2" : c === "w" ? "0-1" : "1-0", bare ? "material" : "time"); }
   }, 100);
+  /* The clock ran out before the player made a single move: that is not a lost game, just one that never began. */
+  function noShow() {
+    over = true; token++; store.drop("current"); tg.guardClose(false); board.setMoves([]); tools(); clocks(); play("low");
+    sheet(`<h1>${tr("The game was called off")}</h1><p class="soft">${tr("The time ran out before your first move, so it does not count.")}</p><button class="btn gold big" data-a="again">${tr("Play again")}</button><button class="btn plain" data-a="out">${tr("Leave")}</button>`, { again: () => { closeSheet(); const { startFen, vs, climb: c, train, task } = g; go("game", { game: { ...newGame(bot, { ...g.opts, color: g.color, tc: `${g.tc.base}+${g.tc.inc}` }), ...(startFen ? { startFen } : {}), ...(vs ? { vs } : {}), ...(c ? { climb: c } : {}), ...(train ? { train } : {}), ...(task ? { task } : {}) } }, true); }, out: () => back(true) }, { cls: "over", still: true, locked: true });
+  }
   const hide = () => { tick = performance.now(); persist(); }; document.addEventListener("visibilitychange", hide);
   seats(); show(list.length, { animate: false }); layout(); const ro = new ResizeObserver(layout); ro.observe(root); evaluate(); loadOpenings().then(() => !dead && !tapped && show(view), () => {});
-  if (ending()) finish(...ending()); // the app was closed on the final move
+  if (g.tc) Q.hush(true); if (ending()) finish(...ending()); // the app was closed on the final move
   if (!list.length) { play("start"); talk(g.climb ? twist(climb.floor(climb.run() || climb.begin(), g.climb)) : g.task ? tr("You are ahead here. Finish the job.") : botHi(bot), g.climb || g.task ? 5200 : 3200); } else tg.guardClose(!over); persist();
   if (over) void 0; else if (chess.turn() !== g.color) reply(); else if (!bot.engine) maia(bot.net, fens, null).catch(() => {}); // warm the network while the player thinks
   /* The phone's own back button is easy to hit by accident, so a running game asks first. Nothing is lost either way. */
   return { back() {
     if (over || !list.length) return true;
     sheet(`<h1>${tr("Leave the board?")}</h1><p class="soft">${tr("Your game is saved. Carry on from Home whenever you like.")}</p><button class="btn gold" data-a="close">${tr("Keep playing")}</button><button class="btn" data-a="out">${tr("Save and leave")}</button>`, { out: () => { closeSheet(); back(true); } }); return false;
-  }, destroy() { dead = true; ro.disconnect(); token++; clearInterval(timer); clearTimeout(bubble); document.removeEventListener("visibilitychange", hide); tg.guardClose(false); persist(); } };
+  }, destroy() { dead = true; if (g.tc) Q.hush(false); Q.cool(g.id); ro.disconnect(); token++; clearInterval(timer); clearTimeout(bubble); document.removeEventListener("visibilitychange", hide); tg.guardClose(false); persist(); } };
 }

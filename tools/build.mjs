@@ -20,7 +20,7 @@ const csp = [
   `img-src 'self' data: blob: ${ads ? "https:" : tgImg}`, `connect-src 'self'${ads ? " https: wss:" : (/^https:\/\/[\w.-]+$/.test(CONFIG.apiBase) ? " " + CONFIG.apiBase : "") + " https://api.chess.com https://lichess.org"}`, `media-src 'self'${ads ? " blob: data: https:" : ""}`, `frame-src ${ads ? "'self' https:" : "'none'"}`, "worker-src 'self'", "manifest-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'none'",
 ].join("; ");
 let html = fs.readFileSync(at("index.html"), "utf8").replace(/\r\n/g, "\n");
-const mods = walk("js").filter((f) => f.endsWith(".js") && !/lang\/|pieces\/(?!classic)|boards\/(?!tournament)|boot|worker|maia-net/.test(f)).concat("vendor/chess.js");
+const mods = walk("js").filter((f) => f.endsWith(".js") && !/lang\/|pieces\/(?!classic)|boards\/(?!tournament)|boot|adcheck|worker|maia-net/.test(f)).concat("vendor/chess.js");
 html = html.replace(/<!--csp-->.*?<!--\/csp-->/s, `<!--csp--><meta http-equiv="Content-Security-Policy" content="${csp}"><!--/csp-->`).replace(/<!--preload-->.*?<!--\/preload-->/s, `<!--preload-->\n${mods.map((m) => `<link rel="modulepreload" href="${m}">`).join("\n")}\n<!--/preload-->`);
 html = html.replace(/<!--logo-->.*?<!--\/logo-->/s, () => `<!--logo--><img src="${LOGO}" alt="${CONFIG.name}" width="96" height="96"><!--/logo-->`);
 fs.writeFileSync(at("index.html"), html);
@@ -42,6 +42,12 @@ async function take(c, f, req) {
   if (hex(await crypto.subtle.digest("SHA-256", await r.clone().arrayBuffer())) !== all[f]) throw Error("integrity " + f);
   await c.put(key(f), r.clone()); return r;
 }
+/* A saved program file is checked again the first time it is used after a start: a copy that was changed on the phone is thrown away and fetched anew. */
+const sound = new Set();
+async function kept(c, f) {
+  const r = await c.match(key(f)); if (!r || sound.has(f) || !/\\.(js|wasm|html|bin)$/.test(f)) return r;
+  if (hex(await crypto.subtle.digest("SHA-256", await r.clone().arrayBuffer())) !== all[f]) { await c.delete(key(f)); return undefined; } sound.add(f); return r;
+}
 self.addEventListener("install", (e) => e.waitUntil((async () => { const c = await caches.open(FILES); await Promise.all(Object.keys(core).map(async (f) => (await c.match(key(f))) || take(c, f))); await self.skipWaiting(); })()));
 self.addEventListener("activate", (e) => e.waitUntil((async () => {
   const c = await caches.open(FILES); await Promise.all((await c.keys()).filter((r) => !keep.has(r.url)).map((r) => c.delete(r)));
@@ -59,7 +65,7 @@ self.addEventListener("fetch", (e) => {
   if (u.origin !== location.origin) { if (outside(u) && ["script", "image"].includes(e.request.destination)) e.respondWith(refresh(e.request, u, e)); return; }
   if (!u.href.startsWith(base.href)) return;
   const f = decodeURIComponent(u.pathname.slice(base.pathname.length)) || "index.html"; if (!all[f]) return;
-  e.respondWith(caches.open(FILES).then(async (c) => (await c.match(key(f))) || take(c, f).catch(() => fetch(e.request))));
+  e.respondWith(caches.open(FILES).then(async (c) => (await kept(c, f)) || take(c, f).catch(() => fetch(e.request))));
 });
 `);
 const mb = (o) => (Object.keys(o).reduce((s, f) => s + fs.statSync(at(f)).size, 0) / 1048576).toFixed(2) + " MB";

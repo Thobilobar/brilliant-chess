@@ -56,29 +56,51 @@ const uci = (m) => m.from + m.to + (m.promotion || "");
 const pick = (list) => { let r = Math.random() * list.reduce((s, x) => s + x.w, 0); for (const x of list) if ((r -= x.w) <= 0) return x.move; return list[0].move; };
 
 /** moves: verbose legal moves; fens: whole game. deps lets tests run it in Node. */
-export async function chooseMove(bot, fens, moves, { policy = maia, engine, winPct, left }) {
+export async function chooseMove(bot, fens, moves, { policy = maia, engine, winPct, left, note }) {
   const fen = fens[fens.length - 1], legal = moves.map(uci);
   if (legal.length === 1) return legal[0];
   if (bot.engine) return (await engine.go({ fen, movetime: left ? Math.max(60, Math.min(900, left / 30)) : 900 })).best;
-  const p = await policy(bot.net, fens, legal);
+  const p = await policy(bot.net, fens, legal), seen = (u, slip) => { note?.({ p: p.find((x) => x.move === u)?.p ?? 0, spread: -p.reduce((s, x) => s + (x.p > 0 ? x.p * Math.log(x.p) : 0), 0), slip }); return u; };
   const info = new Map(moves.map((m) => [uci(m), m])), st = bot.style || {}, ply = fens.length - 1;
   const fav = ply < 6 ? bot.open?.[ply % 2 ? "b" : "w"] || [] : [];
-  if (bot.slip && Math.random() < bot.slip) return pick(p.map((x) => ({ move: x.move, w: x.p ** 0.25 + 0.04 })));
+  if (bot.slip && Math.random() < bot.slip) return seen(pick(p.map((x) => ({ move: x.move, w: x.p ** 0.25 + 0.04 }))), true);
   const nudge = (u) => { const m = info.get(u); return (m.captured ? st.cap || 0 : 0) + (/[+#]/.test(m.san) ? st.check || 0 : 0) + (m.piece === "q" ? st.q || 0 : 0) + (fav.includes(u) ? 2.2 : 0); };
   if (!bot.sf || ply < 6) { // sample like a person of this level; drop moves almost nobody plays
     const T = bot.temp || 0.8, top = p[0].p, list = p.filter((x) => x.p > top * (bot.slip ? 0.002 : 0.02));
-    return pick(list.map((x) => ({ move: x.move, w: Math.exp((Math.log(x.p) + nudge(x.move)) / T) })));
+    return seen(pick(list.map((x) => ({ move: x.move, w: Math.exp((Math.log(x.p) + nudge(x.move)) / T) }))));
   }
   const { nodes, top, floor, human } = bot.sf, cand = p.filter((x, i) => i < 2 || (i < top && x.p > floor));
   const { lines } = await engine.go({ fen, nodes, multipv: cand.length, only: cand.map((c) => c.move) });
   const score = new Map(lines.map((l) => [l.pv[0], winPct(l)]));
-  return cand.map((c) => ({ move: c.move, s: (score.get(c.move) ?? -50) + human * (Math.log(c.p) + nudge(c.move)) })).sort((a, b) => b.s - a.s)[0].move;
+  return seen(cand.map((c) => ({ move: c.move, s: (score.get(c.move) ?? -50) + human * (Math.log(c.p) + nudge(c.move)) })).sort((a, b) => b.s - a.s)[0].move);
 }
-/** Seconds of apparent thought: quick in the opening and on forced or obvious replies, slower when it is busy. */
-export function thinkTime(bot, ply, moves, last, left) {
-  let sec = ply < 8 ? 0.5 + Math.random() * 0.6 : 0.7 + Math.random() * 1.5 + Math.min(moves.length, 40) / 45;
-  if (moves.length === 1 || (last?.captured && moves.some((m) => m.to === last.to))) sec *= 0.55;
-  if (bot.engine) sec = 0.3;
-  if (left != null) sec = Math.min(sec, Math.max(0.15, left / 25000));
-  return sec * 1000;
+/* How long a bot thinks. People do not take the same time for every move: they play known openings and recaptures at once,
+ * look longer when several moves seem possible, stop short when the other side surprises them, hurry when the clock runs
+ * down, and pick up some of the other player's rhythm. All of that is imitated here; nothing waits for a fixed number.
+ *
+ *   PACE   how fast this character plays by nature (1 is average)
+ *   mind   what chooseMove noticed: how likely people play the chosen move (p), how open the position is (spread), a slip
+ *   clock  {left, inc, base, theirs}, in milliseconds, or null when there is no clock
+ *   tempo  the average time the player has been taking lately, in milliseconds, or 0
+ *   shock  the player's last move was one that few people would expect */
+const PACE = { lena: 0.6, stockfish: 0.45, viktor: 1.25, okoro: 1.15, mei: 1.1, zainab: 0.95 };
+const bell = () => { let s = 0; for (let i = 0; i < 6; i++) s += Math.random(); return (s - 3) / 0.7071; }; // near enough to a normal spread
+const between = (a, x, b) => Math.max(a, Math.min(b, x));
+export function thinkTime(bot, { ply, moves, last, mind = {}, clock = null, tempo = 0, shock = false, men = 32 }) {
+  const pace = PACE[bot.id] || 0.85 + (([...bot.id].reduce((s, c) => s + c.charCodeAt(0), 0) % 7) * 0.05), only = moves.length === 1, back = last?.captured && moves.some((m) => m.to === last.to), open = ply < 10;
+  let sec = open ? 1.1 : 2.3; // an ordinary move in a game without a clock
+  if (clock) { const n = Math.max(16, 42 - ply / 2), share = clock.left / 1000 / n + (clock.inc / 1000) * 0.7; sec = open ? Math.min(2.2, share * 0.3) : Math.min(4.2, share * 0.58); } // nobody wants to watch a bot think for a minute, however long the game
+  /* How hard is this one? */
+  const spread = mind.spread ?? 1.6; let k = between(0.45, 0.4 + spread * 0.38, 1.7);
+  if (only) k = 0.25; else if (back && (mind.p ?? 0.5) > 0.35) k = Math.min(k, 0.45); else if (mind.p > 0.75) k = Math.min(k, 0.55); else if (mind.p != null && mind.p < 0.12 && !mind.slip) k *= 1.25;
+  if (mind.slip) k *= 0.6; if (shock && !only && !open) k *= 1.35; if (men < 9) k *= 0.75;
+  sec *= k * pace * Math.exp(bell() * 0.38); if (!only && !open && spread > 1.9 && Math.random() < 0.07) sec *= 1.9; // now and then a real think
+  if (tempo) sec *= between(0.72, (tempo / 1000 / 5) ** 0.22, 1.25);
+  let low = 0.42, high = clock ? 9 : 6.5;
+  if (clock) {
+    const left = clock.left / 1000, theirs = (clock.theirs ?? clock.left) / 1000; high = Math.min(high, Math.max(0.5, left * 0.09 + (clock.inc / 1000) * 0.8));
+    if (theirs < 15 && left > theirs * 2) sec *= 0.75; if (left < theirs * 0.5) sec *= 0.8;
+    if (left < 30) sec *= between(0.25, left / 30, 1); if (left < 20) low = between(0.12, left / 48, 0.42); // hands move faster than thoughts now
+  }
+  return between(low, sec, Math.max(low, high)) * 1000;
 }

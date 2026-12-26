@@ -35,7 +35,7 @@ export function safe(root, { train: inRound }) {
     if (q.bad && r) setTimeout(() => { if (dead || my !== seq) return; board.set(c.fen(), { last: [r.from, r.to] }); board.setBadges([]); moveSound(r, false); }, 900); tools([["look", "search", "Analyse"], ["next", "right", k >= N ? "Finish" : "Next", 1]]);
   }
   const restart = () => { k = right = 0; marks = []; next(); };
-  next(); acts(root, { back: () => back(), yes: () => answer(false), no: () => answer(true), next, look: () => go("review", { fen: q.fen, flip: q.m.color === "b" }) }); return { destroy() { dead = true; seq++; } };
+  next(); acts(root, { back: () => back(), yes: () => answer(false), no: () => answer(true), next, look: () => go("review", { fen: q.fen, flip: q.m.color === "b" }, false, true) }); return { destroy() { dead = true; seq++; } };
 }
 
 /* ---------- Find the squares ---------- */
@@ -93,7 +93,7 @@ export function classic(root, { id, train: inRound }) {
   }
   function reveal() { const my = seq, r = split(lan[ply]); mine = false; board.setMarks([]); board.setArrows([{ from: r.from, to: r.to, color: "#4fae62" }]); ask(`<bdi dir="ltr">${sans[ply]}</bdi>`, tr("This is what {x} saw.", { x: `<bdi>${esc(hero)}</bdi>` })); setTimeout(() => { if (dead || my !== seq) return; step(); turn(my); }, 1500); }
   function finish(my) { setTimeout(() => { if (!dead && my === seq) { result("c-" + o.id, pts, total * 2, begin, inRound, `<p>${tr(o.idea)}</p>`); } }, 900); }
-  intro(); acts(root, { back: () => back(), begin, stop: intro, show: () => mine && reveal(), watch: () => go("review", { classic: asGame(o, lan.join(" ")), watch: true }) }); return { destroy() { dead = true; seq++; } };
+  intro(); acts(root, { back: () => back(), begin, stop: intro, show: () => mine && reveal(), watch: () => go("review", { classic: asGame(o, lan.join(" ")), watch: true }, false, true) }); return { destroy() { dead = true; seq++; } };
 }
 
 /* ---------- Who is better? Judging a position before thinking about moves ---------- */
@@ -120,5 +120,5 @@ export function judge(root, { train: inRound } = {}) {
     ask(tr(ok ? "Correct" : "Look again"), `${tr(q.a === "w" ? "White is better." : q.a === "b" ? "Black is better." : "The position is level.")} <bdi dir="ltr" class="num">${evalText(q.v)}</bdi>`, ok ? "ok" : "no"); tools([["look", "search", "Analyse"], ["next", "right", k >= N ? "Finish" : "Next", 1]]);
   }
   const restart = () => { k = right = 0; marks = []; next(); }; next();
-  acts(root, { back: () => back(), w: () => answer("w"), b: () => answer("b"), e: () => answer("e"), next, look: () => go("review", { fen: q.fen }) }); return { destroy() { dead = true; seq++; } };
+  acts(root, { back: () => back(), w: () => answer("w"), b: () => answer("b"), e: () => answer("e"), next, look: () => go("review", { fen: q.fen }, false, true) }); return { destroy() { dead = true; seq++; } };
 }

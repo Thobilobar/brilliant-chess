@@ -3,10 +3,10 @@
  * SPDX-License-Identifier: GPL-3.0-or-later */
 import { t } from "./i18n.js"; import { esc, toast, sheet, closeSheet, icon, pic } from "./ui.js"; import * as tg from "./tg.js"; import { CONFIG } from "./config.js"; import { offline } from "./offline.js"; import * as store from "./store.js"; import { refused } from "./networks.js";
 const told = new Set(); let last = "";
-export function note(id, text, btn, run) {
+export function note(id, text, btn, run, secs) {
   if (told.has(id)) return; told.add(id); document.querySelector(".note")?.remove(); const d = document.createElement("div"); d.className = "note"; d.setAttribute("role", "alert");
   d.innerHTML = `<span class="grow">${esc(text)}</span>${btn ? `<button class="go">${esc(btn)}</button>` : ""}<button aria-label="${t("Close")}">${icon("close")}</button>`;
-  d.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; d.remove(); if (b.className === "go") run(); }; document.body.append(d);
+  d.onclick = (e) => { const b = e.target.closest("button"); if (!b) return; d.remove(); if (b.className === "go") run(); }; document.body.append(d); if (secs) setTimeout(() => d.remove(), secs * 1000);
 }
 const parts = () => note("part", t("This part is not on your phone yet. Connect to the internet and try again."), t("Try again"), () => location.reload());
 const missing = (m) => /dynamically imported module|Importing a module script failed|module script/i.test(m);

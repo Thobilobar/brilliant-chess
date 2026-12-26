@@ -12,7 +12,7 @@ export async function run() {
   try {
     await loadOpenings().catch(() => {});
     for (const g of todo()) {
-      if (a.signal.aborted) return; const { fens, list } = replay(g.moves, g.startFen), kept = await store.getReview(g.id), rv = kept?.moves?.length === list.length ? kept : await reviewGame(g, engine, { nodes: 30000, signal: a.signal });
+      if (a.signal.aborted) return; const { fens, list } = replay(g.moves, g.startFen), kept = await store.getReview(g.id), rv = kept?.moves?.length === list.length ? kept : await reviewGame(g, engine, { nodes: 30000, signal: a.signal, low: () => true });
       if (!rv || a.signal.aborted) return; if (rv !== kept) store.setReview(g.id, rv); skills.learn(g, fens, list, rv); drills.add(drills.fromReview(g, fens, list, rv)); subs.forEach((f) => f());
     }
   } catch {} finally { if (job === a) job = null; subs.forEach((f) => f()); }

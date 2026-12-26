@@ -1233,6 +1233,26 @@ Five rated games in a row played at the strength of a title. The strength is you
 Are these real titles? | Apakah ini gelar sungguhan?
 They are titles of this app, named after the ones strong players carry. Official titles are given only by FIDE, for games between people. | Ini gelar aplikasi, dinamai seperti gelar pemain kuat. Gelar resmi hanya diberikan FIDE, untuk permainan antarmanusia.
 Chapters | Bab
+Your review is ready. | Ulasanmu sudah siap.
+Reviews ready: {n} | Ulasan siap: {n}
+The game was called off | Permainan dibatalkan
+The time ran out before your first move, so it does not count. | Waktu habis sebelum langkah pertamamu, jadi tidak dihitung.
+Reviewing: {x} | Mengulas: {x}
+Paused until your game is over | Dijeda sampai permainanmu selesai
+In line after this: {n} | Antrean setelah ini: {n}
+You can do other things meanwhile | Sementara itu kamu bisa melakukan hal lain
+Review your latest games | Ulas permainan terbarumu
+In the background, one after another: {n} | Di latar belakang, satu per satu: {n}
+Stop the reviews? | Hentikan ulasan?
+What is done so far is kept. | Yang sudah selesai tetap disimpan.
+Stop all | Hentikan semua
+Paused | Dijeda
+Reviewing | Mengulas
+In line | Antre
+Finish in the background | Selesaikan di latar belakang
+About {n} seconds left | Sekitar {n} detik lagi
+About {n} min left | Sekitar {n} mnt lagi
+The review goes on. You will hear when it is ready. | Ulasan tetap berjalan. Kamu akan diberi tahu saat siap.
 [characters]
 tobi | Tobi | Baru belajar aturan minggu lalu. Suka menggerakkan menteri. / Aku baru tahu cara kuda melangkah!
 lena | Lena | Main cepat dan lupa melihat ke belakang. / Main cepat? Aku tak pernah berpikir lama.

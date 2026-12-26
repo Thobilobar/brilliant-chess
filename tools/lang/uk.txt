@@ -1233,6 +1233,26 @@ Five rated games in a row played at the strength of a title. The strength is you
 Are these real titles? | Це справжні звання?
 They are titles of this app, named after the ones strong players carry. Official titles are given only by FIDE, for games between people. | Це звання застосунку, названі як у сильних шахістів. Офіційні звання надає лише ФІДЕ, за партії між людьми.
 Chapters | Розділи
+Your review is ready. | Розбір вашої партії готовий.
+Reviews ready: {n} | Готових розборів: {n}
+The game was called off | Партію скасовано
+The time ran out before your first move, so it does not count. | Час вийшов до вашого першого ходу, тож вона не зараховується.
+Reviewing: {x} | Розбираємо: {x}
+Paused until your game is over | Пауза до кінця вашої партії
+In line after this: {n} | Після цього в черзі: {n}
+You can do other things meanwhile | Тим часом можна зайнятися іншим
+Review your latest games | Розібрати останні партії
+In the background, one after another: {n} | У фоні, одну за одною: {n}
+Stop the reviews? | Зупинити розбори?
+What is done so far is kept. | Уже зроблене збережеться.
+Stop all | Зупинити всі
+Paused | Пауза
+Reviewing | Розбір
+In line | У черзі
+Finish in the background | Завершити у фоні
+About {n} seconds left | Залишилося приблизно {n} с
+About {n} min left | Залишилося приблизно {n} хв
+The review goes on. You will hear when it is ready. | Розбір триває. Ми повідомимо, коли він буде готовий.
 [characters]
 tobi | Тобі | Вивчив правила минулого тижня. Любить ходити ферзем. / Я щойно дізнався, як ходить кінь!
 lena | Лена | Грає швидко й забуває озиратися. / Швидка партія? Я ніколи довго не думаю.

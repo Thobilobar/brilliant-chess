@@ -20,17 +20,18 @@ export function lead(b, secs, run) {
 /** A short burst of coloured bits around an element, for things worth celebrating. */
 const LOOK = { confetti: ["#ffb938", "#4fae62", "#4a86e0", "#e4502c", "#fff3d0"], stars: ["#ffd45a", "#fff3b8", "#ffb938"], petals: ["#ffb3c7", "#ff8fae", "#ffe1e9"], sparks: ["#fff6c8", "#ffb938", "#ff7a2c"], coins: ["#ffd45a", "#f0a51e"] };
 export function burst(el, n = 24, kind = LOOK[settings.effect] ? settings.effect : "confetti") {
-  const r = el.getBoundingClientRect(), d = document.createElement("div"), c = LOOK[kind], far = kind === "sparks" ? 1.5 : 1, rain = kind === "coins"; d.className = "burst " + kind; d.style.left = (rain ? innerWidth / 2 : r.left + r.width / 2) + "px"; d.style.top = (rain ? -20 : r.top + r.height / 2) + "px"; if (rain) n = Math.round(n * 1.4);
+  const r = el.getBoundingClientRect(), d = document.createElement("div"), c = LOOK[kind], far = kind === "sparks" ? 1.5 : 1, rain = kind === "coins"; d.className = "burst " + kind; d.style.left = (rain ? innerWidth / 2 : r.left + r.width / 2) + "px"; d.style.top = (rain ? -20 : r.top + r.height / 2) + "px"; if (rain) n = Math.round(n * 1.4); if (lite) n = Math.ceil(n * 0.5);
   d.innerHTML = Array.from({ length: n }, (_, i) => { const a = (i / n) * 6.283 + Math.random() * 0.3, k = (70 + Math.random() * 100) * far, x = rain ? (Math.random() - 0.5) * innerWidth : Math.cos(a) * k, y = rain ? innerHeight * (0.55 + Math.random() * 0.5) : Math.sin(a) * k - 24; return `<i style="--x:${x.toFixed(0)}px;--y:${y.toFixed(0)}px;--r:${(kind === "sparks" ? (a * 180) / Math.PI + 90 : Math.random() * 540 - 270).toFixed(0)}deg;animation-delay:${rain ? (Math.random() * 0.5).toFixed(2) : 0}s;background:${c[i % c.length]}"></i>`; }).join(""); document.body.append(d); setTimeout(() => d.remove(), 2100);
 }
 addEventListener("toast", (e) => toast(e.detail));
+const lite = (navigator.deviceMemory || 4) <= 2 || (navigator.hardwareConcurrency || 8) <= 4; if (lite) document.documentElement.dataset.lite = "on"; // fewer moving parts on a small phone
 let openSheet = null;
 export const sheetOpen = () => !!openSheet;
 export const sheetLocked = () => !!openSheet?.locked;
 export const closeSheet = () => openSheet?.close();
 /** Bottom sheet. Returns {el, close}. Back button and tapping outside close it unless locked. */
 export function sheet(html, map = {}, { cls = "", onClose, locked, still } = {}) { // still: a stray tap neither closes it nor presses its buttons
-  openSheet?.close();
+  openSheet?.close(); $(".toast")?.remove();
   const v = document.createElement("div"); v.className = "veil" + (cls ? " v-" + cls : ""); const born = performance.now();
   v.innerHTML = `<div class="sheet ${cls}" role="dialog" aria-modal="true" tabindex="-1">${locked ? "" : `<button class="ib" data-a="close" aria-label="${t("Close")}">${icon("close")}</button>`}${html}</div>`;
   const s = { el: v.firstChild, locked, close() { if (openSheet !== s) return; openSheet = null; v.remove(); onClose?.(); } };

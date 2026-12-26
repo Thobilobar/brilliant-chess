@@ -36,7 +36,7 @@ export function drill(root, { gid, train }) {
     total = queue.length; k = 0; if (train && !total) { T.replace(T.PLAIN()); return void setTimeout(() => !dead && onward(T.state().run)); } load();
   }
   start();
-  acts(root, { back: () => back(), work: () => go("puzzle", { mode: "theme", theme: weak }, true), out: () => (total ? back(true) : toTab("games")), next: () => go("drill", {}, true), skip: () => { k++; load(); }, again: () => { const keep = missed; load(); missed = keep || true; }, show, open: () => go("review", { id: d.g, at: d.i + 1 }),
+  acts(root, { back: () => back(), work: () => go("puzzle", { mode: "theme", theme: weak }, true), out: () => (total ? back(true) : toTab("games")), next: () => go("drill", {}, true), skip: () => { k++; load(); }, again: () => { const keep = missed; load(); missed = keep || true; }, show, open: () => go("review", { id: d.g, at: d.i + 1 }, false, true),
     hint: () => { if (done || busy) return; if (hint++) return board.setArrows([{ from: d.b.slice(0, 2), to: d.b.slice(2, 4), color: "#4a86e0" }]); board.setMarks([[d.b.slice(0, 2), "hint"]]); settle(false); ask(tr("Move this piece"), tr("Tap Hint again to see where.")); } });
   return { destroy() { dead = true; seq++; } };
 }

@@ -196,13 +196,12 @@ textarea, input[type=text] { width: 100%; background: var(--card); border: 2px s
 .qa details + details { border-top: 1px solid var(--line); } .qa summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px; font-weight: 700; min-height: 52px; cursor: pointer; } .qa summary::-webkit-details-marker { display: none; } .qa summary .i { transition: transform .15s; } .qa details[open] summary .i { transform: rotate(90deg); } .qa details > p { padding: 0 14px 15px; color: var(--soft); font-weight: 500; } .marks { padding: 0 14px 12px; } .marks p { display: flex; gap: 10px; padding: 6px 0; } .marks .q { flex: none; }
 .target { font-size: 54px; font-weight: 850; line-height: 1; color: var(--accent); }
 /* messages that stay until they are read */
-.note { position: fixed; left: 12px; right: 12px; bottom: calc(82px + var(--bot)); max-width: 496px; margin: 0 auto; z-index: 55; background: var(--text); color: var(--bg); border-radius: 16px; padding: 12px 12px 12px 16px; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; line-height: 1.35; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); animation: pop .16s; } .note button { font-weight: 800; padding: 8px 10px; border-radius: 10px; white-space: nowrap; flex: none; } .note .go { background: var(--gold); color: var(--on-gold); }
+.note { position: fixed; left: 12px; right: 12px; top: calc(52px + var(--top)); max-width: 496px; margin: 0 auto; z-index: 55; background: var(--text); color: var(--bg); border-radius: 16px; padding: 12px 12px 12px 16px; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; line-height: 1.35; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); animation: pop .16s; } .note button { font-weight: 800; padding: 8px 10px; border-radius: 10px; white-space: nowrap; flex: none; } .note .go { background: var(--gold); color: var(--on-gold); }
 .crash { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; padding: 24px; } .crash .btn { max-width: 320px; }
 .skills .hot { font-style: normal; color: var(--accent); font-weight: 800; }
 .tech { white-space: pre-wrap; overflow-wrap: anywhere; font: 12.5px/1.45 ui-monospace, monospace; background: var(--card); color: var(--soft); border-radius: 12px; padding: 12px; margin: 0; user-select: text; -webkit-user-select: text; }
 .crash h1, .splash p { margin: 0; } .splash { padding: 24px; text-align: center; } .splash p { max-width: 330px; color: var(--soft); }
 .list .item > img[class=""] { background: #7d8aa3; border-radius: 9px; padding: 2px; } .words p { padding: 8px 0; color: var(--soft); } .words p + p { border-top: 1px solid var(--line); } .words b { display: block; color: var(--text); }
-.note ~ .toast { bottom: calc(186px + var(--bot)); }
 
 /* leading on: a button that fills up and presses itself, and the guided walk */
 .lead { position: relative; overflow: hidden; isolation: isolate; } .lead::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255, 255, 255, .42); transform-origin: left; animation: fillup var(--t) linear both; pointer-events: none; } [dir=rtl] .lead::after { transform-origin: right; } .tools .lead::after { background: color-mix(in srgb, var(--accent) 26%, transparent); border-radius: 12px; } .lead.held::after { animation-play-state: paused; }
@@ -250,3 +249,9 @@ textarea, input[type=text] { width: 100%; background: var(--card); border: 2px s
 .tools button > img { width: 26px; height: 26px; object-fit: contain; }
 .plan > .btn.gold { margin-top: 14px; } .plan { padding-bottom: 8px; }
 @media (max-width: 345px) { .rungs button { gap: 10px; padding-inline: 12px; } .rungs b { font-size: 15.5px; } }
+/* 3.1: reviews in the background */
+.tabs button { position: relative; } .tabs u { position: absolute; top: 5px; inset-inline-start: calc(50% + 9px); width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 2px var(--bar); }
+.tail { text-align: end; min-width: 62px; position: relative; } .tail.new::before { content: ""; position: absolute; inset-inline-end: -7px; top: -5px; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+#line .prog { display: block; height: 7px; margin: 6px 0; background: var(--card2); } #line .i.hot { color: var(--accent); flex: none; } #line[hidden] { display: none; }
+[data-lite] .sheet { animation-duration: .1s; } [data-lite] .pic { animation: none; }
+.toast { pointer-events: none; }

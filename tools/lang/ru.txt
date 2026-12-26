@@ -1205,7 +1205,7 @@ Next step instead | Лучше следующий шаг
 Any order is fine. Repeat a step to collect all its stars. | Порядок любой. Повторите шаг, чтобы собрать все звёзды.
 Play it again | Сыграть ещё раз
 The path never ends. It follows how you play. | Путь не кончается. Он подстраивается под вашу игру.
-Newcomer | Первые шаги
+Newcomer | Дебютант
 Learner | Ученик
 Improver | Растущий игрок
 Strong club player | Сильный клубный игрок
@@ -1233,6 +1233,26 @@ Five rated games in a row played at the strength of a title. The strength is you
 Are these real titles? | Это настоящие звания?
 They are titles of this app, named after the ones strong players carry. Official titles are given only by FIDE, for games between people. | Это звания приложения, названные как у сильных шахматистов. Официальные звания присваивает только ФИДЕ, за партии между людьми.
 Chapters | Главы
+Your review is ready. | Разбор вашей партии готов.
+Reviews ready: {n} | Готовых разборов: {n}
+The game was called off | Партия отменена
+The time ran out before your first move, so it does not count. | Время вышло до вашего первого хода, поэтому она не засчитана.
+Reviewing: {x} | Разбираем: {x}
+Paused until your game is over | Пауза до конца вашей партии
+In line after this: {n} | После этого в очереди: {n}
+You can do other things meanwhile | Тем временем можно заняться другим
+Review your latest games | Разобрать последние партии
+In the background, one after another: {n} | В фоне, одну за другой: {n}
+Stop the reviews? | Остановить разборы?
+What is done so far is kept. | Уже сделанное сохранится.
+Stop all | Остановить все
+Paused | Пауза
+Reviewing | Разбор
+In line | В очереди
+Finish in the background | Закончить в фоне
+About {n} seconds left | Осталось примерно {n} с
+About {n} min left | Осталось примерно {n} мин
+The review goes on. You will hear when it is ready. | Разбор продолжается. Мы сообщим, когда он будет готов.
 [characters]
 tobi | Тоби | Выучил правила на прошлой неделе. Обожает ходить ферзём. / Я только что узнал, как ходит конь!
 lena | Лена | Играет быстро и забывает оглянуться. / Быстрая партия? Я долго не думаю.

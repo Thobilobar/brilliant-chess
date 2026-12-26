@@ -1233,6 +1233,26 @@ Five rated games in a row played at the strength of a title. The strength is you
 Are these real titles? | کیا یہ اصلی خطابات ہیں؟
 They are titles of this app, named after the ones strong players carry. Official titles are given only by FIDE, for games between people. | یہ ایپ کے خطابات ہیں، جن کے نام مضبوط کھلاڑیوں والے ہیں۔ سرکاری خطاب صرف FIDE دیتا ہے، انسانوں کے درمیان بازیوں پر۔
 Chapters | ابواب
+Your review is ready. | آپ کا جائزہ تیار ہے۔
+Reviews ready: {n} | تیار جائزے: {n}
+The game was called off | بازی منسوخ ہوئی
+The time ran out before your first move, so it does not count. | آپ کی پہلی چال سے پہلے وقت ختم ہو گیا، اس لیے یہ شمار نہیں ہوگی۔
+Reviewing: {x} | جائزہ جاری: {x}
+Paused until your game is over | آپ کی بازی ختم ہونے تک رکا ہے
+In line after this: {n} | اس کے بعد قطار میں: {n}
+You can do other things meanwhile | اس دوران آپ کچھ اور کر سکتے ہیں
+Review your latest games | اپنی تازہ بازیوں کا جائزہ لیں
+In the background, one after another: {n} | پس منظر میں، ایک کے بعد ایک: {n}
+Stop the reviews? | جائزے روک دیں؟
+What is done so far is kept. | جو ہو چکا ہے وہ محفوظ رہے گا۔
+Stop all | سب روکیں
+Paused | رکا ہوا
+Reviewing | جائزہ جاری
+In line | قطار میں
+Finish in the background | پس منظر میں مکمل کریں
+About {n} seconds left | تقریباً {n} سیکنڈ باقی
+About {n} min left | تقریباً {n} منٹ باقی
+The review goes on. You will hear when it is ready. | جائزہ جاری رہے گا۔ تیار ہونے پر آپ کو بتایا جائے گا۔
 [characters]
 tobi | ٹوبی | پچھلے ہفتے قواعد سیکھے۔ وزیر چلانا پسند ہے۔ / میں نے ابھی سیکھا کہ گھوڑا کیسے چلتا ہے!
 lena | لینا | تیز کھیلتی ہے اور پیچھے دیکھنا بھول جاتی ہے۔ / تیز بازی؟ میں زیادہ نہیں سوچتی۔

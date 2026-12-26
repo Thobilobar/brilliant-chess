@@ -1233,6 +1233,26 @@ Five rated games in a row played at the strength of a title. The strength is you
 Are these real titles? | هل هذه ألقاب حقيقية؟
 They are titles of this app, named after the ones strong players carry. Official titles are given only by FIDE, for games between people. | هي ألقاب هذا التطبيق، سُمّيت بأسماء ألقاب اللاعبين الأقوياء. الألقاب الرسمية يمنحها FIDE وحده، عن مباريات بين البشر.
 Chapters | الفصول
+Your review is ready. | مراجعتك جاهزة.
+Reviews ready: {n} | المراجعات الجاهزة: {n}
+The game was called off | أُلغيت المباراة
+The time ran out before your first move, so it does not count. | انتهى الوقت قبل نقلتك الأولى، لذلك لا تُحتسب.
+Reviewing: {x} | نراجع الآن: {x}
+Paused until your game is over | متوقفة حتى تنتهي مباراتك
+In line after this: {n} | في الانتظار بعدها: {n}
+You can do other things meanwhile | يمكنك فعل أشياء أخرى في هذه الأثناء
+Review your latest games | راجع أحدث مبارياتك
+In the background, one after another: {n} | في الخلفية، واحدة تلو الأخرى: {n}
+Stop the reviews? | هل توقف المراجعات؟
+What is done so far is kept. | ما أُنجز حتى الآن يبقى محفوظًا.
+Stop all | أوقف الكل
+Paused | متوقفة
+Reviewing | قيد المراجعة
+In line | في الانتظار
+Finish in the background | أكملها في الخلفية
+About {n} seconds left | بقي نحو {n} ثانية
+About {n} min left | بقي نحو {n} دقيقة
+The review goes on. You will hear when it is ready. | المراجعة مستمرة. سنخبرك عندما تصبح جاهزة.
 [characters]
 tobi | توبي | تعلّم القواعد الأسبوع الماضي. يحب تحريك الوزير. / تعلمت للتو كيف يتحرك الحصان!
 lena | لينا | تلعب بسرعة وتنسى النظر خلفها. / مباراة سريعة؟ لا أفكر طويلًا.

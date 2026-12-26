@@ -1233,6 +1233,26 @@ Five rated games in a row played at the strength of a title. The strength is you
 Are these real titles? | क्या ये असली ख़िताब हैं?
 They are titles of this app, named after the ones strong players carry. Official titles are given only by FIDE, for games between people. | ये ऐप के ख़िताब हैं, जिनके नाम मज़बूत खिलाड़ियों वाले हैं। आधिकारिक ख़िताब केवल FIDE देता है, इंसानों के बीच की बाज़ियों पर।
 Chapters | अध्याय
+Your review is ready. | आपकी समीक्षा तैयार है।
+Reviews ready: {n} | तैयार समीक्षाएँ: {n}
+The game was called off | बाज़ी रद्द हुई
+The time ran out before your first move, so it does not count. | आपकी पहली चाल से पहले समय ख़त्म हो गया, इसलिए यह गिनी नहीं जाएगी।
+Reviewing: {x} | समीक्षा जारी: {x}
+Paused until your game is over | आपकी बाज़ी ख़त्म होने तक रुकी है
+In line after this: {n} | इसके बाद क़तार में: {n}
+You can do other things meanwhile | तब तक आप कुछ और कर सकते हैं
+Review your latest games | अपनी ताज़ा बाज़ियों की समीक्षा करें
+In the background, one after another: {n} | बैकग्राउंड में, एक के बाद एक: {n}
+Stop the reviews? | समीक्षाएँ रोकें?
+What is done so far is kept. | जो हो चुका है वह सहेजा रहेगा।
+Stop all | सभी रोकें
+Paused | रुकी हुई
+Reviewing | समीक्षा जारी
+In line | क़तार में
+Finish in the background | बैकग्राउंड में पूरा करें
+About {n} seconds left | लगभग {n} सेकंड बाकी
+About {n} min left | लगभग {n} मिनट बाकी
+The review goes on. You will hear when it is ready. | समीक्षा चलती रहेगी। तैयार होने पर आपको बताया जाएगा।
 [characters]
 tobi | टोबी | पिछले हफ़्ते नियम सीखे। वज़ीर चलाना पसंद है। / मैंने अभी सीखा कि घोड़ा कैसे चलता है!
 lena | लेना | तेज़ खेलती है और पीछे देखना भूल जाती है। / तेज़ बाज़ी? मैं ज़्यादा नहीं सोचती।

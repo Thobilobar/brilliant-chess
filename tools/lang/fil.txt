@@ -1233,6 +1233,26 @@ Five rated games in a row played at the strength of a title. The strength is you
 Are these real titles? | Tunay ba ang mga titulong ito?
 They are titles of this app, named after the ones strong players carry. Official titles are given only by FIDE, for games between people. | Mga titulo ito ng app, ipinangalan sa mga titulo ng malalakas na manlalaro. FIDE lang ang nagbibigay ng opisyal na titulo, para sa laro ng mga tao.
 Chapters | Mga kabanata
+Your review is ready. | Handa na ang review mo.
+Reviews ready: {n} | Mga handang review: {n}
+The game was called off | Kinansela ang laro
+The time ran out before your first move, so it does not count. | Naubos ang oras bago ang unang tira mo, kaya hindi ito bilang.
+Reviewing: {x} | Nire-review: {x}
+Paused until your game is over | Naka-pause hanggang matapos ang laro mo
+In line after this: {n} | Nakapila pagkatapos nito: {n}
+You can do other things meanwhile | Puwede kang gumawa muna ng iba
+Review your latest games | I-review ang mga huling laro mo
+In the background, one after another: {n} | Sa background, isa-isa: {n}
+Stop the reviews? | Itigil ang mga review?
+What is done so far is kept. | Mananatili ang mga natapos na.
+Stop all | Itigil lahat
+Paused | Naka-pause
+Reviewing | Nire-review
+In line | Nakapila
+Finish in the background | Tapusin sa background
+About {n} seconds left | Mga {n} segundo na lang
+About {n} min left | Mga {n} min na lang
+The review goes on. You will hear when it is ready. | Tuloy ang review. Sasabihan ka kapag handa na.
 [characters]
 tobi | Tobi | Natuto ng mga tuntunin noong nakaraang linggo. Mahilig igalaw ang queen. / Kakaalam ko lang kung paano gumalaw ang knight!
 lena | Lena | Mabilis maglaro at nakakalimot tumingin sa likod. / Mabilis na laro? Hindi ako nag-iisip nang matagal.

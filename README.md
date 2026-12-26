@@ -15,7 +15,7 @@ Double-click **`Start preview.cmd`** (needs [Node.js](https://nodejs.org) 22 or 
    ```powershell
    git init -b main
    git add -A
-   git commit -m "Brilliant Chess 3.0.0"
+   git commit -m "Brilliant Chess 3.1.0"
    git remote add origin https://github.com/thobilobar/brilliant-chess.git
    git push -u origin main
    ```
@@ -47,7 +47,8 @@ If you push by hand, run `node tools/build.mjs` first. Phones check every file a
 | `docs/js/config.js` | Name, bot links, ad settings |
 | `docs/js/bots.js` | The 18 opponents and how they choose moves |
 | `docs/js/maia-net.js` | Runs the Maia human-play networks in plain JavaScript |
-| `docs/js/review.js` | Move grading, accuracy, explanations |
+| `docs/js/review.js`, `queue.js` | Move grading, accuracy, explanations; the line of reviews that runs in the background |
+| `docs/js/nav.js` | Screens, the back button, and finding the way back to where the player was |
 | `docs/js/tg.js` | Everything Telegram: name, photo, theme, haptics, back button, cloud backup, stories |
 | `docs/js/share.js`, `card.js`, `link.js` | Share sheet, the drawn pictures, and what a link carries |
 | `docs/js/vault.js`, `store.js` | Encrypted saves, and the checks applied to everything read back |

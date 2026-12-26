@@ -4,7 +4,7 @@
 import * as vault from "./vault.js";
 let mem = new Map();
 export const read = (k, fallback = null) => { const v = mem.get(k); return v == null ? fallback : structuredClone(v); };
-export const write = (k, v) => { v = structuredClone(v); mem.set(k, v); vault.put(k, v); };
+let gone = false; export const write = (k, v) => { if (gone) return; v = structuredClone(v); mem.set(k, v); vault.put(k, v); };
 export const drop = (k) => { mem.delete(k); vault.put(k, undefined); };
 export const settled = vault.idle, trouble = vault.troubled;
 
@@ -69,7 +69,7 @@ const SHAPES = {
   quests: (v) => isO(v) && typeof v.day === "string" && Array.isArray(v.list) && v.list.every((x) => isO(x) && fin(x.n) && fin(x.have) && x.n > 0), climb: (v) => isO(v) && typeof v.seed === "string" && Number.isInteger(v.floor) && v.floor > 0 && v.floor < 1e5 && fin(v.base) && Number.isInteger(v.hearts) && v.hearts >= 0 && v.hearts < 9,
   duo: (v) => isO(v) && typeof v.moves === "string" && typeof v.id === "string" && fin(v.ts) && (!v.tc || (fin(v.tc.base) && fin(v.tc.inc) && isO(v.left) && fin(v.left.w) && fin(v.left.b))), duoset: (v) => isO(v) && TC.test(v.tc ?? ""), setup: (v) => isO(v) && TC.test(v.tc ?? "") && ["w", "b", "r", undefined].includes(v.color) && ["0", "1", "2", undefined].includes(v.assist), free: (v) => isO(v) && FEN.test(v.fen) && typeof v.moves === "string",
   path: (v) => isO(v) && Number.isInteger(v.i) && strs(v.foes) && Array.isArray(v.steps) && v.steps.every((x) => isO(x) && typeof x.k === "string" && (x.mix === undefined || strs(x.mix)) && (x.past === undefined || Array.isArray(x.past))) && (v.rev == null || (isO(v.rev) && typeof v.rev.gid === "string")), form: Array.isArray, daily: (v) => isO(v) && isO(v.p) && typeof v.p.fen === "string" && strs(v.p.moves) && Array.isArray(v.p.themes),
-  placing: (v) => isO(v) && ["dir", "n", "w", "l"].every((k) => fin(v[k])), lost: isO, book: isO, log: isO, homecard: isO, online: isO, met: isO, feeds: isO, ads: isO, practised: isO, lessons: Array.isArray, drills: Array.isArray, again: Array.isArray, checks: (v) => Array.isArray(v) && v.every((x) => isO(x) && fin(x.n) && fin(x.at)), learned: strs, gone: strs, seen: Array.isArray, games: Array.isArray, lastBot: (v) => /^[a-z]{2,12}$/.test(v), traintc: (v) => typeof v === "string" && TC.test(v), reportseen: fin, strip: fin, version: (v) => typeof v === "string",
+  placing: (v) => isO(v) && ["dir", "n", "w", "l"].every((k) => fin(v[k])), lost: isO, book: isO, log: isO, homecard: isO, online: isO, met: isO, feeds: isO, ads: isO, practised: isO, lessons: Array.isArray, drills: Array.isArray, again: Array.isArray, checks: (v) => Array.isArray(v) && v.every((x) => isO(x) && fin(x.n) && fin(x.at)), learned: strs, gone: strs, seen: Array.isArray, games: Array.isArray, lastBot: (v) => /^[a-z]{2,12}$/.test(v), traintc: (v) => typeof v === "string" && TC.test(v), reportseen: fin, strip: fin, version: (v) => typeof v === "string", queue: Array.isArray, partial: isO, place: (v) => isO(v) && fin(v.at) && Array.isArray(v.l) && v.l.every((e) => isO(e) && typeof e.name === "string" && (e.params == null || isO(e.params))),
 };
 export async function load(owner) {
   mem = await vault.open(owner ? "u" + owner : "guest"); for (const [k, ok] of Object.entries(SHAPES)) if (mem.get(k) != null) { let good = false; try { good = ok(mem.get(k)); } catch {} if (!good) drop(k); }
@@ -118,7 +118,7 @@ export function mergeProfile(p) { // newest save wins; records and streak bests 
   profile.at = Math.max(o.at, old.at); write("profile", profile); return true;
 }
 export function mergeSettings(s) { const o = freshLook(shape(SETTINGS, s)); if ((o.at <= settings.at && !(o.at > 0 && born > o.at)) || o.at > Date.now() + 864e5) return false; o.fullscreen = settings.fullscreen; o.edge = false; settings = o; write("settings", settings); return true; }
-export const wipe = () => { mem = new Map(); return vault.destroy(); };
+export const wipe = () => { gone = true; mem = new Map(); return vault.destroy(); }; // nothing is written after this: the page is about to start again
 
 export const dayKey = (t = Date.now()) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 /** The calendar day n days ago. Counted in days, not in hours: some days have 23 or 25. */
