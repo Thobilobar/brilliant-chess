@@ -36,7 +36,7 @@ Links can point somewhere: `?startapp=daily`, `?startapp=rush`, `?startapp=bot_k
 
 ## Every update after that
 
-Double-click **`Publish.cmd`**. It builds, tests, commits and pushes. Players get the update the second time they open the app.
+Double-click **`Publish.cmd`**. It fetches newer updates from GitHub, builds, tests, commits and pushes. If anything fails, nothing is published. Players get the update the second time they open the app.
 
 If you push by hand, run `node tools/build.mjs` first. Phones check every file against its published hash, so an edit without a build is ignored by phones that already have the app.
 

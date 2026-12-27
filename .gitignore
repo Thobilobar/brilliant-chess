@@ -3,3 +3,4 @@ node_modules/
 .dev.vars
 *.log
 lichess_db_puzzle.csv*
+Claude outputs/
