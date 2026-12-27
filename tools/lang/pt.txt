@@ -302,7 +302,6 @@ Three strikes, three minutes | Três erros, três minutos
 From Chess.com or Lichess, by username | Do Chess.com ou Lichess, por nome de usuário
 Recent games | Partidas recentes
 See all | Ver todas
-Games you finish show up here, ready to review. | As partidas que você termina aparecem aqui, prontas para análise.
 Your streak is back | Sua sequência voltou
 Next rank at {n} | Próximo nível em {n}
 Highest rank | Nível máximo
@@ -494,7 +493,6 @@ On this device | Neste aparelho
 Your games and ratings are encrypted. Changed or damaged saves are rejected. | Suas partidas e ratings são criptografados. Dados alterados ou danificados são rejeitados.
 Saved without encryption, because this browser does not support it. | Salvo sem criptografia, porque este navegador não a suporta.
 Backup | Backup
-Ratings, settings and your last 40 games are saved in Telegram | Ratings, ajustes e suas últimas 40 partidas ficam salvos no Telegram
 Telegram storage did not answer. Your progress is safe on this device. | O Telegram não respondeu. Seu progresso está seguro neste aparelho.
 Open in Telegram to keep progress across devices | Abra no Telegram para manter o progresso em outros aparelhos
 Offline play | Jogar offline
@@ -535,9 +533,6 @@ Your games, ratings and settings stay on your device, encrypted, with a copy in 
 Privacy policy | Política de privacidade
 Welcome, {name} | Boas-vindas, {name}
 Welcome | Boas-vindas
-This sets your first opponents and puzzles. It adjusts as you go. | Isso define seus primeiros adversários e problemas. Depois se ajusta.
-Let's find your real level | Vamos achar seu nível real
-Your answer is only the start. Play a few games against bots of different strengths, and your rating settles where you belong. | Sua resposta é só o começo. Jogue algumas partidas contra bots de forças diferentes e seu rating se acomoda no lugar certo.
 Play the first game | Jogar a primeira partida
 Look around first | Dar uma olhada antes
 Home | Início
@@ -733,7 +728,6 @@ Something went wrong here. Nothing is lost. | Algo deu errado aqui. Nada foi per
 No internet. You can keep playing. | Sem internet. Você pode continuar jogando.
 You are back online. | Você está online de novo.
 You are offline and some parts are not saved yet. Bots, puzzles or reviews may not open until you connect. | Você está offline e algumas partes ainda não foram salvas. Bots, problemas ou análises podem não abrir até você conectar.
-Your phone could not save this. Free some space, or your newest progress may be lost. | Seu celular não conseguiu salvar isto. Libere espaço, ou seu progresso mais recente pode se perder.
 A new version is ready. | Há uma nova versão pronta.
 Update | Atualizar
 Updated to version {n} | Atualizado para a versão {n}
@@ -1253,6 +1247,93 @@ Finish in the background | Terminar em segundo plano
 About {n} seconds left | Faltam cerca de {n} segundos
 About {n} min left | Faltam cerca de {n} min
 The review goes on. You will hear when it is ready. | A análise continua. Você será avisado quando estiver pronta.
+Your progress is back | Seu progresso voltou
+Rating {r}, {n} games. Telegram kept it for you. | Rating {r}, partidas: {n}. O Telegram guardou tudo para você.
+Your phone is full, so your newest progress may be lost. Free some space. The app keeps trying. | Seu celular está cheio, então o progresso mais recente pode se perder. Libere espaço. O app continua tentando.
+Your phone does not let the app save right now. Close Telegram fully and open it again if this stays. | Seu celular não deixa o app salvar agora. Se continuar assim, feche o Telegram por completo e abra de novo.
+Copy my code | Copiar meu código
+Saving works again. | O salvamento voltou a funcionar.
+The copy in Telegram was gone. It has been made again from this phone. | A cópia no Telegram sumiu. Ela foi refeita a partir deste celular.
+Updating… | Atualizando…
+Version {n} is ready. | A versão {n} está pronta.
+It will be installed the next time you open the app. | Ela será instalada na próxima vez que você abrir o app.
+Your phone is short of space. The game works, some extras need the internet. | Seu celular está com pouco espaço. O jogo funciona, mas alguns extras precisam de internet.
+The game is open in another window | O jogo está aberto em outra janela
+Your progress is saved there. | Seu progresso está salvo lá.
+Continue here | Continuar aqui
+First steps | Primeiros passos
+You know how the pieces move | Você sabe como as peças se movem
+The rest you learn by playing. Your first opponent is friendly, and you can take moves back. | O resto você aprende jogando. Seu primeiro adversário é amigável, e você pode voltar lances.
+A hard run happens to everyone. Your next opponent is easier. | Uma fase ruim acontece com todo mundo. Seu próximo adversário é mais fácil.
+A hard run happens to everyone. Try an easier opponent, or come back fresh later. | Uma fase ruim acontece com todo mundo. Tente um adversário mais fácil ou volte descansado mais tarde.
+Good to see you again. Your rating will find its place in a game or two. | Que bom ver você de novo. Seu rating se ajusta em uma ou duas partidas.
+Start with a puzzle | Começar com um problema
+Welcome back. One puzzle is enough to warm up. | Bem-vindo de volta. Um problema basta para aquecer.
+A hard run. Your next opponents will be a little easier, or take a break with puzzles. | Fase difícil. Os próximos adversários serão um pouco mais fáceis, ou descanse com problemas.
+Wins in a row: {n}. Someone stronger is waiting for you. | Vitórias seguidas: {n}. Alguém mais forte espera por você.
+All done for today. Tomorrow some things come back so that you keep them: {n} | Tudo feito por hoje. Amanhã algumas coisas voltam para você não esquecer: {n}
+All done for today. Anything more is just for fun. | Tudo feito por hoje. O que vier a mais é só por diversão.
+How the pieces move: {a} of {b} | Como as peças se movem: {a} de {b}
+Show everything the app can do | Mostrar tudo o que o app faz
+Played before? Your progress comes back as soon as Telegram's storage answers. | Já jogou antes? Seu progresso volta assim que o armazenamento do Telegram responder.
+Play, train and review your games. Also without internet. | Jogue, treine e analise suas partidas. Até sem internet.
+Only a first guess. The app finds your real level while you play. | É só um primeiro palpite. O app descobre seu nível real enquanto você joga.
+What do you want most? | O que você mais quer?
+It decides what the app suggests first. You can change it any time. | Isso decide o que o app sugere primeiro. Você pode mudar quando quiser.
+Win in two moves | Vença em dois lances
+Win in one move | Vença em um lance
+You are White. Find checkmate. | Você joga de brancas. Encontre o xeque-mate.
+Not yet. Try another move. | Ainda não. Tente outro lance.
+Good. One more. | Bom. Mais um.
+Checkmate! You have won your first position. | Xeque-mate! Você venceu sua primeira posição.
+Not everything could be saved. See the message at the top. | Nem tudo pôde ser salvo. Veja a mensagem no topo.
+Backup code | Código de backup
+Move your progress yourself, as text | Mova seu progresso você mesmo, como texto
+Home and your next chapter follow this. | O início e seu próximo capítulo seguem esta escolha.
+Last copy: {x} | Última cópia: {x}
+Everything that counts is saved in Telegram | Tudo o que importa está salvo no Telegram
+The app tries again by itself. | O app tenta de novo sozinho.
+Telegram's storage for this app is full. Older games are no longer copied, your progress is. | O armazenamento do Telegram para este app está cheio. Partidas antigas não são mais copiadas, seu progresso é.
+All your progress in one piece of text. Keep it in your Saved Messages, and paste it here to get everything back. | Todo o seu progresso em um só texto. Guarde nas Mensagens Salvas e cole aqui para recuperar tudo.
+Bring progress back | Recuperar progresso
+Paste your code here | Cole seu código aqui
+Use this code | Usar este código
+Whoever has the code can load your progress, but not change yours. | Quem tem o código pode carregar seu progresso, mas não mudar o seu.
+This code is not complete or not from this app. | Este código está incompleto ou não é deste app.
+Replace your progress here? | Substituir seu progresso aqui?
+Rating {r}, {n} games. What is on this phone now is replaced. | Rating {r}, partidas: {n}. O que está neste celular agora será substituído.
+Replace | Substituir
+The rook | A torre
+It moves in straight lines, as far as it likes. | Anda em linha reta, quantas casas quiser.
+The bishop | O bispo
+It moves diagonally and always stays on its colour. | Anda na diagonal e fica sempre na sua cor.
+The queen | A dama
+The strongest piece. She moves like a rook and a bishop together. | A peça mais forte. Anda como a torre e o bispo juntos.
+The king | O rei
+One step in any direction. He is what the game is about. | Um passo em qualquer direção. O jogo gira em torno dele.
+The knight | O cavalo
+Two squares straight and one to the side. It may jump over others. | Duas casas em linha reta e uma para o lado. Pode pular outras peças.
+The pawn | O peão
+One step forward, from its first square also two. | Um passo à frente, e da casa inicial também dois.
+Pawns capture diagonally | Peões capturam na diagonal
+Take the knight with your pawn. | Capture o cavalo com seu peão.
+A pawn becomes a queen | Um peão vira dama
+At the last rank it turns into a new piece. Take it there. | Na última fileira ele vira outra peça. Leve-o até lá.
+Check | Xeque
+Attack the enemy king with your rook. He then has to get away. | Ataque o rei inimigo com sua torre. Ele terá de escapar.
+King and rook move together, once per game. Move the king two squares to the rook. | Rei e torre se movem juntos, uma vez por partida. Mova o rei duas casas em direção à torre.
+The king is attacked and cannot get away. That wins the game. Find the move. | O rei está atacado e não tem como escapar. Isso vence a partida. Encontre o lance.
+Checkmate with the queen | Xeque-mate com a dama
+Your king helps. Find the move that ends the game. | Seu rei ajuda. Encontre o lance que termina a partida.
+I don't know the rules yet | Ainda não sei as regras
+Learn how the pieces move, it takes five minutes | Aprenda como as peças se movem, leva cinco minutos
+Get better | Melhorar
+A path made for you, step by step | Um caminho feito para você, passo a passo
+Play for fun | Jogar por diversão
+Opponents who fit you, no homework | Adversários do seu nível, sem dever de casa
+Short brain teasers whenever you have a minute | Desafios curtos para quando você tiver um minuto
+Understand chess | Entender o xadrez
+Openings, endings and why moves are good | Aberturas, finais e por que os lances são bons
 [characters]
 tobi | Tobi | Aprendeu as regras semana passada. Adora mover a dama. / Acabei de aprender como o cavalo anda!
 lena | Lena | Joga rápido e esquece de olhar para trás. / Partida rápida? Eu nunca penso muito.

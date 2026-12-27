@@ -302,7 +302,6 @@ Three strikes, three minutes | ثلاثة أخطاء، ثلاث دقائق
 From Chess.com or Lichess, by username | من Chess.com أو Lichess باسم المستخدم
 Recent games | مباريات حديثة
 See all | عرض الكل
-Games you finish show up here, ready to review. | تظهر هنا مبارياتك المنتهية جاهزة للمراجعة.
 Your streak is back | عادت سلسلتك
 Next rank at {n} | الرتبة التالية عند {n}
 Highest rank | أعلى رتبة
@@ -494,7 +493,6 @@ On this device | على هذا الجهاز
 Your games and ratings are encrypted. Changed or damaged saves are rejected. | مبارياتك وتصنيفاتك مشفّرة. تُرفض النسخ المعدّلة أو التالفة.
 Saved without encryption, because this browser does not support it. | محفوظة بلا تشفير لأن هذا المتصفح لا يدعمه.
 Backup | نسخة احتياطية
-Ratings, settings and your last 40 games are saved in Telegram | التصنيفات والإعدادات وآخر 40 مباراة محفوظة في تيليجرام
 Telegram storage did not answer. Your progress is safe on this device. | لم تستجب مساحة تيليجرام. تقدمك محفوظ على هذا الجهاز.
 Open in Telegram to keep progress across devices | افتحه في تيليجرام للاحتفاظ بتقدمك على كل أجهزتك
 Offline play | اللعب بلا إنترنت
@@ -535,9 +533,6 @@ Your games, ratings and settings stay on your device, encrypted, with a copy in 
 Privacy policy | سياسة الخصوصية
 Welcome, {name} | أهلًا بك، {name}
 Welcome | أهلًا بك
-This sets your first opponents and puzzles. It adjusts as you go. | يحدد خصومك وألغازك الأولى، ثم يتكيف معك.
-Let's find your real level | لنحدد مستواك الحقيقي
-Your answer is only the start. Play a few games against bots of different strengths, and your rating settles where you belong. | إجابتك مجرد بداية. العب بضع مباريات ضد روبوتات متفاوتة القوة ليستقر تصنيفك حيث تنتمي.
 Play the first game | العب المباراة الأولى
 Look around first | أتجول أولًا
 Home | الرئيسية
@@ -733,7 +728,6 @@ Something went wrong here. Nothing is lost. | حدث خطأ هنا. لم يضع 
 No internet. You can keep playing. | لا يوجد إنترنت. يمكنك متابعة اللعب.
 You are back online. | عاد الاتصال.
 You are offline and some parts are not saved yet. Bots, puzzles or reviews may not open until you connect. | أنت دون اتصال وبعض الأجزاء لم تُحفظ بعد. قد لا تُفتح الخصوم الآلية أو الألغاز أو المراجعات حتى تتصل.
-Your phone could not save this. Free some space, or your newest progress may be lost. | لم يستطع هاتفك حفظ هذا. وفّر مساحة، وإلا فقد يضيع أحدث تقدمك.
 A new version is ready. | إصدار جديد جاهز.
 Update | تحديث
 Updated to version {n} | تم التحديث إلى الإصدار {n}
@@ -1253,6 +1247,93 @@ Finish in the background | أكملها في الخلفية
 About {n} seconds left | بقي نحو {n} ثانية
 About {n} min left | بقي نحو {n} دقيقة
 The review goes on. You will hear when it is ready. | المراجعة مستمرة. سنخبرك عندما تصبح جاهزة.
+Your progress is back | عاد تقدمك
+Rating {r}, {n} games. Telegram kept it for you. | التصنيف {r}، المباريات: {n}. احتفظ به Telegram من أجلك.
+Your phone is full, so your newest progress may be lost. Free some space. The app keeps trying. | هاتفك ممتلئ، وقد يضيع أحدث تقدم لك. أفرغ بعض المساحة. التطبيق يواصل المحاولة.
+Your phone does not let the app save right now. Close Telegram fully and open it again if this stays. | لا يسمح هاتفك للتطبيق بالحفظ الآن. إن استمر ذلك فأغلق Telegram تمامًا ثم افتحه من جديد.
+Copy my code | انسخ الرمز
+Saving works again. | عاد الحفظ إلى العمل.
+The copy in Telegram was gone. It has been made again from this phone. | كانت النسخة في Telegram مفقودة. أُنشئت من جديد من هذا الهاتف.
+Updating… | جارٍ التحديث…
+Version {n} is ready. | الإصدار {n} جاهز.
+It will be installed the next time you open the app. | سيُثبَّت في المرة القادمة التي تفتح فيها التطبيق.
+Your phone is short of space. The game works, some extras need the internet. | مساحة هاتفك قليلة. اللعبة تعمل، وبعض الإضافات تحتاج إلى الإنترنت.
+The game is open in another window | اللعبة مفتوحة في نافذة أخرى
+Your progress is saved there. | تقدمك محفوظ هناك.
+Continue here | تابع هنا
+First steps | الخطوات الأولى
+You know how the pieces move | أصبحت تعرف كيف تتحرك القطع
+The rest you learn by playing. Your first opponent is friendly, and you can take moves back. | الباقي تتعلمه باللعب. خصمك الأول ودود، ويمكنك التراجع عن النقلات.
+A hard run happens to everyone. Your next opponent is easier. | الفترات الصعبة تمر على الجميع. خصمك التالي أسهل.
+A hard run happens to everyone. Try an easier opponent, or come back fresh later. | الفترات الصعبة تمر على الجميع. جرّب خصمًا أسهل، أو عد لاحقًا بنشاط.
+Good to see you again. Your rating will find its place in a game or two. | سعداء برؤيتك من جديد. سيستقر تصنيفك خلال مباراة أو اثنتين.
+Start with a puzzle | ابدأ بلغز
+Welcome back. One puzzle is enough to warm up. | أهلًا بعودتك. لغز واحد يكفي للإحماء.
+A hard run. Your next opponents will be a little easier, or take a break with puzzles. | فترة صعبة. سيكون خصومك القادمون أسهل قليلًا، أو خذ استراحة مع الألغاز.
+Wins in a row: {n}. Someone stronger is waiting for you. | انتصارات متتالية: {n}. خصم أقوى في انتظارك.
+All done for today. Tomorrow some things come back so that you keep them: {n} | انتهى كل شيء لليوم. غدًا تعود بعض الأشياء حتى لا تنساها: {n}
+All done for today. Anything more is just for fun. | انتهى كل شيء لليوم. ما زاد على ذلك للمتعة فقط.
+How the pieces move: {a} of {b} | كيف تتحرك القطع: {a} من {b}
+Show everything the app can do | أظهر كل ما يستطيع التطبيق فعله
+Played before? Your progress comes back as soon as Telegram's storage answers. | هل لعبت من قبل؟ يعود تقدمك فور استجابة تخزين Telegram.
+Play, train and review your games. Also without internet. | العب وتدرّب وراجع مبارياتك. حتى من دون إنترنت.
+Only a first guess. The app finds your real level while you play. | هذا مجرد تخمين أول. يكتشف التطبيق مستواك الحقيقي أثناء لعبك.
+What do you want most? | ما أكثر شيء تريده؟
+It decides what the app suggests first. You can change it any time. | يحدد هذا ما يقترحه التطبيق أولًا. يمكنك تغييره في أي وقت.
+Win in two moves | اربح في نقلتين
+Win in one move | اربح في نقلة واحدة
+You are White. Find checkmate. | أنت الأبيض. اعثر على كش مات.
+Not yet. Try another move. | ليس بعد. جرّب نقلة أخرى.
+Good. One more. | جيد. واحدة أخرى.
+Checkmate! You have won your first position. | كش مات! ربحت أول وضعية لك.
+Not everything could be saved. See the message at the top. | تعذّر حفظ كل شيء. انظر الرسالة في الأعلى.
+Backup code | رمز النسخة الاحتياطية
+Move your progress yourself, as text | انقل تقدمك بنفسك على شكل نص
+Home and your next chapter follow this. | تتبع الرئيسية وفصلك التالي هذا الاختيار.
+Last copy: {x} | آخر نسخة: {x}
+Everything that counts is saved in Telegram | كل ما يهم محفوظ في Telegram
+The app tries again by itself. | يعيد التطبيق المحاولة وحده.
+Telegram's storage for this app is full. Older games are no longer copied, your progress is. | تخزين Telegram لهذا التطبيق ممتلئ. لم تعد المباريات القديمة تُنسخ، أما تقدمك فيُنسخ.
+All your progress in one piece of text. Keep it in your Saved Messages, and paste it here to get everything back. | كل تقدمك في نص واحد. احتفظ به في الرسائل المحفوظة، والصقه هنا لاستعادة كل شيء.
+Bring progress back | استعادة التقدم
+Paste your code here | الصق الرمز هنا
+Use this code | استخدم هذا الرمز
+Whoever has the code can load your progress, but not change yours. | من يملك الرمز يستطيع تحميل تقدمك، لكنه لا يستطيع تغيير ما لديك.
+This code is not complete or not from this app. | هذا الرمز غير مكتمل أو ليس من هذا التطبيق.
+Replace your progress here? | هل تريد استبدال تقدمك هنا؟
+Rating {r}, {n} games. What is on this phone now is replaced. | التصنيف {r}، المباريات: {n}. سيُستبدل ما على هذا الهاتف الآن.
+Replace | استبدال
+The rook | الرخ
+It moves in straight lines, as far as it likes. | يتحرك في خطوط مستقيمة إلى أي مسافة.
+The bishop | الفيل
+It moves diagonally and always stays on its colour. | يتحرك قطريًا ويبقى دائمًا على لونه.
+The queen | الوزير
+The strongest piece. She moves like a rook and a bishop together. | أقوى قطعة. يتحرك كالرخ والفيل معًا.
+The king | الملك
+One step in any direction. He is what the game is about. | خطوة واحدة في أي اتجاه. اللعبة كلها تدور حوله.
+The knight | الحصان
+Two squares straight and one to the side. It may jump over others. | مربعان باستقامة وواحد إلى الجانب. ويمكنه القفز فوق القطع الأخرى.
+The pawn | البيدق
+One step forward, from its first square also two. | خطوة واحدة إلى الأمام، ومن مربعه الأول خطوتان أيضًا.
+Pawns capture diagonally | البيادق تأسر قطريًا
+Take the knight with your pawn. | خذ الحصان ببيدقك.
+A pawn becomes a queen | البيدق يصبح وزيرًا
+At the last rank it turns into a new piece. Take it there. | في الصف الأخير يتحول إلى قطعة جديدة. أوصله إلى هناك.
+Check | كش
+Attack the enemy king with your rook. He then has to get away. | هاجم ملك الخصم برخك. عندها عليه أن يهرب.
+King and rook move together, once per game. Move the king two squares to the rook. | يتحرك الملك والرخ معًا مرة واحدة في المباراة. حرّك الملك مربعين نحو الرخ.
+The king is attacked and cannot get away. That wins the game. Find the move. | الملك مهدد ولا يستطيع الهرب. بهذا تُربح المباراة. اعثر على النقلة.
+Checkmate with the queen | كش مات بالوزير
+Your king helps. Find the move that ends the game. | ملكك يساعد. اعثر على النقلة التي تنهي المباراة.
+I don't know the rules yet | لا أعرف القواعد بعد
+Learn how the pieces move, it takes five minutes | تعلّم كيف تتحرك القطع في خمس دقائق
+Get better | أن أتحسن
+A path made for you, step by step | مسار صُنع لك، خطوة بخطوة
+Play for fun | اللعب للمتعة
+Opponents who fit you, no homework | خصوم يناسبونك، بلا واجبات
+Short brain teasers whenever you have a minute | ألغاز ذهنية قصيرة كلما توفرت لك دقيقة
+Understand chess | فهم الشطرنج
+Openings, endings and why moves are good | الافتتاحيات والنهايات ولماذا تكون النقلات جيدة
 [characters]
 tobi | توبي | تعلّم القواعد الأسبوع الماضي. يحب تحريك الوزير. / تعلمت للتو كيف يتحرك الحصان!
 lena | لينا | تلعب بسرعة وتنسى النظر خلفها. / مباراة سريعة؟ لا أفكر طويلًا.

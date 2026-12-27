@@ -302,7 +302,6 @@ Three strikes, three minutes | Tatlong mali, tatlong minuto
 From Chess.com or Lichess, by username | Mula sa Chess.com o Lichess, gamit ang username
 Recent games | Mga huling laro
 See all | Tingnan lahat
-Games you finish show up here, ready to review. | Lalabas dito ang mga natapos mong laro, handa nang i-review.
 Your streak is back | Bumalik ang streak mo
 Next rank at {n} | Susunod na ranggo sa {n}
 Highest rank | Pinakamataas na ranggo
@@ -494,7 +493,6 @@ On this device | Sa device na ito
 Your games and ratings are encrypted. Changed or damaged saves are rejected. | Naka-encrypt ang mga laro at rating mo. Tinatanggihan ang mga binago o sirang save.
 Saved without encryption, because this browser does not support it. | Na-save nang walang encryption, dahil hindi ito suportado ng browser.
 Backup | Backup
-Ratings, settings and your last 40 games are saved in Telegram | Naka-save sa Telegram ang mga rating, setting at huling 40 laro mo
 Telegram storage did not answer. Your progress is safe on this device. | Hindi sumagot ang storage ng Telegram. Ligtas ang progreso mo sa device na ito.
 Open in Telegram to keep progress across devices | Buksan sa Telegram para dala mo ang progreso sa ibang device
 Offline play | Maglaro offline
@@ -535,9 +533,6 @@ Your games, ratings and settings stay on your device, encrypted, with a copy in 
 Privacy policy | Patakaran sa privacy
 Welcome, {name} | Maligayang pagdating, {name}
 Welcome | Maligayang pagdating
-This sets your first opponents and puzzles. It adjusts as you go. | Itinatakda nito ang mga unang kalaban at puzzle mo. Umaangkop ito habang tumatagal.
-Let's find your real level | Hanapin natin ang tunay mong antas
-Your answer is only the start. Play a few games against bots of different strengths, and your rating settles where you belong. | Simula lang ang sagot mo. Maglaro ng ilang beses laban sa mga bot na iba-iba ang lakas, at pupunta ang rating mo sa tamang lugar.
 Play the first game | Laruin ang unang laro
 Look around first | Tumingin-tingin muna
 Home | Home
@@ -733,7 +728,6 @@ Something went wrong here. Nothing is lost. | May nangyaring mali rito. Walang n
 No internet. You can keep playing. | Walang internet. Puwede kang magpatuloy sa paglalaro.
 You are back online. | Online ka na ulit.
 You are offline and some parts are not saved yet. Bots, puzzles or reviews may not open until you connect. | Offline ka at may mga bahaging hindi pa naka-save. Baka hindi magbukas ang mga bot, puzzle o review hangga't hindi ka kumokonekta.
-Your phone could not save this. Free some space, or your newest progress may be lost. | Hindi ito na-save ng telepono mo. Magbakante ng espasyo, dahil baka mawala ang pinakabago mong progreso.
 A new version is ready. | Handa na ang bagong bersyon.
 Update | I-update
 Updated to version {n} | Na-update sa bersyon {n}
@@ -1253,6 +1247,93 @@ Finish in the background | Tapusin sa background
 About {n} seconds left | Mga {n} segundo na lang
 About {n} min left | Mga {n} min na lang
 The review goes on. You will hear when it is ready. | Tuloy ang review. Sasabihan ka kapag handa na.
+Your progress is back | Bumalik na ang progreso mo
+Rating {r}, {n} games. Telegram kept it for you. | Rating {r}, laro: {n}. Itinabi ito ng Telegram para sa iyo.
+Your phone is full, so your newest progress may be lost. Free some space. The app keeps trying. | Puno na ang phone mo, kaya baka mawala ang pinakabagong progreso. Magbakante ng espasyo. Patuloy na sumusubok ang app.
+Your phone does not let the app save right now. Close Telegram fully and open it again if this stays. | Hindi pinapayagan ng phone mo na mag-save ang app ngayon. Kung manatili ito, isara nang buo ang Telegram at buksan muli.
+Copy my code | Kopyahin ang code ko
+Saving works again. | Gumagana na ulit ang pag-save.
+The copy in Telegram was gone. It has been made again from this phone. | Nawala ang kopya sa Telegram. Ginawa itong muli mula sa phone na ito.
+Updating… | Ina-update…
+Version {n} is ready. | Handa na ang bersyon {n}.
+It will be installed the next time you open the app. | Mai-install ito sa susunod na buksan mo ang app.
+Your phone is short of space. The game works, some extras need the internet. | Kulang sa espasyo ang phone mo. Gumagana ang laro, pero may ilang dagdag na kailangan ng internet.
+The game is open in another window | Bukas ang laro sa ibang window
+Your progress is saved there. | Naka-save doon ang progreso mo.
+Continue here | Magpatuloy dito
+First steps | Mga unang hakbang
+You know how the pieces move | Alam mo na kung paano gumalaw ang mga piyesa
+The rest you learn by playing. Your first opponent is friendly, and you can take moves back. | Matututunan mo ang iba habang naglalaro. Palakaibigan ang una mong kalaban, at puwede mong bawiin ang mga tira.
+A hard run happens to everyone. Your next opponent is easier. | Nangyayari sa lahat ang sunod-sunod na talo. Mas madali ang susunod mong kalaban.
+A hard run happens to everyone. Try an easier opponent, or come back fresh later. | Nangyayari sa lahat ang sunod-sunod na talo. Subukan ang mas madaling kalaban, o bumalik mamaya nang presko.
+Good to see you again. Your rating will find its place in a game or two. | Natutuwa kaming makita ka ulit. Aayos ang rating mo sa isa o dalawang laro.
+Start with a puzzle | Magsimula sa isang puzzle
+Welcome back. One puzzle is enough to warm up. | Maligayang pagbabalik. Sapat na ang isang puzzle para makapag-warm up.
+A hard run. Your next opponents will be a little easier, or take a break with puzzles. | Mahirap na yugto. Mas madali nang kaunti ang mga susunod mong kalaban, o magpahinga muna sa mga puzzle.
+Wins in a row: {n}. Someone stronger is waiting for you. | Sunod-sunod na panalo: {n}. May mas malakas na naghihintay sa iyo.
+All done for today. Tomorrow some things come back so that you keep them: {n} | Tapos na para sa araw na ito. Bukas may ilang babalik para hindi mo makalimutan: {n}
+All done for today. Anything more is just for fun. | Tapos na para sa araw na ito. Pampasaya na lang ang anumang dagdag.
+How the pieces move: {a} of {b} | Paano gumalaw ang mga piyesa: {a} sa {b}
+Show everything the app can do | Ipakita ang lahat ng kaya ng app
+Played before? Your progress comes back as soon as Telegram's storage answers. | Nakapaglaro ka na ba? Babalik ang progreso mo kapag sumagot na ang storage ng Telegram.
+Play, train and review your games. Also without internet. | Maglaro, magsanay at suriin ang mga laro mo. Kahit walang internet.
+Only a first guess. The app finds your real level while you play. | Unang hula lang ito. Mahahanap ng app ang tunay mong antas habang naglalaro ka.
+What do you want most? | Ano ang pinakagusto mo?
+It decides what the app suggests first. You can change it any time. | Ito ang nagpapasya kung ano ang unang imumungkahi ng app. Mababago mo ito kahit kailan.
+Win in two moves | Manalo sa dalawang tira
+Win in one move | Manalo sa isang tira
+You are White. Find checkmate. | Ikaw ang Puti. Hanapin ang checkmate.
+Not yet. Try another move. | Hindi pa. Subukan ang ibang tira.
+Good. One more. | Magaling. Isa pa.
+Checkmate! You have won your first position. | Checkmate! Napanalunan mo ang una mong posisyon.
+Not everything could be saved. See the message at the top. | Hindi na-save ang lahat. Tingnan ang mensahe sa itaas.
+Backup code | Backup code
+Move your progress yourself, as text | Ikaw mismo ang maglipat ng progreso mo, bilang text
+Home and your next chapter follow this. | Sinusunod ito ng Home at ng susunod mong kabanata.
+Last copy: {x} | Huling kopya: {x}
+Everything that counts is saved in Telegram | Naka-save sa Telegram ang lahat ng mahalaga
+The app tries again by itself. | Kusang susubok ulit ang app.
+Telegram's storage for this app is full. Older games are no longer copied, your progress is. | Puno na ang storage ng Telegram para sa app na ito. Hindi na kinokopya ang mga lumang laro, pero kinokopya ang progreso mo.
+All your progress in one piece of text. Keep it in your Saved Messages, and paste it here to get everything back. | Lahat ng progreso mo sa iisang text. Itago ito sa Saved Messages mo, at i-paste dito para maibalik ang lahat.
+Bring progress back | Ibalik ang progreso
+Paste your code here | I-paste dito ang code mo
+Use this code | Gamitin ang code na ito
+Whoever has the code can load your progress, but not change yours. | Kung sino ang may code ay kayang i-load ang progreso mo, pero hindi mababago ang sa iyo.
+This code is not complete or not from this app. | Kulang ang code na ito o hindi mula sa app na ito.
+Replace your progress here? | Palitan ang progreso mo rito?
+Rating {r}, {n} games. What is on this phone now is replaced. | Rating {r}, laro: {n}. Papalitan ang nasa phone na ito ngayon.
+Replace | Palitan
+The rook | Ang rook
+It moves in straight lines, as far as it likes. | Gumagalaw ito nang tuwid, gaano man kalayo.
+The bishop | Ang bishop
+It moves diagonally and always stays on its colour. | Gumagalaw ito nang pahilis at laging nasa sarili nitong kulay.
+The queen | Ang queen
+The strongest piece. She moves like a rook and a bishop together. | Ang pinakamalakas na piyesa. Gumagalaw siya na parang rook at bishop na pinagsama.
+The king | Ang king
+One step in any direction. He is what the game is about. | Isang hakbang sa kahit anong direksiyon. Sa kaniya umiikot ang laro.
+The knight | Ang knight
+Two squares straight and one to the side. It may jump over others. | Dalawang parisukat na tuwid at isa sa gilid. Kaya nitong tumalon sa ibang piyesa.
+The pawn | Ang pawn
+One step forward, from its first square also two. | Isang hakbang pasulong, at mula sa una nitong puwesto ay puwede ring dalawa.
+Pawns capture diagonally | Pahilis kumain ang mga pawn
+Take the knight with your pawn. | Kainin ang knight gamit ang pawn mo.
+A pawn becomes a queen | Nagiging queen ang pawn
+At the last rank it turns into a new piece. Take it there. | Sa huling hanay, nagiging bagong piyesa ito. Dalhin ito roon.
+Check | Check
+Attack the enemy king with your rook. He then has to get away. | Atakihin ang king ng kalaban gamit ang rook mo. Kailangan niyang umiwas.
+King and rook move together, once per game. Move the king two squares to the rook. | Sabay gumalaw ang king at rook, isang beses bawat laro. Igalaw ang king nang dalawang parisukat papunta sa rook.
+The king is attacked and cannot get away. That wins the game. Find the move. | Inaatake ang king at hindi makatakas. Panalo na iyon. Hanapin ang tira.
+Checkmate with the queen | Checkmate gamit ang queen
+Your king helps. Find the move that ends the game. | Tumutulong ang king mo. Hanapin ang tirang tatapos sa laro.
+I don't know the rules yet | Hindi ko pa alam ang mga tuntunin
+Learn how the pieces move, it takes five minutes | Alamin kung paano gumalaw ang mga piyesa, limang minuto lang
+Get better | Humusay
+A path made for you, step by step | Landas na ginawa para sa iyo, hakbang-hakbang
+Play for fun | Maglaro para sa saya
+Opponents who fit you, no homework | Mga kalabang bagay sa iyo, walang takdang-aralin
+Short brain teasers whenever you have a minute | Maiikling palaisipan tuwing may isang minuto ka
+Understand chess | Unawain ang chess
+Openings, endings and why moves are good | Mga opening, endgame at kung bakit maganda ang mga tira
 [characters]
 tobi | Tobi | Natuto ng mga tuntunin noong nakaraang linggo. Mahilig igalaw ang queen. / Kakaalam ko lang kung paano gumalaw ang knight!
 lena | Lena | Mabilis maglaro at nakakalimot tumingin sa likod. / Mabilis na laro? Hindi ako nag-iisip nang matagal.

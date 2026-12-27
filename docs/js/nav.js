@@ -27,11 +27,13 @@ function render() {
   else { root = document.createElement("div"); root.className = "screen"; app.append(root); try { live = screens[name](root, params || {}) || {}; } catch (x) { crash(root, x, () => tab_("home")); live = {}; e.broken = true; } }
   if (stack.length === 1 && isTab(name)) { const n = document.createElement("nav"); n.className = "tabs"; n.innerHTML = TABS.map(([k, i, l]) => `<button data-k="${k}" ${k === name ? 'aria-current="page"' : ""}>${icon(i)}${dots[k]?.() ? "<u></u>" : ""}${t(l)}</button>`).join(""); n.onclick = (x) => { const b = x.target.closest("button"); if (b) { tg.haptic("select"); if (b.dataset.k === name && scroller()?.scrollTop > 40) scroller().scrollTo({ top: 0, behavior: "smooth" }); else tab_(b.dataset.k); } }; app.append(n); }
   if (y) { const s = scroller(); if (s) { s.scrollTop = y; if (s.scrollTop < y - 4) requestAnimationFrame(() => s.isConnected && (s.scrollTop = y)); } }
-  tg.setBack(stack.length > 1 ? back : tg.android && name !== "home" ? () => (sheetOpen() ? closeSheet() : tab_("home")) : null); dispatchEvent(new Event("screen")); // Android's back goes to Home before it leaves the app
+  tg.setBack(stack.length > 1 ? back : tg.android && name !== "home" ? () => (sheetOpen() ? closeSheet() : live?.back?.() === false || tab_("home")) : null); dispatchEvent(new Event("screen")); // Android's back goes to Home before it leaves the app
   place();
 }
 const tab_ = (k) => { trim([{ name: k }]); render(); };
 export const toTab = tab_;
+/** One screen with nothing around it and nothing below. */
+export const only = (name, params) => { trim([{ name, params }]); render(); };
 /** Opens a screen. replace: instead of the current one. keep: the current one waits underneath exactly as it is. */
 export function go(name, params, replace, keep) {
   const same = (x) => x.name === name && (HUBS.has(name) || isTab(name) || (["review", "drill"].includes(name) && x !== top() && !!(params?.id || params?.gid) && x.params?.id === params.id && x.params?.gid === params.gid)), i = stack.findIndex(same);

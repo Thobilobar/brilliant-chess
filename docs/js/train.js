@@ -3,7 +3,7 @@
  * Every step can be skipped, repeated for more stars, or left for another day. Looking at a game afterwards is always a choice
  * and leads straight on; what went wrong there comes back later as a step of its own.
  * This file only decides what comes next; the screens do the work. SPDX-License-Identifier: GPL-3.0-or-later */
-import * as store from "./store.js"; import * as R from "./rating.js"; import * as skills from "./skills.js"; import { OPENINGS, ENDINGS } from "./lessons.js"; import { deck } from "./drills.js"; import * as log from "./log.js"; import { earn } from "./wallet.js"; import { CLASSICS } from "./classics.js"; import { hit } from "./quests.js"; import { rng } from "./quests.js";
+import * as store from "./store.js"; import * as R from "./rating.js"; import * as skills from "./skills.js"; import { OPENINGS, ENDINGS } from "./lessons.js"; import { deck } from "./drills.js"; import * as log from "./log.js"; import { earn } from "./wallet.js"; import { CLASSICS } from "./classics.js"; import { hit } from "./quests.js"; import { rng } from "./quests.js"; import * as me from "./me.js";
 export const LONG = 7, GOAL = 5, PAY = { step: 2, chapter: 25 };
 export const KINDS = ["game", "puzzles", "mistakes", "opening", "ending", "safe", "checkup", "classic", "convert", "judge", "squares", "knight"];
 /* A step: { k: kind, id, line, mix, past, s: stars, skip } */
@@ -27,9 +27,9 @@ const puzzleStep = (keys, n = GOAL) => ({ k: "puzzles", id: keys[0], mix: [0, 1,
 export function write(n = store.profile.chapter) {
   const p = store.profile, lvl = Math.max(p.bot, p.puzzle), r = rng(`${p.since}:${n}`), weak = skills.weakest(6), taken = new Set(), mistakes = deck().filter((d) => d.due <= Date.now() + 864e5).length >= 3;
   const seen = CLASSICS.filter((c) => log.best("c-" + c.id)).length, classic = CLASSICS[(seen < CLASSICS.length ? CLASSICS.findIndex((c) => !log.best("c-" + c.id)) : n) % CLASSICS.length];
-  const change = [{ k: "judge" }, { k: "convert" }, { k: "safe" }, { k: "classic", id: classic.id }, { k: "convert" }, lvl < 900 ? { k: "squares" } : { k: "judge" }, lvl < 1100 ? { k: "knight" } : { k: "safe" }], extra = change[n % change.length], second = mistakes ? { k: "mistakes" } : puzzleStep([weak[1] || weak[0], weak[3] || weak[0], weak[4] || weak[0]]);
+  const change = [{ k: "judge" }, { k: "convert" }, { k: "safe" }, { k: "classic", id: classic.id }, { k: "convert" }, lvl < 900 ? { k: "squares" } : { k: "judge" }, lvl < 1100 ? { k: "knight" } : { k: "safe" }], wish = p.goal, fits = [...change.slice(n % change.length), ...change.slice(0, n % change.length)], good = fits.filter((x) => !me.dislikes(x.k)), extra = good[0] || fits[0], other = good.find((x) => x.k !== extra.k) || fits.find((x) => x.k !== extra.k), study = me.dislikes("opening") && me.dislikes("ending"), second = mistakes && !me.dislikes("mistakes") ? { k: "mistakes" } : puzzleStep([weak[1] || weak[0], weak[3] || weak[0], weak[4] || weak[0]]);
   const middle = finding() ? { k: "game" } : extra; // until the level is known, games say more than anything else
-  const a = [{ k: "game" }, puzzleStep([weak[0] || "hangingPiece", weak[2] || weak[0] || "hangingPiece", weak[5] || weak[0] || "hangingPiece"]), knowledge(lvl, taken, n % 2 ? 0 : n % 4 ? 2 : 1), { k: "game" }, middle, r() < 0.5 && !mistakes ? knowledge(lvl, taken, n % 2 ? 1 : 0) : second]; if (middle.k === "game") a.push(a.splice(4, 1)[0]); return [...a, { k: "checkup" }]; // never two games in a row
+  const a = [{ k: "game" }, puzzleStep([weak[0] || "hangingPiece", weak[2] || weak[0] || "hangingPiece", weak[5] || weak[0] || "hangingPiece"]), wish === "puzzles" || study ? puzzleStep([weak[1] || "fork", weak[3] || weak[0] || "fork", weak[4] || weak[0] || "fork"]) : wish === "fun" && n % 2 ? other : knowledge(lvl, taken, n % 2 ? 0 : n % 4 ? 2 : 1), { k: "game" }, middle, r() < (wish === "learn" ? 0.9 : wish === "puzzles" || wish === "fun" || study ? 0 : 0.5) && !mistakes ? knowledge(lvl, taken, n % 2 ? 1 : 0) : second]; if (middle.k === "game") a.push(a.splice(4, 1)[0]); return [...a, { k: "checkup" }]; // never two games in a row
 }
 
 /* ---------- where the player stands ---------- */
@@ -47,7 +47,7 @@ export const past = () => { const s = state(); return s.steps[s.run]?.past || []
 /** The step is done. Returns { step, stars, more, chapter } where chapter is the summary when it was the last one. */
 export function finish(stars) {
   const s = state(), j = s.run, x = s.steps[j], p = store.profile; if (!x) return null; const old = x.s || 0, first = !old, n = Math.max(1, Math.min(3, Math.round(stars) || 1)); x.s = Math.max(old, n); delete x.skip; delete x.past;
-  p.stars += x.s - old; if (first) { p.steps++; earn(PAY.step); hit("step"); } store.saveProfile(); s.done = j; ahead(s); save(s);
+  p.stars += x.s - old; if (first) { p.steps++; earn(PAY.step); hit("step"); me.taste(x.k, true); } store.saveProfile(); s.done = j; ahead(s); save(s);
   return { step: x, stars: n, best: x.s, gained: x.s - old, chapter: s.i >= LONG ? close(s) : null };
 }
 /** The finished chapter, once. */
@@ -59,11 +59,11 @@ export const PLAIN = () => puzzleStep(skills.weakest(3));
 export function again() { const s = state(); if (Number.isInteger(s.done) && s.steps[s.done]?.s) begin(s.done); }
 const ahead = (s) => { while (s.i < LONG && s.steps[s.i].s) s.i++; s.run = Math.min(s.i, LONG - 1); };
 function close(s) {
-  const p = store.profile, f = s.from || from(), out = { n: p.chapter + 1, stars: s.steps.reduce((a, x) => a + (x.s || 0), 0), of: LONG * 3, bot: p.bot - f.r, puzzle: p.puzzle - f.p, steps: s.steps, coins: PAY.chapter }; p.chapter++; earn(PAY.chapter);
+  const p = store.profile, f = s.from || from(), out = { n: p.chapter + 1, stars: s.steps.reduce((a, x) => a + (x.s || 0), 0), of: LONG * 3, bot: p.bot - f.r, puzzle: p.puzzle - f.p, steps: s.steps, coins: PAY.chapter }; p.chapter++; earn(PAY.chapter); me.fade();
   store.saveProfile(); save({ i: 0, run: 0, steps: write(), foes: s.foes, rev: s.rev, last: s.last, from: from(), sum: out }); return out;
 }
 /** Not now. The step stays open until the chapter ends. */
-export function skip() { const s = state(); if (s.rev) return leave(); const l = lesson(); if (l) return void putOff(l); const x = s.steps[s.i]; if (!x) return; if (!x.s) x.skip = true; s.i++; ahead(s); save(s); if (s.i >= LONG) return close(s); }
+export function skip() { const s = state(); if (s.rev) return leave(); const l = lesson(); if (l) return void putOff(l); const x = s.steps[s.i]; if (!x) return; if (!x.s) { x.skip = true; me.taste(x.k, false); } s.i++; ahead(s); save(s); if (s.i >= LONG) return close(s); }
 
 /* ---------- games, and looking at them afterwards ---------- */
 export const foe = () => R.opponent(store.profile, state().foes);

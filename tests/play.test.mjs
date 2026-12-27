@@ -22,3 +22,8 @@ test("bots think like people: never instantly without reason, never for ages, an
   assert.ok(mid({ tempo: 900 }).m < mid({ tempo: 15000 }).m, "they pick up the player's rhythm");
   for (const inc of [0, 3000]) { let left = 180e3; for (let i = 0; i < 70; i++) { left -= thinkTime(botById("nadia"), { ply: 10 + i * 2, moves, last: null, mind: { p: 0.3, spread: 1.7 }, clock: clock(left, inc, 60e3) }); assert.ok(left > 0, "ran out at move " + i); left += inc; } }
 });
+test("a stand-in plays at the character's level, not at full strength", async () => {
+  const { standIn, BOTS } = await import("../docs/js/bots.js"), { Chess } = await import("../docs/vendor/chess.js"), c = new Chess(), moves = c.moves({ verbose: true }), names = moves.slice(0, 8).map((m) => m.from + m.to);
+  const engine = { go: async () => ({ best: names[0], lines: names.map((m, i) => ({ pv: [m], s: 60 - i * 6 })) }) }, share = async (b) => { let n = 0; for (let i = 0; i < 600; i++) { const u = await standIn(b, c.fen(), moves, { engine, winPct: (l) => l.s }); assert.ok(moves.some((m) => m.from + m.to === u)); n += u === names[0]; } return n / 600; };
+  const by = [...BOTS].sort((a, b) => a.rating - b.rating), low = await share(by[0]), high = await share(by.at(-1)); assert.ok(low < 0.45, `beginner finds the best move ${low}`); assert.ok(high > 0.9, `master ${high}`);
+});

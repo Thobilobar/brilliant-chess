@@ -74,6 +74,13 @@ export async function chooseMove(bot, fens, moves, { policy = maia, engine, winP
   const score = new Map(lines.map((l) => [l.pv[0], winPct(l)]));
   return seen(cand.map((c) => ({ move: c.move, s: (score.get(c.move) ?? -50) + human * (Math.log(c.p) + nudge(c.move)) })).sort((a, b) => b.s - a.s)[0].move);
 }
+/** When a character's own network cannot be used (not downloaded yet, no memory): the engine looks at several moves and the
+ *  weaker the character, the more often a worse one is played. Never the full engine against a beginner. */
+export async function standIn(bot, fen, moves, { engine, winPct }) {
+  if (moves.length === 1) return uci(moves[0]); if (Math.random() < Math.max(0, (900 - bot.rating) / 2200)) return uci(moves[(Math.random() * moves.length) | 0]);
+  const { best, lines } = await engine.go({ fen, nodes: 6000, multipv: Math.min(8, moves.length) }), l = lines.filter((x) => x?.pv?.[0]).map((x) => ({ move: x.pv[0], s: winPct(x) })); if (l.length < 2) return best;
+  const top = Math.max(...l.map((x) => x.s)), T = Math.max(0.8, 16 * 2 ** ((400 - bot.rating) / 450)); return pick(l.map((x) => ({ move: x.move, w: Math.exp((x.s - top) / T) })));
+}
 /* How long a bot thinks. People do not take the same time for every move: they play known openings and recaptures at once,
  * look longer when several moves seem possible, stop short when the other side surprises them, hurry when the clock runs
  * down, and pick up some of the other player's rhythm. All of that is imitated here; nothing waits for a fixed number.

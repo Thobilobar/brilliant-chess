@@ -38,7 +38,7 @@ async function onwards(i) {
   if (!one) { if (s.resume) return into("train", "game", { resume: true }); if (s.at === "review") return into("train", "review", { id: s.rev.gid, train: true }); if (s.lesson) { T.recall(s.lesson); return into("train", "review", { id: s.lesson, train: true }); } }
   const x = T.begin(one ? i : undefined), open = (name, o = {}) => into("train", name, { ...o, train: true });
   if (x.k === "game" || x.k === "convert") {
-    const b = T.foe(); let o = { color: T.side(), tc: x.k === "game" ? store.read("traintc", "") : "", assist: "0" }, more = {}; if (x.k === "convert") { const q = await wonPosition(); if (!q) { T.replace(T.PLAIN()); return onwards(i); } o.color = q.color; more = { startFen: q.fen, task: "convert" }; }
+    const b = T.foe(); let o = { color: T.side(), tc: x.k === "game" ? store.read("traintc", "") : "", assist: p.level === "zero" && store.games.filter((g) => g.bot).length < 3 ? "2" : "0" }, more = {}; /* somebody who has just learned the moves plays with the coach first */ if (x.k === "convert") { const q = await wonPosition(); if (!q) { T.replace(T.PLAIN()); return onwards(i); } o.color = q.color; more = { startFen: q.fen, task: "convert" }; }
     const start = () => { store.drop("current"); T.started(b.id); open("game", { game: { ...newGame(b, o), train: true, ...more } }); }; if (p.steps || p.pg) await ads.pause("game");
     return store.current()?.moves ? confirmSheet(tr("Replace your current game?"), tr("You have an unfinished game. Starting a new one discards it."), tr("Start new game"), start) : start();
   }

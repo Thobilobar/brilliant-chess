@@ -1,7 +1,7 @@
 /* How strong is this player? A Glicko rating: a number and how sure we are of it. A new player starts from what they
  * said about themselves with almost no certainty, so the first games against bots of different strengths move it a
  * long way, and later games only nudge it. SPDX-License-Identifier: GPL-3.0-or-later */
-import * as store from "./store.js"; import { BOTS } from "./bots.js";
+import * as store from "./store.js"; import { lean } from "./me.js"; import { BOTS } from "./bots.js";
 const Q = Math.LN10 / 400, FLOOR = 55, OPP = 40;
 export const START = 480, NEED = 5, MOST = 10;
 /** Uncertainty. Players from before this system existed have games behind them and are not asked to start over. */
@@ -34,7 +34,9 @@ export function hear(p, quality) {
 /** A rating brought from another site is a good start, not the last word. */
 export function trust(p, r) { p.bot = Math.max(100, Math.min(3000, r)); p.rd = 190; p.pg = Math.max(p.pg, 2); }
 /** The next opponent: on the player's level, with a little variety so nobody plays the same bot forever. */
+/** After a long break nobody is quite as sure of a rating as before, so the first games back move it more. */
+export function rest(p, days) { if (days < 21 || !placed(p)) return false; const d = Math.min(130, Math.round(Math.sqrt(rd(p) ** 2 + (12 * Math.sqrt(days)) ** 2))); if (d <= rd(p)) return false; p.rd = d; return true; }
 export function opponent(p, last = []) {
-  const swing = placed(p) ? [0, 90, -60, 150, 30, -120][(p.botGames || 0) % 6] : 0, want = p.bot + swing, near = BOTS.slice().sort((a, b) => Math.abs(a.rating - want) - Math.abs(b.rating - want));
+  const swing = placed(p) ? [0, 90, -60, 150, 30, -120][(p.botGames || 0) % 6] : 0, want = p.bot + (placed(p) ? lean() || swing : 0), near = BOTS.slice().sort((a, b) => Math.abs(a.rating - want) - Math.abs(b.rating - want));
   return near.slice(0, 3).find((b) => !last.slice(0, 1).includes(b.id)) || near[0];
 }

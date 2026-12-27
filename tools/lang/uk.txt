@@ -302,7 +302,6 @@ Three strikes, three minutes | Три помилки, три хвилини
 From Chess.com or Lichess, by username | З Chess.com або Lichess, за іменем
 Recent games | Останні партії
 See all | Показати всі
-Games you finish show up here, ready to review. | Завершені партії з'являться тут, готові до розбору.
 Your streak is back | Вашу серію відновлено
 Next rank at {n} | Наступний ранг при {n}
 Highest rank | Найвищий ранг
@@ -494,7 +493,6 @@ On this device | На цьому пристрої
 Your games and ratings are encrypted. Changed or damaged saves are rejected. | Ваші партії та рейтинги зашифровано. Змінені або пошкоджені збереження відхиляються.
 Saved without encryption, because this browser does not support it. | Збережено без шифрування, бо цей браузер його не підтримує.
 Backup | Резервна копія
-Ratings, settings and your last 40 games are saved in Telegram | Рейтинги, налаштування та останні 40 партій збережено в Telegram
 Telegram storage did not answer. Your progress is safe on this device. | Сховище Telegram не відповіло. Ваш поступ у безпеці на цьому пристрої.
 Open in Telegram to keep progress across devices | Відкрийте в Telegram, щоб зберігати поступ на всіх пристроях
 Offline play | Гра офлайн
@@ -535,9 +533,6 @@ Your games, ratings and settings stay on your device, encrypted, with a copy in 
 Privacy policy | Політика приватності
 Welcome, {name} | Вітаємо, {name}
 Welcome | Вітаємо
-This sets your first opponents and puzzles. It adjusts as you go. | Це визначає ваших перших суперників і задачі. Далі все підлаштується.
-Let's find your real level | Знайдімо ваш справжній рівень
-Your answer is only the start. Play a few games against bots of different strengths, and your rating settles where you belong. | Ваша відповідь лише початок. Зіграйте кілька партій проти ботів різної сили, і рейтинг стане на своє місце.
 Play the first game | Зіграти першу партію
 Look around first | Спершу оглянутися
 Home | Головна
@@ -733,7 +728,6 @@ Something went wrong here. Nothing is lost. | Тут щось пішло не т
 No internet. You can keep playing. | Немає інтернету. Можна грати далі.
 You are back online. | Ви знову онлайн.
 You are offline and some parts are not saved yet. Bots, puzzles or reviews may not open until you connect. | Ви офлайн, а деякі частини ще не збережено. Боти, задачі чи розбори можуть не відкритися, доки не підключитеся.
-Your phone could not save this. Free some space, or your newest progress may be lost. | Телефон не зміг це зберегти. Звільніть місце, інакше найновіший поступ може зникнути.
 A new version is ready. | Нова версія готова.
 Update | Оновити
 Updated to version {n} | Оновлено до версії {n}
@@ -1253,6 +1247,93 @@ Finish in the background | Завершити у фоні
 About {n} seconds left | Залишилося приблизно {n} с
 About {n} min left | Залишилося приблизно {n} хв
 The review goes on. You will hear when it is ready. | Розбір триває. Ми повідомимо, коли він буде готовий.
+Your progress is back | Ваш прогрес повернувся
+Rating {r}, {n} games. Telegram kept it for you. | Рейтинг {r}, партій: {n}. Telegram зберіг усе для вас.
+Your phone is full, so your newest progress may be lost. Free some space. The app keeps trying. | Пам'ять телефона заповнена, тож останні результати можуть зникнути. Звільніть місце. Застосунок продовжує спроби.
+Your phone does not let the app save right now. Close Telegram fully and open it again if this stays. | Зараз телефон не дає застосунку зберігати дані. Якщо це не мине, повністю закрийте Telegram і відкрийте знову.
+Copy my code | Скопіювати мій код
+Saving works again. | Збереження знову працює.
+The copy in Telegram was gone. It has been made again from this phone. | Копія в Telegram зникла. Її створено заново з цього телефона.
+Updating… | Оновлюємо…
+Version {n} is ready. | Версія {n} готова.
+It will be installed the next time you open the app. | Вона встановиться, коли ви наступного разу відкриєте застосунок.
+Your phone is short of space. The game works, some extras need the internet. | На телефоні мало місця. Гра працює, але для деяких доповнень потрібен інтернет.
+The game is open in another window | Гру відкрито в іншому вікні
+Your progress is saved there. | Ваш прогрес збережено там.
+Continue here | Продовжити тут
+First steps | Перші кроки
+You know how the pieces move | Ви знаєте, як ходять фігури
+The rest you learn by playing. Your first opponent is friendly, and you can take moves back. | Решти ви навчитеся в грі. Перший суперник доброзичливий, і ходи можна брати назад.
+A hard run happens to everyone. Your next opponent is easier. | Чорна смуга буває в кожного. Наступний суперник буде слабшим.
+A hard run happens to everyone. Try an easier opponent, or come back fresh later. | Чорна смуга буває в кожного. Спробуйте легшого суперника або поверніться пізніше зі свіжими силами.
+Good to see you again. Your rating will find its place in a game or two. | Раді бачити вас знову. Рейтинг стане на місце за одну-дві партії.
+Start with a puzzle | Почати із задачі
+Welcome back. One puzzle is enough to warm up. | З поверненням. Для розминки досить однієї задачі.
+A hard run. Your next opponents will be a little easier, or take a break with puzzles. | Смуга невдач. Наступні суперники будуть трохи слабшими. Або відпочиньте за задачами.
+Wins in a row: {n}. Someone stronger is waiting for you. | Перемог поспіль: {n}. На вас чекає хтось сильніший.
+All done for today. Tomorrow some things come back so that you keep them: {n} | На сьогодні все. Завтра дещо повториться, щоб ви це запам'ятали: {n}
+All done for today. Anything more is just for fun. | На сьогодні все. Решта просто для задоволення.
+How the pieces move: {a} of {b} | Як ходять фігури: {a} з {b}
+Show everything the app can do | Показати все, що вміє застосунок
+Played before? Your progress comes back as soon as Telegram's storage answers. | Уже грали? Прогрес повернеться, щойно відповість сховище Telegram.
+Play, train and review your games. Also without internet. | Грайте, тренуйтеся й розбирайте партії. Навіть без інтернету.
+Only a first guess. The app finds your real level while you play. | Це лише перше припущення. Справжній рівень застосунок знайде під час гри.
+What do you want most? | Чого вам хочеться найбільше?
+It decides what the app suggests first. You can change it any time. | Від цього залежить, що застосунок запропонує першим. Це можна змінити будь-коли.
+Win in two moves | Перемога за два ходи
+Win in one move | Перемога за один хід
+You are White. Find checkmate. | Ви граєте білими. Знайдіть мат.
+Not yet. Try another move. | Ще ні. Спробуйте інший хід.
+Good. One more. | Добре. Ще один.
+Checkmate! You have won your first position. | Мат! Ви виграли свою першу позицію.
+Not everything could be saved. See the message at the top. | Зберегти вдалося не все. Дивіться повідомлення вгорі.
+Backup code | Код копії
+Move your progress yourself, as text | Перенести прогрес самостійно, у вигляді тексту
+Home and your next chapter follow this. | Головна й наступний розділ підлаштуються під це.
+Last copy: {x} | Остання копія: {x}
+Everything that counts is saved in Telegram | Усе важливе збережено в Telegram
+The app tries again by itself. | Застосунок спробує ще раз сам.
+Telegram's storage for this app is full. Older games are no longer copied, your progress is. | Сховище Telegram для цього застосунку заповнене. Старі партії більше не копіюються, а ваш прогрес копіюється.
+All your progress in one piece of text. Keep it in your Saved Messages, and paste it here to get everything back. | Увесь ваш прогрес одним текстом. Зберігайте його в «Збереженому» і вставте сюди, щоб усе повернути.
+Bring progress back | Повернути прогрес
+Paste your code here | Вставте код сюди
+Use this code | Застосувати код
+Whoever has the code can load your progress, but not change yours. | Той, хто має код, може завантажити ваш прогрес, але не змінити його у вас.
+This code is not complete or not from this app. | Код неповний або не з цього застосунку.
+Replace your progress here? | Замінити прогрес тут?
+Rating {r}, {n} games. What is on this phone now is replaced. | Рейтинг {r}, партій: {n}. Те, що зараз на цьому телефоні, буде замінено.
+Replace | Замінити
+The rook | Тура
+It moves in straight lines, as far as it likes. | Ходить по прямій на будь-яку відстань.
+The bishop | Слон
+It moves diagonally and always stays on its colour. | Ходить по діагоналі й завжди лишається на полях свого кольору.
+The queen | Ферзь
+The strongest piece. She moves like a rook and a bishop together. | Найсильніша фігура. Ходить і як тура, і як слон.
+The king | Король
+One step in any direction. He is what the game is about. | Один крок у будь-який бік. Уся гра точиться навколо нього.
+The knight | Кінь
+Two squares straight and one to the side. It may jump over others. | Два поля прямо й одне вбік. Може перестрибувати через фігури.
+The pawn | Пішак
+One step forward, from its first square also two. | Один крок уперед, а з початкового поля можна й два.
+Pawns capture diagonally | Пішаки б'ють по діагоналі
+Take the knight with your pawn. | Візьміть коня пішаком.
+A pawn becomes a queen | Пішак стає ферзем
+At the last rank it turns into a new piece. Take it there. | На останній горизонталі він перетворюється на нову фігуру. Доведіть його.
+Check | Шах
+Attack the enemy king with your rook. He then has to get away. | Нападіть турою на короля суперника. Йому доведеться відійти.
+King and rook move together, once per game. Move the king two squares to the rook. | Король і тура ходять разом, один раз за партію. Пересуньте короля на два поля до тури.
+The king is attacked and cannot get away. That wins the game. Find the move. | Король під ударом і не може втекти. Це перемога. Знайдіть хід.
+Checkmate with the queen | Мат ферзем
+Your king helps. Find the move that ends the game. | Ваш король допомагає. Знайдіть хід, який закінчить партію.
+I don't know the rules yet | Я ще не знаю правил
+Learn how the pieces move, it takes five minutes | Дізнайтеся, як ходять фігури, це займе п'ять хвилин
+Get better | Грати краще
+A path made for you, step by step | Шлях, створений для вас, крок за кроком
+Play for fun | Грати для задоволення
+Opponents who fit you, no homework | Суперники під ваш рівень і жодних уроків
+Short brain teasers whenever you have a minute | Короткі головоломки, коли є хвилинка
+Understand chess | Розуміти шахи
+Openings, endings and why moves are good | Дебюти, ендшпілі й чим добрі ходи
 [characters]
 tobi | Тобі | Вивчив правила минулого тижня. Любить ходити ферзем. / Я щойно дізнався, як ходить кінь!
 lena | Лена | Грає швидко й забуває озиратися. / Швидка партія? Я ніколи довго не думаю.
