@@ -2,7 +2,7 @@
  * the training path, and near the top for norms: five rated games in a row played at the strength of the title. As in real
  * chess, a title is for life; only the rating goes up and down. These are this app's own titles, not FIDE's.
  * SPDX-License-Identifier: GPL-3.0-or-later */
-import * as store from "./store.js"; import * as skills from "./skills.js"; import * as log from "./log.js"; import * as R from "./rating.js"; import { BOTS } from "./bots.js"; import { earn } from "./wallet.js";
+import * as store from "./store.js"; import * as skills from "./skills.js"; import * as log from "./log.js"; import * as R from "./rating.js"; import { BOTS } from "./bots.js"; import { earn } from "./wallet.js"; import { picURL } from "./art.js";
 /* [name, letters, rating, steps, best bot beaten, opening lines, endings, [skills, at], norms, colours of the badge] */
 const T = [
   ["Newcomer", "", 0, 0, 0, 0, 0, null, 0, ["#93a0b8", "#55617a"]],
@@ -39,8 +39,11 @@ export function record(opp, score) {
   const p = store.profile, l = [...form(), [opp, score]].slice(-NORM), t = next(); if (l.length === NORM && t.norms && p.norms < t.norms && !R.shaky(p) && performance(l) >= t.r) { p.norms++; store.write("form", []); store.saveProfile(); return performance(l); }
   store.write("form", l); return 0;
 }
-/** The badge: a shield in the title's colours, with stripes below the master titles and letters from there on. */
+/** The badge: a painted shield, richer from rank to rank. The app adds stripes below the master titles and letters from there on. */
+const RANK = ["iron", "bronze", "silver", "gold", "emerald", "sapphire", "amethyst", "ruby", "obsidian", "legend"], VIEW = ["12 12 76 82", "12 12 76 82", "12 12 76 82", "12 12 76 82", "6 10 88 86", "2 7 96 88", "3 4 94 90", "3 4 94 90", "3 4 94 90", "1 1 98 97"], INK = ["#e9eefb", "#fff", "#46546f", "#6b3f05", "#fff", "#fff", "#fff", "#fff", "#ffd977", "#7a4300"];
 export function badge(i, cls = "") {
-  const t = title(i), [a, b] = t.hue, m = i >= 10, bars = i && !m ? ((i - 1) % 3) + 1 : 0, id = "tb" + (i > LAST ? "l" : i), crown = i >= 13, dark = i === LAST || i > LAST, ink = i > LAST ? "#5a2f00" : dark ? "#ffd977" : m ? "#fff" : i > 3 && i < 7 ? "#3d4a68" : "#fff";
-  return `<svg class="tbadge ${cls}" viewBox="0 0 100 112" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>${m ? `<g fill="none" stroke="${dark ? "#ffc53a" : a}" stroke-width="5" stroke-linecap="round" opacity=".95"><path d="M14 40Q-1 72 26 100M86 40Q101 72 74 100"/><path d="M10 54l-7-7M8 68l-8-4M12 82l-9 0M90 54l7-7M92 68l8-4M88 82l9 0"/></g>` : ""}<path d="M50 ${crown ? 20 : 8}L86 ${crown ? 30 : 20}V58Q86 90 50 106Q14 90 14 58V${crown ? 30 : 20}Z" fill="url(#${id})" stroke="${dark ? "#ffc53a" : "#fff"}" stroke-width="4" stroke-linejoin="round"/><path d="M50 ${crown ? 27 : 15}L79 ${crown ? 35 : 25}V58Q79 60 78 63Q50 ${crown ? 50 : 44} 21 63V${crown ? 35 : 25}Z" fill="#fff" opacity=".2"/>${crown ? `<path d="M30 22L27 3L40 12L50 0L60 12L73 3L70 22Z" fill="#ffc53a" stroke="#a85f00" stroke-width="2.500" stroke-linejoin="round"/>` : ""}${m ? `<text x="50" y="${crown ? 76 : 70}" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="900" font-size="${t.short.length > 2 ? 25 : 33}" fill="${ink}">${t.short}</text>` : bars ? Array.from({ length: bars }, (_, k) => `<path d="M30 ${78 - k * 16}L50 ${66 - k * 16}L70 ${78 - k * 16}" fill="none" stroke="${ink}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`).join("") : `<circle cx="50" cy="56" r="11" fill="${ink}" opacity=".9"/>`}</svg>`;
+  const t = title(i), m = i >= 10, k = i > LAST ? 9 : m ? i - 6 : Math.ceil(i / 3), bars = i && !m ? ((i - 1) % 3) + 1 : 0, ink = INK[k], dark = k === 8 ? "#000" : k === 2 || k === 3 || k === 9 ? "#fff" : "#00000088";
+  const mark = m ? `<text x="50" y="${t.short.length > 2 ? 58 : 60}" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="900" font-size="${t.short.length > 3 ? 19 : t.short.length > 2 ? 23 : 28}" letter-spacing="-.5" fill="${ink}" stroke="${dark}" stroke-width="2.4" stroke-opacity=".5" paint-order="stroke" stroke-linejoin="round">${t.short}</text>`
+    : bars ? Array.from({ length: bars }, (_, n) => { const y = 49 + bars * 5.5 - n * 12; return `<path d="M35 ${y}L50 ${y - 9}L65 ${y}" fill="none" stroke="${ink}" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>`; }).join("") : `<circle cx="50" cy="48" r="8" fill="${ink}"/>`;
+  return `<svg class="tbadge ${cls}" viewBox="${VIEW[k]}" aria-hidden="true"><image href="${picURL("rank-" + RANK[k])}" width="100" height="100"/>${mark}</svg>`;
 }

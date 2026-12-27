@@ -15,7 +15,7 @@ Double-click **`Start preview.cmd`** (needs [Node.js](https://nodejs.org) 22 or 
    ```powershell
    git init -b main
    git add -A
-   git commit -m "Brilliant Chess 3.2.0"
+   git commit -m "Brilliant Chess 3.4.0"
    git remote add origin https://github.com/thobilobar/brilliant-chess.git
    git push -u origin main
    ```
@@ -51,6 +51,7 @@ If you push by hand, run `node tools/build.mjs` first. Phones check every file a
 | `docs/js/nav.js` | Screens, the back button, and finding the way back to where the player was |
 | `docs/js/tg.js` | Everything Telegram: name, photo, theme, haptics, back button, stories |
 | `docs/js/cloud.js`, `pack.js` | The copy in Telegram's storage: small packed pieces, retries, what happens when it is full, emptied or damaged; the backup code |
+| `docs/js/sound.js`, `soundbank.js` | The sounds: calculated from how wood, bells and a marimba ring, so there are no audio files |
 | `docs/js/only.js` | One open window at a time, so two windows never save over each other |
 | `docs/js/me.js` | What the app knows about the player: how settled, days away, runs of wins and losses, what they skip |
 | `docs/js/screens/start.js`, `basics.js` | The first minutes, and the twelve first steps for people who do not know the rules |

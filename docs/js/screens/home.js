@@ -37,7 +37,7 @@ const coach = (w) => { if (!w) return ""; const [say, go, a] = WORDS[w.k](w.n); 
 /* The Home screen starts small. Things appear when they begin to make sense; "Show everything" is there for the impatient. */
 export function home(root) {
   if (!store.profile.level) { /* a friend's challenge comes first, the questions when it is over or put aside */
-    root.innerHTML = `<div class="starthero" style="margin:auto">${pic("mark", "hero")}</div>`; let off = false; const ask = () => { if (off || store.profile.level || current() !== "home") return; if (document.querySelector(".veil")) return void setTimeout(ask, 250); only("start"); }; setTimeout(ask, 60); return { destroy() { off = true; } }; }
+    root.innerHTML = `<div class="starthero" style="margin:auto">${pic("welcome", "hero")}</div>`; let off = false; const ask = () => { if (off || store.profile.level || current() !== "home") return; if (document.querySelector(".veil")) return void setTimeout(ask, 250); only("start"); }; setTimeout(ask, 60); return { destroy() { off = true; } }; }
   let dead = false, asked = 0, timer = 0; const born = store.dayKey();
   const p = store.profile, lv = store.read("tips", {}).all ? 2 : me.stage(), said = me.word({ quests: quests.full(), tomorrow: tomorrow() }), cur = store.current(), done = p.daily.last === store.dayKey(), n = nextBot(), rival = foe(), bot = cur && botById(cur.bot);
   store.checkStreak(); const lost = store.lostStreak(), plan = headline(), slot = done && lv ? useful() : null, fix = slot?.k === "drill" ? 0 : due().length, online = connected().length || slot?.k === "bring";

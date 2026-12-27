@@ -1334,6 +1334,94 @@ Opponents who fit you, no homework | Lawan yang cocok denganmu, tanpa PR
 Short brain teasers whenever you have a minute | Teka-teki singkat kapan pun kamu punya waktu
 Understand chess | Memahami catur
 Openings, endings and why moves are good | Pembukaan, akhir permainan, dan alasan langkah itu bagus
+Did I win? I won! | Aku menang? Aku menang!
+Nice! Teach me that trick. | Keren! Ajari aku trik itu.
+Is this piece free? Thanks! | Buah ini gratis? Makasih!
+Oh no, I forgot about that one. | Yah, aku lupa yang itu.
+Check! I think. | Skak! Sepertinya.
+Too fast for you? | Terlalu cepat buatmu?
+I moved too quickly. Again! | Aku terlalu buru-buru. Lagi!
+Snap! Mine. | Hap! Punyaku.
+Oops. I never looked. | Ups. Aku tidak lihat.
+Check, your turn, hurry! | Skak, giliranmu, cepat!
+My famous attack never gets old. | Serangan andalanku tak pernah basi.
+You stopped my attack? Respect. | Seranganku kamu hentikan? Salut.
+One step closer to your king. | Selangkah lebih dekat ke rajamu.
+Who needs that piece anyway? | Siapa juga yang butuh buah itu?
+Check! Here I come. | Skak! Aku datang.
+That was a lovely game. | Permainan yang indah.
+You really earned that one. | Kamu memang pantas menang.
+I'll keep this one safe. | Yang ini akan kujaga baik-baik.
+I was careful, just not careful enough. | Aku sudah hati-hati, hanya kurang hati-hati.
+Check. Mind your king. | Skak. Jaga rajamu.
+I traded my way to victory. | Aku menang berkat tukar-menukar.
+You kept the better pieces. Well done. | Buah terbaik tetap padamu. Hebat.
+A fair trade, for me. | Tukar yang adil, bagiku.
+You got the better deal this time. | Kali ini kamu yang untung.
+Check. Want to trade? | Skak. Mau bertukar?
+Patience pays. | Kesabaran berbuah manis.
+You had more patience than I did. | Kamu lebih sabar dariku.
+I waited for this. | Ini yang kutunggu.
+That was not in my plan. | Itu tidak ada dalam rencanaku.
+Check. No rush. | Skak. Santai saja.
+Attack wins games! | Serangan memenangkan partai!
+What a fight! One more? | Pertarungan seru! Sekali lagi?
+Charge! | Serbu!
+I can still attack without it. | Tanpa itu pun aku bisa menyerang.
+Check! Feel the heat. | Skak! Rasakan panasnya.
+Thank you for the game. | Terima kasih atas partainya.
+Quietly done. I'm impressed. | Tenang dan rapi. Aku kagum.
+As expected. | Sesuai dugaan.
+Hm. I missed that. | Hm. Aku melewatkan itu.
+I know this position by heart. | Aku hafal posisi ini.
+I'll study this game tonight. | Malam ini akan kupelajari partai ini.
+My notes said you'd allow this. | Catatanku bilang ini akan terjadi.
+That wasn't in my notes. | Itu tidak ada di catatanku.
+Check, straight from my notes. | Skak, langsung dari catatanku.
+That's how champions do it. | Begitulah cara juara.
+The club will hear about this. Great game. | Klub akan mendengar ini. Partai hebat.
+Loose pieces fall. | Buah yang tak dijaga pasti jatuh.
+You punished me. Fair enough. | Kamu menghukumku. Cukup adil.
+Check. Stay sharp. | Skak. Tetap waspada.
+I saw the end ten moves ago. | Aku sudah melihat akhirnya sepuluh langkah lalu.
+I read your plan, but too late. | Rencanamu terbaca, tapi terlambat.
+Page one: protect your pieces. | Halaman satu: lindungi buahmu.
+A plot twist. Interesting. | Kejutan dalam cerita. Menarik.
+Check. Turn the page. | Skak. Balik halamannya.
+Good rhythm today. | Iramanya bagus hari ini.
+You played the better tune. | Lagumu lebih bagus.
+Right on the beat. | Pas di ketukannya.
+I missed a beat there. | Aku kehilangan tempo di situ.
+Check. Turn it up. | Skak. Keraskan volumenya.
+Experience still counts. | Pengalaman masih berarti.
+You remind me of myself when I was young. | Kamu mengingatkanku pada masa mudaku.
+An old trick, my friend. | Trik lama, kawan.
+My eyes aren't what they were. | Mataku tak setajam dulu.
+Check. I've done this a few times. | Skak. Sudah beberapa kali kulakukan.
+The plan worked. Thank you for the game. | Rencananya berhasil. Terima kasih atas partainya.
+Your plan was better. Beautiful. | Rencanamu lebih baik. Indah.
+I counted on that. | Itu sudah kuperhitungkan.
+A small slip. Let me think again. | Sedikit keliru. Kupikirkan lagi.
+Check. Still smiling? | Skak. Masih tersenyum?
+One small advantage was enough. | Satu keunggulan kecil sudah cukup.
+You did not blink. Good. | Kamu tidak gentar. Bagus.
+Thank you. That is all I need. | Terima kasih. Itu saja yang kubutuhkan.
+A mistake. It will not happen again. | Kesalahan. Tidak akan terulang.
+Check. It gets worse. | Skak. Ini baru awal.
+Did you see the quiet move? | Kamu lihat langkah tenang itu?
+You showed me something new. | Kamu menunjukkan hal baru padaku.
+Nobody expects that one. | Tak ada yang menduga itu.
+Ooh. I like that idea. | Wah. Aku suka ide itu.
+Check. Surprised? | Skak. Kaget?
+Today's lesson: every move matters. | Pelajaran hari ini: setiap langkah penting.
+Top marks. Class dismissed. | Nilai tertinggi. Kelas selesai.
+Note this down, please. | Tolong catat ini.
+Excellent. You did your homework. | Bagus sekali. PR-mu sudah dikerjakan.
+Check. Pay attention, please. | Skak. Mohon perhatiannya.
+Result as calculated. | Hasil sesuai perhitungan.
+Unexpected result. Recalculating. | Hasil tak terduga. Menghitung ulang.
+Material gained. | Materi diperoleh.
+Evaluation updated. | Evaluasi diperbarui.
 [characters]
 tobi | Tobi | Baru belajar aturan minggu lalu. Suka menggerakkan menteri. / Aku baru tahu cara kuda melangkah!
 lena | Lena | Main cepat dan lupa melihat ke belakang. / Main cepat? Aku tak pernah berpikir lama.

@@ -40,7 +40,33 @@ export const PHRASES = {
   win: ["Good game! Want another?", "That was fun. Again?"], lose: ["Well played. You earned it.", "You got me. Rematch?"], draw: ["A fair result.", "Neither of us blinked."],
   declineDraw: ["I'd like to play on.", "Not yet. There's still a game here."],
 };
-export const say = (k) => t(PHRASES[k][(Math.random() * PHRASES[k].length) | 0]);
+/* What each character says in their own way: after winning, after losing, taking a piece, losing one, giving check. */
+export const LINES = {
+  tobi: ["Did I win? I won!", "Nice! Teach me that trick.", "Is this piece free? Thanks!", "Oh no, I forgot about that one.", "Check! I think."],
+  lena: ["Too fast for you?", "I moved too quickly. Again!", "Snap! Mine.", "Oops. I never looked.", "Check, your turn, hurry!"],
+  marco: ["My famous attack never gets old.", "You stopped my attack? Respect.", "One step closer to your king.", "Who needs that piece anyway?", "Check! Here I come."],
+  amara: ["That was a lovely game.", "You really earned that one.", "I'll keep this one safe.", "I was careful, just not careful enough.", "Check. Mind your king."],
+  kofi: ["I traded my way to victory.", "You kept the better pieces. Well done.", "A fair trade, for me.", "You got the better deal this time.", "Check. Want to trade?"],
+  sana: ["Patience pays.", "You had more patience than I did.", "I waited for this.", "That was not in my plan.", "Check. No rush."],
+  diego: ["Attack wins games!", "What a fight! One more?", "Charge!", "I can still attack without it.", "Check! Feel the heat."],
+  yuki: ["Thank you for the game.", "Quietly done. I'm impressed.", "As expected.", "Hm. I missed that.", "Check."],
+  nadia: ["I know this position by heart.", "I'll study this game tonight.", "My notes said you'd allow this.", "That wasn't in my notes.", "Check, straight from my notes."],
+  emeka: ["That's how champions do it.", "The club will hear about this. Great game.", "Loose pieces fall.", "You punished me. Fair enough.", "Check. Stay sharp."],
+  freya: ["I saw the end ten moves ago.", "I read your plan, but too late.", "Page one: protect your pieces.", "A plot twist. Interesting.", "Check. Turn the page."],
+  ravi: ["Good rhythm today.", "You played the better tune.", "Right on the beat.", "I missed a beat there.", "Check. Turn it up."],
+  hugo: ["Experience still counts.", "You remind me of myself when I was young.", "An old trick, my friend.", "My eyes aren't what they were.", "Check. I've done this a few times."],
+  zainab: ["The plan worked. Thank you for the game.", "Your plan was better. Beautiful.", "I counted on that.", "A small slip. Let me think again.", "Check. Still smiling?"],
+  viktor: ["One small advantage was enough.", "You did not blink. Good.", "Thank you. That is all I need.", "A mistake. It will not happen again.", "Check. It gets worse."],
+  mei: ["Did you see the quiet move?", "You showed me something new.", "Nobody expects that one.", "Ooh. I like that idea.", "Check. Surprised?"],
+  okoro: ["Today's lesson: every move matters.", "Top marks. Class dismissed.", "Note this down, please.", "Excellent. You did your homework.", "Check. Pay attention, please."],
+  stockfish: ["Result as calculated.", "Unexpected result. Recalculating.", "Material gained.", "Evaluation updated.", "Check."],
+};
+const OWN = ["win", "lose", "capture", "lostPiece", "check"], spoken = new Map();
+/** A line for the moment. The character's own line usually comes first, but not twice within a few minutes. */
+export function say(k, id, now = Date.now()) {
+  const own = LINES[id]?.[OWN.indexOf(k)], key = id + k; if (own && now - (spoken.get(key) ?? -1e12) > 4 * 60e3 && Math.random() < 0.8) { spoken.set(key, now); return t(own); }
+  return t(PHRASES[k][(Math.random() * PHRASES[k].length) | 0]);
+}
 
 /* ---------- Maia worker ---------- */
 let worker, seq = 0; const wait = new Map();

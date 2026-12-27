@@ -1334,6 +1334,94 @@ Opponents who fit you, no homework | حریف‌های مناسب شما، بد�
 Short brain teasers whenever you have a minute | چالش‌های فکری کوتاه، هر وقت یک دقیقه وقت دارید
 Understand chess | فهمیدن شطرنج
 Openings, endings and why moves are good | گشایش‌ها، آخر بازی‌ها و اینکه چرا حرکت‌ها خوب‌اند
+Did I win? I won! | من بردم؟ من بردم!
+Nice! Teach me that trick. | عالی بود! این ترفند را یادم بدهید.
+Is this piece free? Thanks! | این مهره بی‌صاحب است؟ ممنون!
+Oh no, I forgot about that one. | ای وای، این یکی یادم رفته بود.
+Check! I think. | کیش! فکر کنم.
+Too fast for you? | برای شما زیادی سریع بود؟
+I moved too quickly. Again! | خیلی عجله کردم. دوباره!
+Snap! Mine. | قاپیدم! مال من شد.
+Oops. I never looked. | ای وای. اصلاً نگاه نکردم.
+Check, your turn, hurry! | کیش، نوبت شماست، زود!
+My famous attack never gets old. | حملهٔ معروف من هرگز کهنه نمی‌شود.
+You stopped my attack? Respect. | حمله‌ام را متوقف کردید؟ احسنت.
+One step closer to your king. | یک قدم نزدیک‌تر به شاه شما.
+Who needs that piece anyway? | اصلاً کی به آن مهره نیاز دارد؟
+Check! Here I come. | کیش! دارم می‌آیم.
+That was a lovely game. | بازی قشنگی بود.
+You really earned that one. | واقعاً سزاوار این برد بودید.
+I'll keep this one safe. | این یکی را خوب نگه می‌دارم.
+I was careful, just not careful enough. | مراقب بودم، فقط نه به اندازهٔ کافی.
+Check. Mind your king. | کیش. مراقب شاهتان باشید.
+I traded my way to victory. | با تعویض مهره‌ها به برد رسیدم.
+You kept the better pieces. Well done. | مهره‌های بهتر پیش شما ماند. آفرین.
+A fair trade, for me. | تعویض منصفانه‌ای بود، برای من.
+You got the better deal this time. | این بار سود با شما بود.
+Check. Want to trade? | کیش. تعویض کنیم؟
+Patience pays. | صبر نتیجه می‌دهد.
+You had more patience than I did. | صبر شما از من بیشتر بود.
+I waited for this. | منتظر همین بودم.
+That was not in my plan. | این در نقشهٔ من نبود.
+Check. No rush. | کیش. عجله نکنید.
+Attack wins games! | حمله بازی را می‌برد!
+What a fight! One more? | چه نبردی! یکی دیگر؟
+Charge! | حمله!
+I can still attack without it. | بدون آن هم می‌توانم حمله کنم.
+Check! Feel the heat. | کیش! گرما را حس کنید.
+Thank you for the game. | ممنون بابت بازی.
+Quietly done. I'm impressed. | آرام و زیبا. تحت تأثیر قرار گرفتم.
+As expected. | همان‌طور که انتظار داشتم.
+Hm. I missed that. | هوم. این را ندیدم.
+I know this position by heart. | این وضعیت را از حفظم.
+I'll study this game tonight. | امشب این بازی را بررسی می‌کنم.
+My notes said you'd allow this. | یادداشت‌هایم همین را گفته بود.
+That wasn't in my notes. | این در یادداشت‌هایم نبود.
+Check, straight from my notes. | کیش، مستقیم از یادداشت‌هایم.
+That's how champions do it. | قهرمان‌ها این‌طور بازی می‌کنند.
+The club will hear about this. Great game. | خبرش به باشگاه می‌رسد. بازی فوق‌العاده‌ای بود.
+Loose pieces fall. | مهره‌های بی‌دفاع می‌افتند.
+You punished me. Fair enough. | مجازاتم کردید. منصفانه است.
+Check. Stay sharp. | کیش. هوشیار بمانید.
+I saw the end ten moves ago. | پایان را ده حرکت پیش دیدم.
+I read your plan, but too late. | نقشه‌تان را خواندم، اما دیر.
+Page one: protect your pieces. | صفحهٔ اول: از مهره‌هایتان محافظت کنید.
+A plot twist. Interesting. | چرخشی در داستان. جالب است.
+Check. Turn the page. | کیش. صفحه را ورق بزنید.
+Good rhythm today. | امروز ریتم خوب است.
+You played the better tune. | آهنگ شما بهتر بود.
+Right on the beat. | درست روی ضرب.
+I missed a beat there. | اینجا از ریتم افتادم.
+Check. Turn it up. | کیش. صدا را زیاد کنید.
+Experience still counts. | تجربه هنوز هم مهم است.
+You remind me of myself when I was young. | مرا یاد جوانی خودم می‌اندازید.
+An old trick, my friend. | ترفندی قدیمی است، دوست من.
+My eyes aren't what they were. | چشم‌هایم دیگر مثل قبل نیست.
+Check. I've done this a few times. | کیش. این کار را چند باری کرده‌ام.
+The plan worked. Thank you for the game. | نقشه جواب داد. ممنون بابت بازی.
+Your plan was better. Beautiful. | نقشهٔ شما بهتر بود. زیبا بود.
+I counted on that. | روی همین حساب کرده بودم.
+A small slip. Let me think again. | لغزش کوچکی بود. دوباره فکر می‌کنم.
+Check. Still smiling? | کیش. هنوز لبخند می‌زنید؟
+One small advantage was enough. | یک برتری کوچک کافی بود.
+You did not blink. Good. | خم به ابرو نیاوردید. خوب است.
+Thank you. That is all I need. | ممنون. فقط همین را لازم داشتم.
+A mistake. It will not happen again. | یک اشتباه. تکرار نمی‌شود.
+Check. It gets worse. | کیش. بدتر هم می‌شود.
+Did you see the quiet move? | آن حرکت آرام را دیدید؟
+You showed me something new. | چیز تازه‌ای نشانم دادید.
+Nobody expects that one. | هیچ‌کس انتظار این را ندارد.
+Ooh. I like that idea. | اوه. از این ایده خوشم آمد.
+Check. Surprised? | کیش. غافلگیر شدید؟
+Today's lesson: every move matters. | درس امروز: هر حرکت مهم است.
+Top marks. Class dismissed. | نمرهٔ کامل. کلاس تمام شد.
+Note this down, please. | لطفاً این را یادداشت کنید.
+Excellent. You did your homework. | عالی. تکلیفتان را انجام داده‌اید.
+Check. Pay attention, please. | کیش. لطفاً توجه کنید.
+Result as calculated. | نتیجه مطابق محاسبه.
+Unexpected result. Recalculating. | نتیجهٔ غیرمنتظره. محاسبهٔ دوباره.
+Material gained. | مهره به دست آمد.
+Evaluation updated. | ارزیابی به‌روز شد.
 [characters]
 tobi | توبی | هفتهٔ پیش قوانین را یاد گرفت. عاشق حرکت دادن وزیر است. / تازه یاد گرفتم اسب چطور حرکت می‌کند!
 lena | لنا | سریع بازی می‌کند و یادش می‌رود پشت سرش را ببیند. / بازی سریع؟ من زیاد فکر نمی‌کنم.

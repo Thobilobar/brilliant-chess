@@ -12,7 +12,7 @@ const walk = (d) => fs.readdirSync(at(d), { withFileTypes: true }).flatMap((e) =
 const isText = (f) => /\.(js|css|html|json|txt|svg|webmanifest)$/.test(f);
 const bytes = (f) => (isText(f) ? Buffer.from(fs.readFileSync(at(f), "utf8").replace(/\r\n/g, "\n")) : fs.readFileSync(at(f)));
 const sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
-const isLang = (f) => /^js\/lang\/|^assets\/jakarta-.*woff2$/.test(f), isPack = (f) => /^(nets|data)\//.test(f) || /^js\/(pieces|boards)\/(?!classic|tournament)/.test(f) || /^vendor\/stockfish\/.*\.(js|wasm)$/.test(f), skip = (f) => ["sw.js", "offline.json", ".nojekyll", "assets/story.png", "assets/icon.svg", "assets/icon-192.png", "assets/icon-512.png"].includes(f) || /404|LICENSE|NOTICE|Copying|package\.json|privacy/.test(f);
+const isLang = (f) => /^js\/lang\/|^assets\/jakarta-.*woff2$/.test(f), isPack = (f) => /^(nets|data)\//.test(f) || /^js\/(pieces|boards)\/(?!classic|tournament)|^js\/art\/(moods|places)/.test(f) || /^vendor\/stockfish\/.*\.(js|wasm)$/.test(f), skip = (f) => ["sw.js", "offline.json", ".nojekyll", "assets/story.png", "assets/icon.svg", "assets/icon-192.png", "assets/icon-512.png"].includes(f) || /404|LICENSE|NOTICE|Copying|package\.json|privacy/.test(f);
 
 const ads = CONFIG.ads.enabled /* networks load their ads from addresses that change */, tgImg = "https://t.me https://*.t.me https://*.telegram.org https://*.telesco.pe https://*.cdn-telegram.org";
 const csp = [
@@ -22,7 +22,7 @@ const csp = [
 let html = fs.readFileSync(at("index.html"), "utf8").replace(/\r\n/g, "\n");
 /* Nothing broken is ever published: every program file has to parse. */
 for (const f of walk("js").filter((x) => x.endsWith(".js"))) { const r = spawnSync(process.execPath, ["--input-type=module", "--check"], { input: fs.readFileSync(at(f)) }); if (r.status) { console.error("BROKEN FILE", f, "\n" + r.stderr); process.exit(1); } }
-const mods = walk("js").filter((f) => f.endsWith(".js") && !/lang\/|pieces\/(?!classic)|boards\/(?!tournament)|boot|adcheck|worker|maia-net/.test(f)).concat("vendor/chess.js");
+const mods = walk("js").filter((f) => f.endsWith(".js") && !/lang\/|pieces\/(?!classic)|boards\/(?!tournament)|art\/(moods|places)|boot|adcheck|worker|maia-net/.test(f)).concat("vendor/chess.js");
 html = html.replace(/<!--csp-->.*?<!--\/csp-->/s, `<!--csp--><meta http-equiv="Content-Security-Policy" content="${csp}"><!--/csp-->`).replace(/<!--preload-->.*?<!--\/preload-->/s, `<!--preload-->\n${mods.map((m) => `<link rel="modulepreload" href="${m}">`).join("\n")}\n<!--/preload-->`);
 html = html.replace(/<!--logo-->.*?<!--\/logo-->/s, () => `<!--logo--><img src="${LOGO}" alt="${CONFIG.name}" width="96" height="96"><!--/logo-->`);
 fs.writeFileSync(at("index.html"), html);
@@ -54,7 +54,7 @@ async function kept(c, f) {
  * at the next start (js/boot.js), so a running app never gets files from two releases. Only the very first visit does not wait. */
 self.addEventListener("install", (e) => e.waitUntil((async () => {
   const c = await caches.open(FILES), get = () => Promise.all(Object.keys(core).map(async (f) => (await c.match(key(f))) || take(c, f)));
-  try { await get(); } catch (x) { if (!/quota/i.test(x.name + x.message)) throw x; for (const r of await c.keys()) if (/\\/(pieces|boards|data|nets|vendor\\/stockfish)\\//.test(r.url) && !/classic|tournament/.test(r.url)) await c.delete(r); await get(); } // a full phone: the app itself matters more than its extras
+  try { await get(); } catch (x) { if (!/quota/i.test(x.name + x.message)) throw x; for (const r of await c.keys()) if (/\\/(pieces|boards|moods|data|nets|vendor\\/stockfish)\\//.test(r.url) && !/classic|tournament/.test(r.url)) await c.delete(r); await get(); } // a full phone: the app itself matters more than its extras
   if (!self.registration.active) await self.skipWaiting();
 })()));
 self.addEventListener("message", (e) => { if (e.data === "go") self.skipWaiting(); else if (e.data === "about") e.ports[0]?.postMessage(${JSON.stringify({ version: CONFIG.version, must: CONFIG.mustUpdate === true })}); });

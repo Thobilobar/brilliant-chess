@@ -1,4 +1,4 @@
-"""Adds the pictures drawn in tools/art/*.svg to the app's item pictures. Needs playwright and Pillow. SPDX-License-Identifier: GPL-3.0-or-later"""
+"""The first, flat drawings. They were replaced in 3.4 by painted ones (tools/import_art.py), so running this brings the old ones back. Adds the pictures drawn in tools/art/*.svg to the app's item pictures. Needs playwright and Pillow. SPDX-License-Identifier: GPL-3.0-or-later"""
 import base64, io, json, pathlib; from PIL import Image; from playwright.sync_api import sync_playwright
 R = pathlib.Path(__file__).resolve().parent.parent; F = R / 'docs/js/art/items.js'; head, data = F.read_text().split('export default ', 1); d = json.loads(data.rstrip().rstrip(';'))
 with sync_playwright() as p:

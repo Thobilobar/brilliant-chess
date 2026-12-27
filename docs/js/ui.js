@@ -42,7 +42,9 @@ export function sheet(html, map = {}, { cls = "", onClose, locked, still } = {})
   return s;
 }
 export const confirmSheet = (title, text, yes, f, tone = "red") => sheet(`<h1>${title}</h1><p class="soft">${text}</p><button class="btn ${tone}" data-a="yes">${yes}</button><button class="btn plain" data-a="close">${t("Cancel")}</button>`, { yes: () => { closeSheet(); f(); } });
-export const botFace = (id, cls = "") => `<span class="face ${cls}" style="background-image:url(&quot;${portraitURL(id)}&quot;)"></span>`;
+export const botFace = (id, cls = "", mood = "") => `<span class="face ${cls}" data-bot="${id}" style="background-image:url(&quot;${portraitURL(id, mood)}&quot;)"></span>`;
+/** Gives an opponent another expression wherever their face is shown inside el. */
+export const feel = (el, id, mood) => { for (const f of el.querySelectorAll(`.face[data-bot="${id}"]`)) f.style.backgroundImage = `url("${portraitURL(id, mood)}")`; };
 export const myFace = (cls = "") => `<span class="face ${cls}">${tg.known() ? esc([...tg.firstName()][0].toUpperCase()) : icon("user")}${tg.photo() ? `<img src="${esc(tg.photo())}" alt="" referrerpolicy="no-referrer">` : ""}</span>`;
 export const pieceImg = (t, c, cls = "") => `<img class="${cls}" src="${pieceURL(t, c, settings.pieces)}" alt="">`;
 export const bar = (title, right = "") => `<header class="bar"><button class="ib" data-a="back" aria-label="${t("Back")}">${icon("left")}</button><h2 class="cut">${title}</h2>${right || '<span class="ib"></span>'}</header>`;

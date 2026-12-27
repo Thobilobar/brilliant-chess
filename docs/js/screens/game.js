@@ -1,6 +1,6 @@
 /* Choosing an opponent and playing against it. SPDX-License-Identifier: GPL-3.0-or-later */
 import { Chess } from "../../vendor/chess.js";
-import { esc, acts, $, icon, pic, botFace, myFace, sheet, closeSheet, confirmSheet, toast, seg, clock, bar, pieceImg, reason, stripHTML, centerStrip, moveTable, captured, lead, burst } from "../ui.js";
+import { esc, acts, $, icon, pic, botFace, myFace, sheet, closeSheet, confirmSheet, toast, seg, clock, bar, pieceImg, reason, stripHTML, centerStrip, moveTable, captured, lead, burst, feel } from "../ui.js"; import { loadMoods } from "../art.js";
 import * as store from "../store.js"; import * as tg from "../tg.js"; import { t as tr, botName, botBio, botHi, worded } from "../i18n.js"; import * as ads from "../ads.js"; import { go, back, toTab, into } from "../nav.js";
 import { Board } from "../board.js"; import { CONFIG } from "../config.js"; import { play, moveSound } from "../sound.js"; import { BOTS, TIERS, botById, chooseMove, thinkTime, standIn, say, maia } from "../bots.js";
 import { engine, winPct, evalText, flipLine } from "../engine.js"; import { loadOpenings, openingOf, inBook } from "../openings.js"; import { split, assess } from "../review.js"; import { badgeSVG, QUALITY } from "../art.js"; import { nextBot, pgn } from "./home.js"; import { look } from "./you.js"; import * as M from "../me.js"; import * as Q from "../queue.js"; import { rate, placed } from "../rating.js"; import * as T from "../train.js"; import * as log from "../log.js"; import { run as onward, ratingText, stars } from "./train.js"; import { record } from "../titles.js"; import { shareGame, shareBot } from "../share.js"; import * as climb from "../climb.js"; import { hit } from "../quests.js"; import { playFloor, twist, hearts as heartsOf } from "./more.js";
@@ -40,6 +40,7 @@ export function newGame(b, o) {
 /* ---------- the game ---------- */
 export function game(root, { game: fresh, resume }) {
   const g = fresh || (resume && store.current()); if (!g?.bot || (g.result && g.result !== "*")) { setTimeout(() => toTab("home")); return; } // a finished game is never played on
+  if (!botById(g.bot).engine) loadMoods(g.bot).catch(() => {});
   const bot = botById(g.bot), foe = g.color === "w" ? "b" : "w", chess = new Chess(g.startFen || undefined), fens = [chess.fen()], list = [];
   try {
   for (const u of g.moves.split(" ").filter(Boolean)) { list.push(chess.move(split(u))); fens.push(chess.fen()); }
@@ -55,7 +56,7 @@ export function game(root, { game: fresh, resume }) {
   const board = new Board($("#bd", root), { flip: g.color === "b", premove: true, can: (c) => !over && c === g.color && view === list.length, onMove: mine, onPremove: () => { play("premove"); tg.haptic("light"); }, onTouch: () => { tapped = true; if (stuck) { stuck = false; reply(); } if (view !== list.length) show(list.length); } });
   const player = (el, c) => {
     const isBot = c === foe, p = c === "w" ? g.white : g.black;
-    el.innerHTML = `${isBot ? (tall() ? "" : botFace(g.bot, "sm")) : myFace("sm")}<span class="grow"><span class="name"><b class="cut">${esc(isBot ? botName(bot) : tg.known() ? tg.firstName() : tr("You"))}</b><span class="num">${p.rating}</span></span><span class="caps"></span></span>${g.tc ? '<span class="clk"></span>' : ""}`; el.dataset.c = c;
+    el.innerHTML = `${isBot ? (tall() ? "" : botFace(g.bot, "sm", glum)) : myFace("sm")}<span class="grow"><span class="name"><b class="cut">${esc(isBot ? botName(bot) : tg.known() ? tg.firstName() : tr("You"))}</b><span class="num">${p.rating}</span></span><span class="caps"></span></span>${g.tc ? '<span class="clk"></span>' : ""}`; el.dataset.c = c;
   };
   const seats = () => { const t = board.flip ? "w" : "b"; player($("#top", root), t); player($("#bot", root), t === "w" ? "b" : "w"); caps(); clocks(); };
   const caps = () => { const x = captured(fens[view]); root.querySelectorAll(".pl").forEach((e) => { $(".caps", e).innerHTML = x[e.dataset.c]; }); };
@@ -67,7 +68,7 @@ export function game(root, { game: fresh, resume }) {
   }
   function dress() {
     if (!tall() && !g.coach) return; const s = stage();
-    if (tall()) { if (!s.firstChild) s.innerHTML = `${botFace(g.bot)}<div class="say"></div>`; s.lastChild.textContent = line || (over ? "" : botHi(bot)); s.lastChild.hidden = !s.lastChild.textContent; }
+    if (tall()) { if (!s.firstChild) s.innerHTML = `${botFace(g.bot, "", glum)}<div class="say"></div>`; s.lastChild.textContent = line || (over ? "" : botHi(bot)); s.lastChild.hidden = !s.lastChild.textContent; }
     const d = deck(); if (g.coach) { d.className = "deck coached"; d.innerHTML = `${botFace("okoro")}<div class="say">${note ? `<h3>${badgeSVG(note.q)}<span style="color:color-mix(in srgb, ${QUALITY[note.q].color} 78%, #000)">${tr(QUALITY[note.q].label)}</span></h3>${worded(note.t)}` : tr(list.length < 2 ? "Play your move. I will tell you what I think of it." : "Your move.")}</div>`; return; }
     moveTable(d, list, view);
   }
@@ -98,7 +99,7 @@ export function game(root, { game: fresh, resume }) {
     if (over || chess.turn() !== g.color) return;
     let m; try { m = chess.move({ from: mv.from, to: mv.to, promotion: mv.promotion }); } catch { board.shake(); play("illegal"); return show(list.length); }
     tg.haptic(m.captured ? "medium" : "light"); tg.guardClose(true); const pre = lastEval?.fen === m.before ? lastEval.r : null, prev = list[list.length - 1]; note = null;
-    const done = push(m, mv.dropped); if (g.coach) judge(m, pre, prev); if (!done) { if (m.captured && "nbrq".includes(m.captured) && Math.random() < 0.35) talk(say("lostPiece")); else if (/\+/.test(m.san) && Math.random() < 0.3) talk(say("checked")); reply(); }
+    const done = push(m, mv.dropped); if (g.coach) judge(m, pre, prev); if (!done) { if (m.captured && "nbrq".includes(m.captured) && Math.random() < 0.35) { talk(say("lostPiece", g.bot)); react("lose"); } else if (/\+/.test(m.san) && Math.random() < 0.3) talk(say("checked", g.bot)); reply(); }
   }
   async function reply() {
     stuck = false; const my = ++token, moves = chess.moves({ verbose: true }), t0 = (busy = performance.now()), last = list[list.length - 1]; let u, mind;
@@ -109,7 +110,7 @@ export function game(root, { game: fresh, resume }) {
     if (wait > 0) await new Promise((r) => setTimeout(r, wait));
     if (my !== token || dead || over) return;
     const m = chess.move(split(u)); tg.haptic("light"); if (push(m)) return;
-    if (m.captured && "nbrq".includes(m.captured) && Math.random() < 0.3) talk(say("capture")); else if (/\+/.test(m.san) && Math.random() < 0.25) talk(say("check"));
+    if (m.captured && "nbrq".includes(m.captured) && Math.random() < 0.3) { talk(say("capture", g.bot)); react("win"); } else if (/\+/.test(m.san) && Math.random() < 0.25) talk(say("check", g.bot));
     const p = board.takePremove(); if (p) { const ok = chess.moves({ verbose: true }).find((x) => x.from === p.from && x.to === p.to); if (ok) setTimeout(() => !dead && !over && mine({ from: p.from, to: p.to, promotion: ok.promotion ? "q" : undefined }), 90); }
   }
   /* Coach: compare the position before the move (already analysed while the player was thinking) with the one after. */
@@ -121,6 +122,8 @@ export function game(root, { game: fresh, resume }) {
     if (!g.assist || over) return; const s = ++evalSeq, fen = chess.fen(); if (chess.isGameOver()) return;
     try { const r = await engine.go({ fen, nodes: g.coach ? 45000 : 25000, multipv: g.coach ? 2 : 1 }); if (r) lastEval = { fen, r }; if (dead || s !== evalSeq || !r) return; const l = fen.split(" ")[1] === "w" ? r.lines[0] : flipLine(r.lines[0]), e = $(".evb", root); e.firstChild.style.transform = `scaleX(${winPct(l) / 100})`; e.lastChild.textContent = evalText(l); e.classList.toggle("neg", winPct(l) < 50); } catch {}
   }
+  /* The opponent's face shows what just happened, for a moment or, at the end, for good. */
+  let mood = 0, glum = ""; function react(m, stay) { clearTimeout(mood); glum = m; feel(root, g.bot, m); if (!stay) mood = setTimeout(() => { if (!over) { glum = ""; feel(root, g.bot, ""); } }, 3200); }
   function finish(result, reason) {
     if (over) return; over = true; token++; evalSeq++; g.result = result; g.reason = reason; tg.guardClose(false); store.drop("current"); board.clearPremove(); board.cancel(); talk("");
     const p = store.profile, s = result === "1/2-1/2" ? 0.5 : (result === "1-0") === (g.color === "w") ? 1 : 0; let d = 0;
@@ -129,7 +132,7 @@ export function game(root, { game: fresh, resume }) {
     const { left, opts: o, ...keep } = g; void left; store.saveGame(keep); log.add("game"); if (g.train) step = T.played(g.id, d, list.length, s, g.task); if (s === 1) hit("win"); if (g.climb) floor = climb.result(g.climb, s); clocks(); tools(); show(list.length);
     const e = $(".evb", root); if (e) { e.firstChild.style.transform = `scaleX(${result === "1-0" ? 1 : result === "0-1" ? 0 : 0.5})`; e.lastChild.textContent = result.replace("1/2-1/2", "½–½"); e.classList.toggle("neg", result === "0-1"); }
     const k = s === 1 ? "win" : s ? "draw" : "lose"; setTimeout(() => { play(k); tg.haptic(k === "win" ? "success" : k === "lose" ? "error" : "warning"); }, 250);
-    talk(say(k === "win" ? "lose" : k === "lose" ? "win" : "draw"), 0);
+    talk(say(k === "win" ? "lose" : k === "lose" ? "win" : "draw", g.bot), 0); if (s !== 0.5) react(s ? "lose" : "win", true);
     outcome = [s, d, o]; ads.warm(); if (g.tc) Q.hush(false); if (list.length > 9) Q.warm(g.id); setTimeout(() => !dead && ended(s, d, o), 1000);
   }
   let led = false, floor = null, step = null, norm = 0; const toReview = () => { closeSheet(); if (g.train) { T.look(g.id); return into("train", "review", { id: g.id, train: true }); } go("review", { id: g.id, start: true }, true); };
@@ -141,7 +144,7 @@ export function game(root, { game: fresh, resume }) {
     if (floor) return floorEnded(); const short = list.length < 10;
     const hard = s === 0 && !g.vs && M.run() <= -3, soft = hard && !g.train ? T.foe() : null, me = s === 1, up = nextBot(), climb = me && !g.assist && !g.task && up.id !== g.bot && up.rating > bot.rating, duel = !g.vs ? "" : `<p class="duel">${icon(better(s) ? "check" : "target")}<span>${better(s) ? tr("You did better than {name}!", { name: esc(g.vs.name || tr("A friend")) }) : g.vs.result === "w" ? tr("To beat: {name}, {n} moves", { name: esc(g.vs.name || tr("A friend")), n: g.vs.moves }) : tr("Not this time. Try again?")}</span></p>`;
     const box = sheet(`<div class="band ${me ? "win" : s ? "tie" : "loss"}"><h1>${me ? tr("You won") : s ? tr("Draw") : tr("{bot} won", { bot: esc(botName(bot)) })}</h1><p>${reason(g.reason)}</p></div>
-      <div class="vs"><div>${me ? pic("crown", "worn") : ""}${myFace(me ? "champ" : "")}<span class="cut">${esc(tg.firstName())}</span></div><b class="num score" dir="ltr">${(g.color === "w" ? g.result : g.result.split("-").reverse().join("-")).replace("1/2-1/2", "½–½").replace("-", "–")}</b><div>${s === 0 ? pic("crown", "worn") : ""}${botFace(g.bot, s === 0 ? "champ" : "")}<span class="cut">${esc(botName(bot))}</span></div></div>
+      <div class="vs"><div>${me ? pic("crown", "worn") : ""}${myFace(me ? "champ" : "")}<span class="cut">${esc(tg.firstName())}</span></div><b class="num score" dir="ltr">${(g.color === "w" ? g.result : g.result.split("-").reverse().join("-")).replace("1/2-1/2", "½–½").replace("-", "–")}</b><div>${s === 0 ? pic("crown", "worn") : ""}${botFace(g.bot, s === 0 ? "champ" : "", s === 1 ? "lose" : s ? "" : "win")}<span class="cut">${esc(botName(bot))}</span></div></div>
       ${step ? stars(step.best, "big") : ""}<div class="facts num">${g.assist || g.task ? "" : `<div><small>${tr("Rating")}</small><b>${placed(store.profile) ? g.after : ratingText()} <span class="delta ${d >= 0 ? "up" : "dn"}">${d >= 0 ? "+" + d : "−" + -d}</span></b></div>`}<div><small>${tr("Moves")}</small><b>${Math.ceil(list.length / 2)}</b></div>${me && !g.task ? `<div><small>${tr("Crowns")}</small>${crowns(g.coach ? 1 : g.assist ? 2 : 3)}</div>` : ""}</div>
       ${norm ? `<p class="duel">${icon("crown")}<span>${tr("A norm! Five games played like {r}.", { r: norm })}</span></p>` : ""}${hard ? `<p class="duel">${icon("heart")}<span>${tr(g.train ? "A hard run happens to everyone. Your next opponent is easier." : "A hard run happens to everyone. Try an easier opponent, or come back fresh later.")}</span></p>` : ""}${duel}${g.train && short ? "" : `<button class="btn gold big" data-a="review">${icon("review")}${tr(g.train && !s ? "See what it taught you" : "Game review")}</button>`}
       ${g.train ? `<div class="duo"><button class="btn ${short ? "gold" : ""}" data-a="onward">${tr("Next step")}</button><button class="btn" data-a="again">${tr(g.task ? "Try again" : "Rematch")}</button></div>` : `<div class="duo"><button class="btn" data-a="again">${tr("Rematch")}</button>${climb ? `<button class="btn" data-a="up">${botFace(up.id, "xs")}<span class="cut">${tr("Play {bot}", { bot: esc(botName(up)) })}</span></button>` : soft && soft.id !== g.bot && soft.rating < bot.rating ? `<button class="btn" data-a="soft">${botFace(soft.id, "xs")}<span class="cut">${tr("Play {bot}", { bot: esc(botName(soft)) })}</span></button>` : `<button class="btn" data-a="new">${tr("New opponent")}</button>`}</div>`}
@@ -161,8 +164,8 @@ export function game(root, { game: fresh, resume }) {
   }
   const resign = () => { if (over) return; if (list.length < 2) return confirmSheet(tr("Leave this game?"), tr("Nothing has been played yet, so it will not count."), tr("Leave game"), () => { over = true; token++; store.drop("current"); tg.guardClose(false); back(true); }); confirmSheet(tr("Resign this game?"), tr("{bot} gets the win.", { bot: esc(botName(bot)) }), tr("Resign"), () => finish(g.color === "w" ? "0-1" : "1-0", "resign")); };
   async function offer() {
-    if (over || chess.turn() !== g.color) return toast(tr("Offer a draw on your turn.")); if (list.length < 20) return talk(say("declineDraw"));
-    talk(tr("Let me think…"), 0); try { const r = await engine.go({ fen: chess.fen(), nodes: 60000 }); if (dead || over) return; if (winPct(r.lines[0]) > 47) finish("1/2-1/2", "agreed"); else talk(say("declineDraw")); } catch { talk(say("declineDraw")); }
+    if (over || chess.turn() !== g.color) return toast(tr("Offer a draw on your turn.")); if (list.length < 20) return talk(say("declineDraw", g.bot));
+    talk(tr("Let me think…"), 0); try { const r = await engine.go({ fen: chess.fen(), nodes: 60000 }); if (dead || over) return; if (winPct(r.lines[0]) > 47) finish("1/2-1/2", "agreed"); else talk(say("declineDraw", g.bot)); } catch { talk(say("declineDraw", g.bot)); }
   }
   async function getHint() {
     if (over || chess.turn() !== g.color) return; if (view !== list.length) show(list.length);

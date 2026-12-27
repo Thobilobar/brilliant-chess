@@ -1334,6 +1334,94 @@ Opponents who fit you, no homework | Mga kalabang bagay sa iyo, walang takdang-a
 Short brain teasers whenever you have a minute | Maiikling palaisipan tuwing may isang minuto ka
 Understand chess | Unawain ang chess
 Openings, endings and why moves are good | Mga opening, endgame at kung bakit maganda ang mga tira
+Did I win? I won! | Nanalo ba ako? Nanalo ako!
+Nice! Teach me that trick. | Ang galing! Ituro mo sa akin iyan.
+Is this piece free? Thanks! | Libre ba ang piyesang ito? Salamat!
+Oh no, I forgot about that one. | Naku, nakalimutan ko iyon.
+Check! I think. | Check! Yata.
+Too fast for you? | Masyado bang mabilis para sa iyo?
+I moved too quickly. Again! | Nagmadali ako. Isa pa!
+Snap! Mine. | Huli! Akin na.
+Oops. I never looked. | Oops. Hindi ko tiningnan.
+Check, your turn, hurry! | Check, ikaw na, bilis!
+My famous attack never gets old. | Hindi naluluma ang sikat kong atake.
+You stopped my attack? Respect. | Napigil mo ang atake ko? Saludo.
+One step closer to your king. | Isang hakbang palapit sa king mo.
+Who needs that piece anyway? | Sino ba ang may kailangan ng piyesang iyon?
+Check! Here I come. | Check! Nandito na ako.
+That was a lovely game. | Ang gandang laro niyon.
+You really earned that one. | Pinaghirapan mo talaga iyan.
+I'll keep this one safe. | Iingatan ko ang isang ito.
+I was careful, just not careful enough. | Maingat ako, pero kulang pa pala.
+Check. Mind your king. | Check. Bantayan ang king mo.
+I traded my way to victory. | Nanalo ako dahil sa mga palitan.
+You kept the better pieces. Well done. | Nasa iyo ang mas magagandang piyesa. Magaling.
+A fair trade, for me. | Patas na palitan, para sa akin.
+You got the better deal this time. | Ikaw ang nakalamang ngayon.
+Check. Want to trade? | Check. Gusto mo ng palitan?
+Patience pays. | May gantimpala ang tiyaga.
+You had more patience than I did. | Mas matiyaga ka kaysa sa akin.
+I waited for this. | Ito ang hinihintay ko.
+That was not in my plan. | Wala iyon sa plano ko.
+Check. No rush. | Check. Huwag magmadali.
+Attack wins games! | Atake ang nagpapanalo!
+What a fight! One more? | Ang gandang laban! Isa pa?
+Charge! | Sugod!
+I can still attack without it. | Kaya ko pa ring umatake kahit wala iyon.
+Check! Feel the heat. | Check! Damhin ang init.
+Thank you for the game. | Salamat sa laro.
+Quietly done. I'm impressed. | Tahimik pero mahusay. Humanga ako.
+As expected. | Gaya ng inaasahan.
+Hm. I missed that. | Hm. Hindi ko nakita iyon.
+I know this position by heart. | Kabisado ko ang posisyong ito.
+I'll study this game tonight. | Pag-aaralan ko ang larong ito mamayang gabi.
+My notes said you'd allow this. | Sabi ng mga tala ko, mangyayari ito.
+That wasn't in my notes. | Wala iyon sa mga tala ko.
+Check, straight from my notes. | Check, galing mismo sa mga tala ko.
+That's how champions do it. | Ganyan ang mga kampeon.
+The club will hear about this. Great game. | Malalaman ito ng club. Ang husay ng laro.
+Loose pieces fall. | Nahuhulog ang mga piyesang walang bantay.
+You punished me. Fair enough. | Pinarusahan mo ako. Tama lang.
+Check. Stay sharp. | Check. Manatiling alerto.
+I saw the end ten moves ago. | Nakita ko na ang dulo sampung tira na ang nakaraan.
+I read your plan, but too late. | Nabasa ko ang plano mo, pero huli na.
+Page one: protect your pieces. | Unang pahina: bantayan ang mga piyesa mo.
+A plot twist. Interesting. | Biglang liko ng kuwento. Interesante.
+Check. Turn the page. | Check. Ilipat ang pahina.
+Good rhythm today. | Maganda ang ritmo ngayon.
+You played the better tune. | Mas maganda ang himig mo.
+Right on the beat. | Saktong-sakto sa kumpas.
+I missed a beat there. | Nawala ako sa kumpas doon.
+Check. Turn it up. | Check. Lakasan ang tugtog.
+Experience still counts. | Mahalaga pa rin ang karanasan.
+You remind me of myself when I was young. | Naaalala ko sa iyo ang kabataan ko.
+An old trick, my friend. | Lumang diskarte iyan, kaibigan.
+My eyes aren't what they were. | Hindi na gaya ng dati ang mga mata ko.
+Check. I've done this a few times. | Check. Ilang beses ko nang nagawa ito.
+The plan worked. Thank you for the game. | Gumana ang plano. Salamat sa laro.
+Your plan was better. Beautiful. | Mas mahusay ang plano mo. Ang ganda.
+I counted on that. | Inasahan ko iyan.
+A small slip. Let me think again. | Munting pagkakamali. Pag-iisipan ko ulit.
+Check. Still smiling? | Check. Nakangiti ka pa ba?
+One small advantage was enough. | Sapat na ang isang maliit na lamang.
+You did not blink. Good. | Hindi ka natinag. Mabuti.
+Thank you. That is all I need. | Salamat. Iyan lang ang kailangan ko.
+A mistake. It will not happen again. | Isang pagkakamali. Hindi na mauulit.
+Check. It gets worse. | Check. Lalala pa ito.
+Did you see the quiet move? | Nakita mo ba ang tahimik na tira?
+You showed me something new. | May bago kang ipinakita sa akin.
+Nobody expects that one. | Walang nakakaasa niyan.
+Ooh. I like that idea. | Uy. Gusto ko ang ideyang iyan.
+Check. Surprised? | Check. Nagulat ka?
+Today's lesson: every move matters. | Aral ngayon: mahalaga ang bawat tira.
+Top marks. Class dismissed. | Pinakamataas na marka. Tapos na ang klase.
+Note this down, please. | Isulat mo ito, pakiusap.
+Excellent. You did your homework. | Napakahusay. Ginawa mo ang takdang-aralin mo.
+Check. Pay attention, please. | Check. Makinig nang mabuti.
+Result as calculated. | Resulta ayon sa kalkulasyon.
+Unexpected result. Recalculating. | Hindi inaasahang resulta. Kinakalkula muli.
+Material gained. | Nakakuha ng piyesa.
+Evaluation updated. | Na-update ang pagtatasa.
 [characters]
 tobi | Tobi | Natuto ng mga tuntunin noong nakaraang linggo. Mahilig igalaw ang queen. / Kakaalam ko lang kung paano gumalaw ang knight!
 lena | Lena | Mabilis maglaro at nakakalimot tumingin sa likod. / Mabilis na laro? Hindi ako nag-iisip nang matagal.

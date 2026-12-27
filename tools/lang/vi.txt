@@ -1334,6 +1334,94 @@ Opponents who fit you, no homework | Đối thủ vừa sức, không bài tập
 Short brain teasers whenever you have a minute | Câu đố ngắn mỗi khi bạn có một phút rảnh
 Understand chess | Hiểu về cờ vua
 Openings, endings and why moves are good | Khai cuộc, tàn cuộc và vì sao một nước cờ là hay
+Did I win? I won! | Tôi thắng à? Tôi thắng rồi!
+Nice! Teach me that trick. | Hay quá! Dạy tôi chiêu đó với.
+Is this piece free? Thanks! | Quân này bỏ trống à? Cảm ơn nhé!
+Oh no, I forgot about that one. | Ôi không, tôi quên mất quân đó.
+Check! I think. | Chiếu! Hình như vậy.
+Too fast for you? | Nhanh quá với bạn à?
+I moved too quickly. Again! | Tôi đi vội quá. Ván nữa!
+Snap! Mine. | Chộp! Của tôi rồi.
+Oops. I never looked. | Ối. Tôi chẳng nhìn gì cả.
+Check, your turn, hurry! | Chiếu, tới lượt bạn, nhanh lên!
+My famous attack never gets old. | Đòn tấn công nổi tiếng của tôi không bao giờ cũ.
+You stopped my attack? Respect. | Bạn chặn được đòn của tôi à? Nể thật.
+One step closer to your king. | Gần vua của bạn thêm một bước.
+Who needs that piece anyway? | Ai mà cần quân đó chứ?
+Check! Here I come. | Chiếu! Tôi tới đây.
+That was a lovely game. | Ván cờ thật đẹp.
+You really earned that one. | Bạn thật sự xứng đáng thắng ván này.
+I'll keep this one safe. | Tôi sẽ giữ quân này cẩn thận.
+I was careful, just not careful enough. | Tôi đã cẩn thận, chỉ là chưa đủ.
+Check. Mind your king. | Chiếu. Coi chừng vua của bạn.
+I traded my way to victory. | Tôi thắng nhờ đổi quân.
+You kept the better pieces. Well done. | Bạn giữ được những quân tốt hơn. Giỏi lắm.
+A fair trade, for me. | Đổi công bằng, với tôi.
+You got the better deal this time. | Lần này bạn được lợi hơn.
+Check. Want to trade? | Chiếu. Đổi quân không?
+Patience pays. | Kiên nhẫn sẽ được đền đáp.
+You had more patience than I did. | Bạn kiên nhẫn hơn tôi.
+I waited for this. | Tôi đã chờ điều này.
+That was not in my plan. | Chuyện đó không có trong kế hoạch của tôi.
+Check. No rush. | Chiếu. Cứ từ từ.
+Attack wins games! | Tấn công mới thắng cờ!
+What a fight! One more? | Trận đấu tuyệt vời! Ván nữa nhé?
+Charge! | Xung phong!
+I can still attack without it. | Không có nó tôi vẫn tấn công được.
+Check! Feel the heat. | Chiếu! Nóng lên rồi đấy.
+Thank you for the game. | Cảm ơn vì ván cờ.
+Quietly done. I'm impressed. | Lặng lẽ mà đẹp. Tôi rất ấn tượng.
+As expected. | Đúng như dự đoán.
+Hm. I missed that. | Hừm. Tôi bỏ sót nước đó.
+I know this position by heart. | Tôi thuộc lòng thế cờ này.
+I'll study this game tonight. | Tối nay tôi sẽ nghiên cứu ván này.
+My notes said you'd allow this. | Ghi chép của tôi nói trước điều này rồi.
+That wasn't in my notes. | Điều đó không có trong ghi chép của tôi.
+Check, straight from my notes. | Chiếu, đúng như ghi chép của tôi.
+That's how champions do it. | Nhà vô địch chơi như thế đấy.
+The club will hear about this. Great game. | Câu lạc bộ sẽ biết chuyện này. Ván hay lắm.
+Loose pieces fall. | Quân không được bảo vệ sẽ mất.
+You punished me. Fair enough. | Bạn đã trừng phạt tôi. Công bằng thôi.
+Check. Stay sharp. | Chiếu. Hãy tỉnh táo.
+I saw the end ten moves ago. | Tôi đã thấy kết cục từ mười nước trước.
+I read your plan, but too late. | Tôi đọc được kế hoạch của bạn, nhưng muộn rồi.
+Page one: protect your pieces. | Trang một: hãy bảo vệ quân của bạn.
+A plot twist. Interesting. | Một bước ngoặt. Thú vị đấy.
+Check. Turn the page. | Chiếu. Lật trang nào.
+Good rhythm today. | Hôm nay nhịp tốt lắm.
+You played the better tune. | Giai điệu của bạn hay hơn.
+Right on the beat. | Đúng nhịp.
+I missed a beat there. | Chỗ đó tôi lỡ một nhịp.
+Check. Turn it up. | Chiếu. Mở to nhạc lên.
+Experience still counts. | Kinh nghiệm vẫn có giá trị.
+You remind me of myself when I was young. | Bạn làm tôi nhớ đến mình hồi trẻ.
+An old trick, my friend. | Mẹo cũ thôi, bạn tôi.
+My eyes aren't what they were. | Mắt tôi không còn như xưa.
+Check. I've done this a few times. | Chiếu. Tôi làm việc này vài lần rồi.
+The plan worked. Thank you for the game. | Kế hoạch thành công. Cảm ơn vì ván cờ.
+Your plan was better. Beautiful. | Kế hoạch của bạn hay hơn. Đẹp lắm.
+I counted on that. | Tôi đã tính đến điều đó.
+A small slip. Let me think again. | Sơ suất nhỏ. Để tôi nghĩ lại.
+Check. Still smiling? | Chiếu. Bạn còn cười không?
+One small advantage was enough. | Một lợi thế nhỏ là đủ.
+You did not blink. Good. | Bạn không hề nao núng. Tốt.
+Thank you. That is all I need. | Cảm ơn. Tôi chỉ cần có thế.
+A mistake. It will not happen again. | Một sai lầm. Sẽ không lặp lại.
+Check. It gets worse. | Chiếu. Sắp tới còn khó hơn.
+Did you see the quiet move? | Bạn có thấy nước đi lặng lẽ đó không?
+You showed me something new. | Bạn đã cho tôi thấy điều mới.
+Nobody expects that one. | Không ai ngờ nước đó.
+Ooh. I like that idea. | Ồ. Tôi thích ý tưởng đó.
+Check. Surprised? | Chiếu. Bất ngờ chưa?
+Today's lesson: every move matters. | Bài học hôm nay: nước nào cũng quan trọng.
+Top marks. Class dismissed. | Điểm tối đa. Tan học.
+Note this down, please. | Hãy ghi lại điều này nhé.
+Excellent. You did your homework. | Xuất sắc. Bạn đã làm bài tập về nhà.
+Check. Pay attention, please. | Chiếu. Xin hãy chú ý.
+Result as calculated. | Kết quả đúng như tính toán.
+Unexpected result. Recalculating. | Kết quả bất ngờ. Đang tính lại.
+Material gained. | Đã giành được quân.
+Evaluation updated. | Đã cập nhật đánh giá.
 [characters]
 tobi | Tobi | Mới học luật tuần trước. Thích đi hậu. / Tôi vừa biết con mã đi thế nào!
 lena | Lena | Đánh nhanh và quên nhìn lại. / Ván nhanh à? Tôi chẳng bao giờ nghĩ lâu.

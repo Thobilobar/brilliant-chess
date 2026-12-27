@@ -6,7 +6,7 @@ const manifest = async () => (list ||= await fetch("offline.json").then((r) => r
 /* Only the language in use is kept, not all of them. */
 const speech = () => { const l = document.documentElement.lang; return Object.entries(langs).filter(([f]) => f === `js/lang/${l}.js` || (l === "vi" && f.startsWith("assets/"))); };
 /* Files that only decorate, or that the player has not come near yet. They go first when the phone has no room. */
-const spare = (f) => /^js\/(pieces|boards)\//.test(f) ? !f.endsWith(`/${settings.pieces}.js`) && !f.endsWith(`/${settings.board}.js`) : /^data\/puzzles-\d/.test(f);
+const spare = (f) => /^js\/(pieces|boards)\//.test(f) ? !f.endsWith(`/${settings.pieces}.js`) && !f.endsWith(`/${settings.board}.js`) : /^data\/puzzles-\d|^js\/art\//.test(f);
 const wanted = async () => { const m = await manifest(); return [...speech(), ...m]; };
 const id = (f, h) => new URL(f + "?h=" + h, location.href).href;
 const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");

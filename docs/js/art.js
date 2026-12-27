@@ -5,10 +5,10 @@
 export const PIECE_SETS = {
   classic: { name: "Classic", raster: true }, staunton: { name: "Tournament", raster: true }, wood: { name: "Boxwood", raster: true }, stone: { name: "Marble", raster: true }, metal: { name: "Metal", raster: true },
   club:   { name: "Flat",   w: ["#fbf7ec", "#ddd5c1", "#42404d"], b: ["#4b5068", "#343849", "#12141d"] },
-  jade:   { name: "Jade", w: [["#f2fbf4", "#c3e6cf"], "#a5d3b5", "#2c5a43"], b: [["#3f9a72", "#1c5b41"], "#134631", "#0a2219"] },
-  frostfire: { name: "Ice and fire", w: [["#ffffff", "#a9dcff"], "#86c3ee", "#1f4f7c"], b: [["#ff8a3c", "#b81f12"], "#861208", "#330603"] },
-  neon:   { name: "Neon", w: ["#f4ffff", "#c9fbff", "#0797ad"], b: ["#1a1430", "#120d24", "#ff3fae"] },
-  crown:  { name: "Crown jewels", w: [["#fffbe0", "#f3bd3e"], "#d99a1c", "#6b3f05"], b: [["#8b5be0", "#3b1a80"], "#2a1160", "#f0c24b"] },
+  jade:   { name: "Jade", raster: true, w: [["#f2fbf4", "#c3e6cf"], "#a5d3b5", "#2c5a43"], b: [["#3f9a72", "#1c5b41"], "#134631", "#0a2219"] },
+  frostfire: { name: "Ice and fire", raster: true, w: [["#ffffff", "#a9dcff"], "#86c3ee", "#1f4f7c"], b: [["#ff8a3c", "#b81f12"], "#861208", "#330603"] },
+  neon:   { name: "Neon", raster: true, w: ["#f4ffff", "#c9fbff", "#0797ad"], b: ["#1a1430", "#120d24", "#ff3fae"] },
+  crown:  { name: "Crown jewels", raster: true, w: [["#fffbe0", "#f3bd3e"], "#d99a1c", "#6b3f05"], b: [["#8b5be0", "#3b1a80"], "#2a1160", "#f0c24b"] },
   ink:    { name: "Ink",    w: ["#ffffff", "#ffffff", "#15171f"], b: ["#23262f", "#23262f", "#000000"] },
 };
 const BODY = {
@@ -42,23 +42,29 @@ export async function loadPieces(set) {
   await Promise.all(Object.keys(d).map((k) => { const i = new Image(); i.src = cache.get(k + set); return i.decode().catch(() => {}); })); // no flicker on the first board
 }
 export const boardImages = {};
-export async function loadBoard(name) { if (["tournament", "wood", "stone"].includes(name)) boardImages[name] ||= unpack((await import(`./boards/${name}.js`)).default); }
+export async function loadBoard(name) { if (["tournament", "wood", "stone", "ocean", "forest", "blossom", "ember", "frost", "royal", "night", "gold"].includes(name)) boardImages[name] ||= unpack((await import(`./boards/${name}.js`)).default); }
 export function pieceURL(type, color, set) {
   const k = type + color + set;
-  if (!cache.has(k)) cache.set(k, uri(pieceSVG(type, color, set)));
-  return cache.get(k);
+  if (cache.has(k)) return cache.get(k); const flat = k + "-flat"; // a realistic set that has not arrived yet is shown flat, and replaced as soon as it is there
+  if (!cache.has(flat)) cache.set(flat, uri(pieceSVG(type, color, set)));
+  return cache.get(flat);
 }
 
 /* ---------- Pictures ----------
  * Portraits, objects and scenes, prepared from the full-size artwork by tools/import_art.py. */
 const pics = {};
 export async function loadArt() {
-  const [faces, items, scenes] = (await Promise.all([import("./art/faces.js"), import("./art/items.js"), import("./art/scenes.js")])).map((m) => m.default), r = document.documentElement;
-  for (const [k, v] of Object.entries(faces)) cache.set("bot" + k, unpack(v)); for (const [k, v] of Object.entries(items)) pics[k] = unpack(v);
+  const [faces, items, scenes, ranks] = (await Promise.all([import("./art/faces.js"), import("./art/items.js"), import("./art/scenes.js"), import("./art/badges.js")])).map((m) => m.default), r = document.documentElement;
+  for (const [k, v] of Object.entries(faces)) cache.set("bot" + k, unpack(v)); for (const [k, v] of Object.entries(items)) pics[k] = unpack(v); for (const [k, v] of Object.entries(ranks)) pics["rank-" + k] = unpack(v);
   for (const [k, v] of Object.entries(scenes)) r.style.setProperty("--pic-" + k, `url("${unpack(v)}")`);
 }
-export const portraitURL = (id) => cache.get("bot" + id) || "";
-/** One of the painted objects: crown, daily, gift, mark, puzzle, review, rush, streak_flame, trophy. */
+export const portraitURL = (id, mood = "") => (mood && cache.get("bot" + id + mood)) || cache.get("bot" + id) || "";
+/** How an opponent looks after a win and after a loss. Fetched when a game with them starts; without it they keep their usual face. */
+export async function loadMoods(id) { if (cache.has("bot" + id + "win")) return; const d = (await import(`./art/moods/${id}.js`)).default; for (const [k, v] of Object.entries(d)) cache.set("bot" + id + k, unpack(v)); await Promise.all(Object.keys(d).map((k) => { const i = new Image(); i.src = cache.get("bot" + id + k); return i.decode().catch(() => {}); })); }
+/** The tower and the title hall: large pictures, fetched when their page is opened. */
+let places; export const loadPlaces = () => (places ||= import("./art/places.js").then((m) => { for (const [k, v] of Object.entries(m.default)) document.documentElement.style.setProperty("--pic-" + k, `url("${unpack(v)}")`); }).catch(() => { places = null; }));
+export const picURL = (name) => pics[name] || "";
+/** One of the painted objects; the names are in tools/import_art.py. */
 export const pic = (name, cls = "") => `<img class="pic ${cls}" src="${pics[name] || ""}" alt="">`;
 
 /* ---------- Icons ---------- 24x24, 2px round strokes, currentColor. */

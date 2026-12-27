@@ -27,3 +27,16 @@ test("a stand-in plays at the character's level, not at full strength", async ()
   const engine = { go: async () => ({ best: names[0], lines: names.map((m, i) => ({ pv: [m], s: 60 - i * 6 })) }) }, share = async (b) => { let n = 0; for (let i = 0; i < 600; i++) { const u = await standIn(b, c.fen(), moves, { engine, winPct: (l) => l.s }); assert.ok(moves.some((m) => m.from + m.to === u)); n += u === names[0]; } return n / 600; };
   const by = [...BOTS].sort((a, b) => a.rating - b.rating), low = await share(by[0]), high = await share(by.at(-1)); assert.ok(low < 0.45, `beginner finds the best move ${low}`); assert.ok(high > 0.9, `master ${high}`);
 });
+test("every character has five lines of their own and does not repeat them at once", async () => {
+  const { BOTS, LINES, say } = await import("../docs/js/bots.js"); for (const b of BOTS) { assert.equal(LINES[b.id]?.length, 5, b.id); for (const l of LINES[b.id]) assert.ok(l.length <= 50, l); }
+  for (const b of BOTS) { let n = 0; for (let i = 0; i < 40; i++) if (say("win", b.id, 1e12 + i * 1000) === LINES[b.id][0]) n++; assert.equal(n, 1, b.id); } assert.ok(say("draw", "tobi") && say("declineDraw", "mei") && say("win", "nobody"));
+});
+test("every sound can be made: no clipping, no broken numbers, no click at the end", async () => {
+  const { make, NAMES, TAKES } = await import("../docs/js/soundbank.js"); for (const n of NAMES) for (const rate of [22050, 44100, 48000]) for (let t = 0; t < (TAKES[n] || 1); t++) { const d = make(n, rate, t); let top = 0; for (const v of d) { assert.ok(Number.isFinite(v), n); top = Math.max(top, Math.abs(v)); } assert.ok(top > 0.15 && top < 0.85, n + top); assert.ok(Math.abs(d[0]) < 0.02 && Math.abs(d.at(-1)) < 0.002, n); }
+  assert.notDeepEqual(make("move", 22050, 0), make("move", 22050, 1));
+});
+test("every opponent, rank and shop board has its picture", async () => {
+  const fs = await import("node:fs"), { BOTS } = await import("../docs/js/bots.js"), has = (f) => fs.existsSync(new URL("../docs/js/" + f, import.meta.url)), items = (await import("../docs/js/art/items.js")).default, ranks = (await import("../docs/js/art/badges.js")).default, places = (await import("../docs/js/art/places.js")).default;
+  for (const b of BOTS) if (!b.engine) assert.deepEqual(Object.keys((await import(`../docs/js/art/moods/${b.id}.js`)).default), ["win", "lose"], b.id); assert.equal(Object.keys(ranks).length, 10); assert.deepEqual(Object.keys(places).sort(), ["climbdark", "climblight", "hall"]);
+  for (const b of ["ocean", "forest", "blossom", "ember", "frost", "royal", "night", "gold"]) assert.ok(has(`boards/${b}.js`), b); const src = fs.readdirSync(new URL("../docs/js/screens/", import.meta.url)).map((f) => fs.readFileSync(new URL("../docs/js/screens/" + f, import.meta.url), "utf8")).join("\n"); for (const [, n] of src.matchAll(/pic\("([a-z_]+)"/g)) assert.ok(items[n], "picture " + n);
+});

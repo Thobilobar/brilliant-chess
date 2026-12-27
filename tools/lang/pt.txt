@@ -1334,6 +1334,94 @@ Opponents who fit you, no homework | Adversários do seu nível, sem dever de ca
 Short brain teasers whenever you have a minute | Desafios curtos para quando você tiver um minuto
 Understand chess | Entender o xadrez
 Openings, endings and why moves are good | Aberturas, finais e por que os lances são bons
+Did I win? I won! | Eu ganhei? Eu ganhei!
+Nice! Teach me that trick. | Boa! Me ensina esse truque.
+Is this piece free? Thanks! | Essa peça está livre? Obrigado!
+Oh no, I forgot about that one. | Ah não, esqueci dessa.
+Check! I think. | Xeque! Eu acho.
+Too fast for you? | Rápido demais para você?
+I moved too quickly. Again! | Joguei rápido demais. De novo!
+Snap! Mine. | Zás! É minha.
+Oops. I never looked. | Ops. Nem olhei.
+Check, your turn, hurry! | Xeque, sua vez, rápido!
+My famous attack never gets old. | Meu ataque famoso nunca envelhece.
+You stopped my attack? Respect. | Você parou meu ataque? Respeito.
+One step closer to your king. | Um passo mais perto do seu rei.
+Who needs that piece anyway? | Quem precisa dessa peça?
+Check! Here I come. | Xeque! Lá vou eu.
+That was a lovely game. | Foi uma partida linda.
+You really earned that one. | Essa você mereceu mesmo.
+I'll keep this one safe. | Vou guardar esta com carinho.
+I was careful, just not careful enough. | Tive cuidado, só não o bastante.
+Check. Mind your king. | Xeque. Cuide do seu rei.
+I traded my way to victory. | Cheguei à vitória trocando peças.
+You kept the better pieces. Well done. | Você ficou com as melhores peças. Muito bem.
+A fair trade, for me. | Uma troca justa, para mim.
+You got the better deal this time. | Desta vez o bom negócio foi seu.
+Check. Want to trade? | Xeque. Quer trocar?
+Patience pays. | A paciência compensa.
+You had more patience than I did. | Sua paciência foi maior que a minha.
+I waited for this. | Eu esperava por isto.
+That was not in my plan. | Isso não estava no meu plano.
+Check. No rush. | Xeque. Sem pressa.
+Attack wins games! | O ataque ganha partidas!
+What a fight! One more? | Que luta! Mais uma?
+Charge! | Ao ataque!
+I can still attack without it. | Ainda consigo atacar sem ela.
+Check! Feel the heat. | Xeque! Sinta o calor.
+Thank you for the game. | Obrigada pela partida.
+Quietly done. I'm impressed. | Discreto e bonito. Impressionante.
+As expected. | Como esperado.
+Hm. I missed that. | Hum. Não vi isso.
+I know this position by heart. | Sei esta posição de cor.
+I'll study this game tonight. | Vou estudar esta partida hoje à noite.
+My notes said you'd allow this. | Minhas anotações diziam que isso ia acontecer.
+That wasn't in my notes. | Isso não estava nas minhas anotações.
+Check, straight from my notes. | Xeque, direto das minhas anotações.
+That's how champions do it. | É assim que os campeões fazem.
+The club will hear about this. Great game. | O clube vai saber disso. Grande partida.
+Loose pieces fall. | Peças soltas caem.
+You punished me. Fair enough. | Você me puniu. É justo.
+Check. Stay sharp. | Xeque. Fique alerta.
+I saw the end ten moves ago. | Vi o final dez lances atrás.
+I read your plan, but too late. | Li seu plano, mas tarde demais.
+Page one: protect your pieces. | Página um: proteja suas peças.
+A plot twist. Interesting. | Uma reviravolta. Interessante.
+Check. Turn the page. | Xeque. Vire a página.
+Good rhythm today. | Bom ritmo hoje.
+You played the better tune. | Sua música foi melhor.
+Right on the beat. | Bem no compasso.
+I missed a beat there. | Perdi o ritmo aí.
+Check. Turn it up. | Xeque. Aumenta o som.
+Experience still counts. | A experiência ainda conta.
+You remind me of myself when I was young. | Você me lembra de mim quando jovem.
+An old trick, my friend. | Um truque antigo, meu amigo.
+My eyes aren't what they were. | Meus olhos já não são os mesmos.
+Check. I've done this a few times. | Xeque. Já fiz isto algumas vezes.
+The plan worked. Thank you for the game. | O plano funcionou. Obrigada pela partida.
+Your plan was better. Beautiful. | Seu plano foi melhor. Lindo.
+I counted on that. | Eu contava com isso.
+A small slip. Let me think again. | Um pequeno deslize. Vou pensar de novo.
+Check. Still smiling? | Xeque. Ainda sorrindo?
+One small advantage was enough. | Bastou uma pequena vantagem.
+You did not blink. Good. | Você não piscou. Bom.
+Thank you. That is all I need. | Obrigado. É só disso que preciso.
+A mistake. It will not happen again. | Um erro. Não vai se repetir.
+Check. It gets worse. | Xeque. Vai piorar.
+Did you see the quiet move? | Você viu o lance discreto?
+You showed me something new. | Você me mostrou algo novo.
+Nobody expects that one. | Ninguém espera essa.
+Ooh. I like that idea. | Uau. Gostei dessa ideia.
+Check. Surprised? | Xeque. Surpresa?
+Today's lesson: every move matters. | A lição de hoje: cada lance importa.
+Top marks. Class dismissed. | Nota máxima. A aula acabou.
+Note this down, please. | Anote isto, por favor.
+Excellent. You did your homework. | Excelente. Você fez a lição de casa.
+Check. Pay attention, please. | Xeque. Atenção, por favor.
+Result as calculated. | Resultado conforme calculado.
+Unexpected result. Recalculating. | Resultado inesperado. Recalculando.
+Material gained. | Material ganho.
+Evaluation updated. | Avaliação atualizada.
 [characters]
 tobi | Tobi | Aprendeu as regras semana passada. Adora mover a dama. / Acabei de aprender como o cavalo anda!
 lena | Lena | Joga rápido e esquece de olhar para trás. / Partida rápida? Eu nunca penso muito.
