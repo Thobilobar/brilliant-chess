@@ -10,6 +10,8 @@ async function body(req, max = 1024) {
   for (;;) { const { value, done } = await r.read(); if (done) break; if ((n += value.byteLength) > max) { await r.cancel(); throw Error("size"); } t += d.decode(value, { stream: true }); }
   const v = JSON.parse(t + d.decode()); if (!v || typeof v !== "object" || Array.isArray(v)) throw Error("shape"); return v;
 }
+/* The game has a main and a spare address. "" when the request comes from anywhere else. */
+const from = (req, env) => { const o = req.headers.get("Origin"); return o && String(env.ALLOWED_ORIGIN || "").split(",").map((x) => x.trim()).includes(o) ? o : ""; };
 /* One player can ask the board for only so much in a minute, whatever it is. Counted per server, which is enough to stop a loop. */
 const asked = new Map(); let since = 0, setAt = 0; // anyone can open /setup, so it does its work at most once a minute
 const tooMany = (uid, now) => { if (now - since > 60000 || now < since) { asked.clear(); since = now; } const n = (asked.get(uid) || 0) + 1; asked.set(uid, n); return n > 40; };
@@ -20,7 +22,7 @@ export const createWorker = (authenticate = verifyTelegram, call = (...a) => fet
     if (!env.BOT_ID && tokenOk(env)) env = { ...env, BOT_ID: env.BOT_TOKEN.split(":")[0] };
     const url = new URL(req.url), apply = async (uid, action, input) => env.REWARDS.getByName(uid).apply(action, input);
     if (req.url.length > 2048) return json({ error: "Request too long" }, 414);
-    if (url.pathname === "/health") return json({ ok: true, service: "brilliant-chess", version: "1.3.2", providers: config(env).providers, share: tokenOk(env) && !!env.CARDS, board: !!env.BOT_ID && !!env.DB }, 200, { "Access-Control-Allow-Origin": env.ALLOWED_ORIGIN || "null" });
+    if (url.pathname === "/health") return json({ ok: true, service: "brilliant-chess", version: "1.4.0", providers: config(env).providers, share: tokenOk(env) && !!env.CARDS, board: !!env.BOT_ID && !!env.DB }, 200, { "Access-Control-Allow-Origin": from(req, env) || "null", Vary: "Origin" });
     if (url.pathname === "/setup" && req.method === "GET" && Date.now() - setAt < 60000) return new Response("This was done a moment ago. Wait a minute, then open the address again.", { status: 429, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "Retry-After": "60" } });
     if (url.pathname === "/setup" && req.method === "GET" && (setAt = Date.now())) return new Response(await setup(url.origin, env, call), { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
     if (url.pathname === "/bot") {
@@ -41,8 +43,8 @@ export const createWorker = (authenticate = verifyTelegram, call = (...a) => fet
       } catch { return json({ error: "Try again" }, 503); }
     }
     if (url.pathname.startsWith("/card/")) return showCard(req, url, env);
-    if (!env.ALLOWED_ORIGIN || req.headers.get("Origin") !== env.ALLOWED_ORIGIN) return json({ error: "Origin not allowed" }, 403);
-    const cors = { "Access-Control-Allow-Origin": env.ALLOWED_ORIGIN, Vary: "Origin" };
+    const origin = from(req, env); if (!origin) return json({ error: "Origin not allowed" }, 403);
+    const cors = { "Access-Control-Allow-Origin": origin, Vary: "Origin" };
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...cors, "Access-Control-Allow-Methods": "POST", "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Card", "Access-Control-Max-Age": "86400" } });
     if (url.pathname === "/v1/card") {
       if (req.method !== "POST" || url.search) return json({ error: "Invalid request" }, 405, cors); let uid;

@@ -27,12 +27,20 @@ If you choose another name or account, change `sourceUrl` in `docs/js/config.js`
 ## Then: put it on Telegram
 
 1. In [@BotFather](https://t.me/BotFather) send `/newbot`, then a name and a username ending in `bot`. Keep the token private: it must never go into this repository. Only optional picture sharing uses it, as a Cloudflare secret (`worker/README.md`).
-2. `/mybots`, your bot, **Bot Settings, Configure Mini App, Enable Mini App**, and send the Pages address.
+2. `/mybots`, your bot, **Bot Settings, Configure Mini App, Enable Mini App**, and send the main address, `https://brilliant-chess-game.thobilobar.workers.dev/`.
 3. **Bot Settings, Menu Button**, send the same address and a label such as `Play`.
-4. Set the picture (`docs/assets/icon-512.png`), description and privacy policy (`https://thobilobar.github.io/brilliant-chess/privacy.html`) in the bot's settings.
+4. Set the picture (`docs/assets/icon-512.png`), description and privacy policy (`https://brilliant-chess-game.thobilobar.workers.dev/privacy`) in the bot's settings.
 5. Put the bot's username (no @) in `botUsername` in `docs/js/config.js`, then run `Publish.cmd`. Share links now open the app: `https://t.me/<bot>?startapp`.
 
 Links can point somewhere: `?startapp=daily`, `?startapp=rush`, `?startapp=bot_kofi`. Shared challenges and whole games travel inside the link itself (`docs/js/link.js`).
+
+## Where it is hosted
+
+- **Main address:** `https://brilliant-chess-game.thobilobar.workers.dev/` on Cloudflare (project `brilliant-chess-game`, plain files only, so requests are free and unlimited). The bot opens this one.
+- **Spare:** `https://thobilobar.github.io/brilliant-chess/` on GitHub Pages. Keep it switched on.
+- Since July 2026 Telegram answers a Mini App only on the address its bot opens. So the app never moves a player between the two while it works. Progress follows through Telegram's own copy (`docs/js/cloud.js`).
+- `tools/door.js` (inline in the page) is the one exception: where a provider lets only the first 16 KB of Cloudflare through, a new player is sent to the spare. Chess works there, Telegram's extras may not.
+- Cloudflare is updated after GitHub, through the Cloudflare connection in the Claude chat: the helper `brilliant-chess-publish` (`tools/cloudflare-publish.js`, no public address, no keys, timer off when idle) copies `docs` from this repository.
 
 ## Every update after that
 

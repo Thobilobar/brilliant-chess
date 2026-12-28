@@ -1,0 +1,10 @@
+{
+  // The game itself: only the finished files in docs, no server code, so nothing here counts against the free plan's daily limit.
+  // The ad, board and bot server is a separate project, see worker/.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "brilliant-chess-game",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./docs", "not_found_handling": "404-page" }
+}

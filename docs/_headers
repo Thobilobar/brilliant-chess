@@ -1,0 +1,6 @@
+/*
+  X-Content-Type-Options: nosniff
+/assets/*
+  Access-Control-Allow-Origin: *
+/sw.js
+  Cache-Control: no-cache

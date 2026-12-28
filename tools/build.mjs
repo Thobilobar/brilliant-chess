@@ -7,16 +7,17 @@
  * SPDX-License-Identifier: GPL-3.0-or-later        node tools/build.mjs */
 import fs from "node:fs"; import { spawnSync } from "node:child_process"; import path from "node:path"; import crypto from "node:crypto"; import { fileURLToPath } from "node:url";
 import "./build-lang.mjs"; import { CONFIG } from "../docs/js/config.js"; import { LOGO } from "../docs/js/brand.js";
+const door = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "door.js"), "utf8").replace(/\r\n/g, "\n").replace("{{HOME}}", CONFIG.home).replace("{{SPARE}}", CONFIG.spare).trim(), doorHash = `'sha256-${crypto.createHash("sha256").update(door).digest("base64")}'`;
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "../docs"), at = (f) => path.join(root, f);
 const walk = (d) => fs.readdirSync(at(d), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.posix.join(d, e.name)) : [path.posix.join(d, e.name)]));
 const isText = (f) => /\.(js|css|html|json|txt|svg|webmanifest)$/.test(f);
 const bytes = (f) => (isText(f) ? Buffer.from(fs.readFileSync(at(f), "utf8").replace(/\r\n/g, "\n")) : fs.readFileSync(at(f)));
 const sha = (b) => crypto.createHash("sha256").update(b).digest("hex");
-const isLang = (f) => /^js\/lang\/|^assets\/jakarta-.*woff2$/.test(f), isPack = (f) => /^(nets|data)\//.test(f) || /^js\/(pieces|boards)\/(?!classic|tournament)|^js\/art\/(moods|places)/.test(f) || /^vendor\/stockfish\/.*\.(js|wasm)$/.test(f), skip = (f) => ["sw.js", "offline.json", ".nojekyll", "assets/story.png", "assets/icon.svg", "assets/icon-192.png", "assets/icon-512.png"].includes(f) || /404|LICENSE|NOTICE|Copying|package\.json|privacy/.test(f);
+const isLang = (f) => /^js\/lang\/|^assets\/jakarta-.*woff2$/.test(f), isPack = (f) => /^(nets|data)\//.test(f) || /^js\/(pieces|boards)\/(?!classic|tournament)|^js\/art\/(moods|places)/.test(f) || /^vendor\/stockfish\/.*\.(js|wasm)$/.test(f), skip = (f) => ["sw.js", "offline.json", ".nojekyll", "_headers", "assets/story.png", "assets/icon.svg", "assets/icon-192.png", "assets/icon-512.png"].includes(f) || /404|LICENSE|NOTICE|Copying|package\.json|privacy/.test(f);
 
 const ads = CONFIG.ads.enabled /* networks load their ads from addresses that change */, tgImg = "https://t.me https://*.t.me https://*.telegram.org https://*.telesco.pe https://*.cdn-telegram.org";
 const csp = [
-  "default-src 'none'", `script-src 'self' 'wasm-unsafe-eval' https://telegram.org${ads ? " https:" : ""}`, "script-src-attr 'none'", `style-src 'self' 'unsafe-inline'${ads ? " https:" : ""}`, `font-src 'self'${ads ? " data: https:" : ""}`,
+  "default-src 'none'", `script-src 'self' ${doorHash} 'wasm-unsafe-eval' https://telegram.org${ads ? " https:" : ""}`, "script-src-attr 'none'", `style-src 'self' 'unsafe-inline'${ads ? " https:" : ""}`, `font-src 'self'${ads ? " data: https:" : ""}`,
   `img-src 'self' data: blob: ${ads ? "https:" : tgImg}`, `connect-src 'self'${ads ? " https: wss:" : (/^https:\/\/[\w.-]+$/.test(CONFIG.apiBase) ? " " + CONFIG.apiBase : "") + " https://api.chess.com https://lichess.org"}`, `media-src 'self'${ads ? " blob: data: https:" : ""}`, `frame-src ${ads ? "'self' https:" : "'none'"}`, "worker-src 'self'", "manifest-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'none'",
 ].join("; ");
 let html = fs.readFileSync(at("index.html"), "utf8").replace(/\r\n/g, "\n");
@@ -24,6 +25,7 @@ let html = fs.readFileSync(at("index.html"), "utf8").replace(/\r\n/g, "\n");
 for (const f of walk("js").filter((x) => x.endsWith(".js"))) { const r = spawnSync(process.execPath, ["--input-type=module", "--check"], { input: fs.readFileSync(at(f)) }); if (r.status) { console.error("BROKEN FILE", f, "\n" + r.stderr); process.exit(1); } }
 const mods = walk("js").filter((f) => f.endsWith(".js") && !/lang\/|pieces\/(?!classic)|boards\/(?!tournament)|art\/(moods|places)|boot|adcheck|worker|maia-net/.test(f)).concat("vendor/chess.js");
 html = html.replace(/<!--csp-->.*?<!--\/csp-->/s, `<!--csp--><meta http-equiv="Content-Security-Policy" content="${csp}"><!--/csp-->`).replace(/<!--preload-->.*?<!--\/preload-->/s, `<!--preload-->\n${mods.map((m) => `<link rel="modulepreload" href="${m}">`).join("\n")}\n<!--/preload-->`);
+html = html.replace(/<!--door-->.*?<!--\/door-->/s, () => `<!--door--><script>${door}</script><!--/door-->`);
 html = html.replace(/<!--logo-->.*?<!--\/logo-->/s, () => `<!--logo--><img src="${LOGO}" alt="${CONFIG.name}" width="96" height="96"><!--/logo-->`);
 fs.writeFileSync(at("index.html"), html);
 fs.writeFileSync(at("adframe.html"), fs.readFileSync(at("adframe.html"), "utf8").replace(/\r\n/g, "\n").replace(/<!--csp-->.*?<!--\/csp-->/s, `<!--csp--><meta http-equiv="Content-Security-Policy" content="${csp}"><!--/csp-->`));
@@ -42,7 +44,7 @@ const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, 
 async function take(c, f, req) {
   const r = await fetch(req || new Request(new URL(f, base), { cache: "no-cache" })); if (!r.ok) throw Error(f + " " + r.status);
   if (hex(await crypto.subtle.digest("SHA-256", await r.clone().arrayBuffer())) !== all[f]) throw Error("integrity " + f);
-  await c.put(key(f), r.clone()); return r;
+  const own = new Response(await r.blob(), { headers: { "Content-Type": r.headers.get("Content-Type") || "" } }); await c.put(key(f), own.clone()); return own; // rebuilt: Cloudflare answers index.html with a redirect, and a browser refuses a redirected copy for a page
 }
 /* A saved program file is checked again the first time it is used after a start: a copy that was changed on the phone is thrown away and fetched anew. */
 const sound = new Set();

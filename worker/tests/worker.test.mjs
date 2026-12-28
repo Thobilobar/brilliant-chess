@@ -53,6 +53,13 @@ test("weekly board rules and the bot's replies", async () => {
   const at = (language_code, text) => answer({ message: { text, chat: { id: 1, type: "private" }, from: { first_name: "A", language_code } } }, e).text; assert.match(at("de", "/start"), /^Hi A!/); assert.match(at("pt-br", "/start"), /^Oi, A!/); assert.match(at("fil"), /^Hi A! Handa/); assert.match(at("in", "/help"), /^Ketuk/); assert.match(at("de", "hello"), /^Tap Play/);
   const calls = [], tg = (hook, name) => async (u) => { const m = u.split("/").pop(); calls.push(m); return Response.json({ ok: true, result: m === "getMe" ? { username: name } : m === "getWebhookInfo" ? { url: hook } : true }); };
   assert.match(await setup("https://w", e, tg("https://other", "MyChessBot")), /somewhere else/); assert.match(await setup("https://w", e, tg("", "Wrong")), /belongs to @Wrong/); assert.ok(!calls.includes("setWebhook")); assert.match(await setup("https://w", e, tg("", "MyChessBot")), /^Ready/); assert.ok(calls.includes("setWebhook"));
+  let menu; const keep = async (u, o) => { if (u.endsWith("setChatMenuButton")) menu = JSON.parse(o.body).menu_button; return u.endsWith("getChatMenuButton") ? Response.json({ ok: true, result: { type: "web_app", text: "Chess!", web_app: { url: "https://old/" } } }) : tg("", "MyChessBot")(u); };
+  assert.match(await setup("https://w", e, keep), /menu button opens https:\/\/x\.github\.io\/c\//); assert.deepEqual(menu, { type: "web_app", text: "Chess!", web_app: { url: e.APP_URL } });
+});
+test("the main and the spare address may both ask, nobody else", async () => {
+  const E = { ...env, ALLOWED_ORIGIN: "https://main.dev,https://spare.io" }, ask = (o) => w2.fetch(new Request("https://w/v1/totals", { method: "OPTIONS", headers: o ? { Origin: o } : {} }), E), w2 = (await import("../src/api.mjs")).createWorker();
+  for (const o of ["https://main.dev", "https://spare.io"]) { const r = await ask(o); assert.equal(r.status, 204); assert.equal(r.headers.get("Access-Control-Allow-Origin"), o); }
+  for (const o of ["https://evil.dev", "https://main.dev,https://spare.io", "", null]) assert.equal((await ask(o)).status, 403);
 });
 test("closing the app during an ad does not block the next one for long", () => {
   const s = fresh(), a = begin(s, T); assert.equal(begin(s, T + 30000).code, "ACTIVE"); const b = begin(s, T + 95000); assert.ok(b.attemptId && b.attemptId !== a.attemptId, JSON.stringify(b)); assert.equal(s.attempts[0].status, "cancelled");

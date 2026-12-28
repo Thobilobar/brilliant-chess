@@ -70,7 +70,7 @@ All of this is set in `docs/js/config.js`. `ads.enabled: false` switches everyth
 
 ## Settings of this Worker
 
-`ADSGRAM_ENABLED`, `MONETAG_ENABLED`, `RICHADS_ENABLED`, `MONETAG_ZONE_ID`, `DAILY_LIMIT` (rewarded ads per player and day), `CLIENT_ONLY_DAILY` (how many of them may come from RichAds), `COOLDOWN_SECONDS`. The two callback codes are secrets: `ADSGRAM_CALLBACK_SECRET` and `MONETAG_CALLBACK_SECRET`. <https://brilliant-chess.thobilobar.workers.dev/health> lists the live networks.
+`ADSGRAM_ENABLED`, `MONETAG_ENABLED`, `RICHADS_ENABLED`, `MONETAG_ZONE_ID`, `DAILY_LIMIT` (rewarded ads per player and day), `CLIENT_ONLY_DAILY` (how many of them may come from RichAds), `COOLDOWN_SECONDS`. The two callback codes are secrets: `ADSGRAM_CALLBACK_SECRET` and `MONETAG_CALLBACK_SECRET`. <https://brilliant-chess.thobilobar.workers.dev/health> lists the live networks. `ALLOWED_ORIGIN` holds the two addresses of the game, `APP_URL` the main one; `/setup` also points the bot's menu button at it.
 
 Callback addresses, to be treated like passwords:
 - AdsGram Reward block: `https://<worker>/adsgram/reward/<code>?user_id=[userId]`

@@ -7,8 +7,8 @@
   "workers_dev": true,
   "vars": {
     "BOT_USERNAME": "BrilliantChessGameBot", // no @
-    "APP_URL": "https://thobilobar.github.io/brilliant-chess/",
-    "ALLOWED_ORIGIN": "https://thobilobar.github.io", // no path, no trailing slash
+    "APP_URL": "https://brilliant-chess-game.thobilobar.workers.dev/",
+    "ALLOWED_ORIGIN": "https://brilliant-chess-game.thobilobar.workers.dev,https://thobilobar.github.io", // the main address and the spare: no path, no trailing slash, a comma between them
     // The bot token is a secret named BOT_TOKEN, set in the Cloudflare dashboard. Never write it here.
     "ADSGRAM_ENABLED": "true",
     "MONETAG_ENABLED": "true",

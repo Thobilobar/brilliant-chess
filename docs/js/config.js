@@ -1,7 +1,7 @@
 /* Everything you may want to change without touching code. No secrets belong here:
  * this file is public. SPDX-License-Identifier: GPL-3.0-or-later */
 export const CONFIG = {
-  version: "3.4.0",
+  version: "3.4.1",
   mustUpdate: false, // true: this release replaces the old one without asking, between two games. For repairs that cannot wait.
   name: "Brilliant Chess",
   /* Fill these in after creating the bot in @BotFather. They only affect share links. */
@@ -10,6 +10,9 @@ export const CONFIG = {
   /* GPL-3.0 requires a link to this app's source. Put your repository URL here. */
   supportUrl: "", // where "Report a problem" goes, e.g. "https://t.me/your_support_chat". Empty: a GitHub issue
   sourceUrl: "https://github.com/thobilobar/brilliant-chess",
+  /* Where the game lives: the main address (Cloudflare, the one set in @BotFather) and the spare (GitHub Pages), used only where Cloudflare is held back. */
+  home: "https://brilliant-chess-game.thobilobar.workers.dev/",
+  spare: "https://thobilobar.github.io/brilliant-chess/",
   /* Your Cloudflare Worker, e.g. "https://brilliant-chess.<you>.workers.dev". Used by picture sharing, the weekly board and ads. */
   apiBase: "https://brilliant-chess.thobilobar.workers.dev",
   /* true: shares go out as a photo message with buttons. Starts by itself once the Worker has its BOT_TOKEN secret.
